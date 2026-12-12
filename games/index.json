@@ -1,0 +1,18 @@
+{
+ "games": [
+  {
+   "id": "2026-12-07-death-guard-vs-emperors-children",
+   "title": "Death Guard vs Emperor's Children",
+   "date": "2026-12-07",
+   "file": "games/2026-12-07-death-guard-vs-emperors-children.json",
+   "factions": [
+    "Death Guard",
+    "Emperor's Children"
+   ],
+   "score": [
+    33,
+    45
+   ]
+  }
+ ]
+}

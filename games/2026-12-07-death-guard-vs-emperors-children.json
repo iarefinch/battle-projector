@@ -1,0 +1,5783 @@
+{
+ "format": "battle-replay",
+ "version": 1,
+ "meta": {
+  "title": "Death Guard vs Emperor's Children",
+  "date": "2026-12-07",
+  "system": "Warhammer 40,000 (11th edition)",
+  "mission": "Inescapable Dominion vs Secure Asset",
+  "deployment": "Crucible of Battle",
+  "layout": "as played",
+  "source": "Rebuilt from the live turn log and 16 table photos (each straightened onto the board). Positions are read off the photos to about 2\". Your primary at the end of rounds 2 and 3 is estimated.",
+  "result": {
+   "winner": "b",
+   "score": [
+    33,
+    45
+   ],
+   "note": "called in round 4"
+  }
+ },
+ "sides": {
+  "a": {
+   "player": "You",
+   "faction": "Death Guard",
+   "detachment": "Virulent Vectorium",
+   "color": "#6f8a2a",
+   "secondaries": "Burden of Trust, Beacon, A Tempting Target, Engage on All Fronts"
+  },
+  "b": {
+   "player": "Opponent",
+   "faction": "Emperor's Children",
+   "detachment": "Carnival of Excess",
+   "color": "#b0408a",
+   "secondaries": "Engage on All Fronts, No Prisoners, Plunder, A Tempting Target, Secure No Man's Land, Outflank"
+  }
+ },
+ "board": {
+  "w": 60,
+  "h": 44,
+  "zones": {
+   "a": [
+    [
+     0,
+     44
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     30,
+     44
+    ]
+   ],
+   "b": [
+    [
+     60,
+     0
+    ],
+    [
+     60,
+     44
+    ],
+    [
+     30,
+     0
+    ]
+   ]
+  },
+  "objectives": [
+   {
+    "x": 8.2,
+    "y": 33.1,
+    "name": "Your home"
+   },
+   {
+    "x": 51.8,
+    "y": 10.9,
+    "name": "His home"
+   },
+   {
+    "x": 14.4,
+    "y": 9.0,
+    "name": "Your expansion"
+   },
+   {
+    "x": 45.6,
+    "y": 35.0,
+    "name": "His expansion"
+   },
+   {
+    "x": 24.4,
+    "y": 23.8,
+    "name": "Your central"
+   },
+   {
+    "x": 35.6,
+    "y": 20.2,
+    "name": "His central"
+   }
+  ],
+  "terrain": [
+   {
+    "poly": [
+     [
+      56.0,
+      4.7
+     ],
+     [
+      56.0,
+      16.2
+     ],
+     [
+      49.0,
+      16.2
+     ],
+     [
+      49.0,
+      4.7
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Home ruin"
+   },
+   {
+    "poly": [
+     [
+      4.0,
+      39.3
+     ],
+     [
+      4.0,
+      27.8
+     ],
+     [
+      11.0,
+      27.8
+     ],
+     [
+      11.0,
+      39.3
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Home ruin"
+   },
+   {
+    "poly": [
+     [
+      43.8,
+      27.46
+     ],
+     [
+      50.29,
+      36.83
+     ],
+     [
+      44.2,
+      41.04
+     ],
+     [
+      37.71,
+      31.67
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Expansion ruin"
+   },
+   {
+    "poly": [
+     [
+      16.2,
+      16.54
+     ],
+     [
+      9.71,
+      7.17
+     ],
+     [
+      15.8,
+      2.96
+     ],
+     [
+      22.29,
+      12.33
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Expansion ruin"
+   },
+   {
+    "poly": [
+     [
+      35.7,
+      14.8
+     ],
+     [
+      41.2,
+      26.0
+     ],
+     [
+      33.6,
+      26.0
+     ],
+     [
+      33.6,
+      14.8
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Central ruin"
+   },
+   {
+    "poly": [
+     [
+      24.3,
+      29.2
+     ],
+     [
+      18.8,
+      18.0
+     ],
+     [
+      26.4,
+      18.0
+     ],
+     [
+      26.4,
+      29.2
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Central ruin"
+   },
+   {
+    "poly": [
+     [
+      48.07,
+      18.61
+     ],
+     [
+      53.0,
+      27.88
+     ],
+     [
+      50.53,
+      29.19
+     ],
+     [
+      45.6,
+      19.92
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Barricade strip"
+   },
+   {
+    "poly": [
+     [
+      11.93,
+      25.39
+     ],
+     [
+      7.0,
+      16.12
+     ],
+     [
+      9.47,
+      14.81
+     ],
+     [
+      14.4,
+      24.08
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Barricade strip"
+   },
+   {
+    "poly": [
+     [
+      38.74,
+      1.55
+     ],
+     [
+      43.24,
+      9.35
+     ],
+     [
+      39.26,
+      11.65
+     ],
+     [
+      34.76,
+      3.85
+     ]
+    ],
+    "kind": "light",
+    "h": 3,
+    "label": "Light ruin"
+   },
+   {
+    "poly": [
+     [
+      21.26,
+      42.45
+     ],
+     [
+      16.76,
+      34.65
+     ],
+     [
+      20.74,
+      32.35
+     ],
+     [
+      25.24,
+      40.15
+     ]
+    ],
+    "kind": "light",
+    "h": 3,
+    "label": "Light ruin"
+   },
+   {
+    "poly": [
+     [
+      40.09,
+      8.74
+     ],
+     [
+      44.09,
+      15.66
+     ],
+     [
+      42.71,
+      16.46
+     ],
+     [
+      38.71,
+      9.54
+     ]
+    ],
+    "kind": "wall",
+    "h": 2,
+    "label": "Pipe barricade"
+   },
+   {
+    "poly": [
+     [
+      19.91,
+      35.26
+     ],
+     [
+      15.91,
+      28.34
+     ],
+     [
+      17.29,
+      27.54
+     ],
+     [
+      21.29,
+      34.46
+     ]
+    ],
+    "kind": "wall",
+    "h": 2,
+    "label": "Pipe barricade"
+   },
+   {
+    "poly": [
+     [
+      33.5,
+      32.3
+     ],
+     [
+      33.5,
+      35.8
+     ],
+     [
+      26.6,
+      35.8
+     ],
+     [
+      26.6,
+      32.3
+     ]
+    ],
+    "kind": "wall",
+    "h": 3,
+    "label": "Tank ruin"
+   },
+   {
+    "poly": [
+     [
+      26.5,
+      11.7
+     ],
+     [
+      26.5,
+      8.2
+     ],
+     [
+      33.4,
+      8.2
+     ],
+     [
+      33.4,
+      11.7
+     ]
+    ],
+    "kind": "wall",
+    "h": 3,
+    "label": "Tank ruin"
+   },
+   {
+    "poly": [
+     [
+      36.2,
+      34.0
+     ],
+     [
+      36.2,
+      40.0
+     ],
+     [
+      34.2,
+      40.0
+     ],
+     [
+      34.2,
+      34.0
+     ]
+    ],
+    "kind": "light",
+    "h": 1,
+    "label": "Light barricade"
+   },
+   {
+    "poly": [
+     [
+      23.8,
+      10.0
+     ],
+     [
+      23.8,
+      4.0
+     ],
+     [
+      25.8,
+      4.0
+     ],
+     [
+      25.8,
+      10.0
+     ]
+    ],
+    "kind": "light",
+    "h": 1,
+    "label": "Light barricade"
+   }
+  ],
+  "solid": [
+   [
+    [
+     11.38,
+     29.59
+    ],
+    [
+     10.57,
+     30.49
+    ],
+    [
+     11.06,
+     32.67
+    ]
+   ],
+   [
+    [
+     11.52,
+     29.23
+    ],
+    [
+     11.34,
+     27.82
+    ],
+    [
+     5.31,
+     28.18
+    ],
+    [
+     7.44,
+     28.27
+    ],
+    [
+     8.07,
+     29.45
+    ],
+    [
+     9.52,
+     28.18
+    ]
+   ],
+   [
+    [
+     11.52,
+     20.3
+    ],
+    [
+     10.97,
+     18.94
+    ],
+    [
+     9.48,
+     19.98
+    ],
+    [
+     10.84,
+     19.53
+    ]
+   ],
+   [
+    [
+     14.1,
+     4.12
+    ],
+    [
+     10.75,
+     6.12
+    ],
+    [
+     11.93,
+     5.98
+    ],
+    [
+     12.61,
+     6.71
+    ],
+    [
+     13.19,
+     6.3
+    ],
+    [
+     12.79,
+     5.39
+    ]
+   ],
+   [
+    [
+     18.36,
+     11.01
+    ],
+    [
+     17.32,
+     11.78
+    ],
+    [
+     17.77,
+     12.82
+    ]
+   ],
+   [
+    [
+     17.77,
+     8.79
+    ],
+    [
+     17.54,
+     9.52
+    ],
+    [
+     16.46,
+     9.97
+    ],
+    [
+     16.14,
+     11.01
+    ],
+    [
+     17.05,
+     12.42
+    ],
+    [
+     17.73,
+     11.01
+    ],
+    [
+     18.81,
+     10.92
+    ],
+    [
+     18.81,
+     10.1
+    ]
+   ],
+   [
+    [
+     20.53,
+     33.76
+    ],
+    [
+     20.72,
+     32.67
+    ],
+    [
+     20.04,
+     33.12
+    ],
+    [
+     19.08,
+     31.94
+    ],
+    [
+     19.72,
+     31.58
+    ],
+    [
+     20.49,
+     32.44
+    ],
+    [
+     19.45,
+     31.13
+    ],
+    [
+     18.63,
+     32.13
+    ],
+    [
+     19.81,
+     32.94
+    ],
+    [
+     19.76,
+     33.62
+    ]
+   ],
+   [
+    [
+     24.98,
+     18.53
+    ],
+    [
+     22.12,
+     18.62
+    ],
+    [
+     23.03,
+     18.71
+    ],
+    [
+     23.84,
+     20.53
+    ],
+    [
+     23.8,
+     19.21
+    ]
+   ],
+   [
+    [
+     26.33,
+     19.53
+    ],
+    [
+     26.43,
+     18.44
+    ],
+    [
+     25.07,
+     18.53
+    ]
+   ],
+   [
+    [
+     26.52,
+     23.92
+    ],
+    [
+     25.93,
+     25.33
+    ],
+    [
+     24.25,
+     25.74
+    ],
+    [
+     26.06,
+     25.65
+    ]
+   ],
+   [
+    [
+     31.23,
+     9.56
+    ],
+    [
+     30.73,
+     8.65
+    ],
+    [
+     28.69,
+     9.15
+    ],
+    [
+     27.6,
+     8.61
+    ],
+    [
+     27.1,
+     9.11
+    ],
+    [
+     27.33,
+     9.97
+    ],
+    [
+     29.05,
+     9.7
+    ],
+    [
+     28.83,
+     10.6
+    ],
+    [
+     28.1,
+     10.97
+    ],
+    [
+     29.37,
+     10.92
+    ],
+    [
+     28.78,
+     11.28
+    ],
+    [
+     30.32,
+     11.1
+    ],
+    [
+     29.28,
+     10.38
+    ],
+    [
+     29.23,
+     9.7
+    ],
+    [
+     30.59,
+     10.1
+    ]
+   ],
+   [
+    [
+     33.04,
+     34.89
+    ],
+    [
+     32.45,
+     33.89
+    ],
+    [
+     31.14,
+     34.44
+    ],
+    [
+     31.14,
+     32.67
+    ],
+    [
+     30.28,
+     33.17
+    ],
+    [
+     29.96,
+     32.8
+    ],
+    [
+     30.96,
+     33.8
+    ],
+    [
+     30.5,
+     33.98
+    ],
+    [
+     30.77,
+     34.48
+    ],
+    [
+     29.87,
+     33.94
+    ],
+    [
+     28.92,
+     34.39
+    ],
+    [
+     29.28,
+     35.34
+    ],
+    [
+     30.55,
+     34.75
+    ],
+    [
+     31.82,
+     35.25
+    ]
+   ],
+   [
+    [
+     37.25,
+     25.42
+    ],
+    [
+     36.12,
+     23.15
+    ],
+    [
+     36.3,
+     24.38
+    ],
+    [
+     35.76,
+     25.15
+    ],
+    [
+     34.72,
+     25.33
+    ],
+    [
+     33.86,
+     24.56
+    ],
+    [
+     33.58,
+     25.15
+    ],
+    [
+     34.35,
+     25.65
+    ]
+   ],
+   [
+    [
+     39.57,
+     10.1
+    ],
+    [
+     39.79,
+     10.56
+    ],
+    [
+     39.07,
+     10.87
+    ],
+    [
+     40.02,
+     11.96
+    ],
+    [
+     39.52,
+     11.1
+    ],
+    [
+     40.34,
+     10.33
+    ]
+   ],
+   [
+    [
+     41.11,
+     13.41
+    ],
+    [
+     40.61,
+     12.37
+    ],
+    [
+     41.42,
+     12.51
+    ],
+    [
+     41.38,
+     11.83
+    ],
+    [
+     40.47,
+     11.24
+    ],
+    [
+     40.88,
+     11.92
+    ],
+    [
+     40.2,
+     12.46
+    ]
+   ],
+   [
+    [
+     42.42,
+     35.89
+    ],
+    [
+     41.88,
+     34.66
+    ],
+    [
+     43.24,
+     33.98
+    ],
+    [
+     42.65,
+     31.4
+    ],
+    [
+     41.65,
+     32.9
+    ],
+    [
+     40.29,
+     32.9
+    ]
+   ],
+   [
+    [
+     43.55,
+     15.27
+    ],
+    [
+     43.64,
+     14.64
+    ],
+    [
+     42.74,
+     14.27
+    ],
+    [
+     43.28,
+     15.09
+    ],
+    [
+     42.65,
+     15.27
+    ],
+    [
+     41.74,
+     14.09
+    ],
+    [
+     41.97,
+     13.55
+    ],
+    [
+     41.2,
+     13.5
+    ],
+    [
+     42.56,
+     15.68
+    ]
+   ],
+   [
+    [
+     48.81,
+     37.97
+    ],
+    [
+     47.86,
+     38.02
+    ],
+    [
+     47.18,
+     37.15
+    ],
+    [
+     46.54,
+     37.83
+    ],
+    [
+     47.0,
+     38.6
+    ],
+    [
+     45.32,
+     40.37
+    ]
+   ],
+   [
+    [
+     54.65,
+     15.81
+    ],
+    [
+     52.52,
+     15.81
+    ],
+    [
+     51.93,
+     14.54
+    ],
+    [
+     51.35,
+     15.72
+    ],
+    [
+     49.76,
+     15.54
+    ],
+    [
+     48.76,
+     11.37
+    ],
+    [
+     48.63,
+     16.22
+    ]
+   ]
+  ]
+ },
+ "units": [
+  {
+   "id": "LOC",
+   "name": "Lord of Contagion + 6 Deathshroud",
+   "label": "LoC",
+   "side": "a",
+   "w": 30,
+   "m": 7,
+   "pts": 425,
+   "r": 2.2
+  },
+  {
+   "id": "TYP",
+   "name": "Typhus + 10 Poxwalkers",
+   "label": "TYP",
+   "side": "a",
+   "w": 16,
+   "m": 11,
+   "pts": 155,
+   "r": 2.4
+  },
+  {
+   "id": "DP",
+   "name": "Daemon Prince of Nurgle",
+   "label": "DP",
+   "side": "a",
+   "w": 10,
+   "m": 1,
+   "pts": 185,
+   "r": 1.6
+  },
+  {
+   "id": "MOR",
+   "name": "Mortarion",
+   "label": "MOR",
+   "side": "a",
+   "w": 16,
+   "m": 1,
+   "pts": 375,
+   "r": 2.5
+  },
+  {
+   "id": "PM",
+   "name": "7 Plague Marines + Putrifier",
+   "label": "PM",
+   "side": "a",
+   "w": 18,
+   "m": 8,
+   "pts": 185,
+   "r": 2.0
+  },
+  {
+   "id": "DRN",
+   "name": "Foetid Bloat-drone",
+   "label": "DRN",
+   "side": "a",
+   "w": 10,
+   "m": 1,
+   "pts": 100,
+   "r": 1.5
+  },
+  {
+   "id": "PX",
+   "name": "10 Poxwalkers",
+   "label": "PX",
+   "side": "a",
+   "w": 10,
+   "m": 10,
+   "pts": 65,
+   "r": 2.2
+  },
+  {
+   "id": "DPS",
+   "name": "Daemon Prince of Slaanesh (wings)",
+   "label": "DPS",
+   "side": "b",
+   "w": 10,
+   "m": 1,
+   "pts": 220,
+   "r": 1.6
+  },
+  {
+   "id": "KOS",
+   "name": "Keeper of Secrets",
+   "label": "KoS",
+   "side": "b",
+   "w": 18,
+   "m": 1,
+   "pts": 265,
+   "r": 2.5
+  },
+  {
+   "id": "INFA",
+   "name": "Lord Exultant + Infractors (A)",
+   "label": "INF-A",
+   "side": "b",
+   "w": 15,
+   "m": 6,
+   "pts": 190,
+   "r": 1.8
+  },
+  {
+   "id": "INFB",
+   "name": "Lord Exultant + Infractors (B)",
+   "label": "INF-B",
+   "side": "b",
+   "w": 15,
+   "m": 6,
+   "pts": 190,
+   "r": 1.8
+  },
+  {
+   "id": "NM",
+   "name": "Kakophonist + Noise Marines",
+   "label": "NM",
+   "side": "b",
+   "w": 18,
+   "m": 7,
+   "pts": 230,
+   "r": 2.0
+  },
+  {
+   "id": "LUC",
+   "name": "Lucius the Eternal",
+   "label": "LUC",
+   "side": "b",
+   "w": 6,
+   "m": 1,
+   "pts": 130,
+   "r": 1.0
+  },
+  {
+   "id": "DMN",
+   "name": "Daemonettes",
+   "label": "DMN",
+   "side": "b",
+   "w": 10,
+   "m": 10,
+   "pts": 100,
+   "r": 2.2
+  },
+  {
+   "id": "FND",
+   "name": "Fiends",
+   "label": "FND",
+   "side": "b",
+   "w": 12,
+   "m": 3,
+   "pts": 90,
+   "r": 1.8
+  },
+  {
+   "id": "SKR",
+   "name": "Seekers",
+   "label": "SKR",
+   "side": "b",
+   "w": 10,
+   "m": 5,
+   "pts": 85,
+   "r": 2.0
+  }
+ ],
+ "frames": [
+  {
+   "round": 0,
+   "turn": "",
+   "phase": "Deployment",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "",
+    "",
+    ""
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "DPS": {
+     "x": 44,
+     "y": 6.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 52,
+     "y": 30,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 40,
+     "y": 9,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 50,
+     "y": 25,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 47.5,
+     "y": 21.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 45,
+     "y": 18.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 33,
+     "y": 4.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 48.5,
+     "y": 13,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 40,
+     "y": 15,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Crucible of Battle. You deploy first (defender, bottom-left); he is attacker. No reserves on either side.",
+    "Typhus's unit, Mortarion, the drone and the Plague Marines form up behind the light ruin nearest your central objective; the loose Poxwalkers infiltrate onto your expansion.",
+    "The Lord of Contagion and his Deathshroud hide in the ruin by your home with your Prince behind them.",
+    "He answers with the Seekers opposite Typhus, one Infractor squad in front of his home, the other near his expansion with the Keeper, Lucius and the Noise Marines in the middle, the Daemonettes on his line nearest your expansion.",
+    "Coach: his Seekers and Lucius are aimed at Typhus, a good front screen. The Poxwalkers on your expansion will be traded; keep the Lord of Contagion block for Lucius and the Keeper."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-00.jpg"
+  },
+  {
+   "round": 0,
+   "turn": "b",
+   "phase": "Scout moves",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "",
+    "",
+    ""
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "DPS": {
+     "x": 44,
+     "y": 6.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 52,
+     "y": 30,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 34.5,
+     "y": 8,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 47,
+     "y": 30,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 47.5,
+     "y": 21.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 45,
+     "y": 18.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 28.5,
+     "y": 4.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 48.5,
+     "y": 13,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 37,
+     "y": 19.5,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "SKR",
+     "from": [
+      40,
+      15
+     ],
+     "to": [
+      37,
+      19.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "INFB",
+     "from": [
+      50,
+      25
+     ],
+     "to": [
+      47,
+      30
+     ]
+    },
+    {
+     "k": "move",
+     "u": "INFA",
+     "from": [
+      40,
+      9
+     ],
+     "to": [
+      34.5,
+      8
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DMN",
+     "from": [
+      33,
+      4.5
+     ],
+     "to": [
+      28.5,
+      4.5
+     ]
+    }
+   ],
+   "say": [
+    "He goes first. Scouts: the Seekers move 9\" onto his central objective, one Infractor squad 6\" into his expansion, the other 6\" toward your expansion, and the Daemonettes follow.",
+    "Coach: your expansion is his target. Don't chase the Seekers on his side; pressure the nearer centre."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-01.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 24,
+     "y": 9.5,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 24.5,
+     "y": 5.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "INFA",
+     "from": [
+      34.5,
+      8
+     ],
+     "to": [
+      24,
+      9.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DMN",
+     "from": [
+      28.5,
+      4.5
+     ],
+     "to": [
+      24.5,
+      5.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "INFB",
+     "from": [
+      47,
+      30
+     ],
+     "to": [
+      45,
+      33
+     ]
+    },
+    {
+     "k": "move",
+     "u": "NM",
+     "from": [
+      47.5,
+      21.5
+     ],
+     "to": [
+      45.5,
+      29
+     ]
+    },
+    {
+     "k": "move",
+     "u": "SKR",
+     "from": [
+      37,
+      19.5
+     ],
+     "to": [
+      25.5,
+      24
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LUC",
+     "from": [
+      45,
+      18.5
+     ],
+     "to": [
+      37.5,
+      20.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "KOS",
+     "from": [
+      52,
+      30
+     ],
+     "to": [
+      41,
+      20
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPS",
+     "from": [
+      44,
+      6.5
+     ],
+     "to": [
+      31.5,
+      5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "FND",
+     "from": [
+      48.5,
+      13
+     ],
+     "to": [
+      47.5,
+      10
+     ]
+    }
+   ],
+   "say": [
+    "Round 1. He draws Engage on All Fronts and No Prisoners.",
+    "Infractors A advance toward your expansion with the Daemonettes behind; Infractors B hide in his expansion; the Noise Marines advance onto it.",
+    "The Seekers run onto your central objective, Lucius and the Keeper move up to his, and his Prince flies toward your expansion behind the Daemonettes.",
+    "Coach: the Seekers on your central are your first target; his cheap-unit advance feeds Engage on All Fronts."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-02.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 24,
+     "y": 9.5,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 24.5,
+     "y": 5.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "ability",
+     "u": "SKR",
+     "name": "Secure Asset"
+    }
+   ],
+   "say": [
+    "No shooting. The Seekers start the Secure Asset action on your central objective."
+   ]
+  },
+  {
+   "round": 1,
+   "turn": "b",
+   "phase": "Charge",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 13,
+     "y": 12,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "INFA",
+     "t": "PX",
+     "from": [
+      24,
+      9.5
+     ],
+     "to": [
+      13,
+      12
+     ],
+     "ok": true,
+     "roll": 7
+    },
+    {
+     "k": "charge",
+     "u": "DMN",
+     "t": "PX",
+     "from": [
+      24.5,
+      5.5
+     ],
+     "to": [
+      17.5,
+      9.5
+     ],
+     "ok": true,
+     "roll": 6
+    }
+   ],
+   "say": [
+    "Infractors A charge the Poxwalkers on your expansion on a 7 and wrap round behind them; the Daemonettes make it in on a 6.",
+    "Coach: the Poxwalkers will die, but they hold the Infractors where your Prince and Deathshroud can reach them."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-04.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "b",
+   "phase": "Fight",
+   "vp": [
+    0,
+    11
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 18,
+     "y": 35,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 12,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 15,
+     "y": 38,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 8.5,
+     "y": 22.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 13,
+     "y": 19.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 9.5,
+     "y": 26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "DMN",
+     "t": "PX",
+     "dmg": 9
+    },
+    {
+     "k": "fight",
+     "u": "INFA",
+     "t": "PX",
+     "dmg": 1
+    },
+    {
+     "k": "kill",
+     "u": "PX",
+     "by": "DMN"
+    }
+   ],
+   "say": [
+    "The Daemonettes kill 9 Poxwalkers (11 hits plus 3 Sustained, 4 devastating wounds); the Lord Exultant kills the last.",
+    "Infractors A consolidate onto your expansion objective, keeping away from the Deathshroud.",
+    "End of his turn: 4 primary (Secure Asset) and 7 secondary. Emperor's Children 11, Death Guard 0."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-05.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    0,
+    11
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 17,
+     "y": 15,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 17.5,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 18,
+     "y": 21,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 10,
+     "m": 5,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "TYP",
+     "from": [
+      12,
+      23
+     ],
+     "to": [
+      17.5,
+      23
+     ]
+    },
+    {
+     "k": "move",
+     "u": "PM",
+     "from": [
+      13,
+      19.5
+     ],
+     "to": [
+      21,
+      27.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LOC",
+     "from": [
+      18,
+      35
+     ],
+     "to": [
+      17,
+      15
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DP",
+     "from": [
+      15,
+      38
+     ],
+     "to": [
+      20,
+      17
+     ]
+    },
+    {
+     "k": "move",
+     "u": "MOR",
+     "from": [
+      8.5,
+      22.5
+     ],
+     "to": [
+      14,
+      26
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DRN",
+     "from": [
+      9.5,
+      26
+     ],
+     "to": [
+      18,
+      21
+     ]
+    }
+   ],
+   "say": [
+    "Your turn. You draw Burden of Trust (on the Deathshroud) and Beacon (on Mortarion).",
+    "Typhus's unit advances toward the centre and the Plague Marines close on the Seekers; the Deathshroud and your Prince push toward your expansion; Mortarion moves to the middle."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-06.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Shooting",
+   "vp": [
+    0,
+    11
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 17,
+     "y": 15,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 17.5,
+     "y": 23,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 18,
+     "y": 21,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 8,
+     "m": 3,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 8,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "PM",
+     "t": "SKR",
+     "dmg": 2
+    },
+    {
+     "k": "shoot",
+     "u": "LOC",
+     "t": "INFA",
+     "dmg": 7
+    },
+    {
+     "k": "shoot",
+     "u": "DP",
+     "t": "INFA",
+     "dmg": 0
+    }
+   ],
+   "say": [
+    "The Plague Marines kill one Seeker.",
+    "The Deathshroud pour 29 shots into Infractors A: three die and a fourth is left on 1 wound. Your Prince's cannon is saved.",
+    "Coach: spend everything on the Seekers and the expansion; Contagion's -1 Toughness makes both easy to wound."
+   ]
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Charge",
+   "vp": [
+    0,
+    11
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14.5,
+     "y": 10,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 22.5,
+     "y": 21.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 8,
+     "m": 3,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 8,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "LOC",
+     "t": "INFA",
+     "from": [
+      17,
+      15
+     ],
+     "to": [
+      14.5,
+      10
+     ],
+     "ok": true,
+     "roll": 9
+    },
+    {
+     "k": "charge",
+     "u": "DP",
+     "t": "INFA",
+     "from": [
+      20,
+      17
+     ],
+     "to": [
+      20,
+      17
+     ],
+     "ok": false,
+     "roll": 2
+    },
+    {
+     "k": "charge",
+     "u": "TYP",
+     "t": "SKR",
+     "from": [
+      17.5,
+      23
+     ],
+     "to": [
+      23,
+      24
+     ],
+     "ok": true,
+     "roll": 6
+    },
+    {
+     "k": "charge",
+     "u": "DRN",
+     "t": "SKR",
+     "from": [
+      18,
+      21
+     ],
+     "to": [
+      22.5,
+      21.5
+     ],
+     "ok": true,
+     "roll": 8
+    },
+    {
+     "k": "charge",
+     "u": "PM",
+     "t": "SKR",
+     "from": [
+      21,
+      27.5
+     ],
+     "to": [
+      21,
+      27.5
+     ],
+     "ok": false,
+     "roll": 3
+    }
+   ],
+   "say": [
+    "The Deathshroud charge Infractors A on a 9. Your Prince rolls snake eyes. Typhus's unit charges the Seekers on a 6 and the drone joins on an 8; the Plague Marines fail on a 3; Mortarion rolls 10 but holds back.",
+    "Coach: holding Mortarion back keeps your Beacon safe from the Keeper and his Prince."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-08.jpg"
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Fight",
+   "vp": [
+    4,
+    11
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 22.5,
+     "y": 21.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "LOC",
+     "t": "DMN",
+     "dmg": 9
+    },
+    {
+     "k": "fight",
+     "u": "LOC",
+     "t": "INFA",
+     "dmg": 8
+    },
+    {
+     "k": "kill",
+     "u": "INFA",
+     "by": "LOC"
+    },
+    {
+     "k": "fight",
+     "u": "TYP",
+     "t": "SKR",
+     "dmg": 8
+    },
+    {
+     "k": "kill",
+     "u": "SKR",
+     "by": "TYP"
+    }
+   ],
+   "say": [
+    "Three Deathshroud kill 9 Daemonettes; the rest of the unit wipes out Infractors A, Lord Exultant included.",
+    "Typhus and his Poxwalkers destroy the Seekers.",
+    "End of your turn: 4 primary. Emperor's Children 11, Death Guard 4.",
+    "Coach: a strong round. Both of his early scoring units are dead; his left flank is down to one Daemonette."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-09.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Command",
+   "vp": [
+    4,
+    19
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 22.5,
+     "y": 21.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 31.5,
+     "y": 5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 41,
+     "y": 20,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 45,
+     "y": 33,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 45.5,
+     "y": 29,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 37.5,
+     "y": 20.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 17.5,
+     "y": 9.5,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47.5,
+     "y": 10,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Round 2. His last Daemonette passes battle-shock. He draws Plunder and A Tempting Target (your expansion) and scores 8 primary: Emperor's Children 19, Death Guard 4.",
+    "Coach: the Tempting Target pulls him onto your Deathshroud, your toughest unit."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    4,
+    19
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 18,
+     "m": 8,
+     "r": 0
+    },
+    "DRN": {
+     "x": 19.5,
+     "y": 23.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 30,
+     "y": 25,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 39,
+     "y": 27.5,
+     "w": 15,
+     "m": 6,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "DMN",
+     "from": [
+      17.5,
+      9.5
+     ],
+     "to": [
+      5,
+      8
+     ]
+    },
+    {
+     "k": "move",
+     "u": "INFB",
+     "from": [
+      45,
+      33
+     ],
+     "to": [
+      39,
+      27.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "NM",
+     "from": [
+      45.5,
+      29
+     ],
+     "to": [
+      41,
+      26
+     ]
+    },
+    {
+     "k": "move",
+     "u": "KOS",
+     "from": [
+      41,
+      20
+     ],
+     "to": [
+      30,
+      25
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DRN",
+     "from": [
+      22.5,
+      21.5
+     ],
+     "to": [
+      19.5,
+      23.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "FND",
+     "from": [
+      47.5,
+      10
+     ],
+     "to": [
+      47,
+      15
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LUC",
+     "from": [
+      37.5,
+      20.5
+     ],
+     "to": [
+      36.5,
+      21
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPS",
+     "from": [
+      31.5,
+      5
+     ],
+     "to": [
+      38.5,
+      16.5
+     ]
+    }
+   ],
+   "say": [
+    "The Daemonette falls back behind your expansion. Infractors B advance on the Plague Marines; the Noise Marines move toward your central while staying near his; the Keeper heads for your central objective.",
+    "Your drone makes a reactive move toward your Prince. The Fiends edge toward his central, Lucius settles into it and his Prince lands on it.",
+    "Coach: the Keeper is coming for Typhus or the Plague Marines; Disgustingly Resilient on whatever it hits, and Mortarion can punish it next turn."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-11.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    4,
+    19
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 9,
+     "m": 4,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "DRN": {
+     "x": 19.5,
+     "y": 23.5,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 30,
+     "y": 25,
+     "w": 18,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 39,
+     "y": 27.5,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "PM",
+     "t": "INFB",
+     "dmg": 2
+    },
+    {
+     "k": "shoot",
+     "u": "KOS",
+     "t": "DRN",
+     "dmg": 5
+    },
+    {
+     "k": "shoot",
+     "u": "NM",
+     "t": "PM",
+     "dmg": 6
+    },
+    {
+     "k": "shoot",
+     "u": "NM",
+     "t": "TYP",
+     "dmg": 7
+    }
+   ],
+   "say": [
+    "Your Plague Marines overwatch and kill one Infractor.",
+    "The Keeper's whip and witchfire leave the drone on 5 wounds.",
+    "The Noise Marines and the Kakophonist's Doom Siren kill three Plague Marines, who fail battle-shock, and the sonic blasters kill 7 Poxwalkers.",
+    "Coach: your central is thinly held now; expect the Keeper to charge in."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Charge",
+   "vp": [
+    4,
+    19
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "DRN": {
+     "x": 19.5,
+     "y": 23.5,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 26.5,
+     "y": 26.5,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "INFB",
+     "t": "PM",
+     "from": [
+      39,
+      27.5
+     ],
+     "to": [
+      25,
+      30
+     ],
+     "ok": true,
+     "roll": 7
+    },
+    {
+     "k": "charge",
+     "u": "KOS",
+     "t": "TYP",
+     "from": [
+      30,
+      25
+     ],
+     "to": [
+      26.5,
+      26.5
+     ],
+     "ok": true,
+     "roll": 10
+    },
+    {
+     "k": "ability",
+     "u": "KOS",
+     "name": "Crushing Impact"
+    }
+   ],
+   "say": [
+    "Infractors B charge the Plague Marines on a 7. The Keeper charges Typhus's unit on a 10; Crushing Impact kills 3 Poxwalkers and costs the Keeper 2 wounds."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Fight",
+   "vp": [
+    4,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 19.5,
+     "y": 23.5,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "strat",
+     "u": "TYP",
+     "name": "Disgustingly Resilient",
+     "side": "a"
+    },
+    {
+     "k": "fight",
+     "u": "KOS",
+     "t": "TYP",
+     "dmg": 6
+    },
+    {
+     "k": "kill",
+     "u": "TYP",
+     "by": "KOS"
+    },
+    {
+     "k": "fight",
+     "u": "INFB",
+     "t": "PM",
+     "dmg": 12
+    },
+    {
+     "k": "kill",
+     "u": "PM",
+     "by": "INFB"
+    }
+   ],
+   "say": [
+    "You put Disgustingly Resilient on Typhus, but a Command Re-roll into a devastating wound and two more hits kill him.",
+    "The Lord Exultant and Infractors B wipe out the Plague Marines and the Putrifier. The Keeper consolidates sideways.",
+    "End of his turn: 6 primary. Emperor's Children 25, Death Guard 4."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-14.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Command",
+   "vp": [
+    10,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 14,
+     "y": 9,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 20,
+     "y": 17,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 14,
+     "y": 26,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 19.5,
+     "y": 23.5,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Your command phase: 4 primary and 2 from Burden of Trust. Death Guard 10, Emperor's Children 25.",
+    "You keep Beacon and draw A Tempting Target (his expansion) and Engage on All Fronts."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    10,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 23.5,
+     "y": 28.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 25.5,
+     "y": 23,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 26,
+     "y": 25,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "LOC",
+     "from": [
+      14,
+      9
+     ],
+     "to": [
+      15,
+      12
+     ]
+    },
+    {
+     "k": "move",
+     "u": "MOR",
+     "from": [
+      14,
+      26
+     ],
+     "to": [
+      25.5,
+      23
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DP",
+     "from": [
+      20,
+      17
+     ],
+     "to": [
+      23.5,
+      28.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DRN",
+     "from": [
+      19.5,
+      23.5
+     ],
+     "to": [
+      26,
+      25
+     ]
+    }
+   ],
+   "say": [
+    "The Deathshroud hide in your expansion. Mortarion walks up beside the Keeper and flips your central objective; your Prince and the drone close in.",
+    "Coach: the Keeper is the target; below 7 wounds it starts hitting at -1."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-16.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Shooting",
+   "vp": [
+    10,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 23.5,
+     "y": 28.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 25.5,
+     "y": 23,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 26,
+     "y": 25,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 12,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 36.5,
+     "y": 21,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "NM",
+     "t": "MOR",
+     "dmg": 0
+    },
+    {
+     "k": "shoot",
+     "u": "LOC",
+     "t": "DMN",
+     "dmg": 1
+    },
+    {
+     "k": "kill",
+     "u": "DMN",
+     "by": "LOC"
+    },
+    {
+     "k": "shoot",
+     "u": "DRN",
+     "t": "KOS",
+     "dmg": 3
+    },
+    {
+     "k": "shoot",
+     "u": "MOR",
+     "t": "KOS",
+     "dmg": 1
+    }
+   ],
+   "say": [
+    "The Noise Marines overwatch Mortarion for nothing. Three Deathshroud shoot the last Daemonette dead.",
+    "The drone takes the Keeper to 13 wounds; Mortarion's Rotwind lands a devastating wound: 12 left."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Charge",
+   "vp": [
+    10,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 12,
+     "m": 1,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 13,
+     "m": 5,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "MOR",
+     "t": "KOS",
+     "from": [
+      25.5,
+      23
+     ],
+     "to": [
+      27,
+      25
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "DP",
+     "t": "KOS",
+     "from": [
+      23.5,
+      28.5
+     ],
+     "to": [
+      27.5,
+      29
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "DRN",
+     "t": "KOS",
+     "from": [
+      26,
+      25
+     ],
+     "to": [
+      29.5,
+      25.5
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "LUC",
+     "t": "MOR",
+     "from": [
+      36.5,
+      21
+     ],
+     "to": [
+      29.5,
+      22.5
+     ],
+     "ok": true,
+     "hi": 1
+    }
+   ],
+   "say": [
+    "Mortarion, your Prince and the drone all charge the Keeper. Lucius Heroically Intervenes into Mortarion.",
+    "Coach: Lucius fights first; spend the big Silence strike on the Keeper, Lucius can wait."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-18.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Fight",
+   "vp": [
+    10,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "ability",
+     "u": "MOR",
+     "name": "Mortarion's ability (5 mortal wounds)"
+    },
+    {
+     "k": "fight",
+     "u": "MOR",
+     "t": "LUC",
+     "dmg": 4
+    },
+    {
+     "k": "kill",
+     "u": "LUC",
+     "by": "MOR"
+    },
+    {
+     "k": "fight",
+     "u": "DP",
+     "t": "KOS",
+     "dmg": 9
+    },
+    {
+     "k": "kill",
+     "u": "KOS",
+     "by": "DP"
+    },
+    {
+     "k": "explode",
+     "u": "KOS"
+    },
+    {
+     "k": "kill",
+     "u": "DRN",
+     "by": "KOS"
+    }
+   ],
+   "say": [
+    "Mortarion's ability deals 3 mortal wounds to the Keeper and 2 to Lucius, then his sweep kills Lucius.",
+    "Your Prince finishes the Keeper with 9 damage. It explodes: Mortarion drops to 11, your Prince to 8, the drone dies and two Infractors are caught.",
+    "Coach: that's the turning point. His two best fighters are gone for the cost of the drone."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-19.jpg"
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "End of turn",
+   "vp": [
+    14,
+    25
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "End of your turn: primary not recorded; estimated 4 (you held your home, expansion and central). Death Guard about 14, Emperor's Children 25."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Command",
+   "vp": [
+    14,
+    29
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 38.5,
+     "y": 16.5,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 25,
+     "y": 30,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 41,
+     "y": 26,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 47,
+     "y": 15,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Round 3. He draws Secure No Man's Land and Outflank and scores 4 primary: Emperor's Children 29."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    14,
+    29
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 29,
+     "y": 21,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 23.5,
+     "y": 39.5,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 43,
+     "y": 28.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 48,
+     "y": 8,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "INFB",
+     "from": [
+      25,
+      30
+     ],
+     "to": [
+      23.5,
+      39.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "NM",
+     "from": [
+      41,
+      26
+     ],
+     "to": [
+      43,
+      28.5
+     ]
+    },
+    {
+     "k": "move",
+     "u": "FND",
+     "from": [
+      47,
+      15
+     ],
+     "to": [
+      48,
+      8
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPS",
+     "from": [
+      38.5,
+      16.5
+     ],
+     "to": [
+      29,
+      21
+     ]
+    }
+   ],
+   "say": [
+    "Infractors B run for the board edge for Outflank, the Fiends head for the other edge, the Noise Marines take his expansion, and his Prince advances toward the Deathshroud, toeing your central.",
+    "Coach: pick the edge-runner your Deathshroud or Prince can reach."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-22.jpg"
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    14,
+    29
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 29,
+     "y": 21,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 23.5,
+     "y": 39.5,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 43,
+     "y": 28.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 48,
+     "y": 8,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "NM",
+     "t": "MOR",
+     "dmg": 10
+    },
+    {
+     "k": "shoot",
+     "u": "DPS",
+     "t": "DP",
+     "dmg": 0
+    }
+   ],
+   "say": [
+    "The Noise Marines and the Kakophonist's Doom Siren put Mortarion down to 1 wound. His Prince's cannon misses."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Charge & fight",
+   "vp": [
+    14,
+    41
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 27.5,
+     "y": 29,
+     "w": 9,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 28,
+     "y": 23.5,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 23.5,
+     "y": 39.5,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 43,
+     "y": 28.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 48,
+     "y": 8,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "DPS",
+     "t": "MOR",
+     "from": [
+      29,
+      21
+     ],
+     "to": [
+      28,
+      23.5
+     ],
+     "ok": true
+    },
+    {
+     "k": "fight",
+     "u": "DPS",
+     "t": "MOR",
+     "dmg": 1
+    },
+    {
+     "k": "kill",
+     "u": "MOR",
+     "by": "DPS"
+    },
+    {
+     "k": "explode",
+     "u": "MOR"
+    }
+   ],
+   "say": [
+    "His Prince charges Mortarion and kills him. Mortarion explodes: his Prince is left on 4 wounds.",
+    "End of his turn: 2 primary and 10 secondary. Emperor's Children 41."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-24.jpg"
+  },
+  {
+   "round": 3,
+   "turn": "a",
+   "phase": "Your turn",
+   "vp": [
+    33,
+    41
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 25,
+     "y": 23.5,
+     "w": 9,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 28,
+     "y": 23.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 23.5,
+     "y": 39.5,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 43,
+     "y": 28.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 48,
+     "y": 8,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "DP",
+     "t": "DPS",
+     "from": [
+      27.5,
+      29
+     ],
+     "to": [
+      25,
+      23.5
+     ],
+     "ok": true
+    },
+    {
+     "k": "fight",
+     "u": "DP",
+     "t": "DPS",
+     "dmg": 4
+    },
+    {
+     "k": "kill",
+     "u": "DPS",
+     "by": "DP"
+    }
+   ],
+   "say": [
+    "Your Prince closes in, charges and kills his Prince (7 attacks, 9 damage). It doesn't explode, and your Prince consolidates onto your central objective.",
+    "You score 10 secondary; primary not recorded, estimated 9 (5 in your command phase, 4 at the end of your turn). Death Guard about 33."
+   ],
+   "image": "photos/2026-12-07-death-guard-vs-emperors-children/frame-25.jpg"
+  },
+  {
+   "round": 4,
+   "turn": "b",
+   "phase": "Command",
+   "vp": [
+    33,
+    45
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOC": {
+     "x": 15,
+     "y": 12,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "TYP": {
+     "x": 23,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DP": {
+     "x": 25,
+     "y": 23.5,
+     "w": 9,
+     "m": 1,
+     "r": 0
+    },
+    "MOR": {
+     "x": 27,
+     "y": 25,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PM": {
+     "x": 21,
+     "y": 27.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DRN": {
+     "x": 29.5,
+     "y": 25.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PX": {
+     "x": 15.5,
+     "y": 10.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPS": {
+     "x": 28,
+     "y": 23.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "KOS": {
+     "x": 28.5,
+     "y": 27,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFA": {
+     "x": 15,
+     "y": 9.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "INFB": {
+     "x": 23.5,
+     "y": 39.5,
+     "w": 9,
+     "m": 3,
+     "r": 0
+    },
+    "NM": {
+     "x": 43,
+     "y": 28.5,
+     "w": 18,
+     "m": 7,
+     "r": 0
+    },
+    "LUC": {
+     "x": 29.5,
+     "y": 22.5,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DMN": {
+     "x": 5,
+     "y": 8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "FND": {
+     "x": 48,
+     "y": 8,
+     "w": 12,
+     "m": 3,
+     "r": 0
+    },
+    "SKR": {
+     "x": 25.5,
+     "y": 24,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Round 4. He draws Overwhelming Force and Forward Position and scores 4 primary: Emperor's Children 45.",
+    "The game is called here for time. Emperor's Children win, about 45 to 33 (your round 2 and 3 primaries are estimates)."
+   ]
+  }
+ ]
+}
