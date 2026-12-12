@@ -1,27 +1,36 @@
 # Battle Projector
 
-Replays of our Warhammer 40,000 games: a top-down board with units moving round by round, shots, charges and fights, a play-by-play feed, table photos and a 3D view.
+Replays of our Warhammer 40,000 games: a top-down board with units moving round by round, shots, charges and
+fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 
-**Live:** https://iarefinch.github.io/battle-projector/
+**Live:** https://iarefinch.github.io/battle-projector/ · **Roadmap:** kept in the Battle Projector roadmap doc
 
-## How it's organised
+## Layout
 
 ```
-index.html            the viewer (built once, shared by every game)
-games/index.json      the list of games
-games/<id>.json       one file per game: board, units, round-by-round frames
-photos/<id>/          table photos for that game
+index.html          page markup
+css/                styling
+js/                 viewer scripts, one concern per file
+games/              one JSON file per game + index.json
+photos/<game id>/   table photos for that game
+tools/              maintenance scripts (Node, no dependencies)
+docs/               architecture and the game file format
 ```
 
-Open a specific game with `?game=<id>`, for example
-`?game=2026-12-07-death-guard-vs-emperors-children`.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is split and loaded
+- [docs/game-format.md](docs/game-format.md): the game file format (version 2)
+
+## Opening a game
+
+`?game=<id>` opens a specific game, e.g. `?game=2026-12-07-death-guard-vs-emperors-children`.
 With more than one game, a picker appears under the title.
+
+The page reads files from `games/`, so it must be served by a web server; opening `index.html` straight from disk
+won't load the games. Locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 ## Adding a game
 
-1. Add `games/<date>-<name>.json` (format `battle-replay`, version 1).
-2. Put its photos in `photos/<same id>/` and point each frame's `image` at them.
-3. Add an entry to `games/index.json`.
-
-The page reads files from the `games` folder, so it has to be served by a web
-server (GitHub Pages or any host). Opening `index.html` straight from disk won't load the games.
+1. Save it as `games/<id>.json` (see the [format](docs/game-format.md)); `meta.id` must equal `<id>`.
+2. Put its photos in `photos/<id>/` and point each frame's `image` at them.
+3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
+4. Run `node tools/validate.js`; fix anything it reports.

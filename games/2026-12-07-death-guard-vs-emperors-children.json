@@ -1,6 +1,6 @@
 {
  "format": "battle-replay",
- "version": 1,
+ "version": 2,
  "meta": {
   "title": "Death Guard vs Emperor's Children",
   "date": "2026-12-07",
@@ -16,7 +16,8 @@
     45
    ],
    "note": "called in round 4"
-  }
+  },
+  "id": "2026-12-07-death-guard-vs-emperors-children"
  },
  "sides": {
   "a": {
@@ -24,14 +25,26 @@
    "faction": "Death Guard",
    "detachment": "Virulent Vectorium",
    "color": "#6f8a2a",
-   "secondaries": "Burden of Trust, Beacon, A Tempting Target, Engage on All Fronts"
+   "secondaries": [
+    "Burden of Trust",
+    "Beacon",
+    "A Tempting Target",
+    "Engage on All Fronts"
+   ]
   },
   "b": {
    "player": "Opponent",
    "faction": "Emperor's Children",
    "detachment": "Carnival of Excess",
    "color": "#b0408a",
-   "secondaries": "Engage on All Fronts, No Prisoners, Plunder, A Tempting Target, Secure No Man's Land, Outflank"
+   "secondaries": [
+    "Engage on All Fronts",
+    "No Prisoners",
+    "Plunder",
+    "A Tempting Target",
+    "Secure No Man's Land",
+    "Outflank"
+   ]
   }
  },
  "board": {
@@ -80,12 +93,12 @@
    },
    {
     "x": 14.4,
-    "y": 9.0,
+    "y": 9,
     "name": "Your expansion"
    },
    {
     "x": 45.6,
-    "y": 35.0,
+    "y": 35,
     "name": "His expansion"
    },
    {
@@ -103,19 +116,19 @@
    {
     "poly": [
      [
-      56.0,
+      56,
       4.7
      ],
      [
-      56.0,
+      56,
       16.2
      ],
      [
-      49.0,
+      49,
       16.2
      ],
      [
-      49.0,
+      49,
       4.7
      ]
     ],
@@ -126,19 +139,19 @@
    {
     "poly": [
      [
-      4.0,
+      4,
       39.3
      ],
      [
-      4.0,
+      4,
       27.8
      ],
      [
-      11.0,
+      11,
       27.8
      ],
      [
-      11.0,
+      11,
       39.3
      ]
     ],
@@ -200,11 +213,11 @@
      ],
      [
       41.2,
-      26.0
+      26
      ],
      [
       33.6,
-      26.0
+      26
      ],
      [
       33.6,
@@ -223,11 +236,11 @@
      ],
      [
       18.8,
-      18.0
+      18
      ],
      [
       26.4,
-      18.0
+      18
      ],
      [
       26.4,
@@ -245,7 +258,7 @@
       18.61
      ],
      [
-      53.0,
+      53,
       27.88
      ],
      [
@@ -268,7 +281,7 @@
       25.39
      ],
      [
-      7.0,
+      7,
       16.12
      ],
      [
@@ -426,19 +439,19 @@
     "poly": [
      [
       36.2,
-      34.0
+      34
      ],
      [
       36.2,
-      40.0
+      40
      ],
      [
       34.2,
-      40.0
+      40
      ],
      [
       34.2,
-      34.0
+      34
      ]
     ],
     "kind": "light",
@@ -449,19 +462,19 @@
     "poly": [
      [
       23.8,
-      10.0
+      10
      ],
      [
       23.8,
-      4.0
+      4
      ],
      [
       25.8,
-      4.0
+      4
      ],
      [
       25.8,
-      10.0
+      10
      ]
     ],
     "kind": "light",
@@ -990,7 +1003,7 @@
      37.83
     ],
     [
-     47.0,
+     47,
      38.6
     ],
     [
@@ -1079,7 +1092,7 @@
    "w": 18,
    "m": 8,
    "pts": 185,
-   "r": 2.0
+   "r": 2
   },
   {
    "id": "DRN",
@@ -1149,7 +1162,7 @@
    "w": 18,
    "m": 7,
    "pts": 230,
-   "r": 2.0
+   "r": 2
   },
   {
    "id": "LUC",
@@ -1159,7 +1172,7 @@
    "w": 6,
    "m": 1,
    "pts": 130,
-   "r": 1.0
+   "r": 1
   },
   {
    "id": "DMN",
@@ -1189,7 +1202,7 @@
    "w": 10,
    "m": 5,
    "pts": 85,
-   "r": 2.0
+   "r": 2
   }
  ],
  "frames": [
