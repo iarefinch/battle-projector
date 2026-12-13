@@ -696,7 +696,8 @@ code {
   font-size: 14px;
 }
 
-/* Army lists panel (js/list-panel.js) */
+/* Saved games panel (js/server-panel.js) and army lists panel (js/list-panel.js) */
+#server,
 #lists {
   margin-top: 18px;
 }

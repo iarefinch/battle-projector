@@ -1,7 +1,7 @@
 /**
  * Rules page (rules.html): browse the universal rules catalogue (data/rules.json), edit a rule's
- * name, pattern, value type and summary, and add new rules. Changes are kept in this browser
- * (js/drafts.js) until exported. Each rule shows how many datasheets use it.
+ * name, pattern, value type and summary, and add new rules. Saves go through js/store.js: for everyone
+ * when logged in, otherwise in this browser until exported. Each rule shows how many datasheets use it.
  */
 (function () {
   'use strict';
@@ -64,7 +64,13 @@
           <span class="tag ${r.sim === 'yes' ? 'yes' : r.sim === 'partial' ? 'partial' : ''}">${esc(SIM_LABEL[r.sim] || SIM_LABEL['not yet'])}</span>
           ${r.example ? `<span class="tag">e.g. ${esc(r.example)}</span>` : ''}
           <span class="tag">Used by ${use[r.id] || 0} datasheet${use[r.id] === 1 ? '' : 's'}</span>
-          ${changed ? `<span class="tag draft">${repo.has(r.id) ? 'Changed' : 'New'}, not saved</span>` : ''}
+          ${
+            changed
+              ? st.L.state(st.L.rulesPath) === 'draft'
+                ? `<span class="tag draft">${repo.has(r.id) ? 'Changed' : 'New'}, this browser only</span>`
+                : `<span class="tag">${repo.has(r.id) ? 'Changed' : 'New'}, not in the repo yet</span>`
+              : ''
+          }
         </div></article>`;
     };
     const groups = st.kind
@@ -194,11 +200,17 @@
     document.getElementById(`rule-${next.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  /** Keep the catalogue as a draft, or drop the draft when it matches the repo again. */
-  function commit(cat) {
+  /** Save the catalogue through js/store.js, or drop the change when it matches the repo again. */
+  async function commit(cat) {
+    try {
+      if (JSON.stringify(cat) === JSON.stringify(st.L.repoRules)) await Store.revert(st.L.rulesPath);
+      else await Store.save(st.L.rulesPath, cat);
+    } catch (e) {
+      alert(`Couldn't save: ${e.message}`);
+      return;
+    }
     st.cat = cat;
-    if (JSON.stringify(cat) === JSON.stringify(st.L.repoRules)) Drafts.revert(st.L.rulesPath);
-    else Drafts.set(st.L.rulesPath, cat);
+    st.L = await Library.load();
     render();
   }
 
@@ -215,6 +227,15 @@
     render();
   };
   $('#add').onclick = () => edit(null);
+
+  // Logging in or out changes where saves go and which shared edits are shown.
+  window.addEventListener('account-changed', () =>
+    Library.load().then(L => {
+      st.L = L;
+      st.cat = JSON.parse(JSON.stringify(L.rules));
+      render();
+    }),
+  );
 
   Library.load()
     .then(L => {

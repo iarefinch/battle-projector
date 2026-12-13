@@ -21,9 +21,11 @@ games/              one JSON file per game + index.json
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)
 tests/              tests and real list exports (node --test tests/*.test.js)
+api/                save service for our own hosting (PHP + SQLite): logins, saved games, photos, shared edits
 docs/               architecture and the game file format
 ```
 
+- [docs/server.md](docs/server.md): running on our own hosting: deploy over SSH, accounts, backups
 - [docs/content-rules.md](docs/content-rules.md): rules text is always paraphrased; data is typed in by hand
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is split and loaded
 - [docs/game-format.md](docs/game-format.md): the game file format (version 2)

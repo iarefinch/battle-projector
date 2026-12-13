@@ -1,6 +1,7 @@
 /**
- * Units page (units.html): choose an army, browse its units, edit a datasheet with
- * js/unit-editor.js, and keep changes in this browser (js/drafts.js) until they're exported.
+ * Units page (units.html): choose an army, browse its units and edit a datasheet with
+ * js/unit-editor.js. Saves go through js/store.js: to the save service for everyone when logged in,
+ * otherwise into this browser until exported.
  * Also adds new armies (factions) and units.
  */
 (function () {
@@ -20,6 +21,28 @@
 
   const st = { L: null, faction: '', file: '', work: null, q: '' };
   const fac = () => st.L.factions[st.faction];
+
+  /** Tag saying where a unit's latest version lives, or '' when it's the repo's. */
+  function tagFor(file) {
+    const state = st.L.state(path(file)),
+      isNew = !fac().fromRepo.has(file);
+    if (state === 'draft')
+      return `<span class="tag draft">${isNew ? 'New' : 'Changed'}, this browser only</span>`;
+    if (state === 'shared')
+      return `<span class="tag">${isNew ? 'New' : 'Changed'}, not in the repo yet</span>`;
+    return '';
+  }
+  const savedText = () => (Store.shared() ? 'Saved for everyone' : 'Saved in this browser');
+  /** Run a save and report a server problem instead of failing silently. */
+  async function attempt(fn) {
+    try {
+      await fn();
+      return true;
+    } catch (e) {
+      alert(`Couldn't save: ${e.message}`);
+      return false;
+    }
+  }
   const path = file => Library.pathOf(st.faction, file);
 
   async function reload(keep = true) {
@@ -69,8 +92,7 @@
       };
       const { errors } = DatasheetCheck.faction(next);
       if (errors.length) return alert(errors.join('\n'));
-      Drafts.set(path('_faction.json'), next);
-      reload();
+      attempt(() => Store.save(path('_faction.json'), next)).then(reload);
     };
   }
 
@@ -90,15 +112,18 @@
     if (!name || !name.trim()) return;
     const s = slug(name);
     if (st.L.factions[s] && st.L.factions[s].meta) return alert(`${name} already exists.`);
-    Drafts.set(Library.pathOf(s, '_faction.json'), {
+    const meta = {
       id: s,
       name: name.trim(),
       aliases: [],
       source: { checked: '', data: '' },
+    };
+    attempt(() => Store.save(Library.pathOf(s, '_faction.json'), meta)).then(ok => {
+      if (!ok) return;
+      st.faction = s;
+      st.file = '';
+      reload();
     });
-    st.faction = s;
-    st.file = '';
-    reload();
   };
 
   // ---------- unit list ----------
@@ -118,11 +143,7 @@
         .map(file => {
           const ds = f.units[file],
             p = path(file);
-          const tag = !f.fromRepo.has(file)
-            ? '<span class="tag draft">New, not saved</span>'
-            : st.L.isDraft(p)
-              ? '<span class="tag draft">Changed, not saved</span>'
-              : '';
+          const tag = tagFor(file);
           return `<li><button data-file="${esc(file)}" aria-current="${file === st.file}">
         <span>${esc(ds.name)} ${tag}</span>
         <span class="sub">${(ds.profiles || []).length} model type${(ds.profiles || []).length === 1 ? '' : 's'} · ${(ds.weapons || []).length} weapons · ${(ds.abilities || []).length} abilities</span></button></li>`;
@@ -155,9 +176,11 @@
       abilities: [],
       source: { checked: '', data: '' },
     };
-    Drafts.set(path(file), ds);
-    st.file = file;
-    reload();
+    attempt(() => Store.save(path(file), ds)).then(ok => {
+      if (!ok) return;
+      st.file = file;
+      reload();
+    });
   };
 
   // ---------- editor ----------
@@ -176,13 +199,13 @@
     st.work = JSON.parse(JSON.stringify(ds));
     $('#main').innerHTML = `
       <div class="unit-head"><h2>${esc(ds.name)}</h2>
-        <span>${!inRepo ? '<span class="tag draft">New, not saved</span>' : st.L.isDraft(p) ? '<span class="tag draft">Changed, not saved</span>' : ''}
+        <span>${tagFor(file)}
         ${f.meta.fictional ? '<span class="tag fictional">Fictional</span>' : ''}</span></div>
       <div id="form"></div>
       <div id="check"></div>
       <div class="actions row">
         <button class="btn pri" id="save">Save</button>
-        ${st.L.isDraft(p) && inRepo ? '<button class="btn" id="undo">Undo my changes</button>' : ''}
+        ${st.L.state(p) && inRepo ? '<button class="btn" id="undo">Back to the repo version</button>' : ''}
         <button class="btn" id="dl">Download file</button>
         <button class="btn danger" id="del">Delete unit</button>
         <span class="hint" id="saved" aria-live="polite"></span>
@@ -213,16 +236,15 @@
         )
       )
         return;
-      Drafts.remove(p, inRepo);
-      st.file = '';
-      reload();
+      attempt(() => Store.remove(p, inRepo)).then(() => {
+        st.file = '';
+        reload();
+      });
     };
     if ($('#undo'))
       $('#undo').onclick = () => {
-        if (confirm('Go back to the saved version of this unit?')) {
-          Drafts.revert(p);
-          reload();
-        }
+        if (confirm('Drop the changes and go back to the version in the repo?'))
+          attempt(() => Store.revert(p)).then(() => reload());
       };
     renderList();
     if (scroll && innerWidth < 860) $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -246,14 +268,16 @@
     if (check().length) return;
     const p = path(st.file),
       f = fac();
-    const repo = f.fromRepo.has(st.file) && !st.L.isDraft(p) ? JSON.stringify(f.units[st.file]) : null;
+    const repo = f.fromRepo.has(st.file) && !st.L.state(p) ? JSON.stringify(f.units[st.file]) : null;
     if (repo && repo === JSON.stringify(st.work)) {
       $('#saved').textContent = 'No changes';
       return;
     }
-    Drafts.set(p, st.work);
-    reload().then(() => {
-      $('#saved').textContent = 'Saved in this browser';
+    attempt(() => Store.save(p, st.work)).then(ok => {
+      if (ok)
+        reload().then(() => {
+          $('#saved').textContent = savedText();
+        });
     });
   }
 
@@ -264,6 +288,9 @@
       e.returnValue = '';
     }
   });
+
+  // Logging in or out changes where saves go and which shared edits are shown.
+  window.addEventListener('account-changed', () => reload());
 
   reload(false).catch(e => {
     $('#main').innerHTML = `<p class="msg err">Couldn't load the library: ${esc(e.message)}</p>`;

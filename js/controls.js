@@ -38,7 +38,10 @@ document.querySelectorAll('nav.views button').forEach(b => (b.onclick = () => se
 /** Switch tab: watch, report, edit (builder) or data (import / export). */
 function setView(v) {
   view = v;
-  if (v === 'data') listPanel.render();
+  if (v === 'data') {
+    listPanel.render();
+    serverPanel.render();
+  }
   document
     .querySelectorAll('nav.views button')
     .forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));

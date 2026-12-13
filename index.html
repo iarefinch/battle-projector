@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site-nav.css">
 <link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/site-account.css">
 <link rel="stylesheet" href="css/projector.css">
 </head>
 <body>
@@ -81,6 +82,11 @@
    <p class="hint">The file format is described in <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/game-format.md" target="_blank" rel="noopener">docs/game-format.md</a>.</p>
   </div>
  </div>
+ <div class="panel form hide" id="server">
+  <h2>Saved games</h2>
+  <div id="srv-body"></div>
+  <p class="hint" id="srv-msg" aria-live="polite"></p>
+ </div>
  <div class="panel form" id="lists">
   <h2>Army lists</h2>
   <p class="hint">Paste one or more lists exported from the Warhammer 40,000 app (open the list, Share, copy the text). Check what was read, then attach each list to a side of this game.</p>
@@ -99,6 +105,8 @@
 <!-- Scripts share globals and run in this order; see docs/ARCHITECTURE.md. -->
 <script src="js/site-nav.js"></script>
 <script src="js/site-footer.js"></script>
+<script src="js/api.js"></script>
+<script src="js/site-account.js"></script>
 <script src="js/format.js"></script>
 <script src="js/core.js"></script>
 <script src="js/model.js"></script>
@@ -113,6 +121,8 @@
 <script src="js/list-gwapp.js"></script>
 <script src="js/list-link.js"></script>
 <script src="js/list-panel.js"></script>
+<script src="js/server-panel.js"></script>
+<script src="js/game-index.js"></script>
 <script src="js/view3d.js"></script>
 <script src="js/games.js"></script>
 <script src="js/boot.js"></script>

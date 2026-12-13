@@ -369,19 +369,50 @@
     drawOut();
   };
 
-  /** Optional: load a game so units can be picked by name instead of typing labels. */
+  /** Optional: load a game so units can be picked by name, and photos saved to it. */
   async function loadGames() {
-    try {
-      const idx = await (await fetch('games/index.json', { cache: 'no-cache' })).json();
-      $('#game').insertAdjacentHTML(
-        'beforeend',
-        idx.games.map(g => `<option value="${g.file}">${g.date} · ${g.title}</option>`).join(''),
-      );
-    } catch (e) {
-      /* opened without a server: labels only */
-    }
+    const esc = s =>
+      String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const games = await GameIndex.list();
+    $('#game').insertAdjacentHTML(
+      'beforeend',
+      games
+        .map(
+          g =>
+            `<option value="${esc(g.file)}" data-id="${esc(g.id)}">${esc(g.date)} · ${esc(g.title)}${g.source === 'saved' ? ' (saved)' : ''}</option>`,
+        )
+        .join(''),
+    );
     setGame();
   }
+
+  /** Save the straightened board as a photo of the game picked in step 4 (save service, logged in). */
+  function uploadPhoto() {
+    const opt = $('#game').selectedOptions[0];
+    if (!opt || !opt.dataset.id) {
+      $('#omsg').textContent = 'Pick the game in step 4 first.';
+      return;
+    }
+    const name = prompt('Name for this photo, e.g. round-2-death-guard:', 'round-1');
+    if (!name) return;
+    st.out.toBlob(
+      async blob => {
+        try {
+          const r = await Api.photos.upload(opt.dataset.id, blob, `${name}.jpg`);
+          $('#omsg').textContent =
+            `Saved as ${r.file}. In the game file, set that frame's "image" to: ${r.path}`;
+        } catch (e) {
+          $('#omsg').textContent = `Couldn't save the photo: ${e.message}`;
+        }
+      },
+      'image/jpeg',
+      0.9,
+    );
+  }
+  $('#up').onclick = uploadPhoto;
+  const showUpload = () => show('#up', !!Api.user());
+  window.addEventListener('account-changed', showUpload);
+  Api.status().then(showUpload);
   async function setGame() {
     const file = $('#game').value;
     st.game = null;

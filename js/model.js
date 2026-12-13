@@ -53,7 +53,10 @@ function load(g, keep) {
   render();
   if (view === 'report') drawReport();
   if (view === 'edit') drawEditor();
-  if (view === 'data') listPanel.render();
+  if (view === 'data') {
+    listPanel.render();
+    serverPanel.render();
+  }
 }
 /** Faction name of side "a" or "b". */
 const fac = s => (s ? G.sides[s].faction : '');

@@ -11,6 +11,21 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "site",
+   "title": "Save service for our own hosting",
+   "items": [
+    "Log in from the link bar on every page (accounts made by the admin on the server)",
+    "Logged in, edits on the Units and Rules pages are saved for everyone, not just in one browser",
+    "Save any game from the viewer's Import / export tab; saved games appear in every game picker",
+    "Save a straightened photo to a game from the Align photo page; photos are resized and stripped of camera data",
+    "Admins can download all shared edits to add them to the repo, and every saved game for backups",
+    "Every push that passes the checks is copied to our hosting over SSH, without touching saved data",
+    "Without the service (e.g. GitHub Pages) every page works as before",
+    "docs/server.md: step-by-step setup, who can do what, backups and security"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "foundations",
    "title": "Units and Rules pages",
    "items": [

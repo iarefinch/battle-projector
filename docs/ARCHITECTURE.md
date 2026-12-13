@@ -1,7 +1,8 @@
 # Architecture
 
 Battle Projector is a static site: plain HTML, CSS and JavaScript, no build step and no dependencies to install.
-Any web server (GitHub Pages, your own hosting) can serve it as it is.
+Any web server (GitHub Pages, your own hosting) can serve it as it is. On our own hosting a small PHP save service
+(`api/`, [server](server.md)) adds logins and saving for everyone; without it the pages fall back to the browser.
 
 ## Folders
 
@@ -16,6 +17,7 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | `js/sim/` | Simulator modules (no DOM; browser, worker and Node) |
 | `data/datasheets/` | Datasheet library ([format](datasheet-format.md)) |
 | `data/rules.json` | Universal rules catalogue |
+| `api/` | Save service (PHP + SQLite): `session.php`, `games.php`, `photos.php`, `changes.php`, `export.php`; libraries in `api/lib/` (config, db, http, auth, validate); accounts via `api/bin/users.php` |
 | `data/samples/` | Sample army lists (fictional test factions) |
 | `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
 | `css/site-nav.css` | The link bar at the top of every page |
@@ -44,6 +46,16 @@ no DOM, tested) and `js/align.js`; `sim.html` uses `js/sim/*` (see [simulator](s
 `js/sim-results.js`. None of them use the viewer's scripts. A simulated game reaches the viewer through
 localStorage (`index.html?sim=1`, read by `js/games.js`).
 
+### Talking to the save service
+
+| File | Concern |
+| --- | --- |
+| `js/api.js` | All requests to `api/`; detects whether the service is there |
+| `js/site-account.js` (+ `css/site-account.css`) | Log in / account menu in the link bar, on every page |
+| `js/store.js` | Where Units/Rules edits go: the server when logged in, else this browser |
+| `js/game-index.js` | Repo games plus saved games, for the viewer, Simulator and Align pages |
+| `js/server-panel.js` | "Saved games" panel on the viewer's Import / export tab |
+
 ### Editing data in the browser
 
 | File | Concern |
@@ -51,14 +63,14 @@ localStorage (`index.html?sim=1`, read by `js/games.js`).
 | `js/rules.js` | Reads and writes rule text against the catalogue (no DOM; also Node) |
 | `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/datasheets.js`) |
 | `js/drafts.js` | Unsaved changes kept in this browser, by repo path; exports the changes bundle |
-| `js/library.js` | Loads the library and catalogue with this browser's changes laid over them (Units, Rules, Simulator pages) |
+| `js/library.js` | Loads the library and catalogue: repo files, then shared edits from the server, then this browser's changes (Units, Rules, Simulator pages) |
 | `js/changes-bar.js` | The "unsaved changes · Export · Discard" bar |
 | `js/rule-picker.js` | Rule chips with an add control and value prompts |
 | `js/unit-editor.js` | The datasheet form |
 | `js/units-page.js`, `js/rules-page.js` | The two pages |
 
-A static site can't write files, so edits are drafts until exported; `tools/apply-changes.js` writes an exported
-bundle into the repo. A save service on our own hosting can replace that step later.
+Logged in on our own hosting, edits are saved for everyone on the server; otherwise they stay in the browser until
+exported. Either way `tools/apply-changes.js` writes an exported bundle into the repo.
 
 ## Viewer scripts
 
@@ -104,7 +116,7 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 - Every file starts with a comment saying what it is for.
 - Anything that reads or writes game files goes through `js/format.js`, so the browser and the tools agree.
 - Readers that don't touch the page (`format.js`, `list-gwapp.js`, `list-link.js`) work in both the browser and Node, and have tests.
-- Before pushing: `node --test tests/*.test.js`, `node tools/validate.js` and `node tools/datasheets.js` (GitHub runs all three on every push).
+- Before pushing: `node --test tests/*.test.js`, `node tools/validate.js` and `node tools/datasheets.js` (GitHub runs all three on every push, with PHP 8.4 for the save service's tests, then deploys to our hosting).
 - Every change that's pushed gets an entry in `data/changelog.json` (date, area, title, items).
 - New pages: start from `changelog.html` (base styles, link bar, disclaimer) and add their own CSS and JS file.
 - Rules text is always paraphrased, never copied: see [content-rules.md](content-rules.md).

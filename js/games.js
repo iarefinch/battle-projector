@@ -1,5 +1,6 @@
 /**
- * Game library: reads games/index.json, opens a game by id, keeps ?game= in the URL.
+ * Game library: the repo's games plus games saved on the save service (js/game-index.js);
+ * opens a game by id and keeps ?game= in the URL.
  * ?sim=1 opens the simulated game the simulator page left in this browser (localStorage SIM_KEY).
  */
 const SIM_KEY = 'battle-projector-sim';
@@ -11,7 +12,7 @@ async function getJSON(u) {
 /** Open a game from the library by id (or the newest), and put its id in the URL. */
 async function openGame(id) {
   const g = GAMES.find(x => x.id === id) || GAMES[0];
-  if (!g) throw new Error('No games listed in games/index.json.');
+  if (!g) throw new Error('No games found.');
   SEED = await getJSON(g.file);
   load(clone(SEED));
   setView('watch');
@@ -23,13 +24,8 @@ async function openGame(id) {
 /** Read the game library, fill the game picker and open the game named in ?game=. */
 async function boot() {
   try {
-    const idx = await getJSON('games/index.json');
-    GAMES = (idx.games || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    await refreshGames();
     const sel = $('#gamepick');
-    sel.innerHTML = GAMES.map(
-      g => `<option value="${esc(g.id)}">${esc(g.date)} · ${esc(g.title)}</option>`,
-    ).join('');
-    $('#pickwrap').style.display = GAMES.length > 1 ? '' : 'none';
     sel.onchange = () => (sel.value === SIM_KEY ? openSim() : openGame(sel.value)).catch(e => alertMsg(e));
     if (new URLSearchParams(location.search).get('sim')) await openSim();
     else await openGame(new URLSearchParams(location.search).get('game'));
@@ -37,6 +33,20 @@ async function boot() {
     alertMsg(e);
   }
   if (G) requestAnimationFrame(tick);
+}
+/** (Re)read every game and fill the picker; games saved on the server are marked. */
+async function refreshGames() {
+  GAMES = await GameIndex.list();
+  const sel = $('#gamepick'),
+    current = sel.value;
+  const sim = [...sel.options].find(o => o.value === SIM_KEY);
+  sel.innerHTML = GAMES.map(
+    g =>
+      `<option value="${esc(g.id)}">${esc(g.date)} · ${esc(g.title)}${g.source === 'saved' ? ' (saved)' : ''}</option>`,
+  ).join('');
+  if (sim) sel.prepend(sim);
+  if (current) sel.value = current;
+  $('#pickwrap').style.display = GAMES.length > 1 || sim ? '' : 'none';
 }
 /** Open the simulated game saved by sim.html, and add it to the picker. */
 async function openSim() {

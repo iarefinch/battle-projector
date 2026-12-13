@@ -1,0 +1,65 @@
+# Copy the site to our own hosting over SSH after the checks pass on main (or when run by hand).
+#
+# Needs these repository secrets (Settings → Secrets and variables → Actions); see docs/server.md:
+#   DEPLOY_HOST         e.g. ssh.example.ch
+#   DEPLOY_USER         the SSH user
+#   DEPLOY_KEY          private key of a key pair made for this (its public key is on the server)
+#   DEPLOY_PATH         the site's own folder, e.g. /home/user/www/battle.example.ch
+#   DEPLOY_PORT         optional, default 22
+#   DEPLOY_KNOWN_HOSTS  optional, the server's host key line(s); otherwise it is fetched on each run
+# Without DEPLOY_HOST the job does nothing, so the repo works without hosting too.
+#
+# Safety: the target folder must be empty or already hold a Battle Projector deploy (the
+# .battle-projector marker), so a wrong DEPLOY_PATH can't wipe another site. Server-only files
+# (storage/, api/config.local.php, .well-known/, .user.ini, .htaccess at the top) are never touched.
+name: Deploy
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.DEPLOY_HOST }}
+      USER: ${{ secrets.DEPLOY_USER }}
+      KEY: ${{ secrets.DEPLOY_KEY }}
+      DEST: ${{ secrets.DEPLOY_PATH }}
+      PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+      KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - name: Skip when no hosting is set up
+        id: on
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$KEY" ] || [ -z "$DEST" ]; then
+            echo "Deploy secrets not set; nothing to do."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.on.outputs.go == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: SSH key and host
+        if: steps.on.outputs.go == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts; else ssh-keyscan -p "$PORT" "$HOST" > ~/.ssh/known_hosts; fi
+      - name: Check the target folder is ours
+        if: steps.on.outputs.go == 'true'
+        run: |
+          ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" "mkdir -p '$DEST' && cd '$DEST' && { [ -e .battle-projector ] || [ -z \"\$(ls -A)\" ]; }" \
+            || { echo "::error::$DEST is not empty and has no .battle-projector marker. Use a folder of its own."; exit 1; }
+      - name: Copy the site
+        if: steps.on.outputs.go == 'true'
+        run: |
+          echo "Deployed $(git rev-parse --short HEAD) on $(date -u +%FT%TZ)" > .battle-projector
+          rsync -rlptz --delete --delete-excluded -e "ssh -i ~/.ssh/deploy -p $PORT" \
+            --filter='P storage/' --filter='P api/config.local.php' --filter='P /.well-known/' \
+            --filter='P /.user.ini' --filter='P /.htaccess' \
+            --exclude='.git/' --exclude='.github/' --exclude='tests/' --exclude='tools/' --exclude='docs/' \
+            --exclude='node_modules/' --exclude='.prettierrc.json' --exclude='README.md' \
+            ./ "$USER@$HOST:$DEST/"

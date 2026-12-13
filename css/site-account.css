@@ -1,0 +1,109 @@
+/* Log in / account menu in the link bar, and its dialog (js/site-account.js). */
+.site-nav .account {
+  display: inline-flex;
+  margin-left: 4px;
+}
+.site-nav .account button,
+.site-nav .account summary {
+  font:
+    600 16px 'Barlow Condensed',
+    Barlow,
+    sans-serif;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  min-height: 36px;
+  opacity: 0.9;
+}
+.site-nav .account summary {
+  list-style: none;
+}
+.site-nav .account summary::-webkit-details-marker {
+  display: none;
+}
+.account-menu {
+  position: relative;
+}
+.account-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  padding: 6px;
+  z-index: 20;
+}
+.site-nav .account-pop button {
+  border: 0;
+  text-align: left;
+  opacity: 1;
+  color: var(--ink);
+  font:
+    500 15px Barlow,
+    sans-serif;
+  min-height: 40px;
+}
+.site-nav .account-pop button:hover {
+  background: var(--bg);
+}
+.account-dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0;
+  width: min(360px, 92vw);
+}
+.account-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+.account-form h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+}
+.account-form input {
+  font:
+    16px Barlow,
+    sans-serif;
+  min-height: 44px;
+}
+.account-msg {
+  color: var(--bad);
+  margin: 0;
+  min-height: 1em;
+  font-size: 14px;
+}
+.account-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.account-form .hint {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0;
+}

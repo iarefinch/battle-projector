@@ -1,0 +1,4 @@
+# Server-only files: never committed
+storage/
+api/config.local.php
+.battle-projector

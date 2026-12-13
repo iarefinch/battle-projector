@@ -1,20 +1,24 @@
 /**
- * Loads the datasheet library and the rules catalogue in the browser, with this browser's
- * unsaved changes (js/drafts.js) laid over the repo's files.
+ * Loads the datasheet library and the rules catalogue in the browser, in three layers:
+ *   1. the repo's files (data/),
+ *   2. shared edits saved on the save service (when it's there, js/api.js), for everyone,
+ *   3. this browser's unsaved changes (js/drafts.js).
  *
  *   const L = await Library.load();
- *   L.rules        the rules catalogue (data/rules.json, or its draft)
+ *   L.rules        the rules catalogue as it stands after the layers
+ *   L.repoRules    the repo's catalogue (for "undo my changes")
  *   L.factions     { slug: { meta: _faction.json, units: { file: datasheet }, fromRepo: Set(file) } }
- *   L.index        index.json shape, including drafted factions and units
- *   L.files        { "slug/file.json": datasheet }, as SimData.makeLibrary expects
- *   L.pathOf(slug, file) and L.isDraft(path) for the editors
+ *   L.index, L.files   the shapes SimData.makeLibrary expects
+ *   L.state(path)  'draft' (this browser) | 'shared' (on the server, not yet in the repo) | null
  */
 const Library = (() => {
   'use strict';
 
   const ROOT = 'data/';
   const DS = `${ROOT}datasheets/`;
+  const RULES = `${ROOT}rules.json`;
   const pathOf = (slug, file) => `${DS}${slug}/${file}`;
+  const PATH = /^data\/datasheets\/([a-z0-9-]+)\/([^/]+\.json)$/;
 
   async function getJSON(u) {
     const r = await fetch(u, { cache: 'no-cache' });
@@ -22,11 +26,29 @@ const Library = (() => {
     return r.json();
   }
 
+  /** Lay one layer of changes ({ files, deleted }) over the factions. */
+  function overlay(factions, layer) {
+    for (const [path, json] of Object.entries(layer.files || {})) {
+      const m = path.match(PATH);
+      if (!m) continue;
+      const [, slug, file] = m;
+      const f = (factions[slug] = factions[slug] || { meta: null, units: {}, fromRepo: new Set() });
+      if (file === '_faction.json') f.meta = json;
+      else f.units[file] = json;
+    }
+    for (const path of layer.deleted || []) {
+      const m = path.match(PATH);
+      if (!m || !factions[m[1]]) continue;
+      if (m[2] === '_faction.json') delete factions[m[1]];
+      else delete factions[m[1]].units[m[2]];
+    }
+  }
+
   async function load() {
-    const [index, repoRules] = await Promise.all([getJSON(`${DS}index.json`), getJSON(`${ROOT}rules.json`)]);
+    const [index, repoRules] = await Promise.all([getJSON(`${DS}index.json`), getJSON(RULES)]);
     const factions = {};
 
-    // Repo files.
+    // 1. Repo files.
     await Promise.all(
       Object.entries(index.factions || {}).map(async ([slug, fac]) => {
         const f = (factions[slug] = { meta: null, units: {}, fromRepo: new Set() });
@@ -45,27 +67,19 @@ const Library = (() => {
       }),
     );
 
-    // Changes kept in this browser.
-    const d = Drafts.all();
-    for (const [path, json] of Object.entries(d.files)) {
-      const m = path.match(/^data\/datasheets\/([a-z0-9-]+)\/([^/]+\.json)$/);
-      if (!m) continue;
-      const [, slug, file] = m;
-      const f = (factions[slug] = factions[slug] || { meta: null, units: {}, fromRepo: new Set() });
-      if (file === '_faction.json') f.meta = json;
-      else f.units[file] = json;
+    // 2. Shared edits on the save service, then 3. this browser's changes on top.
+    let server = { files: {}, deleted: [], updated: {} };
+    if (typeof Api !== 'undefined' && (await Api.status()).available) {
+      server = await Api.changes.all().catch(() => server);
     }
-    for (const path of d.deleted) {
-      const m = path.match(/^data\/datasheets\/([a-z0-9-]+)\/([^/]+\.json)$/);
-      if (!m || !factions[m[1]]) continue;
-      if (m[2] === '_faction.json') delete factions[m[1]];
-      else delete factions[m[1]].units[m[2]];
-    }
-    const rules = d.files[`${ROOT}rules.json`] || repoRules;
+    const drafts = Drafts.all();
+    overlay(factions, server);
+    overlay(factions, drafts);
+    const rules = drafts.files[RULES] || (server.files || {})[RULES] || repoRules;
 
     // Index and flat file map in the shape the simulator and tools use.
-    const outIndex = { factions: {} },
-      files = {};
+    const outIndex = { factions: {} };
+    const files = {};
     for (const [slug, f] of Object.entries(factions)) {
       if (!f.meta) continue;
       const unitFiles = Object.keys(f.units).sort();
@@ -79,16 +93,14 @@ const Library = (() => {
         files[`${slug}/${file}`] = f.units[file];
       });
     }
-    return {
-      rules,
-      factions,
-      index: outIndex,
-      files,
-      repoRules,
-      pathOf,
-      rulesPath: `${ROOT}rules.json`,
-      isDraft: path => path in Drafts.all().files,
+
+    const state = path => {
+      const d = Drafts.all();
+      if (path in d.files || d.deleted.includes(path)) return 'draft';
+      if (path in (server.files || {}) || (server.deleted || []).includes(path)) return 'shared';
+      return null;
     };
+    return { rules, repoRules, factions, index: outIndex, files, server, pathOf, rulesPath: RULES, state };
   }
 
   return { load, pathOf };

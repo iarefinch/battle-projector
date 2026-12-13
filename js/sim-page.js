@@ -16,7 +16,7 @@
 
   const st = {
     lib: null,
-    games: [], // games/index.json entries
+    games: [], // every game (js/game-index.js)
     fromGame: null, // a played game the armies came from (lists + unit groups)
     lists: { a: null, b: null },
     armies: { a: null, b: null },
@@ -48,7 +48,7 @@
       return;
     }
     try {
-      st.games = (await getJSON('games/index.json')).games || [];
+      st.games = await GameIndex.list();
       const opts = st.games
         .map(g => `<option value="${esc(g.file)}">${esc(g.date)} · ${esc(g.title)}</option>`)
         .join('');
