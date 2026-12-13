@@ -13,10 +13,12 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is. On our ow
 | `align.html` | Photo alignment: straighten a table photo from its mat corners, read unit positions |
 | `sim.html` | Simulator: run many games between two lists, see the odds, watch any game ([simulator](simulator.md)) |
 | `units.html` | Units: edit each army's datasheets (stats, weapons, rules, abilities), add armies and units |
+| `dictionary.html` | Dictionary: browse and search armies, stratagems, rules and terms |
 | `rules.html` | Rules: the universal rules catalogue (data/rules.json); edit and add rules |
 | `js/sim/` | Simulator modules (no DOM; browser, worker and Node) |
 | `data/datasheets/` | Datasheet library ([format](datasheet-format.md)) |
 | `data/rules.json` | Universal rules catalogue |
+| `data/dictionary/` | Dictionary: armies, detachments, stratagems, core stratagems, glossary ([dictionary.md](dictionary.md)) |
 | `api/` | Save service (PHP + SQLite): `session.php`, `games.php`, `photos.php`, `changes.php`, `export.php`; libraries in `api/lib/` (config, db, http, auth, validate); accounts via `api/bin/users.php` |
 | `data/samples/` | Sample army lists (fictional test factions) |
 | `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
@@ -63,6 +65,8 @@ localStorage (`index.html?sim=1`, read by `js/games.js`).
 | `js/rules.js` | Reads and writes rule text against the catalogue (no DOM; also Node) |
 | `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/datasheets.js`) |
 | `js/drafts.js` | Unsaved changes kept in this browser, by repo path; exports the changes bundle |
+| `js/dictionary.js` | Loads, searches and checks the dictionary |
+| `js/commentator/` | Booth commentary and match report ([commentator.md](commentator.md)) |
 | `js/library.js` | Loads the library and catalogue: repo files, then shared edits from the server, then this browser's changes (Units, Rules, Simulator pages) |
 | `js/changes-bar.js` | The "unsaved changes · Export · Discard" bar |
 | `js/rule-picker.js` | Rule chips with an add control and value prompts |

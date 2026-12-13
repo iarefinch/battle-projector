@@ -1,0 +1,799 @@
+{
+ "id": "death-guard",
+ "name": "Death Guard",
+ "group": "Chaos",
+ "edition": "11th",
+ "source": {
+  "checked": "2026-12-13",
+  "version": "Death Guard faction pack v1.4 (11th edition)",
+  "sources": [
+   "Wahapedia wh40k11ed Death Guard",
+   "Warhammer 40,000 app"
+  ],
+  "note": "Reworded shorthand in our own words. Check the official app for exact wording."
+ },
+ "armyRules": [
+  {
+   "name": "Nurgle's Gift (Aura)",
+   "effect": "Enemy units within Contagion Range of your Death Guard models are Afflicted: -1 Toughness, plus the Plague you picked before the battle. Contagion Range comes from datasheets and can't go above 12\".",
+   "options": [
+    {
+     "name": "Skullsquirm Blight",
+     "effect": "Afflicted units: their ranged targets count as having cover, and their melee attacks are -1 to hit."
+    },
+    {
+     "name": "Rattlejoint Ague",
+     "effect": "Afflicted units: Save worsened by 1."
+    },
+    {
+     "name": "Scabrous Soulrot",
+     "effect": "Afflicted units: -1 Move, Leadership worsened by 1, -1 OC (to a minimum of 1)."
+    }
+   ]
+  },
+  {
+   "name": "Pact of Decay",
+   "effect": "Plague Legions (Nurgle daemons) can't be your army's faction unless a rule says so."
+  },
+  {
+   "name": "Strategic Commander",
+   "effect": "At the start of each battle round, if this model is your Warlord, gain 1CP."
+  }
+ ],
+ "detachments": [
+  {
+   "id": "virulent-vectorium",
+   "name": "Virulent Vectorium",
+   "dp": 3,
+   "rule": {
+    "name": "Worldblight",
+    "effect": "End of your Command phase: one objective your Death Guard control becomes secured (stays yours). While you control it, enemies in its range are Afflicted."
+   },
+   "enhancements": [
+    {
+     "name": "Daemon Weapon of Nurgle",
+     "points": 10,
+     "effect": "Bearer's melee attacks: crit hits on 5+.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Furnace of Plagues",
+     "points": 25,
+     "effect": "Bearer's melee weapons: +1 S, +1 A and [Devastating Wounds].",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Arch Contaminator",
+     "points": 25,
+     "effect": "While the bearer's unit is in range of an objective you control: re-roll wound rolls.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Revolting Regeneration",
+     "points": 30,
+     "effect": "Bearer has Feel No Pain 5+.",
+     "restriction": "Death Guard model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Putrid Detonation",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Any",
+     "turn": "either",
+     "when": "Just after your Death Guard Vehicle or Monster with Deadly Demise is destroyed",
+     "target": "That model",
+     "effect": "Its Deadly Demise mortal wounds happen without rolling; enemies hit are Afflicted until your next turn."
+    },
+    {
+     "name": "Disgustingly Resilient",
+     "cp": 2,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "After the enemy picks targets",
+     "target": "Your unit",
+     "effect": "Attacks allocated to it: -1 Damage."
+    },
+    {
+     "name": "Plaguesurge",
+     "cp": 2,
+     "type": "Epic Deed",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your Warlord",
+     "effect": "+3\" Contagion Range until your next Command phase."
+    },
+    {
+     "name": "Leechspore Eruption",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "A wounded Death Guard model",
+     "effect": "It inflicts mortal wounds on a nearby enemy and regains wounds.",
+     "check": true
+    },
+    {
+     "name": "Overwhelming Generosity",
+     "cp": 1,
+     "type": "Wargear",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Start of your Shooting phase",
+     "target": "Your Death Guard Character, one visible enemy",
+     "effect": "Re-roll the dice that set its number of attacks against that enemy."
+    },
+    {
+     "name": "Creeping Blight",
+     "cp": 1,
+     "type": "Wargear",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your Death Guard Infantry unit that hasn't shot",
+     "effect": "Re-roll hit and wound rolls against Afflicted units."
+    }
+   ]
+  },
+  {
+   "id": "mortarions-hammer",
+   "name": "Mortarion's Hammer",
+   "dp": 2,
+   "rule": {
+    "name": "Miasmic Bombardment",
+    "effect": "Start of each battle round: pick enemy units more than 12\" from your models (Incursion 1, Strike Force 2, Onslaught 3); they're Afflicted until the end of the round."
+   },
+   "enhancements": [
+    {
+     "name": "Eye of Affliction",
+     "points": 20,
+     "effect": "Ranged weapons in the bearer's unit gain [Ignores Cover] against Afflicted units.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Bilemaw Blight",
+     "points": 10,
+     "effect": "Plague Wind gets +12\" range at the start of your Shooting phase.",
+     "restriction": "Malignant Plaguecaster"
+    },
+    {
+     "name": "Shriekworm Familiar",
+     "points": 15,
+     "effect": "Once per battle round, the unit can Fire Overwatch for 0CP.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Tendrilous Emissions",
+     "points": 30,
+     "effect": "Within 3\" of your Death Guard Vehicles: bearer has Lone Operative, and those Vehicles re-roll wound rolls of 1.",
+     "restriction": "Lord of Virulence"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Blighted Land",
+     "cp": 2,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "End of your Movement phase",
+     "target": "Your Death Guard Vehicle; a visible terrain feature within 24\"",
+     "effect": "Enemies near that terrain are Afflicted until your next turn."
+    },
+    {
+     "name": "Relentless Grind",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement/Charge",
+     "turn": "yours",
+     "when": "Your Movement or Charge phase",
+     "target": "Your unit",
+     "effect": "It can move through terrain horizontally on Normal, Advance and Charge moves."
+    },
+    {
+     "name": "Drawn to Despair",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit rolls against visible enemies in the opponent's deployment zone (not Aircraft)."
+    },
+    {
+     "name": "Font of Filth",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Its ranged weapons gain [Assault]."
+    },
+    {
+     "name": "Eyestinger Storm",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Command",
+     "turn": "opponent's",
+     "when": "Opponent's Command phase",
+     "target": "Afflicted enemies in range of a visible objective",
+     "effect": "They take a Battle-shock test."
+    },
+    {
+     "name": "Stinking Mire",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Charge",
+     "turn": "opponent's",
+     "when": "Start of opponent's Charge phase",
+     "target": "An enemy within 12\" of your unengaged Vehicle",
+     "effect": "-1 to its charge rolls."
+    }
+   ]
+  },
+  {
+   "id": "champions-of-contagion",
+   "name": "Champions of Contagion",
+   "dp": 2,
+   "rule": {
+    "name": "Manifold Maladies",
+    "effect": "Start of each battle round you may switch your Nurgle's Gift Plague to another one."
+   },
+   "enhancements": [
+    {
+     "name": "Final Ingredient",
+     "points": 20,
+     "effect": "Once per battle, after fighting, if it destroyed a Character: pick a Plague that Afflicted enemies also suffer.",
+     "restriction": "Biologus Putrifier"
+    },
+    {
+     "name": "Visions of Virulence",
+     "points": 15,
+     "effect": "Enemies weakened by its Pestilent Fallout are also Afflicted.",
+     "restriction": "Malignant Plaguecaster"
+    },
+    {
+     "name": "Needle of Nurgle",
+     "points": 25,
+     "effect": "Its Tainted Narthecium returns up to D3 destroyed models instead of 1.",
+     "restriction": "Plague Surgeon"
+    },
+    {
+     "name": "Cornucophagus",
+     "points": 20,
+     "effect": "Pick a second Plague before the battle; enemies in its Contagion Range also suffer it.",
+     "restriction": "Lord of Poxes"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Blessings of Filth",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your attached unit",
+     "effect": "Crit hits on 5+."
+    },
+    {
+     "name": "Malignance Magnified",
+     "cp": 2,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit and wound rolls against units below Starting Strength."
+    },
+    {
+     "name": "Grotesque Fortitude",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting or Fight phase",
+     "target": "Your attached unit",
+     "effect": "+2 Toughness."
+    },
+    {
+     "name": "Rabid Infusion",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Start of the Fight phase",
+     "target": "Your unit with two Characters",
+     "effect": "It gains Fights First."
+    },
+    {
+     "name": "Mobile Vector",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "Your Movement phase, before reinforcements",
+     "target": "Your Character that isn't leading a unit",
+     "effect": "It joins a nearby unit as its Leader."
+    },
+    {
+     "name": "Death's Heads",
+     "cp": 1,
+     "type": "Wargear",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your Biologus Putrifier; an enemy within 8\"",
+     "effect": "That enemy suffers every Plague until your next turn."
+    }
+   ]
+  },
+  {
+   "id": "tallyband-summoners",
+   "name": "Tallyband Summoners",
+   "dp": 2,
+   "rule": {
+    "name": "Reverberant Rancidity",
+    "effect": "Plague Legions units within 7\" of your Death Guard get Nurgle's Gift; Death Guard within 7\" of Plague Legions get +3\" Contagion Range. Plague Legions allowance: Incursion 500, Strike Force 1000, Onslaught 1500 points; none can be Warlord."
+   },
+   "enhancements": [
+    {
+     "name": "Beckoning Blight",
+     "points": 20,
+     "effect": "A Plague Legions Deep Strike unit within 12\" can arrive more than 6\" (not 8\") from enemies.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Fell Harvester",
+     "points": 10,
+     "effect": "+2 A to the bearer's melee weapons.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Entropic Knell",
+     "points": 15,
+     "effect": "Enemies within 6\" below Starting Strength take Battle-shock tests at -1.",
+     "restriction": "Great Unclean One"
+    },
+    {
+     "name": "Tome of Bounteous Blessings",
+     "points": 20,
+     "effect": "Plague Legions within 12\": +1 to Battle-shock tests; passing heals up to D3 wounds.",
+     "restriction": "Malignant Plaguecaster"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Persistent Pests",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Any",
+     "turn": "either",
+     "when": "Just after your Nurglings unit is destroyed",
+     "target": "That unit",
+     "effect": "It returns to Strategic Reserves.",
+     "limits": "Once per battle."
+    },
+    {
+     "name": "Clutching Corruption",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit rolls against enemies engaged with Plague Legions."
+    },
+    {
+     "name": "All Is Rot",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your Plague Legions unit",
+     "effect": "It can shoot at enemies ignoring Engagement Range limits; enemies that lose wounds may suffer mortal wounds.",
+     "check": true
+    },
+    {
+     "name": "Fleshy Avalanche",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement/Charge",
+     "turn": "yours",
+     "when": "Your Movement or Charge phase",
+     "target": "Your Plague Legions Monster",
+     "effect": "It can move through terrain."
+    },
+    {
+     "name": "Avatars of Decay",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Enemies within 6\" of it are Afflicted."
+    },
+    {
+     "name": "Mireslick",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "When a non-Monster/Vehicle enemy Falls Back",
+     "target": "That enemy",
+     "effect": "It takes a Leadership test; if failed it must stay where it is."
+    }
+   ]
+  },
+  {
+   "id": "shamblerot-vectorium",
+   "name": "Shamblerot Vectorium",
+   "dp": 2,
+   "rule": {
+    "name": "Numberless Horde",
+    "effect": "In your Command phase in some battle rounds (Incursion 2–3, Strike Force 2–4, Onslaught 2–5) add a 10-model Poxwalkers unit to Strategic Reserves. Poxwalkers gain Battleline."
+   },
+   "enhancements": [
+    {
+     "name": "Witherbone Pipes",
+     "points": 25,
+     "effect": "Poxwalkers it leads: +1 OC and +1 to Battle-shock and Leadership tests.",
+     "restriction": "Noxious Blightbringer"
+    },
+    {
+     "name": "Lord of the Walking Pox",
+     "points": 15,
+     "effect": "Poxwalkers it leads in reserves can arrive as if it were battle round 3.",
+     "restriction": "Death Guard model"
+    },
+    {
+     "name": "Sorrowsyphon",
+     "points": 10,
+     "effect": "Poxwalkers it leads: +1 Damage to Plague Wind; afterwards D3 bodyguard models die.",
+     "restriction": "Malignant Plaguecaster"
+    },
+    {
+     "name": "Talisman of Burgeoning",
+     "points": 25,
+     "effect": "Poxwalkers it leads: +1 Toughness.",
+     "restriction": "Death Guard model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Grip of the Walking Pox",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Poxwalkers unit",
+     "effect": "Enemies that destroy its models may suffer mortal wounds."
+    },
+    {
+     "name": "Smeared with Filth",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Just after your Poxwalkers unit is destroyed",
+     "target": "The enemy unit that did it",
+     "effect": "It's Afflicted for the rest of the battle."
+    },
+    {
+     "name": "Gnawing Hunger",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your Poxwalkers unit",
+     "effect": "+1 Move, and +1 A and +1 S in melee."
+    },
+    {
+     "name": "Hidden Amongst the Dead",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "Reinforcements step",
+     "target": "Your Poxwalkers unit in reserves",
+     "effect": "It gains Deep Strike."
+    },
+    {
+     "name": "Shock and Horror",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "After your Death Guard unit's charge move",
+     "target": "Enemies it's engaged with",
+     "effect": "They take Battle-shock tests at -1."
+    },
+    {
+     "name": "Shambling Wall",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting phase",
+     "target": "Your nearby Poxwalkers unit",
+     "effect": "It soaks attacks for another unit by losing models (one per point of damage).",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "death-lords-chosen",
+   "name": "Death Lord's Chosen",
+   "dp": 2,
+   "rule": {
+    "name": "Deadly Vectors",
+    "effect": "In your opponent's Command phase roll 2D6 for each Afflicted enemy unit (-1 if Below Half-strength): on 6 or less it suffers D3 mortal wounds."
+   },
+   "enhancements": [
+    {
+     "name": "Face of Death",
+     "points": 10,
+     "effect": "Start of the Fight phase: enemies engaged with the bearer's unit take a Battle-shock test.",
+     "restriction": "Terminator"
+    },
+    {
+     "name": "Vile Vigour",
+     "points": 15,
+     "effect": "While leading: +1\" Move and re-roll Advance rolls.",
+     "restriction": "Terminator"
+    },
+    {
+     "name": "Warprot Talisman",
+     "points": 30,
+     "effect": "Once per battle, at the end of the opponent's turn, if not engaged: the unit goes into Strategic Reserves.",
+     "restriction": "Terminator"
+    },
+    {
+     "name": "Helm of the Fly King",
+     "points": 20,
+     "effect": "While leading: the unit can only be shot by attackers within 18\".",
+     "restriction": "Terminator"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Blooming Pestilence",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Any",
+     "turn": "either",
+     "when": "Start of any phase",
+     "target": "Your Terminator unit",
+     "effect": "+3\" Contagion Range."
+    },
+    {
+     "name": "Grim Reapers",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit rolls against enemies that aren't Monsters or Vehicles."
+    },
+    {
+     "name": "Undying Spite",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Terminator unit",
+     "effect": "Each model destroyed can still fight on a 4+."
+    },
+    {
+     "name": "Signal Pox",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your Lord of Virulence; an objective within 30\"",
+     "effect": "Enemies in that objective's range are Afflicted until your next turn."
+    },
+    {
+     "name": "Mortarion's Teachings",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your Terminator unit",
+     "effect": "Its ranged weapons gain [Assault] and [Heavy]."
+    },
+    {
+     "name": "Sickening Impact",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "After your Terminator unit's charge move",
+     "target": "Enemies it's engaged with",
+     "effect": "Roll a D6 per model in Engagement Range: each 2+ is 1 MW (max 6)."
+    }
+   ]
+  },
+  {
+   "id": "contagion-engines",
+   "name": "Contagion Engines",
+   "dp": 1,
+   "rule": {
+    "name": "Warped and Rusted Animus",
+    "effect": "Foetid Bloat-drones, Helbrutes and Myphitic Blight-haulers become Contagion Engines; their ranged weapons gain [Assault]."
+   },
+   "enhancements": [
+    {
+     "name": "Parasitic Woe-Reaper",
+     "points": 15,
+     "effect": "Upgrade. After fighting, regain D3 wounds.",
+     "restriction": "Contagion Engine"
+    },
+    {
+     "name": "Lancet of the Worldsore",
+     "points": 15,
+     "effect": "Upgrade. Gains Mobile.",
+     "restriction": "Helbrute or Myphitic Blight-hauler"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Fresh Vectors",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your unit",
+     "effect": "Re-roll wound rolls of 1."
+    },
+    {
+     "name": "Bloodrust Deluge",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "A visible enemy",
+     "effect": "It's Afflicted until your unit has attacked."
+    },
+    {
+     "name": "Soulrot Flux",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "When an enemy engaged with your unit Falls Back",
+     "target": "That enemy",
+     "effect": "Roll a D6: 1 → 1 MW, 2–5 → D3 MW, 6 → 3 MW."
+    }
+   ],
+   "note": "Combinable with other detachments, but not with another Engines detachment."
+  },
+  {
+   "id": "flyblown-host",
+   "name": "Flyblown Host",
+   "dp": 1,
+   "rule": {
+    "name": "Verminous Haze",
+    "effect": "Before the battle pick up to two Plague Marines units: they gain Infiltrators."
+   },
+   "enhancements": [
+    {
+     "name": "Insectile Murmuration",
+     "points": 15,
+     "effect": "Upgrade. Re-roll wound rolls of 1 against units in a friendly unit's Contagion Range.",
+     "restriction": "Plague Marines"
+    },
+    {
+     "name": "Plagueveil",
+     "points": 15,
+     "effect": "Upgrade. Enemies must be 3\" closer to see the unit while it's Hidden.",
+     "restriction": "Plague Marines",
+     "check": true
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Nauseating Paroxysms",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Start of the Fight phase",
+     "target": "An enemy engaged with your unit",
+     "effect": "It takes a Battle-shock test at -1."
+    },
+    {
+     "name": "Droning Horror",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit rolls of 1; re-roll wound rolls of 1 against targets within half range."
+    },
+    {
+     "name": "Eye of the Swarm",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Its ranged weapons gain [Close-Quarters]."
+    }
+   ],
+   "note": "Combinable with other detachments, but not with another Flyblown detachment."
+  },
+  {
+   "id": "paragons-of-putrescence",
+   "name": "Paragons of Putrescence",
+   "dp": 1,
+   "rule": {
+    "name": "Hypervirulent Strains",
+    "effect": "Your Death Guard Character units get +3\" Contagion Range (max 12\")."
+   },
+   "enhancements": [
+    {
+     "name": "Rejuvenating Swarm",
+     "points": 30,
+     "effect": "Attacks against the unit with S higher than its T: -1 to wound.",
+     "restriction": "Death Guard Infantry (not Terminator)"
+    },
+    {
+     "name": "Host of the Hybridised Pox",
+     "points": 25,
+     "effect": "Once per battle, in your Command phase: pick a Plague that enemies in Contagion Range also suffer.",
+     "restriction": "Death Guard Infantry"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Territorial Infection",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Start of your Command phase",
+     "target": "Your Character",
+     "effect": "+1 OC until the end of the turn."
+    },
+    {
+     "name": "Aggravus Spasms",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Start of your Shooting phase",
+     "target": "A visible enemy in Contagion Range",
+     "effect": "It can be seen from 6\" further away while Hidden."
+    },
+    {
+     "name": "Simultaneous Contamination",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your Character",
+     "effect": "Doing an action doesn't stop it from shooting."
+    }
+   ]
+  }
+ ]
+}

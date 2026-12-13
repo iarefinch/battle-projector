@@ -11,6 +11,37 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "projector",
+   "title": "Booth commentators",
+   "items": [
+    "New commentary in the replay: a play-by-play caller, an analyst with odds, points and score swings, and a rules corner that explains each stratagem, rule or enhancement the first time it's used",
+    "Switch the Commentary panel between Booth and the report's own lines",
+    "The Report tab opens with a match report from the booth: the story of the game and awards",
+    "Entertainment and learning only, never coaching"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "area": "foundations",
+   "title": "Dictionary of armies and rules",
+   "items": [
+    "New Dictionary page: armies, detachments, enhancements and stratagems, the 10 core stratagems, weapon and unit rules, and 35 key terms",
+    "Death Guard (9 detachments), Emperor's Children (10) and Adeptus Custodes (13) written up in our own short wording; the other 25 armies are listed to do",
+    "Weapon and unit rules updated to 11th edition, with a one-line shorthand each; new: Blast X, Cleave, Close-Quarters, Firing Deck, Hover"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "area": "simulator",
+   "title": "Simulator on 11th edition rules",
+   "items": [
+    "Cover is now -1 to hit for ranged attacks (it no longer improves the save)",
+    "Stealth counts as cover; Blast X adds X attacks per five models",
+    "Engagement range is 2\""
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "site",
    "title": "Save service for our own hosting",
    "items": [

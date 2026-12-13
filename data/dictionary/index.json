@@ -1,0 +1,160 @@
+{
+ "about": "Dictionary of armies, detachments, enhancements and stratagems, plus core stratagems and a glossary. Everything is reworded shorthand in our own words, never official text. Factions without a file are still to be written.",
+ "edition": "11th",
+ "files": {
+  "coreStratagems": "core-stratagems.json",
+  "glossary": "glossary.json",
+  "rules": "../rules.json"
+ },
+ "factions": [
+  {
+   "id": "adepta-sororitas",
+   "name": "Adepta Sororitas",
+   "group": "Imperium"
+  },
+  {
+   "id": "adeptus-custodes",
+   "name": "Adeptus Custodes",
+   "group": "Imperium",
+   "file": "factions/adeptus-custodes.json",
+   "detachments": 13,
+   "checked": "2026-12-13"
+  },
+  {
+   "id": "adeptus-mechanicus",
+   "name": "Adeptus Mechanicus",
+   "group": "Imperium"
+  },
+  {
+   "id": "astra-militarum",
+   "name": "Astra Militarum",
+   "group": "Imperium"
+  },
+  {
+   "id": "black-templars",
+   "name": "Black Templars",
+   "group": "Imperium"
+  },
+  {
+   "id": "blood-angels",
+   "name": "Blood Angels",
+   "group": "Imperium"
+  },
+  {
+   "id": "dark-angels",
+   "name": "Dark Angels",
+   "group": "Imperium"
+  },
+  {
+   "id": "deathwatch",
+   "name": "Deathwatch",
+   "group": "Imperium"
+  },
+  {
+   "id": "grey-knights",
+   "name": "Grey Knights",
+   "group": "Imperium"
+  },
+  {
+   "id": "imperial-agents",
+   "name": "Imperial Agents",
+   "group": "Imperium"
+  },
+  {
+   "id": "imperial-knights",
+   "name": "Imperial Knights",
+   "group": "Imperium"
+  },
+  {
+   "id": "space-marines",
+   "name": "Space Marines",
+   "group": "Imperium"
+  },
+  {
+   "id": "space-wolves",
+   "name": "Space Wolves",
+   "group": "Imperium"
+  },
+  {
+   "id": "chaos-daemons",
+   "name": "Chaos Daemons",
+   "group": "Chaos"
+  },
+  {
+   "id": "chaos-knights",
+   "name": "Chaos Knights",
+   "group": "Chaos"
+  },
+  {
+   "id": "chaos-space-marines",
+   "name": "Chaos Space Marines",
+   "group": "Chaos"
+  },
+  {
+   "id": "death-guard",
+   "name": "Death Guard",
+   "group": "Chaos",
+   "file": "factions/death-guard.json",
+   "detachments": 9,
+   "checked": "2026-12-13"
+  },
+  {
+   "id": "emperors-children",
+   "name": "Emperor's Children",
+   "group": "Chaos",
+   "file": "factions/emperors-children.json",
+   "detachments": 10,
+   "checked": "2026-12-13"
+  },
+  {
+   "id": "thousand-sons",
+   "name": "Thousand Sons",
+   "group": "Chaos"
+  },
+  {
+   "id": "world-eaters",
+   "name": "World Eaters",
+   "group": "Chaos"
+  },
+  {
+   "id": "aeldari",
+   "name": "Aeldari",
+   "group": "Xenos"
+  },
+  {
+   "id": "drukhari",
+   "name": "Drukhari",
+   "group": "Xenos"
+  },
+  {
+   "id": "genestealer-cults",
+   "name": "Genestealer Cults",
+   "group": "Xenos"
+  },
+  {
+   "id": "leagues-of-votann",
+   "name": "Leagues of Votann",
+   "group": "Xenos"
+  },
+  {
+   "id": "necrons",
+   "name": "Necrons",
+   "group": "Xenos"
+  },
+  {
+   "id": "orks",
+   "name": "Orks",
+   "group": "Xenos"
+  },
+  {
+   "id": "tau-empire",
+   "name": "T'au Empire",
+   "group": "Xenos"
+  },
+  {
+   "id": "tyranids",
+   "name": "Tyranids",
+   "group": "Xenos"
+  }
+ ]
+}

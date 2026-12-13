@@ -10,6 +10,9 @@
 (function (root) {
   'use strict';
 
+  /** Engagement Range in inches (11th edition: 2", was 1"). */
+  const ENGAGEMENT = 2;
+
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   /** Edge-to-edge distance between two units (0 when touching or overlapping). */
   const gap = (u, v) => Math.max(0, dist(u.pos, v.pos) - u.r - v.r);
@@ -112,7 +115,7 @@
     return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
 
-  const api = { dist, gap, inside, crosses, segmentHits, canSee, hasCover, clamp, toward, randomIn };
+  const api = { ENGAGEMENT, dist, gap, inside, crosses, segmentHits, canSee, hasCover, clamp, toward, randomIn };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimGeo = api;
 })(this);

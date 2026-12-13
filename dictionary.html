@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dictionary · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/dictionary-page.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap">
+ <header>
+  <h1>Dictionary</h1>
+  <p class="sub">Armies, detachments, enhancements and stratagems, the core stratagems, weapon and unit rules, and the game's
+  key terms, each in a short reworded form. The replay commentators use it for their rules corner.</p>
+ </header>
+ <div class="row">
+  <div class="seg" role="group" aria-label="Section" id="tabs">
+   <button class="btn small" data-tab="armies" aria-pressed="true">Armies</button>
+   <button class="btn small" data-tab="core" aria-pressed="false">Core stratagems</button>
+   <button class="btn small" data-tab="rules" aria-pressed="false">Weapon &amp; unit rules</button>
+   <button class="btn small" data-tab="terms" aria-pressed="false">Terms</button>
+  </div>
+  <input type="search" id="q" placeholder="Search everything" aria-label="Search the dictionary">
+ </div>
+ <div id="view" aria-live="polite"><p class="hint">Loading…</p></div>
+ <p class="hint">Shorthand written in our own words from several sources and checked against the official app; it never
+ copies the rules text (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/content-rules.md" target="_blank" rel="noopener">content rules</a>).
+ Always check the exact wording in the official app or rulebook. Entries marked <span class="tag warn">check</span> were hard to confirm.</p>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/dictionary.js"></script>
+<script src="js/dictionary-page.js"></script>
+</body>
+</html>

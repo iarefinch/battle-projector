@@ -40,6 +40,7 @@ function load(g, keep) {
   playing = false;
   sel = null;
   feedKey = '';
+  resetBooth();
   document.documentElement.style.setProperty('--a', G.sides.a.color);
   document.documentElement.style.setProperty('--b', G.sides.b.color);
   drawStatic();

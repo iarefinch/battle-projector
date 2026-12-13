@@ -1,0 +1,81 @@
+/* Dictionary page (dictionary.html). Builds on css/base.css and css/editor.css. */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.seg .btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+#q {
+  flex: 1 1 180px;
+  min-height: 44px;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.pick select {
+  min-height: 44px;
+  flex: 1 1 200px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 12px 14px;
+  margin: 0 0 10px;
+}
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.card p {
+  margin: 4px 0;
+}
+.card .when {
+  color: var(--mute);
+  font-size: 14px;
+}
+.card ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.cp {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+}
+.section-title {
+  font-size: 22px;
+  margin: 20px 0 8px;
+  color: var(--mute);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+.cards .card {
+  margin: 0;
+}
+.tag.warn {
+  background: #fff1d6;
+  color: #7a4b00;
+}
+.src {
+  font-size: 13px;
+  color: var(--mute);
+}

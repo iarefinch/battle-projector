@@ -1,0 +1,820 @@
+{
+ "id": "adeptus-custodes",
+ "name": "Adeptus Custodes",
+ "group": "Imperium",
+ "edition": "11th",
+ "source": {
+  "checked": "2026-12-13",
+  "version": "Adeptus Custodes faction pack (11th edition)",
+  "sources": [
+   "Wahapedia wh40k11ed Adeptus Custodes",
+   "Warhammer 40,000 app"
+  ],
+  "note": "Reworded shorthand in our own words. Check the official app for exact wording."
+ },
+ "armyRules": [
+  {
+   "name": "Martial Ka'tah",
+   "effect": "Start of your Command phase: each readied Custodes unit with this rule may adopt one stance, which un-readies it. Stances:",
+   "options": [
+    {
+     "name": "Conservai",
+     "effect": "Can start actions while engaged or Battle-shocked; doing an action doesn't stop it shooting."
+    },
+    {
+     "name": "Calistus",
+     "effect": "Normal, Advance and Fall Back moves go through all models."
+    },
+    {
+     "name": "Salvus",
+     "effect": "When it shoots, ignore modifiers to BS, hit and wound rolls."
+    },
+    {
+     "name": "Dacatarai",
+     "effect": "From the start of the Fight phase: re-roll melee hit rolls of 1 against non-Monster/Vehicle units."
+    },
+    {
+     "name": "Kaptaris",
+     "effect": "From the start of the Fight phase: melee attacks against it are -1 to hit."
+    },
+    {
+     "name": "Rendax",
+     "effect": "When it fights: melee [Lethal Hits] against Monsters and Vehicles."
+    }
+   ]
+  },
+  {
+   "name": "Aegis of the Emperor",
+   "effect": "Feel No Pain 5+ against mortal wounds."
+  },
+  {
+   "name": "Aquila Commander",
+   "effect": "At the start of each battle round, if this Shield-Captain is your Warlord, gain 1CP."
+  },
+  {
+   "name": "Daughters of the Abyss",
+   "effect": "Anathema Psykana units: Feel No Pain 3+ against psychic attacks, and nearby Custodes (6\") get Feel No Pain 5+ against them."
+  },
+  {
+   "name": "Anathema Psykana",
+   "effect": "These units can join a Custodes army but can't be its faction or (usually) its Warlord."
+  }
+ ],
+ "detachments": [
+  {
+   "id": "guardians-of-the-throne",
+   "name": "Guardians of the Throne",
+   "dp": 3,
+   "rule": {
+    "name": "Martial Mastery",
+    "effect": "When your Custodes unit fights, its melee attacks gain [Sustained Hits 1] or [Lethal Hits] (your choice)."
+   },
+   "enhancements": [
+    {
+     "name": "Bane of Abominations",
+     "points": 20,
+     "effect": "+1 to wound against Characters, Monsters and Vehicles.",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Emperor's Light",
+     "points": 15,
+     "effect": "Gains an extra melee weapon (S5, AP-2, D2).",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Castellan's Mark",
+     "points": 25,
+     "effect": "After deployment, move up to 3 units into Strategic Reserves.",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Eagle's Eye",
+     "points": 30,
+     "effect": "+1 Wound; once per battle, a 3+ invulnerable save.",
+     "restriction": "Custodes model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Shield of Honour",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "yours",
+     "when": "Start of your Fight phase",
+     "target": "Your Infantry or Mounted unit",
+     "effect": "Engaged enemies attacking other units: -1 to hit and -1 to wound."
+    },
+    {
+     "name": "Superhuman Focus",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Any",
+     "turn": "yours",
+     "when": "End of any phase",
+     "target": "Your non-readied unit",
+     "effect": "It becomes readied (can use Ka'tah again).",
+     "limits": "Once per battle round per unit."
+    },
+    {
+     "name": "In Auramite Clad",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "After your unit is targeted",
+     "target": "Your unit (not Custodian Wardens)",
+     "effect": "Attacks against it: AP worsened by 1."
+    },
+    {
+     "name": "Prime Target",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Re-roll one hit, one wound and one damage roll."
+    },
+    {
+     "name": "Unlimited Endurance",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "After your unit Advances",
+     "target": "That unit",
+     "effect": "Ranged weapons gain [Assault] and it can still charge."
+    },
+    {
+     "name": "Swift as the Eagle",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy ends a move within 8\" of your unengaged Trusted Sentinel",
+     "target": "That unit",
+     "effect": "It makes a Normal move of D3+3\"."
+    }
+   ]
+  },
+  {
+   "id": "aquilan-shield",
+   "name": "Aquilan Shield",
+   "dp": 1,
+   "rule": {
+    "name": "Gilded Guardians",
+    "effect": "Your non-Monster/Vehicle units in range of an objective: ranged attacks against them with S higher than their T are -1 to wound. Favoured Ka'tah (Salvus): +6\" range to ranged weapons."
+   },
+   "enhancements": [
+    {
+     "name": "Not a Shell Wasted",
+     "points": 10,
+     "effect": "+1 A to ranged weapons.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Pareldor's Caducatrix",
+     "points": 30,
+     "effect": "Once per battle, at the start of any phase: heal D3+3 wounds.",
+     "restriction": "Custodes model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Manoeuvre and Fire",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "When your unit Falls Back",
+     "target": "That unit",
+     "effect": "It can still shoot and charge."
+    },
+    {
+     "name": "Tip of the Talon",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "+1 S to ranged attacks against targets within 9\"."
+    },
+    {
+     "name": "Rapid Reactions",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy Falls Back from your Infantry unit",
+     "target": "Your unit",
+     "effect": "It shoots, but only at that enemy."
+    }
+   ]
+  },
+  {
+   "id": "dread-host",
+   "name": "Dread Host",
+   "dp": 1,
+   "rule": {
+    "name": "Instruments of the Emperor's Wrath",
+    "effect": "Your Custodes units can re-roll charge rolls. Favoured Ka'tah (Dacatarai): enemies engaged with the unit pile in and consolidate 2\" less."
+   },
+   "enhancements": [
+    {
+     "name": "Flawless Bladework",
+     "points": 15,
+     "effect": "Melee [Sustained Hits 1].",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Auric Exemplar",
+     "points": 15,
+     "effect": "Melee [Cleave 1].",
+     "restriction": "Custodes model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Lightning Wrath",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your unit piles in",
+     "target": "That unit",
+     "effect": "Pile in up to D3+3\"."
+    },
+    {
+     "name": "Golden Light of the Moiraides",
+     "cp": 2,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "When your unit makes an Ingress move",
+     "target": "That unit",
+     "effect": "Until your next turn: attacks against it -1 to hit, and it can't be snap shot."
+    },
+    {
+     "name": "Preternatural Rapidity",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "After your unit Advances",
+     "target": "That unit",
+     "effect": "It can still charge."
+    }
+   ]
+  },
+  {
+   "id": "emperors-chosen",
+   "name": "Emperor's Chosen",
+   "dp": 1,
+   "rule": {
+    "name": "Magna Imperator",
+    "effect": "When your unit attacks, re-roll one hit roll and one wound roll. Favoured Ka'tah (Rendax): pick an engaged Monster/Vehicle and roll a D6: 1–2 → 1 MW, 3–5 → D3 MW, 6 → 3 MW."
+   },
+   "enhancements": [
+    {
+     "name": "From the Hall of Armouries",
+     "points": 15,
+     "effect": "Melee [Devastating Wounds].",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Radiant Mantle",
+     "points": 40,
+     "effect": "Attacks against the bearer's unit: -1 to hit.",
+     "restriction": "Infantry"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "In Auramite Clad",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "After your unit is targeted",
+     "target": "Your unit (not Custodian Wardens)",
+     "effect": "Attacks against it: AP worsened by 1."
+    },
+    {
+     "name": "Superhuman Focus",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Any",
+     "turn": "yours",
+     "when": "End of any phase",
+     "target": "Your non-readied unit",
+     "effect": "It becomes readied.",
+     "limits": "Once per battle round per unit."
+    },
+    {
+     "name": "Impenetrable Bastion",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "End of your Movement phase",
+     "target": "Your non-Monster/Vehicle unit controlling an objective",
+     "effect": "That objective is secured (stays yours)."
+    }
+   ]
+  },
+  {
+   "id": "emissaries-imperatus",
+   "name": "Emissaries Imperatus",
+   "dp": 1,
+   "rule": {
+    "name": "Heralds of the Throne",
+    "effect": "Your Custodes units have Fights First. Favoured Ka'tah (Conservai): Advancing or Falling Back doesn't stop it starting an action."
+   },
+   "enhancements": [
+    {
+     "name": "Edge of the Blade",
+     "points": 15,
+     "effect": "After a charge: re-roll melee hit and wound rolls of 1.",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Auriferous Orb",
+     "points": 20,
+     "effect": "12\" ranged weapon; enemies hit are -1 to hit until your next turn.",
+     "restriction": "Custodes model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Bearers of His Light",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your unit fights",
+     "target": "That unit",
+     "effect": "Its melee attacks ignore hit and wound modifiers."
+    },
+    {
+     "name": "Slayers of Nightmares",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your unit fights",
+     "target": "That unit",
+     "effect": "+1 to wound against targets with higher Toughness."
+    },
+    {
+     "name": "Selfless Service",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Charge",
+     "turn": "opponent's",
+     "when": "End of opponent's Charge phase",
+     "target": "Your unengaged unit within 6\" of an enemy",
+     "effect": "It charges (roll counts as at most 6, targets within 6\")."
+    }
+   ]
+  },
+  {
+   "id": "shadowkeepers",
+   "name": "Shadowkeepers",
+   "dp": 1,
+   "rule": {
+    "name": "Wardens of the Dark Cells",
+    "effect": "Your non-Monster/Vehicle units in range of an objective: melee attacks against them with S higher than their T are -1 to wound. Favoured Ka'tah (Kaptaris): one engaged enemy takes a Battle-shock test at -1."
+   },
+   "enhancements": [
+    {
+     "name": "Unstoppable Destroyer",
+     "points": 25,
+     "effect": "Pile in and consolidate up to 4\", using any consolidation mode.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Genalchemic Warding",
+     "points": 30,
+     "effect": "Feel No Pain 5+.",
+     "restriction": "Custodes model"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Grim Responsibility",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your Infantry unit fights",
+     "target": "That unit",
+     "effect": "Melee [Lethal Hits] against Characters and Monsters."
+    },
+    {
+     "name": "No Escape",
+     "cp": 2,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy Falls Back",
+     "target": "Your unengaged Infantry within 6\"",
+     "effect": "It charges, only at units that fell back this phase."
+    },
+    {
+     "name": "Indomitable Guardians",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "After an enemy unit has fought",
+     "target": "Your unit in range of an objective",
+     "effect": "It gains Fights First and fights next."
+    }
+   ]
+  },
+  {
+   "id": "solar-watch",
+   "name": "Solar Watch",
+   "dp": 1,
+   "rule": {
+    "name": "Talon Sortie",
+    "effect": "Falling Back doesn't stop your units charging. Favoured Ka'tah (Calistus): +2\" Move."
+   },
+   "enhancements": [
+    {
+     "name": "Sally Forth",
+     "points": 30,
+     "effect": "Start of your Charge phase: an Infantry unit within 6\" that Advanced can still charge.",
+     "restriction": "Shield-Captain"
+    },
+    {
+     "name": "Auric Eagle",
+     "points": 15,
+     "effect": "Upgrade. +1 to Advance and charge rolls.",
+     "restriction": "Infantry or Mounted (not Terminator)"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Inexorable",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "When your unit moves",
+     "target": "That unit",
+     "effect": "Ignore modifiers to Move, Advance and charge rolls this turn."
+    },
+    {
+     "name": "At Spear's Length",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "When your unit Falls Back",
+     "target": "That unit",
+     "effect": "It can still shoot."
+    },
+    {
+     "name": "Gravimetric Grenade",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Charge",
+     "turn": "opponent's",
+     "when": "Start of opponent's Charge phase",
+     "target": "An enemy within 12\"",
+     "effect": "-1 to its charge rolls."
+    }
+   ]
+  },
+  {
+   "id": "honoured-companions",
+   "name": "Honoured Companions",
+   "dp": 1,
+   "rule": {
+    "name": "Companion's Watch",
+    "effect": "Trusted Sentinels in range of an objective re-roll wound rolls of 1."
+   },
+   "enhancements": [
+    {
+     "name": "Arae-Shrike",
+     "points": 20,
+     "effect": "Enemies can't arrive from reserves within 12\" of the bearer.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Celeritous Sentries",
+     "points": 15,
+     "effect": "Upgrade. Heroic Intervention on a Trusted Sentinel costs 1CP less, once per phase.",
+     "restriction": "Trusted Sentinel"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Emperor's Domain",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your Trusted Sentinel consolidates",
+     "target": "That unit",
+     "effect": "It can use the objective consolidation mode."
+    },
+    {
+     "name": "Avenge the Fallen",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your unit below Starting Strength fights",
+     "target": "That unit",
+     "effect": "+2 A to melee weapons (not Characters')."
+    },
+    {
+     "name": "Swift as the Eagle",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy ends a move within 8\" of your unengaged Trusted Sentinel",
+     "target": "That unit",
+     "effect": "It makes a Normal move of D3+3\"."
+    }
+   ]
+  },
+  {
+   "id": "auric-champions",
+   "name": "Auric Champions",
+   "dp": 1,
+   "rule": {
+    "name": "Assemblage of Might",
+    "effect": "In your Command phase pick a Dreadful Foe; your Custodes Characters get +1 to wound against it until your next Command phase."
+   },
+   "enhancements": [
+    {
+     "name": "Shroud of the Hidden Blade",
+     "points": 20,
+     "effect": "Stealth and Lone Operative.",
+     "restriction": "Custodes model"
+    },
+    {
+     "name": "Superior Creation",
+     "points": 30,
+     "effect": "Once per battle, when destroyed: on a 2+ it returns with 3 wounds.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Inspirational Exemplar",
+     "points": 10,
+     "effect": "Once per round, at the start of any phase: a friendly unit within 9\" stops being Battle-shocked.",
+     "restriction": "Infantry"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Gilded Champion",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Any",
+     "turn": "either",
+     "when": "After your Character uses a once-per-battle ability",
+     "target": "That Character",
+     "effect": "It can use it once more (not in the same phase).",
+     "limits": "Once per battle per model."
+    },
+    {
+     "name": "Duty Unto Death",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "When an enemy targets your unit",
+     "target": "Your unit",
+     "effect": "Destroyed models stay on a 3+ (+1 for Characters) until the unit has fought."
+    }
+   ]
+  },
+  {
+   "id": "lions-of-the-emperor",
+   "name": "Lions of the Emperor",
+   "dp": 1,
+   "rule": {
+    "name": "On Gilded Wings",
+    "effect": "End of opponent's Fight phase: an unengaged Terminator unit can go into Strategic Reserves."
+   },
+   "enhancements": [
+    {
+     "name": "Lightning Descent",
+     "points": 20,
+     "effect": "Can arrive in your first Movement phase.",
+     "restriction": "Shield-Captain in Allarus Terminator Armour"
+    },
+    {
+     "name": "Leonine Ferocity",
+     "points": 20,
+     "effect": "Rapid Ingress on the bearer's unit costs 1CP less.",
+     "restriction": "Shield-Captain in Allarus Terminator Armour"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Vigil Unending",
+     "cp": 2,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "After your Terminator unit is targeted",
+     "target": "That unit",
+     "effect": "Attacks against it: -1 Damage."
+    },
+    {
+     "name": "Unleash the Lions",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your Terminator unit with 2+ models",
+     "effect": "It splits into single-model units."
+    },
+    {
+     "name": "Fury of the Emperor",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "When your Terminators that arrived this turn charge",
+     "target": "That unit",
+     "effect": "+2 to the charge roll."
+    }
+   ]
+  },
+  {
+   "id": "might-of-the-moritoi",
+   "name": "Might of the Moritoi",
+   "dp": 1,
+   "rule": {
+    "name": "Moritoi Ancients",
+    "effect": "Dreadnoughts: at Starting Strength +2 OC; below it re-roll hit rolls of 1; Below Half-strength also re-roll wound rolls of 1."
+   },
+   "enhancements": [
+    {
+     "name": "Memento Moritoi",
+     "points": 30,
+     "effect": "+1 A, S and D in melee.",
+     "restriction": "Dreadnought"
+    },
+    {
+     "name": "Augury Uplink",
+     "points": 30,
+     "effect": "Feel No Pain 5+.",
+     "restriction": "Dreadnought"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Honoured Interred",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your Dreadnought",
+     "effect": "Nearby Custodes (6\") re-roll hit rolls of 1."
+    },
+    {
+     "name": "Unceasing Onslaught",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "After your Dreadnought Advances",
+     "target": "That unit",
+     "effect": "Ranged weapons gain [Assault] and it can still charge."
+    },
+    {
+     "name": "Unstoppable Momentum",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement/Charge",
+     "turn": "yours",
+     "when": "When your Dreadnought moves or charges",
+     "target": "That unit",
+     "effect": "It gains Mobile."
+    }
+   ]
+  },
+  {
+   "id": "grav-assault-force",
+   "name": "Grav-Assault Force",
+   "dp": 1,
+   "rule": {
+    "name": "Flare Shields",
+    "effect": "Grav-Assault units have a 4+ invulnerable save against ranged attacks."
+   },
+   "enhancements": [
+    {
+     "name": "Anti-gravitic Mobility",
+     "points": 15,
+     "effect": "Falling Back doesn't stop it shooting.",
+     "restriction": "Grav-Assault"
+    },
+    {
+     "name": "Combat Deployment",
+     "points": 20,
+     "effect": "Units disembarking from its Grav-Assault Transport re-roll charges and can't be snap shot that turn."
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Victory Before Death",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Any",
+     "turn": "either",
+     "when": "When your Grav-Assault unit on an objective is destroyed",
+     "target": "That objective",
+     "effect": "It stays yours if no enemies (except Aircraft) are in range."
+    },
+    {
+     "name": "Advanced Stabilisers",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Ranged weapons gain [Assault]."
+    },
+    {
+     "name": "Inevitable Annihilation",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Ignore modifiers to BS and hit rolls."
+    }
+   ]
+  },
+  {
+   "id": "null-maiden-vigil",
+   "name": "Null Maiden Vigil",
+   "dp": 1,
+   "rule": {
+    "name": "Silent Sisterhood",
+    "effect": "An Anathema Psykana Character can be Warlord; Prosecutor Squads gain Battleline; a 12\" aura makes enemy Psykers and units below Starting Strength take Battle-shock tests at -1."
+   },
+   "enhancements": [
+    {
+     "name": "Oblivion Knight",
+     "points": 15,
+     "effect": "+1 to hit; against Psykers or Battle-shocked units also +1 to wound.",
+     "restriction": "Anathema Psykana"
+    },
+    {
+     "name": "Huntress' Eye",
+     "points": 10,
+     "effect": "In your Movement phase, a visible enemy within 12\" takes a Battle-shock test at -1.",
+     "restriction": "Anathema Psykana"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Anathema Blademastery",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "When your Vigilator Squad fights",
+     "target": "That unit",
+     "effect": "Melee [Sustained Hits 1] or [Lethal Hits]."
+    },
+    {
+     "name": "Psy-Chaff Volley",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "After your Prosecutor Squad shoots",
+     "target": "An enemy it hit",
+     "effect": "Attacks against it: +1 AP until end of turn."
+    },
+    {
+     "name": "Purgation Sweep",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "When your Witchseeker Squad shoots",
+     "target": "That unit",
+     "effect": "+1 A to Torrent weapons (+2 against Psykers or Battle-shocked units)."
+    }
+   ]
+  }
+ ]
+}

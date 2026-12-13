@@ -26,7 +26,7 @@
 
   const active = u => !u.reserve && !SimCombat.isDead(u);
   const enemiesOf = (st, u) => st.units.filter(v => v.side !== u.side && active(v));
-  const engaged = (st, u) => enemiesOf(st, u).some(v => SimGeo.gap(u, v) <= 1);
+  const engaged = (st, u) => enemiesOf(st, u).some(v => SimGeo.gap(u, v) <= SimGeo.ENGAGEMENT);
 
   /** Weapons of living models grouped by name: [{ weapon, count }]. */
   function weaponGroups(u, type) {
@@ -166,7 +166,7 @@
       if (isMelee(st, u)) {
         const v = foes.reduce((a, b) => (SimGeo.gap(u, a) <= SimGeo.gap(u, b) ? a : b));
         const d = SimGeo.gap(u, v);
-        orders[u.id] = { to: v.pos, advance: d > u.move + 8, stopGap: 1.1 };
+        orders[u.id] = { to: v.pos, advance: d > u.move + 8, stopGap: SimGeo.ENGAGEMENT + 0.1 };
       } else {
         const range = maxRange(u);
         const t = shootingTarget(st, u);
@@ -175,7 +175,7 @@
           continue;
         } // stay still and shoot
         const v = foes.reduce((a, b) => (SimGeo.gap(u, a) <= SimGeo.gap(u, b) ? a : b));
-        orders[u.id] = { to: v.pos, advance: false, stopGap: Math.max(1.1, range - 1) };
+        orders[u.id] = { to: v.pos, advance: false, stopGap: Math.max(SimGeo.ENGAGEMENT + 0.1, range - 1) };
       }
     }
     return orders;

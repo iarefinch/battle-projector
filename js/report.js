@@ -93,7 +93,17 @@ function drawReport() {
       ? `<div class="mvp" style="background:${col(s)}"><small>${esc(fac(s))} MVP</small><h3>${esc(x.u.name)}</h3><p>${x.dmg} wounds dealt · ${x.kills} unit${x.kills === 1 ? '' : 's'} destroyed · ${x.ptsK} pts destroyed · ${x.fate === 'Destroyed' ? 'destroyed ' + x.when : 'survived'}</p></div>`
       : '';
   const rows = Object.values(S.A).sort((x, y) => x.u.side.localeCompare(y.u.side) || y.dmg - x.dmg);
-  $('#report').innerHTML = `<h2 style="font-size:clamp(28px,4vw,40px)">${esc(head)}</h2>
+  const MR = window.Commentator ? Commentator.create(G, { book: BOOK }).report() : null;
+  const booth = MR
+    ? `<div class="booth-report"><h3>From the booth</h3>${MR.story.map(t => `<p>${esc(t)}</p>`).join('')}
+    <div class="awards">${MR.awards
+      .map(
+        a =>
+          `<div class="award" style="border-color:${col(a.side)}"><small>${esc(a.title)}</small><p>${esc(a.text)}</p></div>`,
+      )
+      .join('')}</div></div>`
+    : '';
+  $('#report').innerHTML = `<h2 style="font-size:clamp(28px,4vw,40px)">${esc(head)}</h2>${booth}
  <div class="kpis">
   <div class="kpi"><b>${S.sa.ptsDes}</b><span>points destroyed by ${esc(fac('a'))}</span></div>
   <div class="kpi"><b>${S.sb.ptsDes}</b><span>points destroyed by ${esc(fac('b'))}</span></div>

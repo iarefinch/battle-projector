@@ -268,6 +268,7 @@ function evText(e) {
 /** After any edit: save the draft, redraw, and rebuild the builder panel. */
 function changed() {
   feedKey = '';
+  resetBooth();
   saveDraft();
   render();
   if (view === 'edit') drawEditor();

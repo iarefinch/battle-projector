@@ -1,0 +1,147 @@
+{
+ "about": "Core stratagems every army can use (11th edition).",
+ "source": {
+  "edition": "11th",
+  "checked": "2026-12-13",
+  "sources": [
+   "Warhammer 40,000 Core Rules (June 2026), as summarised by Wahapedia (wh40k11ed)",
+   "grimslate.com core stratagems guide",
+   "40k 11th Ed master reference (akinnane.github.io/40kcheatsheet)"
+  ],
+  "note": "Reworded shorthand in our own words, never the official text. Check the official app or rulebook for exact wording."
+ },
+ "general": [
+  "Pay the CP when you use it.",
+  "Each stratagem once per phase.",
+  "One stratagem per unit per phase.",
+  "Battle-shocked units can't be targeted by your stratagems."
+ ],
+ "stratagems": [
+  {
+   "id": "command-re-roll",
+   "name": "Command Re-roll",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Any",
+   "turn": "either",
+   "when": "Right after you roll",
+   "target": "Your unit or model that made the roll",
+   "effect": "Re-roll one Advance, Charge, Hit, Wound, Save, Damage, Hazard or number-of-attacks roll. A Charge roll is re-rolled whole."
+  },
+  {
+   "id": "epic-challenge",
+   "name": "Epic Challenge",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Fight",
+   "turn": "either",
+   "when": "Just after your Character unit is picked to fight",
+   "target": "One Character model in it",
+   "effect": "Its melee weapons gain [Precision] for the phase.",
+   "keywords": [
+    "Character"
+   ]
+  },
+  {
+   "id": "insane-bravery",
+   "name": "Insane Bravery",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Command",
+   "turn": "yours",
+   "when": "Just before one of your units takes a Battle-shock test",
+   "target": "That unit",
+   "effect": "The test is passed automatically.",
+   "limits": "Once per battle."
+  },
+  {
+   "id": "crushing-impact",
+   "name": "Crushing Impact",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Charge",
+   "turn": "yours",
+   "when": "Just after your unit ends a Charge move",
+   "target": "One of its models, and one enemy unit it's engaged with",
+   "effect": "Roll D6s equal to that model's Toughness (max 6): each 5+ is 1 MW on the enemy, each 1 is 1 MW on your unit.",
+   "keywords": [
+    "Monster",
+    "Vehicle"
+   ]
+  },
+  {
+   "id": "explosives",
+   "name": "Explosives",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Shooting",
+   "turn": "yours",
+   "when": "Your Shooting phase",
+   "target": "Your unengaged Explosives/Grenades unit that didn't Advance; one visible enemy within 8\" of one of its models",
+   "effect": "Roll 6D6: each 4+ is 1 MW on that enemy.",
+   "keywords": [
+    "Explosives",
+    "Grenades"
+   ]
+  },
+  {
+   "id": "rapid-ingress",
+   "name": "Rapid Ingress",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Movement",
+   "turn": "opponent's",
+   "when": "End of your opponent's Movement phase",
+   "target": "One of your non-Aircraft units in Strategic Reserves",
+   "effect": "It makes an Ingress move (arrives now).",
+   "limits": "Not in battle round 1 (unless a rule allows)."
+  },
+  {
+   "id": "fire-overwatch",
+   "name": "Fire Overwatch",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Movement",
+   "turn": "opponent's",
+   "when": "End of your opponent's Movement phase",
+   "target": "Your unengaged, non-Titanic unit; one visible enemy within 24\"",
+   "effect": "Your unit shoots it with Snap Shooting: hits only on unmodified 6s, no hit re-rolls."
+  },
+  {
+   "id": "smokescreen",
+   "name": "Smokescreen",
+   "cp": 1,
+   "type": "Core",
+   "phase": "Shooting",
+   "turn": "opponent's",
+   "when": "Start of your opponent's Shooting phase",
+   "target": "Your Smoke unit, and your units it obscures",
+   "effect": "They have the Benefit of Cover against attacks for the phase.",
+   "keywords": [
+    "Smoke"
+   ]
+  },
+  {
+   "id": "heroic-intervention",
+   "name": "Heroic Intervention",
+   "cp": "1 or 2",
+   "type": "Core",
+   "phase": "Charge",
+   "turn": "opponent's",
+   "when": "End of your opponent's Charge phase",
+   "target": "Your unengaged unit within 12\" of an enemy (Vehicles only if Character or Walker)",
+   "effect": "It charges. Leap to Defend (1CP): only at enemies that charged this phase. Into the Fray (2CP): at any enemy within 6\", charge roll counts as at most 6. A successful charge gives Fights First."
+  },
+  {
+   "id": "counteroffensive",
+   "name": "Counteroffensive",
+   "cp": 2,
+   "type": "Core",
+   "phase": "Fight",
+   "turn": "opponent's",
+   "when": "Opponent's Fight phase, just after an enemy unit has fought",
+   "target": "Your unit eligible to fight",
+   "effect": "It gains Fights First and fights next."
+  }
+ ]
+}

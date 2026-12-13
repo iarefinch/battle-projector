@@ -58,10 +58,21 @@ test('combat: wound chart and saves', () => {
   assert.equal(SimCombat.woundTarget(3, 4), 5);
   assert.equal(SimCombat.woundTarget(4, 8), 6);
   const m = { profile: { Sv: 3, inv: 4 } };
-  assert.equal(SimCombat.saveTarget(m, 0, false), 3);
-  assert.equal(SimCombat.saveTarget(m, 0, true), 3, 'cover does not make 3+ better against AP 0');
-  assert.equal(SimCombat.saveTarget(m, -1, true), 3, 'cover offsets AP -1');
-  assert.equal(SimCombat.saveTarget(m, -3, false), 4, 'invulnerable save takes over');
+  assert.equal(SimCombat.saveTarget(m, 0), 3);
+  assert.equal(SimCombat.saveTarget(m, -1), 4, 'AP -1 worsens the save');
+  assert.equal(SimCombat.saveTarget(m, -3), 4, 'invulnerable save takes over');
+});
+
+test('combat: 11th edition hit modifiers and Blast X', () => {
+  const gun = flags => ({ type: 'ranged', flags: { anti: [], other: [], ...flags } });
+  const t = { stealth: false, models: Array.from({ length: 11 }, () => ({ w: 1 })) };
+  assert.equal(SimCombat.hitModifier(gun({}), t, { cover: true }), -1, 'cover is -1 to hit');
+  assert.equal(SimCombat.hitModifier(gun({ ignoresCover: true }), t, { cover: true }), 0);
+  assert.equal(SimCombat.hitModifier(gun({}), { ...t, stealth: true }, {}), -1, 'Stealth counts as cover');
+  assert.equal(SimCombat.hitModifier({ ...gun({}), type: 'melee' }, t, { cover: true }), 0, 'melee ignores cover');
+  assert.equal(SimCombat.hitModifier(gun({ heavy: true }), t, { stationary: true, plunging: true }), 1, 'capped at +1');
+  assert.equal(SimCombat.blastBonus({ blast: true }, t), 2);
+  assert.equal(SimCombat.blastBonus({ blast: 2 }, t), 4);
 });
 
 test('combat: simulated damage matches the expected value', () => {

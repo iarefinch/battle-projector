@@ -189,8 +189,10 @@ function drawText() {
   $('#ph').textContent = (f.turn ? fac(f.turn) + ' · ' : '') + (f.phase || '');
   const L = lines(fi),
     k = shown();
-  $('#cap').textContent = L[k - 1] || '';
-  $('#tag').textContent = f.say.length ? 'LIVE' : 'AUTO';
+  const cur = L[k - 1];
+  $('#cap').textContent = cur ? lineText(cur) : '';
+  $('#tag').textContent = voice === 'booth' ? 'BOOTH' : f.say.length ? 'LIVE' : 'AUTO';
+  $('#tag').className = 'tag' + (cur && cur.who ? ' ' + cur.who : '');
   $('#flab').textContent = `${fi + 1} / ${G.frames.length}`;
   $('#scrub').value = fi;
   $('#play').textContent = playing ? 'Pause' : fi >= G.frames.length - 1 && p >= 1 ? 'Replay' : 'Play';
@@ -204,7 +206,10 @@ function drawText() {
       h +=
         `<h4 data-f="${i}" class="${i === fi ? 'cur' : ''}">${esc(ftitle(G.frames[i]))}</h4>` +
         Ls.slice(0, m)
-          .map((s, j) => `<p class="${i === fi && j === m - 1 && playing ? 'new' : ''}">${esc(s)}</p>`)
+          .map(
+            (s, j) =>
+              `<p class="${s.who ? 'w-' + s.who : ''}${i === fi && j === m - 1 && playing ? ' new' : ''}">${lineHtml(s)}</p>`,
+          )
           .join('');
     }
     const fd = $('#feed');

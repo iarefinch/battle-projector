@@ -36,6 +36,7 @@
     'twin-linked': 'twin',
     torrent: 'torrent',
     blast: 'blast',
+    'blast-x': 'blast',
     'rapid-fire': 'rapid',
     heavy: 'heavy',
     melta: 'melta',

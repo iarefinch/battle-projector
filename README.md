@@ -14,6 +14,7 @@ align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
 units.html          edit each army's units: stats, weapons, rules, abilities
 rules.html          the universal rules (Lethal Hits, Feel No Pain…), editable
+dictionary.html     armies, detachments, stratagems, core stratagems, rules and terms in short reworded form
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
 data/               changelog, rules catalogue, datasheet library, sample lists
@@ -32,6 +33,8 @@ docs/               architecture and the game file format
 - [docs/army-list-format.md](docs/army-list-format.md): army lists, and how 40k app exports are read
 - [docs/datasheet-format.md](docs/datasheet-format.md): the datasheet library (typed in by hand)
 - [docs/simulator.md](docs/simulator.md): what the simulator models, and what it doesn't yet
+- [docs/dictionary.md](docs/dictionary.md): the dictionary and how entries are written
+- [docs/commentator.md](docs/commentator.md): the booth commentators on replays and reports
 
 ## Opening a game
 

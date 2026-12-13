@@ -31,13 +31,39 @@
     return 5;
   }
 
-  /** Best save for a model against an AP, counting invulnerable saves and cover. */
-  function saveTarget(model, ap, cover) {
-    let armour = model.profile.Sv - ap; // AP is negative, e.g. -2 makes 3+ into 5+
-    // Cover improves the armour save by 1, but not to better than 3+ against AP 0.
-    if (cover && !(model.profile.Sv <= 3 && ap === 0)) armour -= 1;
+  /**
+   * Best save for a model against an AP, counting invulnerable saves.
+   * (11th edition: cover no longer changes the save; it's a hit modifier, see hitModifier.)
+   */
+  function saveTarget(model, ap) {
+    const armour = model.profile.Sv - ap; // AP is negative, e.g. -2 makes 3+ into 5+
     const inv = model.profile.inv || 7;
     return Math.max(2, Math.min(armour, inv));
+  }
+
+  /** Does the target have the Benefit of Cover against this ranged attack? Stealth always counts. */
+  function inCover(weapon, target, ctx) {
+    if (weapon.type !== 'ranged' || weapon.flags.ignoresCover) return false;
+    return !!(ctx.cover || target.stealth);
+  }
+
+  /**
+   * Total hit-roll modifier, capped at +1/-1 (11th edition):
+   * +1 Heavy if the shooter stayed still, +1 Plunging Fire, -1 Benefit of Cover (or Stealth).
+   */
+  function hitModifier(weapon, target, ctx) {
+    const f = weapon.flags;
+    const ranged = weapon.type === 'ranged';
+    const mod =
+      (f.heavy && ctx.stationary ? 1 : 0) + (ranged && ctx.plunging ? 1 : 0) - (inCover(weapon, target, ctx) ? 1 : 0);
+    return Math.max(-1, Math.min(1, mod));
+  }
+
+  /** Extra attacks from [Blast] / [Blast X]: X (default 1) per five models in the target. */
+  function blastBonus(f, target) {
+    if (!f.blast) return 0;
+    const per = f.blast === true ? 1 : Number(f.blast) || 1;
+    return per * Math.floor(alive(target).length / 5);
   }
 
   const hasKeyword = (u, kw) => [...u.kw].some(k => k.toLowerCase() === kw.toLowerCase());
@@ -76,7 +102,7 @@
 
   /**
    * Resolve `count` models' attacks with one weapon against `target`.
-   * ctx: { distance (edge to edge, inches), stationary, cover, rng }
+   * ctx: { distance (edge to edge, inches), stationary, cover, plunging, rng }
    * Returns { attacks, hits, wounds, lost, slain }.
    */
   function attack(weapon, count, target, ctx) {
@@ -88,7 +114,7 @@
     // Number of attacks.
     for (let i = 0; i < count; i++) {
       let a = SimRng.roll(weapon.A, ctx.rng);
-      if (f.blast) a += Math.floor(alive(target).length / 5);
+      a += blastBonus(f, target);
       if (f.rapid && halfRange) a += SimRng.roll(f.rapid, rng);
       out.attacks += a;
     }
@@ -96,11 +122,7 @@
     // Hits: unmodified 6 always hits (critical), 1 always misses; modifiers capped at ±1.
     let hits = 0,
       autoWounds = 0;
-    // Heavy: +1 if the shooter stayed still. Stealth: -1 for ranged attacks against the target.
-    const hitMod = Math.max(
-      -1,
-      Math.min(1, (f.heavy && ctx.stationary ? 1 : 0) - (target.stealth && weapon.type === 'ranged' ? 1 : 0)),
-    );
+    const hitMod = hitModifier(weapon, target, ctx);
     for (let i = 0; i < out.attacks; i++) {
       if (f.torrent) {
         hits++;
@@ -137,7 +159,7 @@
     // Saves and damage, one wound at a time against the model taking it.
     for (let i = 0; i < wounds && !isDead(target); i++) {
       const m = target.models.find(x => x.w > 0);
-      const sv = saveTarget(m, weapon.AP, ctx.cover && !f.ignoresCover);
+      const sv = saveTarget(m, weapon.AP);
       const r = rng.d6();
       if (r !== 1 && r >= sv) continue;
       const d = SimRng.roll(weapon.D, rng) + (f.melta && halfRange ? SimRng.roll(f.melta, rng) : 0);
@@ -163,13 +185,10 @@
       halfRange = weapon.type === 'ranged' && (ctx.distance || 0) <= weapon.range / 2;
     let a =
       SimRng.mean(weapon.A) +
-      (f.blast ? Math.floor(alive(target).length / 5) : 0) +
+      blastBonus(f, target) +
       (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
     a *= count;
-    const mod = Math.max(
-      -1,
-      Math.min(1, (f.heavy && ctx.stationary ? 1 : 0) - (target.stealth && weapon.type === 'ranged' ? 1 : 0)),
-    );
+    const mod = hitModifier(weapon, target, ctx);
     const pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;
     const pCrit = f.torrent ? 0 : 1 / 6;
     let hits = a * pHit + (f.sustained ? a * pCrit * SimRng.mean(f.sustained) : 0);
@@ -179,7 +198,7 @@
     const lethal = f.lethal ? a * pCrit : 0;
     const wounds = (hits - lethal) * pWound + lethal;
     const m = alive(target)[0];
-    const sv = saveTarget(m, weapon.AP, ctx.cover && !f.ignoresCover);
+    const sv = saveTarget(m, weapon.AP);
     const pFail = Math.min(1, (sv - 1) / 6);
     const dmg = Math.min(
       SimRng.mean(weapon.D) + (f.melta && halfRange ? SimRng.mean(f.melta) : 0),
@@ -189,7 +208,18 @@
     return wounds * pFail * dmg * fnp;
   }
 
-  const api = { attack, expected, alive, isDead, toughness, woundTarget, saveTarget, applyDamage };
+  const api = {
+    attack,
+    expected,
+    alive,
+    isDead,
+    toughness,
+    woundTarget,
+    saveTarget,
+    hitModifier,
+    blastBonus,
+    applyDamage,
+  };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimCombat = api;
 })(this);

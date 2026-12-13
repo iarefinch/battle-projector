@@ -1,0 +1,860 @@
+{
+ "id": "emperors-children",
+ "name": "Emperor's Children",
+ "group": "Chaos",
+ "edition": "11th",
+ "source": {
+  "checked": "2026-12-13",
+  "version": "Emperor's Children faction pack (11th edition)",
+  "sources": [
+   "Wahapedia wh40k11ed Emperor's Children",
+   "Warhammer 40,000 app"
+  ],
+  "note": "Reworded shorthand in our own words. Check the official app for exact wording."
+ },
+ "armyRules": [
+  {
+   "name": "Thrill Seekers",
+   "effect": "Your units can shoot and declare charges after Advancing or Falling Back. If they do, they can't pick units they were engaged with at the start of the turn, or units another of your units already charged or attacked this phase."
+  },
+  {
+   "name": "Pact of Excess",
+   "effect": "Legions of Excess (Slaanesh daemons) can't be your army's faction unless a rule says so."
+  },
+  {
+   "name": "Strategic Commander",
+   "effect": "At the start of each battle round, if this model is your Warlord, gain 1CP."
+  }
+ ],
+ "detachments": [
+  {
+   "id": "mercurial-host",
+   "name": "Mercurial Host",
+   "dp": 2,
+   "rule": {
+    "name": "Quicksilver Grace",
+    "effect": "Re-roll Advance rolls for your Emperor's Children units."
+   },
+   "enhancements": [
+    {
+     "name": "Steeped in Suffering",
+     "points": 20,
+     "effect": "+1 to hit against units below Starting Strength; also +1 to wound if they're Below Half-strength."
+    },
+    {
+     "name": "Intoxicating Musk",
+     "points": 20,
+     "effect": "Melee attacks against the bearer's unit with S higher than its T: -1 to wound."
+    },
+    {
+     "name": "Tactical Perfection",
+     "points": 15,
+     "effect": "After deployment, redeploy up to two of your units (may move them into Strategic Reserves)."
+    },
+    {
+     "name": "Loathsome Dexterity",
+     "points": 10,
+     "effect": "Bearer's unit can move through enemy models and passes Desperate Escape tests automatically."
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Violent Excess",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Its melee weapons gain [Sustained Hits 1]."
+    },
+    {
+     "name": "Combat Stimms",
+     "cp": 2,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Fight phase",
+     "target": "Your Infantry unit",
+     "effect": "Attacks against it: -1 to wound."
+    },
+    {
+     "name": "Honour the Prince",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "Your Movement phase",
+     "target": "Your Infantry unit",
+     "effect": "It Advances +6\" without rolling."
+    },
+    {
+     "name": "Dark Vigour",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy ends a move within 8\" of your unit",
+     "target": "Your unit",
+     "effect": "It makes a Normal move of up to 6\"."
+    },
+    {
+     "name": "Capricious Reactions",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting phase, after it picks targets",
+     "target": "Your unit",
+     "effect": "Attacks against it: -1 to hit."
+    },
+    {
+     "name": "Cruel Raiders",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "End of opponent's Fight phase",
+     "target": "Your unit near a battlefield edge",
+     "effect": "It goes into Strategic Reserves."
+    }
+   ]
+  },
+  {
+   "id": "peerless-bladesmen",
+   "name": "Peerless Bladesmen",
+   "dp": 2,
+   "rule": {
+    "name": "Exquisite Swordsmanship",
+    "effect": "When your unit is picked to fight after making a charge move, its melee weapons gain [Lethal Hits] or [Sustained Hits 1] (your choice)."
+   },
+   "enhancements": [
+    {
+     "name": "Faultless Opportunist",
+     "points": 15,
+     "effect": "Bearer's unit can be picked for Heroic Intervention even if another unit already used it this phase (that use costs 1CP more)."
+    },
+    {
+     "name": "Blinding Speed",
+     "points": 25,
+     "effect": "Once per battle: the bearer's unit gains Fights First."
+    },
+    {
+     "name": "Distortion",
+     "points": 25,
+     "effect": "+1 A and +1 D to the bearer's melee weapons."
+    },
+    {
+     "name": "Rise to the Challenge",
+     "points": 30,
+     "effect": "Once per battle, after fighting while engaged with 3+ enemy units: fight again with Exquisite Swordsmanship.",
+     "restriction": "Infantry"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Deft Parry",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Fight phase, after it picks targets",
+     "target": "Your unit",
+     "effect": "Attacks against it: -1 to hit."
+    },
+    {
+     "name": "Death Ecstasy",
+     "cp": 2,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Fight phase",
+     "target": "Your unit",
+     "effect": "Its models destroyed this phase can still fight after the attacking unit finishes."
+    },
+    {
+     "name": "Incessant Violence",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase, when consolidating",
+     "target": "Your unit",
+     "effect": "Consolidate up to 6\" instead of 3\"."
+    },
+    {
+     "name": "Cruel Bladesman",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "yours",
+     "when": "Your Fight phase",
+     "target": "Your unit that charged",
+     "effect": "+1 AP to its melee weapons."
+    },
+    {
+     "name": "Terrifying Spectacle",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Command",
+     "turn": "opponent's",
+     "when": "Opponent's Command phase",
+     "target": "Enemies within 6\" of your unit",
+     "effect": "They take a Battle-shock test (-1 if Below Half-strength)."
+    },
+    {
+     "name": "Cut Down the Weak",
+     "cp": 2,
+     "type": "Strategic Ploy",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy Falls Back from your unit",
+     "target": "Your unit",
+     "effect": "It can charge that enemy."
+    }
+   ]
+  },
+  {
+   "id": "rapid-evisceration",
+   "name": "Rapid Evisceration",
+   "dp": 2,
+   "rule": {
+    "name": "Mechanised Murder",
+    "effect": "Your Transports, and units that disembarked this turn, re-roll hit and wound rolls of 1."
+   },
+   "enhancements": [
+    {
+     "name": "Sublime Prescience",
+     "points": 25,
+     "effect": "Once per turn, a Transport carrying the bearer can arrive from reserves as if it were one battle round later.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Spearhead Striker",
+     "points": 20,
+     "effect": "After disembarking: re-roll charge rolls, and enemies can't Fire Overwatch at the unit.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Accomplished Tactician",
+     "points": 35,
+     "effect": "Once per turn, after an enemy shoots it: the unit can embark in a nearby Transport.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Heretek Adept",
+     "points": 35,
+     "effect": "Once per round, a failed save on a nearby Vehicle (6\") becomes 0 damage.",
+     "restriction": "Infantry"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Onto the Next",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "yours",
+     "when": "End of your Fight phase",
+     "target": "Your unit that destroyed an enemy",
+     "effect": "It embarks in a nearby Transport."
+    },
+    {
+     "name": "Advance and Claim",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your Transport carrying Tormentors",
+     "effect": "It takes control of an objective it's in range of."
+    },
+    {
+     "name": "Dynamic Breakthrough",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Movement",
+     "turn": "yours",
+     "when": "Your Movement phase",
+     "target": "Your Vehicle",
+     "effect": "It can move through enemy models (not Monsters or Vehicles)."
+    },
+    {
+     "name": "Ceaseless Onslaught",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "Your Charge phase",
+     "target": "A unit that disembarked from a Transport that made a Normal move",
+     "effect": "It can still charge as if the Transport hadn't moved."
+    },
+    {
+     "name": "Reactive Disembarkation",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "After your Transport is shot",
+     "target": "A unit in it",
+     "effect": "It disembarks within 6\"."
+    },
+    {
+     "name": "Outflanking Strike",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "End of opponent's Fight phase",
+     "target": "Your Transports near a battlefield edge",
+     "effect": "They go into Strategic Reserves."
+    }
+   ]
+  },
+  {
+   "id": "carnival-of-excess",
+   "name": "Carnival of Excess",
+   "dp": 3,
+   "rule": {
+    "name": "Daemonic Empowerment",
+    "effect": "Your units within 6\" of a friendly Legions of Excess unit (and vice versa) are Empowered: [Sustained Hits 1], and unmodified hits of 5+ are crits. Legions of Excess allowance: Incursion 500, Strike Force 1000, Onslaught 1500 points; none can be Warlord."
+   },
+   "enhancements": [
+    {
+     "name": "Empyric Suffusion",
+     "points": 15,
+     "effect": "Bearer's unit can use Heroic Intervention; that use costs 1CP more.",
+     "check": true
+    },
+    {
+     "name": "Dark Blessings",
+     "points": 10,
+     "effect": "Once per battle: a 3+ invulnerable save.",
+     "restriction": "Infantry"
+    },
+    {
+     "name": "Possessed Blade",
+     "points": 35,
+     "effect": "+1 A; once per fight, +1 D, [Devastating Wounds] and [Hazardous]."
+    },
+    {
+     "name": "Warp Walker",
+     "points": 35,
+     "effect": "Advances +6\" without rolling and moves through enemies.",
+     "restriction": "Keeper of Secrets or Emperor's Children"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Sustained by Agony",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Legions of Excess unit",
+     "effect": "Regain 3 wounds (Daemonettes return D3+3 models)."
+    },
+    {
+     "name": "Ecstatic Slaughter",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Emperor's Children unit",
+     "effect": "It may declare a charge.",
+     "check": true
+    },
+    {
+     "name": "Violent Crescendo",
+     "cp": 2,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Slaanesh Beasts, Infantry or Mounted unit",
+     "effect": "Pile in and consolidate up to 6\"."
+    },
+    {
+     "name": "Sycophantic Surge",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "Your Charge phase",
+     "target": "Your Legions of Excess unit",
+     "effect": "It can charge after Advancing or Falling Back."
+    },
+    {
+     "name": "Uncanny Reactions",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting phase",
+     "target": "Your Slaanesh unit",
+     "effect": "Attacks against it: -1 to hit."
+    },
+    {
+     "name": "Dark Apparitions",
+     "cp": 2,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "End of opponent's Fight phase",
+     "target": "Your Daemonettes (and a nearby Emperor's Children unit)",
+     "effect": "They go into reserves and can arrive more than 6\" from enemies (8\" for the Emperor's Children unit)."
+    }
+   ]
+  },
+  {
+   "id": "coterie-of-the-conceited",
+   "name": "Coterie of the Conceited",
+   "dp": 3,
+   "rule": {
+    "name": "Pledges to the Dark Prince",
+    "effect": "Each battle round, pledge how many enemy units you'll destroy. Hit it: gain that many Pact points. Miss: your Warlord suffers D3 mortal wounds. Pact points unlock bonuses that stack: 1+ re-roll hit rolls of 1; 3+ re-roll wound rolls of 1; 5+ melee [Lethal Hits] and [Sustained Hits 1]; 7+ crit hits on 5+."
+   },
+   "enhancements": [
+    {
+     "name": "Pledge of Eternal Servitude",
+     "points": 25,
+     "effect": "The first time the bearer dies, take a Leadership test: pass and it returns with D6 wounds."
+    },
+    {
+     "name": "Pledge of Dark Glory",
+     "points": 25,
+     "effect": "+1 Leadership and +1 OC for the unit it leads."
+    },
+    {
+     "name": "Pledge of Mortal Pain",
+     "points": 15,
+     "effect": "Start of your Shooting phase: an enemy within 12\" takes a Leadership test (-2 if Battle-shocked); fail → 3 mortal wounds."
+    },
+    {
+     "name": "Pledge of Unholy Fortune",
+     "points": 30,
+     "effect": "Once per turn, change one roll to an unmodified 6 (bearer not Battle-shocked)."
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Protection of the Dark Prince",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Any",
+     "turn": "either",
+     "when": "Any phase",
+     "target": "Your unit",
+     "effect": "Feel No Pain 6+, or 4+ against mortal wounds."
+    },
+    {
+     "name": "Unshakeable Opponents",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Command",
+     "turn": "yours",
+     "when": "Your Command phase",
+     "target": "Your unit",
+     "effect": "Ignore all modifiers to its BS/WS, hit and wound rolls."
+    },
+    {
+     "name": "Embrace the Pain",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "Start of opponent's Fight phase",
+     "target": "Your Infantry unit",
+     "effect": "Engaged enemies must target it."
+    },
+    {
+     "name": "Martial Perfection",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit that hasn't fought",
+     "effect": "Re-roll hit rolls."
+    },
+    {
+     "name": "Unbound Arrogance",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "After your unit destroys an enemy",
+     "target": "Your pledge",
+     "effect": "Raise this round's pledge by 1.",
+     "limits": "Once per battle round."
+    },
+    {
+     "name": "Armour of Abhorrence",
+     "cp": 1,
+     "type": "Wargear",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting or Fight phase",
+     "target": "Your unit",
+     "effect": "Attacks against it: AP worsened by 1."
+    }
+   ]
+  },
+  {
+   "id": "slaaneshs-chosen",
+   "name": "Slaanesh's Chosen",
+   "dp": 1,
+   "rule": {
+    "name": "Internal Rivalries",
+    "effect": "Character units ignore modifiers to Move and charge rolls. Your Warlord's unit starts as the Favoured Champions; a Character that destroys an enemy unit takes the title. Favoured Champions re-roll wound rolls."
+   },
+   "enhancements": [
+    {
+     "name": "Eager to Prove",
+     "points": 15,
+     "effect": "Re-roll charge rolls; +2\" Move while Favoured."
+    },
+    {
+     "name": "Repulsed by Weakness",
+     "points": 25,
+     "effect": "Enemies falling back nearby take Desperate Escape tests (-1 while Favoured)."
+    },
+    {
+     "name": "Proud and Vainglorious",
+     "points": 20,
+     "effect": "Re-roll Battle-shock and Leadership tests; +1 OC while Favoured."
+    },
+    {
+     "name": "Slayer of Champions",
+     "points": 15,
+     "effect": "Melee [Precision]; +1 S and +1 AP against Characters."
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Devoted Duellists",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your Character unit that hasn't fought; one enemy",
+     "effect": "[Sustained Hits 1] against that enemy."
+    },
+    {
+     "name": "Beautiful Death",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Fight phase",
+     "target": "Your Character",
+     "effect": "When it dies, it can fight first on a 4+ (+1 while Favoured)."
+    },
+    {
+     "name": "Heightened Jealousy",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your non-Favoured Character",
+     "effect": "+1 S."
+    },
+    {
+     "name": "Diabolic Majesty",
+     "cp": 1,
+     "type": "Epic Deed",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Enemies within 6\" of your Character",
+     "effect": "They take a Battle-shock test at -1.",
+     "limits": "Once per battle round."
+    },
+    {
+     "name": "Refusal to Be Outdone",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "Your Charge phase",
+     "target": "Your Character unit",
+     "effect": "Re-roll the charge; it must end engaged."
+    },
+    {
+     "name": "Vengeful Surge",
+     "cp": 1,
+     "type": "Strategic Ploy",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "After your unit is shot",
+     "target": "Your unit",
+     "effect": "It makes a surge move of up to D6\"."
+    }
+   ]
+  },
+  {
+   "id": "court-of-the-phoenician",
+   "name": "Court of the Phoenician",
+   "dp": 2,
+   "rule": {
+    "name": "Sensational Performance",
+    "effect": "After a charge, your units can't target units they were engaged with at the start of the turn or that were already attacked this phase, and get +1 S and +1 AP in melee. Master of the Pageant: once per round, Sinuous Breach or Prideful Superiority on Fulgrim costs 1CP less."
+   },
+   "enhancements": [
+    {
+     "name": "Tears of the Phoenix",
+     "points": 25,
+     "effect": "Ignore modifiers to the bearer's melee WS, hit and wound rolls."
+    },
+    {
+     "name": "Exalted Patron",
+     "points": 15,
+     "effect": "+1\" Move.",
+     "restriction": "Lord Exultant"
+    },
+    {
+     "name": "Soulstain Made Manifest",
+     "points": 15,
+     "effect": "Start of the Fight phase: an engaged enemy takes a Battle-shock test at -1."
+    },
+    {
+     "name": "Spiritsliver",
+     "points": 20,
+     "effect": "+1 S and +1 A to melee weapons.",
+     "restriction": "Daemon Prince"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Contemptuous Disregard",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting or Fight phase",
+     "target": "Your unit",
+     "effect": "Attacks against it with S higher than its T: -1 to wound."
+    },
+    {
+     "name": "Prideful Superiority",
+     "cp": 2,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Re-roll hit and wound rolls against Characters."
+    },
+    {
+     "name": "Sinuous Breach",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement/Charge",
+     "turn": "yours",
+     "when": "Your Movement or Charge phase",
+     "target": "Your Daemon unit",
+     "effect": "It moves through terrain."
+    },
+    {
+     "name": "Close-Quarters Excruciation",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit that hasn't shot",
+     "effect": "+1 S and +1 AP against targets within 12\"."
+    },
+    {
+     "name": "Euphoric Inspiration",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "Your Charge phase",
+     "target": "Your nearby Emperor's Children units",
+     "effect": "Re-roll charge rolls."
+    },
+    {
+     "name": "Catalytic Stimulus",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "After your unit loses wounds",
+     "target": "Your unit",
+     "effect": "It makes a surge move of up to D6\"."
+    }
+   ]
+  },
+  {
+   "id": "elegant-brutes",
+   "name": "Elegant Brutes",
+   "dp": 1,
+   "rule": {
+    "name": "Eager to Kill",
+    "effect": "A Terminator unit set up this turn gets +1 to its charge rolls."
+   },
+   "enhancements": [
+    {
+     "name": "Cacophonic Accompaniment",
+     "points": 20,
+     "effect": "Upgrade. Deep Strike; ranged attacks gain [Ignores Cover].",
+     "restriction": "Lord Kakophonist"
+    },
+    {
+     "name": "Frenzied Ferocity",
+     "points": 15,
+     "effect": "Upgrade. [Sustained Hits 1].",
+     "restriction": "Terminator Squad"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Delight in Agony",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting or Fight phase",
+     "target": "Your Terminators",
+     "effect": "Attacks with S higher than their T: -1 to wound."
+    },
+    {
+     "name": "Psychedelic Soulflame",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "yours",
+     "when": "Your Shooting or Fight phase",
+     "target": "Your unit",
+     "effect": "+2 S.",
+     "check": true
+    },
+    {
+     "name": "Warp Plunge",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "opponent's",
+     "when": "End of opponent's Fight phase",
+     "target": "Your unengaged Terminators",
+     "effect": "They go into Strategic Reserves."
+    }
+   ]
+  },
+  {
+   "id": "frenzied-host",
+   "name": "Frenzied Host",
+   "dp": 1,
+   "rule": {
+    "name": "Frantic Focus",
+    "effect": "When a Battleline unit Advances or Falls Back, its Battleline models gain [Sustained Hits 1] until end of turn."
+   },
+   "enhancements": [
+    {
+     "name": "Euphoric Crown",
+     "points": 20,
+     "effect": "+1 S to melee weapons.",
+     "restriction": "Lord Exultant"
+    },
+    {
+     "name": "Howling Plate",
+     "points": 20,
+     "effect": "+1 AP to the unit's ranged attacks.",
+     "restriction": "Lord Exultant"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Possessive Mania",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting/Fight",
+     "turn": "opponent's",
+     "when": "Opponent's Shooting or Fight phase",
+     "target": "Your Battleline unit in range of an objective",
+     "effect": "Attacks against it: AP worsened by 1."
+    },
+    {
+     "name": "Agonised Cacophony",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Start of your Shooting phase",
+     "target": "A visible enemy within 12\"",
+     "effect": "It can be seen from 6\" further away while Hidden."
+    },
+    {
+     "name": "Absolute Sensory Overload",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Shooting",
+     "turn": "yours",
+     "when": "Your Shooting phase",
+     "target": "Your unit",
+     "effect": "Shooting doesn't stop it being Hidden.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "spectacle-of-slaughter",
+   "name": "Spectacle of Slaughter",
+   "dp": 1,
+   "rule": {
+    "name": "Entitled to Victory",
+    "effect": "Flawless Blades units have Fights First."
+   },
+   "enhancements": [
+    {
+     "name": "Eager Patrons",
+     "points": 20,
+     "effect": "Upgrade. +2\" Move."
+    },
+    {
+     "name": "Beguiling Grotesquerie",
+     "points": 15,
+     "effect": "Upgrade. Enemies can't snap shoot at the unit."
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Honour Is for Fools",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Its melee weapons gain [Precision]."
+    },
+    {
+     "name": "Single-Minded Strike",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Charge",
+     "turn": "yours",
+     "when": "Your Charge phase",
+     "target": "Your unit",
+     "effect": "It moves through models (not Monsters or Vehicles)."
+    },
+    {
+     "name": "Intoxicated by Triumph",
+     "cp": 1,
+     "type": "Stratagem",
+     "phase": "Movement",
+     "turn": "opponent's",
+     "when": "After an enemy Falls Back",
+     "target": "Your unengaged unit",
+     "effect": "It makes a Normal move of D3+3\"."
+    }
+   ]
+  }
+ ]
+}

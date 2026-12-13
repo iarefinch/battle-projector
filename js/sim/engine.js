@@ -134,11 +134,11 @@
         to = SimGeo.toward(from, o.to, u.move + extra, keep);
       }
       to = SimGeo.clamp(st.board, to, u.r);
-      // Never end a normal move within engagement range (1") of an enemy: back off along the path.
+      // Never end a normal move within engagement range of an enemy: back off along the path.
       for (let t = 1; t >= 0; t -= 0.1) {
         const p = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
         if (
-          !st.units.some(v => v.side !== side && SimAI.active(v) && SimGeo.dist(p, v.pos) - u.r - v.r < 1)
+          !st.units.some(v => v.side !== side && SimAI.active(v) && SimGeo.dist(p, v.pos) - u.r - v.r < SimGeo.ENGAGEMENT)
         ) {
           to = p;
           break;
@@ -207,7 +207,7 @@
     for (const u of st.units.filter(x => x.side === side && SimAI.active(x))) {
       const v = SimAI.chargeTarget(st, u);
       if (!v) continue;
-      const need = SimGeo.gap(u, v) - 1; // must end within engagement range (1")
+      const need = SimGeo.gap(u, v) - SimGeo.ENGAGEMENT; // must end within engagement range
       const roll = st.rng.d6() + st.rng.d6();
       const ok = roll >= need;
       const from = { ...u.pos };
@@ -231,7 +231,7 @@
 
   /** One unit fights: picks the engaged enemy it hurts most and attacks with its melee weapons. */
   function fightWith(st, u, events) {
-    const foes = st.units.filter(v => v.side !== u.side && SimAI.active(v) && SimGeo.gap(u, v) <= 1);
+    const foes = st.units.filter(v => v.side !== u.side && SimAI.active(v) && SimGeo.gap(u, v) <= SimGeo.ENGAGEMENT);
     if (!foes.length || SimCombat.isDead(u)) return;
     const target = foes.reduce((a, b) =>
       SimAI.power(st, u, a, 'melee') >= SimAI.power(st, u, b, 'melee') ? a : b,

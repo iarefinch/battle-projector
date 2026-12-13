@@ -19,3 +19,4 @@ jobs:
       - run: node --test tests/*.test.js
       - run: node tools/validate.js
       - run: node tools/datasheets.js
+      - run: node tools/dictionary.js

@@ -1,0 +1,234 @@
+{
+ "about": "Core game concepts in plain words, used by the Dictionary page and the commentator's rules corner.",
+ "source": {
+  "edition": "11th",
+  "checked": "2026-12-13",
+  "sources": [
+   "Warhammer 40,000 Core Rules (June 2026), as summarised by Wahapedia (wh40k11ed)",
+   "grimslate.com core stratagems guide",
+   "40k 11th Ed master reference (akinnane.github.io/40kcheatsheet)"
+  ],
+  "note": "Reworded shorthand in our own words, never the official text. Check the official app or rulebook for exact wording."
+ },
+ "terms": [
+  {
+   "id": "hit-roll",
+   "term": "Hit roll",
+   "short": "D6 vs the weapon's BS (ranged) or WS (melee). Unmodified 1 always misses, 6 always hits.",
+   "category": "Attacks",
+   "detail": "Modifiers to the hit roll add up but are capped at +1 / -1."
+  },
+  {
+   "id": "critical-hit",
+   "term": "Critical hit",
+   "short": "An unmodified 6 on a hit roll (some rules make 5+ count). Triggers Lethal Hits and Sustained Hits.",
+   "category": "Attacks"
+  },
+  {
+   "id": "wound-roll",
+   "term": "Wound roll",
+   "short": "D6 comparing Strength to Toughness: S ≥ 2×T → 2+; S > T → 3+; S = T → 4+; S < T → 5+; S ≤ ½T → 6+. Unmodified 1 always fails.",
+   "category": "Attacks"
+  },
+  {
+   "id": "critical-wound",
+   "term": "Critical wound",
+   "short": "An unmodified 6 on a wound roll (Anti- makes lower rolls count). Triggers Devastating Wounds.",
+   "category": "Attacks"
+  },
+  {
+   "id": "save",
+   "term": "Saving throw",
+   "short": "D6 vs the model's Save, worsened by the attack's AP (AP -2 turns 3+ into 5+). Unmodified 1 always fails.",
+   "category": "Defence"
+  },
+  {
+   "id": "invulnerable-save",
+   "term": "Invulnerable save",
+   "short": "A save that AP can't worsen. Use it instead of the normal save when it's better.",
+   "category": "Defence"
+  },
+  {
+   "id": "ap",
+   "term": "Armour Penetration (AP)",
+   "short": "How much the attack worsens the target's save: AP -1 turns 3+ into 4+.",
+   "category": "Attacks"
+  },
+  {
+   "id": "damage",
+   "term": "Damage (D)",
+   "short": "Wounds a model loses from each unsaved attack. Extra damage beyond what kills a model is lost.",
+   "category": "Attacks"
+  },
+  {
+   "id": "mortal-wounds",
+   "term": "Mortal wounds (MW)",
+   "short": "Damage with no hit, wound or save rolls. Each MW removes one wound and spills over to the next model. Feel No Pain still works.",
+   "category": "Attacks"
+  },
+  {
+   "id": "feel-no-pain",
+   "term": "Feel No Pain (FNP)",
+   "short": "After saves fail, roll a D6 for each wound about to be lost: on the value or more it's ignored.",
+   "category": "Defence"
+  },
+  {
+   "id": "benefit-of-cover",
+   "term": "Benefit of Cover",
+   "short": "Ranged attacks against the unit are at -1 to hit (attacker's BS worsens by 1). Infantry, Beasts and Swarms in a terrain area, or units obscured by terrain, get it.",
+   "category": "Terrain",
+   "detail": "In 11th edition cover affects hit rolls; in 10th it improved the save.",
+   "changed": "11th edition: -1 to hit instead of +1 to the save."
+  },
+  {
+   "id": "plunging-fire",
+   "term": "Plunging Fire",
+   "short": "Shooting down from high terrain: +1 to the attacker's BS.",
+   "category": "Terrain"
+  },
+  {
+   "id": "hidden",
+   "term": "Hidden",
+   "short": "Infantry, Beasts or Swarms in dense terrain that didn't shoot this or the previous turn can't be seen from more than 15\" away.",
+   "category": "Terrain",
+   "changed": "New in 11th edition."
+  },
+  {
+   "id": "engagement-range",
+   "term": "Engagement Range",
+   "short": "Within 2\" horizontally and 5\" vertically of an enemy model.",
+   "category": "Movement",
+   "changed": "11th edition: 2\" (was 1\")."
+  },
+  {
+   "id": "advance",
+   "term": "Advance",
+   "short": "Move up to Move + D6\". Afterwards the unit can only shoot [Assault] weapons and can't charge (unless a rule allows).",
+   "category": "Movement"
+  },
+  {
+   "id": "fall-back",
+   "term": "Fall Back",
+   "short": "Move out of Engagement Range. The unit usually can't shoot or charge afterwards.",
+   "category": "Movement"
+  },
+  {
+   "id": "charge",
+   "term": "Charge",
+   "short": "Roll 2D6 and move up to that many inches to end in Engagement Range. In 11th edition you roll first, then pick targets.",
+   "category": "Charge",
+   "changed": "11th edition: targets are chosen after the roll."
+  },
+  {
+   "id": "fights-first",
+   "term": "Fights First",
+   "short": "Fights before units without it. Units that charged this turn get it.",
+   "category": "Fight"
+  },
+  {
+   "id": "pile-in",
+   "term": "Pile in / Consolidate",
+   "short": "Short moves (up to 3\") toward the enemy before and after fighting.",
+   "category": "Fight"
+  },
+  {
+   "id": "snap-shooting",
+   "term": "Snap Shooting",
+   "short": "Shooting outside your own turn (e.g. Fire Overwatch): hits only on unmodified 6s.",
+   "category": "Shooting"
+  },
+  {
+   "id": "close-quarters",
+   "term": "Close-Quarters shooting",
+   "short": "Shooting while engaged: only [Close-Quarters] weapons, at units you're engaged with. Monsters and Vehicles can shoot other weapons at -1 to hit.",
+   "category": "Shooting",
+   "changed": "11th edition: replaces Pistols and Big Guns Never Tire."
+  },
+  {
+   "id": "objective-control",
+   "term": "Objective Control (OC)",
+   "short": "Add up the OC of a side's models in range of an objective; the higher total controls it, a tie means nobody (unless a rule says otherwise).",
+   "category": "Objectives"
+  },
+  {
+   "id": "battle-shock",
+   "term": "Battle-shock",
+   "short": "In your Command phase, units below half strength test: roll 2D6, pass on Leadership or more. Failed: OC counts as 0, no stratagems on it, its actions fail.",
+   "category": "Command"
+  },
+  {
+   "id": "starting-strength",
+   "term": "Starting / Half strength",
+   "short": "Starting Strength is the unit's model count at the start. Below Half-strength: under half the models (or, for one model, under half its wounds).",
+   "category": "Units"
+  },
+  {
+   "id": "command-points",
+   "term": "Command Points (CP)",
+   "short": "Both players gain 1CP each Command phase; spent on stratagems.",
+   "category": "Command"
+  },
+  {
+   "id": "strategic-reserves",
+   "term": "Strategic Reserves",
+   "short": "Units held off the table that arrive later with an Ingress move.",
+   "category": "Reserves"
+  },
+  {
+   "id": "deep-strike",
+   "term": "Deep Strike",
+   "short": "Can arrive from reserves anywhere more than 8\" from all enemies.",
+   "category": "Reserves",
+   "changed": "11th edition: 8\" (was 9\")."
+  },
+  {
+   "id": "attached-unit",
+   "term": "Attached unit (Leader / Bodyguard)",
+   "short": "A Leader (or Support) character joins a Bodyguard unit and they act as one unit. Wound rolls use the Bodyguard's Toughness.",
+   "category": "Units"
+  },
+  {
+   "id": "detachment",
+   "term": "Detachment",
+   "short": "The army's chosen playstyle: a detachment rule, enhancements for characters and its own stratagems. In 11th edition each costs Detachment Points (DP).",
+   "category": "Army building",
+   "changed": "11th edition: armies can combine detachments up to their DP limit."
+  },
+  {
+   "id": "enhancement",
+   "term": "Enhancement",
+   "short": "An upgrade bought for a character (one each, no duplicates).",
+   "category": "Army building"
+  },
+  {
+   "id": "re-roll",
+   "term": "Re-roll",
+   "short": "Roll a die again; you must keep the new result. A die can only be re-rolled once.",
+   "category": "Dice"
+  },
+  {
+   "id": "modifiers",
+   "term": "Modifiers",
+   "short": "Changes to a roll. Hit and wound modifiers are capped at +1 and -1 in total.",
+   "category": "Dice"
+  },
+  {
+   "id": "towering",
+   "term": "Towering / Obscuring",
+   "short": "Terrain that blocks sight (Obscuring) and big models that can still be seen over it (Towering).",
+   "category": "Terrain"
+  },
+  {
+   "id": "action",
+   "term": "Action",
+   "short": "A mission task a unit starts (like securing an objective). Doing one usually stops it shooting or charging, and it fails if the unit moves or is Battle-shocked first.",
+   "category": "Objectives"
+  },
+  {
+   "id": "warlord",
+   "term": "Warlord",
+   "short": "Your army's leader, picked when you build the list. Some missions and rules reward killing it.",
+   "category": "Army building"
+  }
+ ]
+}

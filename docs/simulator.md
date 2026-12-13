@@ -38,14 +38,15 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
 
 - **Deployment**: units alternate into their deployment zones (from the chosen battlefield), spread out.
 - **Movement**: up to the slowest model's Move; Advance adds D6 (then no shooting except Assault weapons, no charge).
-  Units never end a move within 1" of an enemy.
+  Units never end a move within engagement range (2", 11th edition) of an enemy.
 - **Shooting**: each unit fires all its ranged weapons at the most valuable visible target in range, re-targeting
   when a target dies. Line of sight is blocked by the battlefield's solid walls; standing in terrain or being seen
   across a wall gives cover.
 - **Attacks**: hit and wound rolls (unmodified 6 always succeeds, 1 always fails), saves with AP, invulnerable saves,
-  cover (not better than 3+ against AP 0), damage per model with excess lost, Feel No Pain.
+  damage per model with excess lost, Feel No Pain. Hit modifiers are capped at +1/-1: cover is -1 to hit for
+  ranged attacks (11th edition; it no longer changes the save), Heavy +1 if the shooter stayed still.
   Weapon keywords: see [datasheet format](datasheet-format.md#weapon-keywords-the-simulator-understands).
-- **Unit rules** (from the datasheet and from abilities): Feel No Pain, Stealth (-1 to hit with ranged attacks),
+- **Unit rules** (from the datasheet and from abilities): Feel No Pain, Stealth (always counts as in cover against ranged attacks),
   Lone Operative (only shot from within 12" when on its own), Fights First.
 - **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
   last model removed.

@@ -1,6 +1,6 @@
 {
- "about": "Universal rules: how each one is written on datasheets (pattern), what it does in our own words (never copied), and whether the simulator applies it. {n} is a number or dice, {k} a keyword. Edit on the Rules page; check with node tools/datasheets.js.",
- "version": 1,
+ "about": "Universal rules (11th edition): how each is written on datasheets (pattern), what it does in our own words (summary, never copied), a one-line shorthand, and whether the simulator applies it. {n} is a number or dice, {k} a keyword. Edit on the Rules page; check with node tools/datasheets.js.",
+ "version": 2,
  "rules": [
   {
    "id": "assault",
@@ -8,8 +8,10 @@
    "pattern": "Assault",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "Can still shoot after the unit Advanced.",
-   "sim": "yes"
+   "summary": "Can still shoot after the unit Advanced (Assault shooting).",
+   "shorthand": "Shoot after Advancing",
+   "sim": "yes",
+   "use": "ranged"
   },
   {
    "id": "heavy",
@@ -17,8 +19,11 @@
    "pattern": "Heavy",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "+1 to hit if the unit stayed still this turn.",
-   "sim": "yes"
+   "summary": "+1 to hit if the unit isn't engaged, wasn't set up this turn, and moved 3\" or less.",
+   "shorthand": "+1 hit if moved ≤3\"",
+   "sim": "yes",
+   "use": "ranged",
+   "changed": "11th edition: a short move (up to 3\") still counts."
   },
   {
    "id": "rapid-fire",
@@ -27,8 +32,22 @@
    "appliesTo": "weapon",
    "param": "number",
    "summary": "Extra attacks (the value) when the target is within half range.",
+   "shorthand": "+X attacks at ½ range",
    "sim": "yes",
+   "use": "ranged",
    "example": "Rapid Fire 1"
+  },
+  {
+   "id": "close-quarters",
+   "name": "Close-Quarters",
+   "pattern": "Close-Quarters",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can shoot while engaged, but only at units it's engaged with.",
+   "shorthand": "Shoot in melee range",
+   "sim": "not yet",
+   "use": "ranged",
+   "changed": "New in 11th edition; replaces Pistol."
   },
   {
    "id": "pistol",
@@ -36,8 +55,11 @@
    "pattern": "Pistol",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "Can shoot while in engagement range, only at units it is engaged with, and not alongside other ranged weapons.",
-   "sim": "not yet"
+   "summary": "Older name for Close-Quarters: can shoot while engaged, only at units it's engaged with.",
+   "shorthand": "Old name: Close-Quarters",
+   "sim": "not yet",
+   "use": "ranged",
+   "changed": "10th edition name, kept so older datasheets still read."
   },
   {
    "id": "torrent",
@@ -46,7 +68,9 @@
    "appliesTo": "weapon",
    "param": null,
    "summary": "Hits automatically: no hit roll.",
-   "sim": "yes"
+   "shorthand": "Auto-hit",
+   "sim": "yes",
+   "use": "ranged"
   },
   {
    "id": "twin-linked",
@@ -55,7 +79,9 @@
    "appliesTo": "weapon",
    "param": null,
    "summary": "May re-roll the wound roll.",
-   "sim": "yes"
+   "shorthand": "Re-roll wound",
+   "sim": "yes",
+   "use": "any"
   },
   {
    "id": "lethal-hits",
@@ -63,8 +89,10 @@
    "pattern": "Lethal Hits",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "A critical hit (unmodified 6) wounds automatically.",
-   "sim": "yes"
+   "summary": "A critical hit wounds automatically.",
+   "shorthand": "Crit hit → auto-wound",
+   "sim": "yes",
+   "use": "any"
   },
   {
    "id": "sustained-hits",
@@ -73,7 +101,9 @@
    "appliesTo": "weapon",
    "param": "number",
    "summary": "A critical hit scores extra hits (the value).",
+   "shorthand": "Crit hit → +X hits",
    "sim": "yes",
+   "use": "any",
    "example": "Sustained Hits 1"
   },
   {
@@ -82,17 +112,21 @@
    "pattern": "Devastating Wounds",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "A critical wound skips saves and inflicts mortal wounds equal to the weapon's damage.",
-   "sim": "yes"
+   "summary": "A critical wound skips the save: it inflicts mortal wounds equal to the weapon's Damage.",
+   "shorthand": "Crit wound → MW = D",
+   "sim": "yes",
+   "use": "any"
   },
   {
    "id": "anti",
-   "name": "Anti-",
+   "name": "Anti",
    "pattern": "Anti-{k} {n}+",
    "appliesTo": "weapon",
    "param": "keyword+roll",
-   "summary": "Wound rolls of the value or more count as critical against targets with that keyword.",
+   "summary": "Against targets with that keyword, wound rolls of the value or more are critical.",
+   "shorthand": "Crit wound on X+ vs keyword",
    "sim": "yes",
+   "use": "any",
    "example": "Anti-Infantry 4+"
   },
   {
@@ -102,7 +136,9 @@
    "appliesTo": "weapon",
    "param": "number",
    "summary": "Extra damage (the value) when the target is within half range.",
+   "shorthand": "+X Damage at ½ range",
    "sim": "yes",
+   "use": "ranged",
    "example": "Melta 2"
   },
   {
@@ -111,8 +147,37 @@
    "pattern": "Blast",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "+1 attack for every five models in the target unit; can't fire at units in combat with your own.",
-   "sim": "partial"
+   "summary": "+1 attack for every five models in the target unit. Can't target units engaged with your units.",
+   "shorthand": "+1 A per 5 models",
+   "sim": "yes",
+   "use": "ranged"
+  },
+  {
+   "id": "blast-x",
+   "name": "Blast X",
+   "pattern": "Blast {n}",
+   "appliesTo": "weapon",
+   "param": "number",
+   "summary": "Like Blast, but the value is the number of extra attacks for every five models.",
+   "shorthand": "+X A per 5 models",
+   "sim": "yes",
+   "use": "ranged",
+   "example": "Blast 2",
+   "changed": "11th edition: Blast can carry a number."
+  },
+  {
+   "id": "cleave",
+   "name": "Cleave",
+   "pattern": "Cleave {n}",
+   "appliesTo": "weapon",
+   "param": "number",
+   "summary": "Melee weapon built for crowds: extra attacks (the value) against bigger units. Check the exact condition on the datasheet.",
+   "shorthand": "+X A vs big units",
+   "sim": "not yet",
+   "use": "melee",
+   "example": "Cleave 1",
+   "changed": "New in 11th edition.",
+   "check": true
   },
   {
    "id": "indirect-fire",
@@ -120,8 +185,10 @@
    "pattern": "Indirect Fire",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "Can target units it can't see, at a penalty to hit, and the target gets cover.",
-   "sim": "partial"
+   "summary": "Can target units it can't see; then it's -1 to hit and the target counts as in cover.",
+   "shorthand": "Shoot unseen: -1 hit, target in cover",
+   "sim": "partial",
+   "use": "ranged"
   },
   {
    "id": "ignores-cover",
@@ -129,8 +196,10 @@
    "pattern": "Ignores Cover",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "The target gets no benefit of cover.",
-   "sim": "yes"
+   "summary": "The target gets no Benefit of Cover.",
+   "shorthand": "No cover",
+   "sim": "yes",
+   "use": "ranged"
   },
   {
    "id": "precision",
@@ -138,8 +207,10 @@
    "pattern": "Precision",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "Can pick out a character attached to the target unit.",
-   "sim": "not yet"
+   "summary": "Can allocate attacks to a Character in the target unit.",
+   "shorthand": "Snipe Characters",
+   "sim": "not yet",
+   "use": "any"
   },
   {
    "id": "hazardous",
@@ -147,8 +218,11 @@
    "pattern": "Hazardous",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "After firing, roll for each such weapon: on a 1 the bearer takes damage.",
-   "sim": "not yet"
+   "summary": "After the unit attacks, roll a D6 per Hazardous weapon used: on 1–2 the bearer's unit takes 1 mortal wound (3 if Monster or Vehicle).",
+   "shorthand": "1–2: 1 MW (3 big)",
+   "sim": "not yet",
+   "use": "any",
+   "changed": "11th edition: fails on 1–2."
   },
   {
    "id": "lance",
@@ -157,7 +231,9 @@
    "appliesTo": "weapon",
    "param": null,
    "summary": "+1 to wound if the bearer charged this turn.",
-   "sim": "not yet"
+   "shorthand": "+1 wound on charge",
+   "sim": "not yet",
+   "use": "melee"
   },
   {
    "id": "extra-attacks",
@@ -166,7 +242,9 @@
    "appliesTo": "weapon",
    "param": null,
    "summary": "Used in addition to the model's other melee weapon, not instead of it.",
-   "sim": "not yet"
+   "shorthand": "Bonus weapon",
+   "sim": "not yet",
+   "use": "melee"
   },
   {
    "id": "one-shot",
@@ -175,7 +253,9 @@
    "appliesTo": "weapon",
    "param": null,
    "summary": "Can be fired once per battle.",
-   "sim": "not yet"
+   "shorthand": "Once per battle",
+   "sim": "not yet",
+   "use": "ranged"
   },
   {
    "id": "psychic",
@@ -183,8 +263,11 @@
    "pattern": "Psychic",
    "appliesTo": "weapon",
    "param": null,
-   "summary": "A psychic attack; matters for rules that react to psychic attacks.",
-   "sim": "not yet"
+   "summary": "A psychic attack: hit modifiers don't apply to it, and rules that react to psychic attacks (like anti-psychic Feel No Pain) do.",
+   "shorthand": "Psychic attack",
+   "sim": "not yet",
+   "use": "any",
+   "changed": "11th edition: psychic attacks ignore hit modifiers."
   },
   {
    "id": "feel-no-pain",
@@ -192,7 +275,8 @@
    "pattern": "Feel No Pain {n}+",
    "appliesTo": "unit",
    "param": "roll",
-   "summary": "Each time a model would lose a wound, roll a die: on the value or more the wound is ignored.",
+   "summary": "Each time a model would lose a wound, roll a D6: on the value or more it's ignored. Works against mortal wounds too.",
+   "shorthand": "Ignore wound on X+",
    "sim": "yes",
    "example": "Feel No Pain 5+"
   },
@@ -202,8 +286,10 @@
    "pattern": "Stealth",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Ranged attacks against the unit are at -1 to hit.",
-   "sim": "yes"
+   "summary": "The unit always has the Benefit of Cover against ranged attacks.",
+   "shorthand": "Always in cover vs shooting",
+   "sim": "yes",
+   "changed": "11th edition: counts as cover (was -1 to hit)."
   },
   {
    "id": "lone-operative",
@@ -211,7 +297,8 @@
    "pattern": "Lone Operative",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Can only be shot at from within 12\" unless it is part of an attached unit.",
+   "summary": "Can only be shot from within 12\" unless it's part of an attached unit.",
+   "shorthand": "Shoot only within 12\"",
    "sim": "yes"
   },
   {
@@ -220,7 +307,8 @@
    "pattern": "Fights First",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Fights before units without this rule in the Fight phase.",
+   "summary": "Fights before units without it in the Fight phase.",
+   "shorthand": "Fights before others",
    "sim": "yes"
   },
   {
@@ -229,7 +317,8 @@
    "pattern": "Deadly Demise {n}",
    "appliesTo": "unit",
    "param": "number",
-   "summary": "When destroyed, roll a die: on a 6 every unit within 6\" suffers mortal wounds (the value).",
+   "summary": "When destroyed, roll a D6: on a 6 every unit within 6\" suffers mortal wounds (the value).",
+   "shorthand": "On death, 6: X MW within 6\"",
    "sim": "not yet",
    "example": "Deadly Demise D3"
   },
@@ -239,8 +328,10 @@
    "pattern": "Deep Strike",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Can start in reserve and arrive more than 9\" from all enemy units.",
-   "sim": "not yet"
+   "summary": "Can start in reserve and arrive more than 8\" from all enemy units.",
+   "shorthand": "Arrive >8\" from enemies",
+   "sim": "not yet",
+   "changed": "11th edition: 8\" (was 9\")."
   },
   {
    "id": "scouts",
@@ -248,7 +339,8 @@
    "pattern": "Scouts {n}\"",
    "appliesTo": "unit",
    "param": "number",
-   "summary": "Can make a move of up to the value before the first turn.",
+   "summary": "Before the first turn, can move up to the value, ending more than 8\" from enemies.",
+   "shorthand": "Pre-game move X\"",
    "sim": "not yet",
    "example": "Scouts 6\""
   },
@@ -258,7 +350,30 @@
    "pattern": "Infiltrators",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Can deploy anywhere more than 9\" from the enemy and their deployment zone.",
+   "summary": "Can deploy anywhere more than 8\" from enemy units and their deployment zone.",
+   "shorthand": "Deploy >8\" from enemy",
+   "sim": "not yet",
+   "changed": "11th edition: 8\" (was 9\")."
+  },
+  {
+   "id": "firing-deck",
+   "name": "Firing Deck",
+   "pattern": "Firing Deck {n}",
+   "appliesTo": "unit",
+   "param": "number",
+   "summary": "The transport can shoot with up to that many weapons of units embarked in it.",
+   "shorthand": "Passengers shoot (X weapons)",
+   "sim": "not yet",
+   "example": "Firing Deck 2"
+  },
+  {
+   "id": "hover",
+   "name": "Hover",
+   "pattern": "Hover",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "An Aircraft that can choose to act like a normal vehicle for the battle.",
+   "shorthand": "Can land",
    "sim": "not yet"
   },
   {
@@ -267,8 +382,10 @@
    "pattern": "Leader",
    "appliesTo": "unit",
    "param": null,
-   "summary": "Can join a bodyguard unit listed on its datasheet; the bodyguard's Toughness is used and the leader is removed last.",
+   "summary": "Can join a bodyguard unit listed on its datasheet; the bodyguard's Toughness is used and the leader is hit last.",
+   "shorthand": "Joins a bodyguard",
    "sim": "yes"
   }
- ]
+ ],
+ "edition": "11th"
 }
