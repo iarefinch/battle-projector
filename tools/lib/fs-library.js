@@ -1,5 +1,5 @@
 /**
- * Node helper: load the datasheet library from data/datasheets/ on disk (the browser uses SimData.loadLibrary).
+ * Node helper: load the datasheet library from data/datasheets/ on disk and the rules catalogue (the browser uses js/library.js).
  */
 'use strict';
 const fs = require('fs');
@@ -13,7 +13,8 @@ function loadLibraryFs(dir = path.join(__dirname, '..', '..', 'data', 'datasheet
     for (const f of fac.units || [])
       files[`${slug}/${f}`] = JSON.parse(fs.readFileSync(path.join(dir, slug, f), 'utf8'));
   }
-  return SimData.makeLibrary(index, files);
+  const rules = JSON.parse(fs.readFileSync(path.join(dir, '..', 'rules.json'), 'utf8'));
+  return SimData.makeLibrary(index, files, rules);
 }
 
 module.exports = { loadLibraryFs };

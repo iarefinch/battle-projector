@@ -85,6 +85,7 @@
     for (const v of enemiesOf(st, u)) {
       const d = SimGeo.gap(u, v);
       if (d > maxRange(u)) continue;
+      if (v.loneOperative && d > 12) continue; // Lone Operative: only shot at from within 12"
       const indirect = weaponGroups(u, 'ranged').some(g => g.weapon.flags.indirect && d <= g.weapon.range);
       if (!indirect && !SimGeo.canSee(st.board, u, v)) continue;
       const val = targetValue(st, u, v, 'ranged');

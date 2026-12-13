@@ -11,6 +11,21 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "foundations",
+   "title": "Units and Rules pages",
+   "items": [
+    "Rules page: every universal rule (29 to start: Lethal Hits, Sustained Hits, Anti-, Devastating Wounds, Feel No Pain, Stealth…) with how it's written, what it does in our own words, whether the simulator applies it, and how many units use it",
+    "Rules can be edited and new rules added; a new rule is recognised on every unit straight away",
+    "Units page: pick an army and edit each unit's model stats, weapons and their rules, unit rules and abilities; add armies and units",
+    "Rules with a value are added and changed with a tap, e.g. Feel No Pain 5+ to 4+",
+    "Abilities have a summary in our own words and can grant universal rules, so the simulator uses them",
+    "Mistakes are flagged while typing, with notes on rules the simulator doesn't apply yet",
+    "Edits are kept in the browser and used by the simulator at once; Export changes downloads them to add to the repo",
+    "Simulator now applies Stealth, Lone Operative and Fights First, and reads every rule through the catalogue"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "simulator",
    "title": "Simulator rebuilt for the browser",
    "items": [

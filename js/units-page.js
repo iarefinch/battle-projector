@@ -1,0 +1,271 @@
+/**
+ * Units page (units.html): choose an army, browse its units, edit a datasheet with
+ * js/unit-editor.js, and keep changes in this browser (js/drafts.js) until they're exported.
+ * Also adds new armies (factions) and units.
+ */
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const esc = s =>
+    String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const slug = s =>
+    String(s)
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+  const st = { L: null, faction: '', file: '', work: null, q: '' };
+  const fac = () => st.L.factions[st.faction];
+  const path = file => Library.pathOf(st.faction, file);
+
+  async function reload(keep = true) {
+    st.L = await Library.load();
+    const slugs = Object.keys(st.L.factions)
+      .filter(s => st.L.factions[s].meta)
+      .sort();
+    if (!keep || !st.L.factions[st.faction])
+      st.faction = new URLSearchParams(location.search).get('army') || slugs[0] || '';
+    if (!st.L.factions[st.faction]) st.faction = slugs[0] || '';
+    $('#faction').innerHTML = slugs
+      .map(s => {
+        const m = st.L.factions[s].meta;
+        return `<option value="${esc(s)}" ${s === st.faction ? 'selected' : ''}>${esc(m.name)}${m.fictional ? ' (fictional)' : ''}</option>`;
+      })
+      .join('');
+    renderFaction();
+    renderList();
+    if (st.file && fac() && fac().units[st.file]) open(st.file);
+    else renderEmpty();
+  }
+
+  // ---------- army ----------
+
+  function renderFaction() {
+    const f = fac();
+    if (!f) {
+      $('#facform').innerHTML = '';
+      return;
+    }
+    const m = f.meta;
+    $('#facform').innerHTML = `<div class="fields">
+      <label class="f">Name (as in 40k app exports)<input id="fa-name" value="${esc(m.name)}"></label>
+      <label class="f">Other names<input id="fa-aliases" value="${esc((m.aliases || []).join(', '))}" placeholder="comma separated"></label>
+      <label class="f wide">Notes<input id="fa-notes" value="${esc(m.notes || '')}"></label></div>
+      <div class="row"><button class="btn small" id="fa-save">Save army details</button>
+      ${m.fictional ? '<span class="tag fictional">Fictional test army</span>' : ''}</div>`;
+    $('#fa-save').onclick = () => {
+      const next = {
+        ...m,
+        name: $('#fa-name').value.trim(),
+        aliases: $('#fa-aliases')
+          .value.split(',')
+          .map(x => x.trim())
+          .filter(Boolean),
+        notes: $('#fa-notes').value.trim(),
+      };
+      const { errors } = DatasheetCheck.faction(next);
+      if (errors.length) return alert(errors.join('\n'));
+      Drafts.set(path('_faction.json'), next);
+      reload();
+    };
+  }
+
+  $('#faction').onchange = () => {
+    st.faction = $('#faction').value;
+    st.file = '';
+    const u = new URL(location.href);
+    u.searchParams.set('army', st.faction);
+    history.replaceState(null, '', u);
+    renderFaction();
+    renderList();
+    renderEmpty();
+  };
+
+  $('#newfaction').onclick = () => {
+    const name = prompt('Army name, exactly as in 40k app exports (e.g. Death Guard):');
+    if (!name || !name.trim()) return;
+    const s = slug(name);
+    if (st.L.factions[s] && st.L.factions[s].meta) return alert(`${name} already exists.`);
+    Drafts.set(Library.pathOf(s, '_faction.json'), {
+      id: s,
+      name: name.trim(),
+      aliases: [],
+      source: { checked: '', data: '' },
+    });
+    st.faction = s;
+    st.file = '';
+    reload();
+  };
+
+  // ---------- unit list ----------
+
+  function renderList() {
+    const f = fac();
+    if (!f) {
+      $('#unitlist').innerHTML = '<li class="hint">No armies yet. Add one.</li>';
+      return;
+    }
+    const q = st.q.toLowerCase();
+    const files = Object.keys(f.units)
+      .sort((a, b) => f.units[a].name.localeCompare(f.units[b].name))
+      .filter(file => !q || f.units[file].name.toLowerCase().includes(q));
+    $('#unitlist').innerHTML =
+      files
+        .map(file => {
+          const ds = f.units[file],
+            p = path(file);
+          const tag = !f.fromRepo.has(file)
+            ? '<span class="tag draft">New, not saved</span>'
+            : st.L.isDraft(p)
+              ? '<span class="tag draft">Changed, not saved</span>'
+              : '';
+          return `<li><button data-file="${esc(file)}" aria-current="${file === st.file}">
+        <span>${esc(ds.name)} ${tag}</span>
+        <span class="sub">${(ds.profiles || []).length} model type${(ds.profiles || []).length === 1 ? '' : 's'} · ${(ds.weapons || []).length} weapons · ${(ds.abilities || []).length} abilities</span></button></li>`;
+        })
+        .join('') || '<li class="hint">No units yet.</li>';
+    $('#unitlist')
+      .querySelectorAll('[data-file]')
+      .forEach(b => (b.onclick = () => open(b.dataset.file, true)));
+  }
+  $('#q').oninput = e => {
+    st.q = e.target.value;
+    renderList();
+  };
+
+  $('#newunit').onclick = () => {
+    if (!fac()) return alert('Add an army first.');
+    const name = prompt('Unit name, exactly as in 40k app exports (e.g. Plague Marines):');
+    if (!name || !name.trim()) return;
+    const file = `${slug(name)}.json`;
+    if (fac().units[file]) return alert(`${name} already exists in this army.`);
+    const ds = {
+      id: `${st.faction}/${slug(name)}`,
+      name: name.trim(),
+      aliases: [],
+      faction: fac().meta.name,
+      keywords: [],
+      profiles: [{ name: name.trim(), M: 6, T: 4, Sv: 3, W: 2, Ld: 6, OC: 1 }],
+      rules: [],
+      weapons: [],
+      abilities: [],
+      source: { checked: '', data: '' },
+    };
+    Drafts.set(path(file), ds);
+    st.file = file;
+    reload();
+  };
+
+  // ---------- editor ----------
+
+  function renderEmpty() {
+    $('#main').innerHTML =
+      `<p class="hint">${fac() ? 'Pick a unit, or add a new one.' : 'Add an army to start.'}</p>`;
+  }
+
+  function open(file, scroll) {
+    st.file = file;
+    const f = fac(),
+      ds = f.units[file],
+      p = path(file),
+      inRepo = f.fromRepo.has(file);
+    st.work = JSON.parse(JSON.stringify(ds));
+    $('#main').innerHTML = `
+      <div class="unit-head"><h2>${esc(ds.name)}</h2>
+        <span>${!inRepo ? '<span class="tag draft">New, not saved</span>' : st.L.isDraft(p) ? '<span class="tag draft">Changed, not saved</span>' : ''}
+        ${f.meta.fictional ? '<span class="tag fictional">Fictional</span>' : ''}</span></div>
+      <div id="form"></div>
+      <div id="check"></div>
+      <div class="actions row">
+        <button class="btn pri" id="save">Save</button>
+        ${st.L.isDraft(p) && inRepo ? '<button class="btn" id="undo">Undo my changes</button>' : ''}
+        <button class="btn" id="dl">Download file</button>
+        <button class="btn danger" id="del">Delete unit</button>
+        <span class="hint" id="saved" aria-live="polite"></span>
+      </div>`;
+    UnitEditor.render($('#form'), ds, {
+      catalogue: st.L.rules,
+      onChange: next => {
+        st.work = next;
+        check();
+        $('#saved').textContent = 'Not saved yet';
+      },
+    });
+    check();
+    $('#save').onclick = save;
+    $('#dl').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(st.work, null, 1) + '\n'], { type: 'application/json' }),
+      );
+      a.download = file;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    $('#del').onclick = () => {
+      if (
+        !confirm(
+          `Delete ${ds.name}?${inRepo ? ' It will be removed from the repo when the changes are exported and applied.' : ''}`,
+        )
+      )
+        return;
+      Drafts.remove(p, inRepo);
+      st.file = '';
+      reload();
+    };
+    if ($('#undo'))
+      $('#undo').onclick = () => {
+        if (confirm('Go back to the saved version of this unit?')) {
+          Drafts.revert(p);
+          reload();
+        }
+      };
+    renderList();
+    if (scroll && innerWidth < 860) $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /** Show errors (block saving) and notes (rules unknown or not simulated) for the working copy. */
+  function check() {
+    const { errors, notes } = DatasheetCheck.datasheet(st.work, st.L.rules);
+    $('#check').innerHTML =
+      (errors.length
+        ? `<div class="msg err"><b>Fix before saving:</b><ul>${errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`
+        : '') +
+      (notes.length
+        ? `<div class="msg note"><b>Notes:</b><ul>${notes.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`
+        : '');
+    $('#save').disabled = errors.length > 0;
+    return errors;
+  }
+
+  function save() {
+    if (check().length) return;
+    const p = path(st.file),
+      f = fac();
+    const repo = f.fromRepo.has(st.file) && !st.L.isDraft(p) ? JSON.stringify(f.units[st.file]) : null;
+    if (repo && repo === JSON.stringify(st.work)) {
+      $('#saved').textContent = 'No changes';
+      return;
+    }
+    Drafts.set(p, st.work);
+    reload().then(() => {
+      $('#saved').textContent = 'Saved in this browser';
+    });
+  }
+
+  // Warn before leaving with an edit that hasn't been saved to the browser.
+  window.addEventListener('beforeunload', e => {
+    if ($('#saved') && $('#saved').textContent === 'Not saved yet') {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  reload(false).catch(e => {
+    $('#main').innerHTML = `<p class="msg err">Couldn't load the library: ${esc(e.message)}</p>`;
+  });
+})();

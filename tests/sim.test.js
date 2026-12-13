@@ -79,7 +79,7 @@ test('combat: simulated damage matches the expected value', () => {
     S: 4,
     AP: 0,
     D: 1,
-    flags: SimData.weaponFlags([]),
+    flags: SimData.weaponFlags([], lib.rules),
   };
   const rng = SimRng.create(3);
   let lost = 0;

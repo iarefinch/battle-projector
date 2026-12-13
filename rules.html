@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/rules-page.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap">
+ <header>
+  <h1>Rules</h1>
+  <p class="sub">The universal rules units and weapons can have, such as Lethal Hits or Feel No Pain. Each rule says how it's
+  written on a datasheet and what it does, in our own words. Units pick rules from this list on the <a href="units.html">Units</a> page.</p>
+ </header>
+ <div class="changes-bar"></div>
+ <div class="row">
+  <div class="seg" role="group" aria-label="Show">
+   <button class="btn small" data-kind="" aria-pressed="true">All</button>
+   <button class="btn small" data-kind="weapon" aria-pressed="false">Weapon rules</button>
+   <button class="btn small" data-kind="unit" aria-pressed="false">Unit rules</button>
+  </div>
+  <input type="search" id="q" placeholder="Search rules" aria-label="Search rules">
+  <button class="btn pri" id="add">Add a rule</button>
+ </div>
+ <div id="editor"></div>
+ <div id="list" aria-live="polite"></div>
+ <p class="hint">Summaries are always written in our own words, never copied from the rules (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/content-rules.md" target="_blank" rel="noopener">content rules</a>).
+ "Simulator" shows whether the simulator applies the rule; new rules are recorded until the simulator learns them.</p>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/sim/rng.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/drafts.js"></script>
+<script src="js/library.js"></script>
+<script src="js/datasheet-check.js"></script>
+<script src="js/changes-bar.js"></script>
+<script src="js/rules-page.js"></script>
+</body>
+</html>

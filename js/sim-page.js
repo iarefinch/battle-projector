@@ -37,7 +37,12 @@
   async function init() {
     SimResults.tooltips();
     try {
-      st.lib = await SimData.loadLibrary('data/datasheets/');
+      const L = await Library.load();
+      st.lib = SimData.makeLibrary(L.index, L.files, L.rules);
+      const n = Drafts.count();
+      if (n)
+        $('#rmsg').textContent =
+          `Using ${n} unsaved change${n > 1 ? 's' : ''} from the Units and Rules pages.`;
     } catch (e) {
       $('#rmsg').textContent = `Couldn't load the datasheet library (${e.message}).`;
       return;

@@ -250,8 +250,10 @@
     const events = [];
     const engagedNow = s =>
       st.units.filter(x => x.side === s && SimAI.active(x) && !x.fought && SimAI.engaged(st, x));
-    // Units that charged fight first; then the sides alternate, starting with the player whose turn it isn't.
-    for (const u of engagedNow(side).filter(x => x.charged)) fightWith(st, u, events);
+    // Fights First step: units that charged and units with Fights First, the active player's first, then the
+    // other player's. Then the remaining units alternate, starting with the player whose turn it isn't.
+    for (const u of engagedNow(side).filter(x => x.charged || x.fightsFirst)) fightWith(st, u, events);
+    for (const u of engagedNow(other(side)).filter(x => x.fightsFirst)) fightWith(st, u, events);
     let turn = other(side);
     for (let guard = 0; guard < 40; guard++) {
       const next = engagedNow(turn)[0] || null;

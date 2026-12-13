@@ -1,0 +1,57 @@
+/* Rules page (rules.html). Builds on css/base.css and css/editor.css. */
+.seg {
+  display: flex;
+  gap: 4px;
+}
+.seg .btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+#q {
+  flex: 1 1 180px;
+  min-height: 44px;
+}
+.rule {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 12px 14px;
+  margin: 0 0 10px;
+}
+.rule header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  padding: 0;
+}
+.rule h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.rule code {
+  font-size: 14px;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.rule p {
+  margin: 6px 0;
+}
+.rule .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.rule .acts {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.group-title {
+  font-size: 22px;
+  margin: 18px 0 8px;
+  color: var(--mute);
+}

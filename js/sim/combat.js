@@ -96,7 +96,11 @@
     // Hits: unmodified 6 always hits (critical), 1 always misses; modifiers capped at ±1.
     let hits = 0,
       autoWounds = 0;
-    const hitMod = Math.max(-1, Math.min(1, f.heavy && ctx.stationary ? 1 : 0));
+    // Heavy: +1 if the shooter stayed still. Stealth: -1 for ranged attacks against the target.
+    const hitMod = Math.max(
+      -1,
+      Math.min(1, (f.heavy && ctx.stationary ? 1 : 0) - (target.stealth && weapon.type === 'ranged' ? 1 : 0)),
+    );
     for (let i = 0; i < out.attacks; i++) {
       if (f.torrent) {
         hits++;
@@ -162,9 +166,11 @@
       (f.blast ? Math.floor(alive(target).length / 5) : 0) +
       (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
     a *= count;
-    const pHit = f.torrent
-      ? 1
-      : Math.max(1, 7 - Math.max(2, weapon.skill - (f.heavy && ctx.stationary ? 1 : 0))) / 6;
+    const mod = Math.max(
+      -1,
+      Math.min(1, (f.heavy && ctx.stationary ? 1 : 0) - (target.stealth && weapon.type === 'ranged' ? 1 : 0)),
+    );
+    const pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;
     const pCrit = f.torrent ? 0 : 1 / 6;
     let hits = a * pHit + (f.sustained ? a * pCrit * SimRng.mean(f.sustained) : 0);
     const need = woundTarget(weapon.S, toughness(target));

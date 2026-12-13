@@ -11,8 +11,11 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | `changelog.html` | Changelog page, rendered from `data/changelog.json` |
 | `align.html` | Photo alignment: straighten a table photo from its mat corners, read unit positions |
 | `sim.html` | Simulator: run many games between two lists, see the odds, watch any game ([simulator](simulator.md)) |
+| `units.html` | Units: edit each army's datasheets (stats, weapons, rules, abilities), add armies and units |
+| `rules.html` | Rules: the universal rules catalogue (data/rules.json); edit and add rules |
 | `js/sim/` | Simulator modules (no DOM; browser, worker and Node) |
 | `data/datasheets/` | Datasheet library ([format](datasheet-format.md)) |
+| `data/rules.json` | Universal rules catalogue |
 | `data/samples/` | Sample army lists (fictional test factions) |
 | `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
 | `css/site-nav.css` | The link bar at the top of every page |
@@ -20,11 +23,13 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | `css/changelog.css` | Changelog page styling |
 | `css/align.css` | Photo alignment page styling |
 | `css/sim.css` | Simulator page styling (chart colours validated for colour-blind readers) |
+| `css/editor.css` | Shared by the Units and Rules pages: forms, chips, tags, the unsaved-changes bar |
+| `css/units-page.css`, `css/rules-page.css` | Those pages' own layout |
 | `js/` | Scripts, one concern per file (below) |
 | `data/changelog.json` | What has been built, newest first |
 | `games/` | One JSON file per game, plus `index.json` listing them ([format](game-format.md)) |
 | `photos/<game id>/` | That game's table photos, already straightened onto the board |
-| `tools/` | Node scripts: `validate.js` (games), `datasheets.js` (library check and index), `parse-list.js` (army lists), `link-lists.js` (unit ↔ list links), `sim.js` (simulator); no dependencies |
+| `tools/` | Node scripts: `validate.js` (games), `datasheets.js` (library check and index), `parse-list.js` (army lists), `link-lists.js` (unit ↔ list links), `sim.js` (simulator), `apply-changes.js` (write exported edits); no dependencies |
 | `tests/` | `node --test tests/*.test.js`; real exports in `tests/fixtures/` |
 | `docs/` | This page, the content rules, and the game, army list and datasheet formats, and the simulator |
 
@@ -38,6 +43,22 @@ and `js/site-footer.js` (the fan-made disclaimer). Change links or the disclaime
 no DOM, tested) and `js/align.js`; `sim.html` uses `js/sim/*` (see [simulator](simulator.md)), `js/sim-page.js` and
 `js/sim-results.js`. None of them use the viewer's scripts. A simulated game reaches the viewer through
 localStorage (`index.html?sim=1`, read by `js/games.js`).
+
+### Editing data in the browser
+
+| File | Concern |
+| --- | --- |
+| `js/rules.js` | Reads and writes rule text against the catalogue (no DOM; also Node) |
+| `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/datasheets.js`) |
+| `js/drafts.js` | Unsaved changes kept in this browser, by repo path; exports the changes bundle |
+| `js/library.js` | Loads the library and catalogue with this browser's changes laid over them (Units, Rules, Simulator pages) |
+| `js/changes-bar.js` | The "unsaved changes · Export · Discard" bar |
+| `js/rule-picker.js` | Rule chips with an add control and value prompts |
+| `js/unit-editor.js` | The datasheet form |
+| `js/units-page.js`, `js/rules-page.js` | The two pages |
+
+A static site can't write files, so edits are drafts until exported; `tools/apply-changes.js` writes an exported
+bundle into the repo. A save service on our own hosting can replace that step later.
 
 ## Viewer scripts
 

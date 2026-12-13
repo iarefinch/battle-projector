@@ -48,5 +48,8 @@
  "source": {
   "fictional": true,
   "note": "Invented test data for the simulator; not a real faction."
- }
+ },
+ "rules": [
+  "Stealth"
+ ]
 }

@@ -1,0 +1,214 @@
+/* Shared by the Rules and Units pages: panels, forms, chips, tags and the unsaved-changes bar. */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+.panel h2 {
+  font-size: 24px;
+  margin: 4px 0 10px;
+}
+.panel h3 {
+  font-size: 20px;
+  margin: 14px 0 8px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.hint {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 4px 0;
+}
+.hide {
+  display: none !important;
+}
+label.f {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+}
+label.f input,
+label.f select,
+label.f textarea {
+  font:
+    16px Barlow,
+    sans-serif;
+  color: var(--ink);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px 12px;
+}
+.fields .wide {
+  grid-column: 1/-1;
+}
+textarea {
+  width: 100%;
+  min-height: 70px;
+  line-height: 1.45;
+}
+input[type='number'] {
+  width: 100%;
+}
+.btn.small {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.btn.danger {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+.btn.link {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  padding: 4px;
+  min-height: 36px;
+}
+
+/* Unsaved-changes bar (js/changes-bar.js) */
+.changes {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--warn);
+  color: #1b1d1c;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.changes .btn {
+  background: #fff;
+  color: #1b1d1c;
+  border-color: transparent;
+  min-height: 36px;
+  padding: 4px 12px;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font:
+    600 12px Barlow,
+    sans-serif;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.tag.yes {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.tag.partial {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.tag.draft {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: #1b1d1c;
+}
+.tag.fictional {
+  border-style: dashed;
+}
+
+/* Rule chips (js/rule-picker.js) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 14px;
+  padding: 0 0 0 10px;
+}
+.chip button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 16px;
+  border-radius: 999px;
+}
+.chip button:hover,
+.chip button:focus-visible {
+  color: var(--ink);
+  background: var(--line);
+}
+.chip.unknown {
+  border-style: dashed;
+  color: var(--bad);
+}
+.chip .edit {
+  font-size: 14px;
+  color: var(--ink);
+  padding: 0 2px;
+  min-width: 0;
+}
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.picker select {
+  max-width: 220px;
+}
+.picker input {
+  width: 90px;
+}
+
+/* Messages */
+.msg {
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.msg.err {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  color: var(--bad);
+}
+.msg.note {
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+.msg.ok {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+.msg ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}

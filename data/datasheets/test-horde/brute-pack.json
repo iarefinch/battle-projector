@@ -31,12 +31,9 @@
  "abilities": [
   {
    "name": "Thick Hide",
-   "summary": "Fictional: ignores a wound on a 6.",
-   "effects": [
-    {
-     "type": "fnp",
-     "value": 6
-    }
+   "summary": "Fictional: shrugs off some wounds.",
+   "rules": [
+    "Feel No Pain 6+"
    ]
   }
  ],

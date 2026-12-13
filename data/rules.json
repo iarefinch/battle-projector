@@ -1,0 +1,274 @@
+{
+ "about": "Universal rules: how each one is written on datasheets (pattern), what it does in our own words (never copied), and whether the simulator applies it. {n} is a number or dice, {k} a keyword. Edit on the Rules page; check with node tools/datasheets.js.",
+ "version": 1,
+ "rules": [
+  {
+   "id": "assault",
+   "name": "Assault",
+   "pattern": "Assault",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can still shoot after the unit Advanced.",
+   "sim": "yes"
+  },
+  {
+   "id": "heavy",
+   "name": "Heavy",
+   "pattern": "Heavy",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "+1 to hit if the unit stayed still this turn.",
+   "sim": "yes"
+  },
+  {
+   "id": "rapid-fire",
+   "name": "Rapid Fire",
+   "pattern": "Rapid Fire {n}",
+   "appliesTo": "weapon",
+   "param": "number",
+   "summary": "Extra attacks (the value) when the target is within half range.",
+   "sim": "yes",
+   "example": "Rapid Fire 1"
+  },
+  {
+   "id": "pistol",
+   "name": "Pistol",
+   "pattern": "Pistol",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can shoot while in engagement range, only at units it is engaged with, and not alongside other ranged weapons.",
+   "sim": "not yet"
+  },
+  {
+   "id": "torrent",
+   "name": "Torrent",
+   "pattern": "Torrent",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Hits automatically: no hit roll.",
+   "sim": "yes"
+  },
+  {
+   "id": "twin-linked",
+   "name": "Twin-linked",
+   "pattern": "Twin-linked",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "May re-roll the wound roll.",
+   "sim": "yes"
+  },
+  {
+   "id": "lethal-hits",
+   "name": "Lethal Hits",
+   "pattern": "Lethal Hits",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "A critical hit (unmodified 6) wounds automatically.",
+   "sim": "yes"
+  },
+  {
+   "id": "sustained-hits",
+   "name": "Sustained Hits",
+   "pattern": "Sustained Hits {n}",
+   "appliesTo": "weapon",
+   "param": "number",
+   "summary": "A critical hit scores extra hits (the value).",
+   "sim": "yes",
+   "example": "Sustained Hits 1"
+  },
+  {
+   "id": "devastating-wounds",
+   "name": "Devastating Wounds",
+   "pattern": "Devastating Wounds",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "A critical wound skips saves and inflicts mortal wounds equal to the weapon's damage.",
+   "sim": "yes"
+  },
+  {
+   "id": "anti",
+   "name": "Anti-",
+   "pattern": "Anti-{k} {n}+",
+   "appliesTo": "weapon",
+   "param": "keyword+roll",
+   "summary": "Wound rolls of the value or more count as critical against targets with that keyword.",
+   "sim": "yes",
+   "example": "Anti-Infantry 4+"
+  },
+  {
+   "id": "melta",
+   "name": "Melta",
+   "pattern": "Melta {n}",
+   "appliesTo": "weapon",
+   "param": "number",
+   "summary": "Extra damage (the value) when the target is within half range.",
+   "sim": "yes",
+   "example": "Melta 2"
+  },
+  {
+   "id": "blast",
+   "name": "Blast",
+   "pattern": "Blast",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "+1 attack for every five models in the target unit; can't fire at units in combat with your own.",
+   "sim": "partial"
+  },
+  {
+   "id": "indirect-fire",
+   "name": "Indirect Fire",
+   "pattern": "Indirect Fire",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can target units it can't see, at a penalty to hit, and the target gets cover.",
+   "sim": "partial"
+  },
+  {
+   "id": "ignores-cover",
+   "name": "Ignores Cover",
+   "pattern": "Ignores Cover",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "The target gets no benefit of cover.",
+   "sim": "yes"
+  },
+  {
+   "id": "precision",
+   "name": "Precision",
+   "pattern": "Precision",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can pick out a character attached to the target unit.",
+   "sim": "not yet"
+  },
+  {
+   "id": "hazardous",
+   "name": "Hazardous",
+   "pattern": "Hazardous",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "After firing, roll for each such weapon: on a 1 the bearer takes damage.",
+   "sim": "not yet"
+  },
+  {
+   "id": "lance",
+   "name": "Lance",
+   "pattern": "Lance",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "+1 to wound if the bearer charged this turn.",
+   "sim": "not yet"
+  },
+  {
+   "id": "extra-attacks",
+   "name": "Extra Attacks",
+   "pattern": "Extra Attacks",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Used in addition to the model's other melee weapon, not instead of it.",
+   "sim": "not yet"
+  },
+  {
+   "id": "one-shot",
+   "name": "One Shot",
+   "pattern": "One Shot",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "Can be fired once per battle.",
+   "sim": "not yet"
+  },
+  {
+   "id": "psychic",
+   "name": "Psychic",
+   "pattern": "Psychic",
+   "appliesTo": "weapon",
+   "param": null,
+   "summary": "A psychic attack; matters for rules that react to psychic attacks.",
+   "sim": "not yet"
+  },
+  {
+   "id": "feel-no-pain",
+   "name": "Feel No Pain",
+   "pattern": "Feel No Pain {n}+",
+   "appliesTo": "unit",
+   "param": "roll",
+   "summary": "Each time a model would lose a wound, roll a die: on the value or more the wound is ignored.",
+   "sim": "yes",
+   "example": "Feel No Pain 5+"
+  },
+  {
+   "id": "stealth",
+   "name": "Stealth",
+   "pattern": "Stealth",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Ranged attacks against the unit are at -1 to hit.",
+   "sim": "yes"
+  },
+  {
+   "id": "lone-operative",
+   "name": "Lone Operative",
+   "pattern": "Lone Operative",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Can only be shot at from within 12\" unless it is part of an attached unit.",
+   "sim": "yes"
+  },
+  {
+   "id": "fights-first",
+   "name": "Fights First",
+   "pattern": "Fights First",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Fights before units without this rule in the Fight phase.",
+   "sim": "yes"
+  },
+  {
+   "id": "deadly-demise",
+   "name": "Deadly Demise",
+   "pattern": "Deadly Demise {n}",
+   "appliesTo": "unit",
+   "param": "number",
+   "summary": "When destroyed, roll a die: on a 6 every unit within 6\" suffers mortal wounds (the value).",
+   "sim": "not yet",
+   "example": "Deadly Demise D3"
+  },
+  {
+   "id": "deep-strike",
+   "name": "Deep Strike",
+   "pattern": "Deep Strike",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Can start in reserve and arrive more than 9\" from all enemy units.",
+   "sim": "not yet"
+  },
+  {
+   "id": "scouts",
+   "name": "Scouts",
+   "pattern": "Scouts {n}\"",
+   "appliesTo": "unit",
+   "param": "number",
+   "summary": "Can make a move of up to the value before the first turn.",
+   "sim": "not yet",
+   "example": "Scouts 6\""
+  },
+  {
+   "id": "infiltrators",
+   "name": "Infiltrators",
+   "pattern": "Infiltrators",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Can deploy anywhere more than 9\" from the enemy and their deployment zone.",
+   "sim": "not yet"
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "pattern": "Leader",
+   "appliesTo": "unit",
+   "param": null,
+   "summary": "Can join a bodyguard unit listed on its datasheet; the bodyguard's Toughness is used and the leader is removed last.",
+   "sim": "yes"
+  }
+ ]
+}

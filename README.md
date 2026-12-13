@@ -12,9 +12,11 @@ index.html          replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
 align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
+units.html          edit each army's units: stats, weapons, rules, abilities
+rules.html          the universal rules (Lethal Hits, Feel No Pain…), editable
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
-data/               changelog, datasheet library, sample lists
+data/               changelog, rules catalogue, datasheet library, sample lists
 games/              one JSON file per game + index.json
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)
@@ -45,6 +47,12 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
    their positions in inches for the frame's `units`.
 3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
 4. Run `node tools/validate.js`; fix anything it reports.
+
+## Saving edits from the Units and Rules pages
+
+Edits stay in the browser that made them (and the simulator uses them there). To keep them: **Export changes**
+on either page, then `node tools/apply-changes.js battle-projector-changes-<date>.json`, check with
+`node tools/datasheets.js`, and push.
 
 ## Disclaimer
 

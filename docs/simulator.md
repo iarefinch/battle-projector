@@ -23,7 +23,7 @@ datasheet library (data/datasheets/) ─────────┘             
 | File | Concern |
 | --- | --- |
 | `js/sim/rng.js` | Seeded random numbers and dice expressions (`D6+1`): the same seed replays the same game |
-| `js/sim/datasheets.js` | Loads the library; turns an army list into units with models, wounds and weapons |
+| `js/sim/datasheets.js` | Turns an army list into units with models, wounds, weapons and rule flags (via the rules catalogue) |
 | `js/sim/combat.js` | Attack sequence: hit, wound, save, damage, Feel No Pain; expected damage for the AI |
 | `js/sim/geometry.js` | Distances, line of sight, cover, movement |
 | `js/sim/mission.js` | Objective control and scoring settings |
@@ -45,6 +45,8 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
 - **Attacks**: hit and wound rolls (unmodified 6 always succeeds, 1 always fails), saves with AP, invulnerable saves,
   cover (not better than 3+ against AP 0), damage per model with excess lost, Feel No Pain.
   Weapon keywords: see [datasheet format](datasheet-format.md#weapon-keywords-the-simulator-understands).
+- **Unit rules** (from the datasheet and from abilities): Feel No Pain, Stealth (-1 to hit with ranged attacks),
+  Lone Operative (only shot from within 12" when on its own), Fights First.
 - **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
   last model removed.
 - **Charges**: 2D6 against the distance (must end within 1"); chargers fight first, then the sides alternate.
@@ -54,9 +56,10 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
 
 ## What it doesn't model (yet)
 
-Detachment rules, stratagems and CP use; most datasheet abilities (only Feel No Pain so far); real mission and
-secondary cards; battle-shock; reserves and Deep Strike; pile-in and consolidation; terrain slowing movement;
-Hazardous and Precision; Fights First; one model's choice between several ranged weapon profiles. These come with
+Detachment rules, stratagems and CP use; abilities that don't map to a universal rule; real mission and
+secondary cards; battle-shock; reserves, Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and
+consolidation; terrain slowing movement; Pistol, Hazardous, Precision, Lance and Extra Attacks; one model's choice
+between several ranged weapon profiles. The Rules page marks each rule's status. These come with
 the datasheet effects and the coach.
 
 ## The opponent

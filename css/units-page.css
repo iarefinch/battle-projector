@@ -1,0 +1,143 @@
+/* Units page (units.html). Builds on css/base.css and css/editor.css. */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.units {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.units input[type='search'] {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+#unitlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#unitlist button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--ink);
+  font:
+    500 16px Barlow,
+    sans-serif;
+  min-height: 44px;
+}
+#unitlist button:hover {
+  background: var(--bg);
+}
+#unitlist button[aria-current='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+#unitlist button[aria-current='true'] .tag {
+  color: var(--bg);
+  border-color: var(--bg);
+}
+#unitlist .sub {
+  font-size: 12px;
+  color: inherit;
+  opacity: 0.75;
+  margin: 0;
+}
+#facinfo summary {
+  cursor: pointer;
+  font:
+    600 18px 'Barlow Condensed',
+    sans-serif;
+}
+.unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.unit-head h2 {
+  margin: 0;
+}
+.tablewrap {
+  overflow-x: auto;
+}
+table.stats {
+  border-collapse: collapse;
+  min-width: 620px;
+}
+table.stats th {
+  font:
+    600 13px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+  text-align: left;
+  padding: 2px 4px;
+}
+table.stats td {
+  padding: 2px 4px;
+}
+table.stats input {
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 6px;
+}
+table.stats td:first-child input {
+  min-width: 150px;
+}
+table.stats td:not(:first-child):not(:last-child) input {
+  width: 52px;
+  text-align: center;
+}
+.weapon,
+.ability {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  background: var(--bg);
+}
+.weapon .fields {
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+}
+.weapon .wide2 {
+  grid-column: span 3;
+}
+@media (max-width: 560px) {
+  .weapon .wide2 {
+    grid-column: 1/-1;
+  }
+}
+.f-label {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+  margin-top: 8px;
+}
+.actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding: 10px 0 4px;
+  margin-top: 14px;
+}

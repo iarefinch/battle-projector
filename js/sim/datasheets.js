@@ -12,8 +12,9 @@
 (function (root) {
   'use strict';
 
-  const ListGWApp =
-    typeof module === 'object' && module.exports ? require('../list-gwapp.js') : root.ListGWApp;
+  const node = typeof module === 'object' && module.exports;
+  const ListGWApp = node ? require('../list-gwapp.js') : root.ListGWApp;
+  const Rules = node ? require('../rules.js') : root.Rules;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -27,41 +28,63 @@
   /** Also fold a trailing plural "s", so "Plaguespurt gauntlets" finds "Plaguespurt gauntlet". */
   const loose = s => norm(s).replace(/s\b/g, '');
 
+  /** Rule ids the simulator applies to weapons, and the flag each sets (true, or the rule's value). */
+  const WEAPON_FLAGS = {
+    'lethal-hits': 'lethal',
+    'sustained-hits': 'sustained',
+    'devastating-wounds': 'devastating',
+    'twin-linked': 'twin',
+    torrent: 'torrent',
+    blast: 'blast',
+    'rapid-fire': 'rapid',
+    heavy: 'heavy',
+    melta: 'melta',
+    pistol: 'pistol',
+    assault: 'assault',
+    'indirect-fire': 'indirect',
+    'ignores-cover': 'ignoresCover',
+  };
+
   /**
-   * Weapon keywords → flags the combat code reads. Unknown keywords are kept in `other`.
-   * Supported: Lethal Hits, Sustained Hits N, Devastating Wounds, Twin-linked, Torrent, Blast,
-   * Rapid Fire N, Heavy, Melta N, Anti-<keyword> N+, Pistol, Assault, Indirect Fire, Ignores Cover.
+   * A weapon's keywords → flags the combat code reads, using the rules catalogue (data/rules.json).
+   * Rules the simulator doesn't apply, and text the catalogue doesn't know, are kept in `other`.
    */
-  function weaponFlags(keywords) {
+  function weaponFlags(keywords, catalogue) {
     const f = { anti: [], other: [] };
     for (const raw of keywords || []) {
-      const k = norm(raw);
-      let m;
-      if (k === 'lethal hits') f.lethal = true;
-      else if ((m = k.match(/^sustained hits (d?\d+)$/))) f.sustained = m[1];
-      else if (k === 'devastating wounds') f.devastating = true;
-      else if (k === 'twin-linked') f.twin = true;
-      else if (k === 'torrent') f.torrent = true;
-      else if (k === 'blast') f.blast = true;
-      else if ((m = k.match(/^rapid fire (d?\d+)$/))) f.rapid = m[1];
-      else if (k === 'heavy') f.heavy = true;
-      else if ((m = k.match(/^melta (d?\d+)$/))) f.melta = m[1];
-      else if ((m = k.match(/^anti-(.+?) (\d)\+$/))) f.anti.push({ keyword: m[1], on: +m[2] });
-      else if (k === 'pistol') f.pistol = true;
-      else if (k === 'assault') f.assault = true;
-      else if (k === 'indirect fire') f.indirect = true;
-      else if (k === 'ignores cover') f.ignoresCover = true;
+      const r = Rules.parse(raw, catalogue);
+      if (r.id === 'anti') f.anti.push({ keyword: r.keyword, on: r.value });
+      else if (WEAPON_FLAGS[r.id]) f[WEAPON_FLAGS[r.id]] = r.value ?? true;
       else f.other.push(raw);
     }
     return f;
   }
 
   /**
-   * Build the library object from index.json and the datasheet files.
-   * `files` maps "faction-slug/file.json" → parsed JSON.
+   * Unit rules → unit flags: from the datasheet's `rules` and from rules its abilities grant.
+   * Returns { fnp, stealth, loneOperative, fightsFirst, other: [texts not applied] }.
    */
-  function makeLibrary(index, files) {
-    const lib = { factions: {} };
+  function unitFlags(ds, catalogue) {
+    const out = { fnp: null, stealth: false, loneOperative: false, fightsFirst: false, other: [] };
+    const texts = [...(ds.rules || []), ...(ds.abilities || []).flatMap(a => a.rules || [])];
+    for (const raw of texts) {
+      const r = Rules.parse(raw, catalogue);
+      if (r.id === 'feel-no-pain') out.fnp = Math.min(out.fnp || 7, r.value);
+      else if (r.id === 'stealth') out.stealth = true;
+      else if (r.id === 'lone-operative') out.loneOperative = true;
+      else if (r.id === 'fights-first') out.fightsFirst = true;
+      else if (r.id !== 'leader') out.other.push(raw);
+    }
+    return out;
+  }
+
+  /**
+   * Build the library object from index.json, the datasheet files and the rules catalogue.
+   * `files` maps "faction-slug/file.json" → parsed JSON; `rules` is data/rules.json.
+   * Loading is done by js/library.js in the browser and tools/lib/fs-library.js in Node.
+   */
+  function makeLibrary(index, files, rules) {
+    const lib = { factions: {}, rules: rules || { rules: [] } };
     for (const [slug, fac] of Object.entries(index.factions || {})) {
       const units = (fac.units || []).map(f => files[`${slug}/${f}`]).filter(Boolean);
       lib.factions[slug] = {
@@ -73,25 +96,6 @@
       };
     }
     return lib;
-  }
-
-  /** Browser / worker: fetch index.json and every datasheet it lists. `base` ends with a slash. */
-  async function loadLibrary(base = 'data/datasheets/') {
-    const get = async p => {
-      const r = await fetch(base + p, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(`${base + p} (${r.status})`);
-      return r.json();
-    };
-    const index = await get('index.json');
-    const files = {};
-    await Promise.all(
-      Object.entries(index.factions || {}).flatMap(([slug, fac]) =>
-        (fac.units || []).map(async f => {
-          files[`${slug}/${f}`] = await get(`${slug}/${f}`);
-        }),
-      ),
-    );
-    return makeLibrary(index, files);
   }
 
   /** The library faction for a list's faction name (by name or alias), or null. */
@@ -112,8 +116,8 @@
   const findWeapon = (ds, name) => (ds.weapons || []).find(w => loose(w.name) === loose(name)) || null;
   const isOtherWargear = (ds, name) => (ds.wargear || []).some(w => loose(w) === loose(name));
 
-  /** A weapon ready for combat: numbers plus parsed keyword flags. */
-  const prepWeapon = w => ({
+  /** A weapon ready for combat: numbers plus keyword flags read through the rules catalogue. */
+  const prepWeapon = (w, catalogue) => ({
     name: w.name,
     type: w.type,
     range: w.range || 0,
@@ -122,7 +126,7 @@
     S: w.S,
     AP: w.AP || 0,
     D: w.D,
-    flags: weaponFlags(w.keywords),
+    flags: weaponFlags(w.keywords, catalogue),
   });
 
   /** Rough value of a model's kit, so casualties are taken from the least useful models first. */
@@ -138,7 +142,7 @@
     );
 
   /** Models for one list entry, with weapons spread over the models of each row. */
-  function entryModels(ds, entry, warnings) {
+  function entryModels(ds, entry, warnings, catalogue) {
     const models = [];
     const rows = entry.models.length
       ? entry.models
@@ -159,7 +163,7 @@
         // Weapons every model carries go to all of them; special weapons go to a few, spread out.
         for (let k = 0; k < item.count; k++) {
           const m = models[start + ((offset + k) % row.count)];
-          m.weapons.push(prepWeapon(w));
+          m.weapons.push(prepWeapon(w, catalogue));
         }
         if (item.count < row.count) offset += item.count;
       }
@@ -215,6 +219,7 @@
       let pts = 0,
         fnp = null,
         ok = true;
+      const flagsSeen = []; // unit-rule flags of each datasheet fielded together
       for (const entry of f.units) {
         const ds = findDatasheet(faction, entry.name);
         if (!ds) {
@@ -222,7 +227,7 @@
           ok = false;
           continue;
         }
-        const ms = entryModels(ds, entry, warnings);
+        const ms = entryModels(ds, entry, warnings, lib.rules);
         const leader =
           !!(entry.attached && entry.attached.role === 'leader') ||
           (f.units.length > 1 && (ds.keywords || []).includes('Character'));
@@ -231,11 +236,9 @@
         });
         models.push(...ms);
         (ds.keywords || []).forEach(k => kw.add(k));
-        for (const a of ds.abilities || [])
-          for (const e of a.effects || []) if (e.type === 'fnp') fnp = Math.min(fnp || 7, e.value);
-        ds.profiles.forEach(p => {
-          if (p.fnp) fnp = Math.min(fnp || 7, p.fnp);
-        });
+        const uf = unitFlags(ds, lib.rules);
+        if (uf.fnp) fnp = Math.min(fnp || 7, uf.fnp);
+        flagsSeen.push(uf);
         names.push(ds.name);
         pts += entry.points;
       }
@@ -252,6 +255,10 @@
         entries: f.indexes,
         kw,
         fnp,
+        // Stealth and Fights First count when every part of the unit has them; Lone Operative only for a unit on its own.
+        stealth: flagsSeen.length > 0 && flagsSeen.every(x => x.stealth),
+        fightsFirst: flagsSeen.length > 0 && flagsSeen.every(x => x.fightsFirst),
+        loneOperative: flagsSeen.length === 1 && flagsSeen[0].loneOperative,
         models,
         r: footprint(models),
         startW: models.reduce((n, m) => n + m.w, 0),
@@ -261,7 +268,7 @@
     return { units, missing: [...new Set(missing)], warnings };
   }
 
-  const api = { makeLibrary, loadLibrary, findFaction, findDatasheet, buildArmy, weaponFlags, norm };
+  const api = { makeLibrary, findFaction, findDatasheet, buildArmy, weaponFlags, unitFlags, norm };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimData = api;
 })(this);
