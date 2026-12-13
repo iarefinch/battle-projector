@@ -36,6 +36,8 @@ seen in the photos, `x` to the right and `y` down. Sides are always `"a"` and `"
 | `layout` | string | Terrain layout name, or `as played` |
 | `source` | string | How the file was made and how accurate it is |
 | `result` | object | `{ winner: "a" \| "b" \| "draw", score: [a, b], note }` |
+| `first` | `"a"` \| `"b"` | Optional: who took the first turn |
+| `deployed_first` | `"a"` \| `"b"` | Optional: who deployed first |
 
 ## sides
 
@@ -63,7 +65,9 @@ seen in the photos, `x` to the right and `y` down. Sides are always `"a"` and `"
 
 ## units
 
-One entry per unit, in its starting state.
+One entry per unit, in its starting state. A unit is what moves on the board as one token, so a leader and the
+unit they joined are one entry here, linked to both of their army list entries through `list`.
+Link them with `node tools/link-lists.js games/<id>.json --write`, or by attaching a list in the viewer.
 
 | Key | Type | Meaning |
 | --- | --- | --- |
@@ -75,6 +79,7 @@ One entry per unit, in its starting state.
 | `m` | number | Starting models |
 | `pts` | number | Points cost |
 | `r` | number | Token radius in inches (footprint of the unit) |
+| `list` | number[] | Optional link to the army list: indexes into `sides.<side>.list.units` of the entries fielded as this unit, e.g. `[0, 1]` for Lord of Contagion + Deathshroud Terminators. Each entry is used by one unit at most; the entries' points should add up to `pts` |
 | `datasheet` | string | Optional key into the datasheet library, e.g. `death-guard/deathshroud-terminators` |
 
 ## frames

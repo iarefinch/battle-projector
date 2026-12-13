@@ -1,0 +1,7023 @@
+{
+ "format": "battle-replay",
+ "version": 2,
+ "meta": {
+  "title": "Death Guard vs Custodes",
+  "date": "2026-11-14",
+  "system": "Warhammer 40,000 (11th edition)",
+  "mission": "Take and Hold",
+  "deployment": "Dawn of War",
+  "layout": "Layout B (as played)",
+  "first": "b",
+  "deployed_first": "a",
+  "source": "Rebuilt from 17 board photos and turn-by-turn notes. Positions are read off the photos to within about 2\". Command points were not tracked.",
+  "result": {
+   "winner": "a",
+   "score": [
+    87,
+    63
+   ]
+  },
+  "id": "2026-11-14-death-guard-vs-custodes"
+ },
+ "sides": {
+  "a": {
+   "player": "You",
+   "faction": "Death Guard",
+   "detachment": "Virulent Vectorium",
+   "color": "#7d9a3a",
+   "secondaries": [
+    "Beacon",
+    "Plunder"
+   ]
+  },
+  "b": {
+   "player": "Opponent",
+   "faction": "Adeptus Custodes",
+   "detachment": "",
+   "color": "#c9a227",
+   "secondaries": [
+    "Beacon",
+    "Burden of Trust"
+   ]
+  }
+ },
+ "board": {
+  "w": 60,
+  "h": 44,
+  "zones": {
+   "a": [
+    [
+     0,
+     44
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     60,
+     32
+    ],
+    [
+     60,
+     44
+    ]
+   ],
+   "b": [
+    [
+     60,
+     0
+    ],
+    [
+     60,
+     12
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "objectives": [
+   {
+    "x": 30.2,
+    "y": 36.8,
+    "name": "DG home"
+   },
+   {
+    "x": 29.8,
+    "y": 7.2,
+    "name": "Custodes home"
+   },
+   {
+    "x": 49.5,
+    "y": 25.2,
+    "name": "DG-side expansion"
+   },
+   {
+    "x": 30,
+    "y": 22,
+    "name": "Centre"
+   },
+   {
+    "x": 10.5,
+    "y": 18.8,
+    "name": "Custodes-side expansion"
+   }
+  ],
+  "terrain": [
+   {
+    "poly": [
+     [
+      35.6,
+      3.7
+     ],
+     [
+      35.6,
+      10.7
+     ],
+     [
+      24,
+      10.7
+     ],
+     [
+      24,
+      3.7
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Custodes home"
+   },
+   {
+    "poly": [
+     [
+      24.4,
+      40.3
+     ],
+     [
+      24.4,
+      33.3
+     ],
+     [
+      36,
+      33.3
+     ],
+     [
+      36,
+      40.3
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "DG home"
+   },
+   {
+    "poly": [
+     [
+      53,
+      19.4
+     ],
+     [
+      53,
+      31
+     ],
+     [
+      46,
+      31
+     ],
+     [
+      46,
+      19.4
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "DG-side expansion"
+   },
+   {
+    "poly": [
+     [
+      7,
+      24.6
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      14,
+      13
+     ],
+     [
+      14,
+      24.6
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Custodes-side expansion"
+   },
+   {
+    "poly": [
+     [
+      43.24,
+      14.14
+     ],
+     [
+      45.78,
+      19.57
+     ],
+     [
+      42.16,
+      21.26
+     ],
+     [
+      39.62,
+      15.83
+     ]
+    ],
+    "kind": "ruin",
+    "h": 3,
+    "label": "Solid pods 6x4"
+   },
+   {
+    "poly": [
+     [
+      16.76,
+      29.86
+     ],
+     [
+      14.22,
+      24.43
+     ],
+     [
+      17.84,
+      22.74
+     ],
+     [
+      20.38,
+      28.17
+     ]
+    ],
+    "kind": "ruin",
+    "h": 3,
+    "label": "Solid pods 6x4"
+   },
+   {
+    "poly": [
+     [
+      55.6,
+      6.15
+     ],
+     [
+      52.6,
+      11.35
+     ],
+     [
+      50,
+      9.85
+     ],
+     [
+      53,
+      4.65
+     ]
+    ],
+    "kind": "light",
+    "h": 2,
+    "label": "Light ruin 6x3"
+   },
+   {
+    "poly": [
+     [
+      4.4,
+      37.85
+     ],
+     [
+      7.4,
+      32.65
+     ],
+     [
+      10,
+      34.15
+     ],
+     [
+      7,
+      39.35
+     ]
+    ],
+    "kind": "light",
+    "h": 2,
+    "label": "Light ruin 6x3"
+   },
+   {
+    "poly": [
+     [
+      48.83,
+      12.55
+     ],
+     [
+      40,
+      7.86
+     ],
+     [
+      41.17,
+      5.65
+     ],
+     [
+      50,
+      10.34
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Wall 10x2.5"
+   },
+   {
+    "poly": [
+     [
+      11.17,
+      31.45
+     ],
+     [
+      20,
+      36.14
+     ],
+     [
+      18.83,
+      38.35
+     ],
+     [
+      10,
+      33.66
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Wall 10x2.5"
+   },
+   {
+    "poly": [
+     [
+      9.57,
+      10.2
+     ],
+     [
+      6.57,
+      5
+     ],
+     [
+      10.03,
+      3
+     ],
+     [
+      13.03,
+      8.2
+     ]
+    ],
+    "kind": "light",
+    "h": 3,
+    "label": "Light ruin 6x4"
+   },
+   {
+    "poly": [
+     [
+      50.43,
+      33.8
+     ],
+     [
+      53.43,
+      39
+     ],
+     [
+      49.97,
+      41
+     ],
+     [
+      46.97,
+      35.8
+     ]
+    ],
+    "kind": "light",
+    "h": 3,
+    "label": "Light ruin 6x4"
+   },
+   {
+    "poly": [
+     [
+      11.39,
+      9.24
+     ],
+     [
+      19.58,
+      3.51
+     ],
+     [
+      21.01,
+      5.56
+     ],
+     [
+      12.82,
+      11.29
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Wall 10x2.5"
+   },
+   {
+    "poly": [
+     [
+      48.61,
+      34.76
+     ],
+     [
+      40.42,
+      40.49
+     ],
+     [
+      38.99,
+      38.44
+     ],
+     [
+      47.18,
+      32.71
+     ]
+    ],
+    "kind": "wall",
+    "h": 2.5,
+    "label": "Wall 10x2.5"
+   },
+   {
+    "poly": [
+     [
+      35.8,
+      17
+     ],
+     [
+      35.8,
+      27
+     ],
+     [
+      24.2,
+      27
+     ],
+     [
+      24.2,
+      17
+     ]
+    ],
+    "kind": "ruin",
+    "h": 6,
+    "label": "Centre"
+   }
+  ],
+  "solid": [
+   [
+    [
+     13.25,
+     23.75
+    ],
+    [
+     11.25,
+     24
+    ],
+    [
+     10.25,
+     22
+    ],
+    [
+     9,
+     22
+    ],
+    [
+     7.75,
+     21.25
+    ],
+    [
+     7.5,
+     19.5
+    ],
+    [
+     7.5,
+     24.25
+    ],
+    [
+     8.25,
+     23.75
+    ],
+    [
+     10.75,
+     24.25
+    ]
+   ],
+   [
+    [
+     10.5,
+     13.5
+    ],
+    [
+     11.5,
+     14.75
+    ],
+    [
+     11.25,
+     15.25
+    ],
+    [
+     11.75,
+     15.75
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     17.25
+    ],
+    [
+     13.25,
+     19.5
+    ],
+    [
+     13.25,
+     13.5
+    ]
+   ],
+   [
+    [
+     16.75,
+     34
+    ],
+    [
+     16.25,
+     34.5
+    ],
+    [
+     15,
+     33.75
+    ],
+    [
+     15.25,
+     33.25
+    ],
+    [
+     14.25,
+     34.5
+    ],
+    [
+     14.25,
+     35.5
+    ],
+    [
+     14.75,
+     35
+    ],
+    [
+     15.5,
+     35.25
+    ],
+    [
+     16,
+     36
+    ],
+    [
+     16.75,
+     35.25
+    ]
+   ],
+   [
+    [
+     17.75,
+     28.25
+    ],
+    [
+     18.25,
+     27.5
+    ],
+    [
+     17.5,
+     26.75
+    ],
+    [
+     17.5,
+     26.25
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     18.75,
+     26.5
+    ],
+    [
+     18.5,
+     25.5
+    ],
+    [
+     17.75,
+     24.75
+    ],
+    [
+     17.75,
+     25.5
+    ],
+    [
+     17.25,
+     26
+    ],
+    [
+     16.5,
+     24.75
+    ],
+    [
+     15.75,
+     24.75
+    ],
+    [
+     15.5,
+     25.75
+    ],
+    [
+     17,
+     28
+    ]
+   ],
+   [
+    [
+     19.5,
+     4.5
+    ],
+    [
+     18.5,
+     5.25
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     18.25,
+     5.25
+    ],
+    [
+     17.5,
+     6
+    ],
+    [
+     16.5,
+     6
+    ],
+    [
+     16.75,
+     6.25
+    ],
+    [
+     15.5,
+     7.25
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     7.5
+    ],
+    [
+     14,
+     8.25
+    ],
+    [
+     13.5,
+     8
+    ],
+    [
+     14,
+     9.25
+    ],
+    [
+     15.25,
+     8.25
+    ],
+    [
+     16,
+     8.25
+    ],
+    [
+     16.25,
+     7.5
+    ],
+    [
+     17.25,
+     7
+    ],
+    [
+     17.5,
+     7.25
+    ],
+    [
+     18.25,
+     6.25
+    ],
+    [
+     19.25,
+     5.75
+    ],
+    [
+     18.5,
+     5.25
+    ]
+   ],
+   [
+    [
+     29.25,
+     26
+    ],
+    [
+     28.25,
+     25.5
+    ],
+    [
+     28.25,
+     24.75
+    ],
+    [
+     27.25,
+     23
+    ],
+    [
+     26.5,
+     23
+    ],
+    [
+     26,
+     23.5
+    ],
+    [
+     25.25,
+     23
+    ],
+    [
+     25.25,
+     21.5
+    ],
+    [
+     25,
+     25.75
+    ],
+    [
+     25.5,
+     26.25
+    ]
+   ],
+   [
+    [
+     30.75,
+     10
+    ],
+    [
+     28.75,
+     9.5
+    ],
+    [
+     29,
+     8.25
+    ],
+    [
+     28.25,
+     7.25
+    ],
+    [
+     26.75,
+     7.25
+    ],
+    [
+     26,
+     7.75
+    ],
+    [
+     25,
+     7.5
+    ],
+    [
+     24.75,
+     10
+    ]
+   ],
+   [
+    [
+     31.25,
+     17.75
+    ],
+    [
+     32.25,
+     18
+    ],
+    [
+     32.25,
+     19
+    ],
+    [
+     33.5,
+     20.5
+    ],
+    [
+     33.25,
+     20.75
+    ],
+    [
+     34.25,
+     20.75
+    ],
+    [
+     34.5,
+     20.25
+    ],
+    [
+     35.25,
+     20.75
+    ],
+    [
+     35.25,
+     22.25
+    ],
+    [
+     35.5,
+     17.75
+    ]
+   ],
+   [
+    [
+     35.5,
+     36
+    ],
+    [
+     35.5,
+     33.75
+    ],
+    [
+     29.75,
+     33.75
+    ],
+    [
+     31.25,
+     33.75
+    ],
+    [
+     31.25,
+     35.5
+    ],
+    [
+     32.25,
+     36.25
+    ],
+    [
+     33.75,
+     36.25
+    ],
+    [
+     34.5,
+     35.75
+    ]
+   ],
+   [
+    [
+     44.25,
+     19
+    ],
+    [
+     44.5,
+     18
+    ],
+    [
+     42.75,
+     15.5
+    ],
+    [
+     42.25,
+     15.5
+    ],
+    [
+     41.75,
+     16.25
+    ],
+    [
+     42.5,
+     17
+    ],
+    [
+     42.5,
+     17.5
+    ],
+    [
+     42,
+     17.75
+    ],
+    [
+     41.25,
+     17.25
+    ],
+    [
+     41.5,
+     18.25
+    ],
+    [
+     42.5,
+     19
+    ],
+    [
+     42.25,
+     18.25
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43.5,
+     19
+    ]
+   ],
+   [
+    [
+     46.25,
+     8.5
+    ],
+    [
+     45.75,
+     8.75
+    ],
+    [
+     44.5,
+     8.25
+    ],
+    [
+     44.5,
+     7.5
+    ],
+    [
+     43.5,
+     8.75
+    ],
+    [
+     43.5,
+     9.5
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     45,
+     9.5
+    ],
+    [
+     45.25,
+     10.25
+    ],
+    [
+     46,
+     9.5
+    ]
+   ],
+   [
+    [
+     46.75,
+     35.5
+    ],
+    [
+     46,
+     34.75
+    ],
+    [
+     44.75,
+     35.5
+    ],
+    [
+     44.25,
+     35.25
+    ],
+    [
+     44.5,
+     35.5
+    ],
+    [
+     44,
+     36
+    ],
+    [
+     42.75,
+     36.5
+    ],
+    [
+     42.25,
+     37.25
+    ],
+    [
+     41.25,
+     37.5
+    ],
+    [
+     40.75,
+     38.25
+    ],
+    [
+     41.25,
+     38
+    ],
+    [
+     41.5,
+     38.5
+    ],
+    [
+     41,
+     39
+    ],
+    [
+     41.75,
+     38.5
+    ],
+    [
+     42.25,
+     38.75
+    ],
+    [
+     42,
+     38.5
+    ],
+    [
+     42.75,
+     37.75
+    ],
+    [
+     43.5,
+     37.75
+    ],
+    [
+     44.25,
+     36.75
+    ],
+    [
+     45.25,
+     36.75
+    ],
+    [
+     45,
+     36.5
+    ],
+    [
+     45.75,
+     35.75
+    ]
+   ],
+   [
+    [
+     49.5,
+     30.5
+    ],
+    [
+     48.5,
+     29.5
+    ],
+    [
+     48.75,
+     29.25
+    ],
+    [
+     48,
+     28.25
+    ],
+    [
+     48,
+     27
+    ],
+    [
+     47,
+     26.75
+    ],
+    [
+     46.75,
+     24.5
+    ],
+    [
+     46.5,
+     29
+    ],
+    [
+     47,
+     29.5
+    ],
+    [
+     46.5,
+     30.5
+    ]
+   ],
+   [
+    [
+     52.5,
+     24
+    ],
+    [
+     52.75,
+     19.75
+    ],
+    [
+     51,
+     20.25
+    ],
+    [
+     50.75,
+     19.75
+    ],
+    [
+     48.25,
+     19.75
+    ],
+    [
+     46.75,
+     20.25
+    ],
+    [
+     48.75,
+     20
+    ],
+    [
+     49.75,
+     22
+    ],
+    [
+     50.25,
+     21.75
+    ],
+    [
+     52.5,
+     22.75
+    ]
+   ]
+  ]
+ },
+ "units": [
+  {
+   "id": "M",
+   "name": "Mortarion",
+   "side": "a",
+   "label": "MOR",
+   "r": 3,
+   "w": 16,
+   "m": 1,
+   "pts": 375
+  },
+  {
+   "id": "LOV",
+   "name": "Lord of Virulence + 6 Deathshroud",
+   "side": "a",
+   "label": "LoV",
+   "r": 1.5,
+   "w": 30,
+   "m": 7,
+   "pts": 395
+  },
+  {
+   "id": "LOC",
+   "name": "Lord of Contagion + 3 Deathshroud",
+   "side": "a",
+   "label": "LoC",
+   "r": 1.5,
+   "w": 18,
+   "m": 4,
+   "pts": 285
+  },
+  {
+   "id": "TY",
+   "name": "Typhus + 10 Poxwalkers",
+   "side": "a",
+   "label": "TYP",
+   "r": 1.5,
+   "w": 16,
+   "m": 11,
+   "pts": 155
+  },
+  {
+   "id": "DPF",
+   "name": "Daemon Prince (foot)",
+   "side": "a",
+   "label": "DP",
+   "r": 2.5,
+   "w": 10,
+   "m": 1,
+   "pts": 195
+  },
+  {
+   "id": "DPW",
+   "name": "Daemon Prince (winged)",
+   "side": "a",
+   "label": "DPw",
+   "r": 2.5,
+   "w": 10,
+   "m": 1,
+   "pts": 160
+  },
+  {
+   "id": "TAL",
+   "name": "Tallyman",
+   "side": "a",
+   "label": "TAL",
+   "r": 1.5,
+   "w": 4,
+   "m": 1,
+   "pts": 60
+  },
+  {
+   "id": "DRN",
+   "name": "Foetid Bloat-drone",
+   "side": "a",
+   "label": "DRN",
+   "r": 2.5,
+   "w": 10,
+   "m": 1,
+   "pts": 100
+  },
+  {
+   "id": "HA",
+   "name": "Blight-hauler A (your expansion)",
+   "side": "a",
+   "label": "BH-A",
+   "r": 2.5,
+   "w": 10,
+   "m": 1,
+   "pts": 95
+  },
+  {
+   "id": "HB",
+   "name": "Blight-hauler B (his expansion)",
+   "side": "a",
+   "label": "BH-B",
+   "r": 2.5,
+   "w": 10,
+   "m": 1,
+   "pts": 95
+  },
+  {
+   "id": "PX",
+   "name": "Poxwalkers (infiltrated)",
+   "side": "a",
+   "label": "PX",
+   "r": 1.5,
+   "w": 10,
+   "m": 10,
+   "pts": 65
+  },
+  {
+   "id": "TRJ",
+   "name": "Trajann + 3 Allarus",
+   "side": "b",
+   "label": "TRJ",
+   "r": 1.5,
+   "w": 28,
+   "m": 4,
+   "pts": 535
+  },
+  {
+   "id": "AB",
+   "name": "Allarus (his expansion side)",
+   "side": "b",
+   "label": "AL-B",
+   "r": 1.5,
+   "w": 18,
+   "m": 3,
+   "pts": 270
+  },
+  {
+   "id": "AC",
+   "name": "Allarus (your expansion side)",
+   "side": "b",
+   "label": "AL-C",
+   "r": 1.5,
+   "w": 18,
+   "m": 3,
+   "pts": 270
+  },
+  {
+   "id": "TEL",
+   "name": "Telemon",
+   "side": "b",
+   "label": "TEL",
+   "r": 3,
+   "w": 14,
+   "m": 1,
+   "pts": 280
+  },
+  {
+   "id": "GAL",
+   "name": "Contemptor-Galatus",
+   "side": "b",
+   "label": "GAL",
+   "r": 3,
+   "w": 12,
+   "m": 1,
+   "pts": 220
+  },
+  {
+   "id": "VEN",
+   "name": "Venatari",
+   "side": "b",
+   "label": "VEN",
+   "r": 1.5,
+   "w": 15,
+   "m": 3,
+   "pts": 300
+  },
+  {
+   "id": "PROA",
+   "name": "Prosecutors (home)",
+   "side": "b",
+   "label": "PR-A",
+   "r": 1.5,
+   "w": 4,
+   "m": 4,
+   "pts": 45
+  },
+  {
+   "id": "PROB",
+   "name": "Prosecutors (expansion)",
+   "side": "b",
+   "label": "PR-B",
+   "r": 1.5,
+   "w": 4,
+   "m": 4,
+   "pts": 45
+  },
+  {
+   "id": "WS",
+   "name": "Witchseekers",
+   "side": "b",
+   "label": "WS",
+   "r": 1.5,
+   "w": 4,
+   "m": 4,
+   "pts": 55
+  }
+ ],
+ "damage": [
+  {
+   "by": "M",
+   "t": "TEL",
+   "w": 12
+  },
+  {
+   "by": "M",
+   "t": "VEN",
+   "w": 13
+  },
+  {
+   "by": "M",
+   "t": "GAL",
+   "w": 5
+  },
+  {
+   "by": "LOV",
+   "t": "TRJ",
+   "w": 13
+  },
+  {
+   "by": "LOV",
+   "t": "VEN",
+   "w": 2
+  },
+  {
+   "by": "LOV",
+   "t": "AB",
+   "w": 18
+  },
+  {
+   "by": "LOV",
+   "t": "AC",
+   "w": 6
+  },
+  {
+   "by": "LOC",
+   "t": "TRJ",
+   "w": 11
+  },
+  {
+   "by": "LOC",
+   "t": "AC",
+   "w": 8
+  },
+  {
+   "by": "DPF",
+   "t": "TEL",
+   "w": 1
+  },
+  {
+   "by": "DPF",
+   "t": "TRJ",
+   "w": 4
+  },
+  {
+   "by": "DPF",
+   "t": "GAL",
+   "w": 3
+  },
+  {
+   "by": "HA",
+   "t": "GAL",
+   "w": 4
+  },
+  {
+   "by": "HB",
+   "t": "AC",
+   "w": 1
+  },
+  {
+   "by": "DRN",
+   "t": "AC",
+   "w": 3
+  },
+  {
+   "by": "DPW",
+   "t": "PROA",
+   "w": 1
+  },
+  {
+   "by": "TRJ",
+   "t": "PX",
+   "w": 10
+  },
+  {
+   "by": "TRJ",
+   "t": "LOV",
+   "w": 13
+  },
+  {
+   "by": "VEN",
+   "t": "HB",
+   "w": 3
+  },
+  {
+   "by": "VEN",
+   "t": "LOV",
+   "w": 5
+  },
+  {
+   "by": "TEL",
+   "t": "TY",
+   "w": 4
+  },
+  {
+   "by": "TEL",
+   "t": "M",
+   "w": 8
+  },
+  {
+   "by": "TEL",
+   "t": "LOC",
+   "w": 4
+  },
+  {
+   "by": "GAL",
+   "t": "TY",
+   "w": 2
+  },
+  {
+   "by": "GAL",
+   "t": "LOC",
+   "w": 4
+  },
+  {
+   "by": "GAL",
+   "t": "M",
+   "w": 5
+  },
+  {
+   "by": "AB",
+   "t": "TY",
+   "w": 6
+  },
+  {
+   "by": "AB",
+   "t": "M",
+   "w": 4
+  },
+  {
+   "by": "AB",
+   "t": "LOC",
+   "w": 5
+  },
+  {
+   "by": "AB",
+   "t": "LOV",
+   "w": 2
+  },
+  {
+   "by": "AC",
+   "t": "TY",
+   "w": 4
+  },
+  {
+   "by": "AC",
+   "t": "HA",
+   "w": 10
+  },
+  {
+   "by": "AC",
+   "t": "DRN",
+   "w": 10
+  },
+  {
+   "by": "AC",
+   "t": "M",
+   "w": 5
+  },
+  {
+   "by": "AC",
+   "t": "LOC",
+   "w": 5
+  },
+  {
+   "by": "AC",
+   "t": "LOV",
+   "w": 2
+  }
+ ],
+ "frames": [
+  {
+   "round": 0,
+   "turn": "",
+   "phase": "Deployment",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "units": {
+    "LOV": {
+     "x": 27.1,
+     "y": 38.11,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 24.93,
+     "y": 35.56,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DPF": {
+     "x": 16.54,
+     "y": 41.3,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 26.41,
+     "y": 40.8,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.63,
+     "y": 38.14,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 43.76,
+     "y": 39.18,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 16.09,
+     "y": 38.42,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 26.46,
+     "y": 27.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 25.69,
+     "y": 7.15,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.1,
+     "y": 3.28,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 24.17,
+     "y": 8.66,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 46.69,
+     "y": 5.53,
+     "w": 12,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.89,
+     "y": 4.33,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 29.64,
+     "y": 6.95,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 11.35,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 50.75,
+     "y": 7.22,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [],
+   "say": [
+    "Dawn of War, long edges. Death Guard deploy first and take the bottom zone.",
+    "The Poxwalkers infiltrate right up against the central ruin. Typhus waits at the front of the home ruin, with the Lord of Virulence's Deathshroud inside and Mortarion tucked behind.",
+    "Lord of Contagion and the winged Daemon Prince stay in Strategic Reserves.",
+    "Up top, the Custodes load the Galatus, an Allarus squad and the Witchseekers opposite your expansion. Trajann and the Venatari hold his home. The Telemon is his Beacon."
+   ],
+   "log": [
+    "You deploy first (defender, blue zone). Lord of Contagion + 3 Deathshroud and the winged Daemon Prince start in Strategic Reserves.",
+    "Your Poxwalkers infiltrate toe-to-toe with the centre objective; Typhus + Poxwalkers sit on the centre edge of your home, the Deathshroud inside it, Mortarion behind it.",
+    "He stacks the Galatus, an Allarus unit and the Witchseekers opposite your expansion, Trajann + Allarus and the Venatari in his home, Prosecutors behind his home and near his expansion.",
+    "His secondaries: Beacon (the Telemon is his beacon) and Burden of Trust."
+   ]
+  },
+  {
+   "round": 1,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "",
+    "b",
+    "",
+    "",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 27.1,
+     "y": 38.11,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 24.93,
+     "y": 35.56,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DPF": {
+     "x": 16.54,
+     "y": 41.3,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 26.41,
+     "y": 40.8,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.63,
+     "y": 38.14,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 43.76,
+     "y": 39.18,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 16.09,
+     "y": 38.42,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 26.46,
+     "y": 27.5,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.1,
+     "y": 15.52,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 8.27,
+     "y": 10.38,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 27.37,
+     "y": 11.93,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 39.68,
+     "y": 14.72,
+     "w": 12,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 45.17,
+     "y": 3.7,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 29.69,
+     "y": 14.89,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "WS",
+     "from": [
+      50.75,
+      7.22
+     ],
+     "to": [
+      49.52,
+      21.19
+     ]
+    },
+    {
+     "k": "move",
+     "u": "TRJ",
+     "from": [
+      25.69,
+      7.15
+     ],
+     "to": [
+      27.1,
+      15.52
+     ]
+    },
+    {
+     "k": "move",
+     "u": "VEN",
+     "from": [
+      29.64,
+      6.95
+     ],
+     "to": [
+      29.69,
+      14.89
+     ]
+    },
+    {
+     "k": "move",
+     "u": "TEL",
+     "from": [
+      24.17,
+      8.66
+     ],
+     "to": [
+      27.37,
+      11.93
+     ],
+     "adv": 1
+    },
+    {
+     "k": "move",
+     "u": "GAL",
+     "from": [
+      46.69,
+      5.53
+     ],
+     "to": [
+      39.68,
+      14.72
+     ]
+    },
+    {
+     "k": "move",
+     "u": "AC",
+     "from": [
+      47.89,
+      4.33
+     ],
+     "to": [
+      45.17,
+      3.7
+     ]
+    },
+    {
+     "k": "move",
+     "u": "AB",
+     "from": [
+      12.1,
+      3.28
+     ],
+     "to": [
+      8.27,
+      10.38
+     ]
+    },
+    {
+     "k": "move",
+     "u": "PROB",
+     "from": [
+      11.35,
+      1.7
+     ],
+     "to": [
+      8.81,
+      6.47
+     ]
+    }
+   ],
+   "say": [
+    "Custodes take the first turn. The Witchseekers scouted in before the battle and are already hiding behind your expansion.",
+    "The Galatus and Trajann's squad push toward the centre, and the Telemon creeps up behind them.",
+    "No shooting lanes, no charges: a careful staging turn."
+   ],
+   "log": [
+    "Pre-battle: the Witchseekers scout toward your expansion and end behind it.",
+    "Galatus moves toward the centre; the Allarus next to it hang back to screen.",
+    "Telemon advances 2\" toward the centre, behind his home; Trajann + Allarus move toward the centre.",
+    "Prosecutors screen the back; the Allarus near his expansion hide behind its ruin. Nothing can shoot, no charges."
+   ]
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    0,
+    0
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 21.93,
+     "y": 35.2,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DPF": {
+     "x": 20.23,
+     "y": 32.95,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 22.94,
+     "y": 40.16,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 44.25,
+     "y": 36.52,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 49.54,
+     "y": 34.25,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 12.02,
+     "y": 32.67,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.1,
+     "y": 15.52,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 8.27,
+     "y": 10.38,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 27.37,
+     "y": 11.93,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 39.68,
+     "y": 14.72,
+     "w": 12,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 45.17,
+     "y": 3.7,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 29.69,
+     "y": 14.89,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "M",
+     "from": [
+      26.41,
+      40.8
+     ],
+     "to": [
+      22.94,
+      40.16
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LOV",
+     "from": [
+      27.1,
+      38.11
+     ],
+     "to": [
+      21.93,
+      35.2
+     ]
+    },
+    {
+     "k": "move",
+     "u": "TY",
+     "from": [
+      24.93,
+      35.56
+     ],
+     "to": [
+      22.1,
+      29.78
+     ]
+    },
+    {
+     "k": "move",
+     "u": "PX",
+     "from": [
+      26.46,
+      27.5
+     ],
+     "to": [
+      28.71,
+      29.66
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPF",
+     "from": [
+      16.54,
+      41.3
+     ],
+     "to": [
+      20.23,
+      32.95
+     ],
+     "adv": 1
+    },
+    {
+     "k": "move",
+     "u": "HB",
+     "from": [
+      16.09,
+      38.42
+     ],
+     "to": [
+      12.02,
+      32.67
+     ]
+    },
+    {
+     "k": "move",
+     "u": "HA",
+     "from": [
+      43.76,
+      39.18
+     ],
+     "to": [
+      49.54,
+      34.25
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DRN",
+     "from": [
+      46.63,
+      38.14
+     ],
+     "to": [
+      44.5,
+      36.09
+     ]
+    }
+   ],
+   "say": [
+    "Death Guard reply. The Bloat-drone and Blight-hauler A take your expansion.",
+    "Blight-hauler B heads for his expansion, and the whole Death Guard line leans toward the centre."
+   ],
+   "log": [
+    "Bloat-drone and Blight-hauler A toe your expansion objective and take it.",
+    "Blight-hauler B heads for his expansion; the foot Daemon Prince advances toward the centre; everything else moves toward the centre."
+   ]
+  },
+  {
+   "round": 1,
+   "turn": "a",
+   "phase": "Shooting",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "a",
+    "a",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 21.93,
+     "y": 35.2,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DPF": {
+     "x": 20.23,
+     "y": 32.95,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 22.94,
+     "y": 40.16,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 44.25,
+     "y": 36.52,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 49.54,
+     "y": 34.25,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 12.02,
+     "y": 32.67,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.1,
+     "y": 15.52,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 8.27,
+     "y": 10.38,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 27.37,
+     "y": 11.93,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 39.68,
+     "y": 14.72,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 45.17,
+     "y": 3.7,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 29.69,
+     "y": 14.89,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "HA",
+     "t": "GAL"
+    },
+    {
+     "k": "ability",
+     "u": "PX",
+     "name": "Plunder"
+    }
+   ],
+   "say": [
+    "First blood goes to the hauler: 5 wounds into the Galatus.",
+    "The Poxwalkers plunder the central ruin. That's 5 VP from Plunder.",
+    "End of round one: Death Guard 7, Custodes 9."
+   ],
+   "log": [
+    "Blight-hauler A shoots the Galatus: 5 wounds (7 of 12 left).",
+    "Plunder: the Poxwalkers plunder the centre terrain area (5 VP).",
+    "End of round 1: you 7 (2 primary + 5 Plunder), him 9 (2 primary + 7 secondary)."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 21.93,
+     "y": 35.2,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 16,
+     "m": 11,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.29,
+     "y": 35.75,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 22.94,
+     "y": 40.16,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 44.25,
+     "y": 36.52,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 49.54,
+     "y": 34.25,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 12.02,
+     "y": 32.67,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 10,
+     "m": 10,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.64,
+     "y": 24.34,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 24.09,
+     "y": 20.9,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 44.53,
+     "y": 27.02,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 25.5,
+     "y": 26.1,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "AB",
+     "from": [
+      8.27,
+      10.38
+     ],
+     "to": [
+      12.19,
+      18.05
+     ]
+    },
+    {
+     "k": "move",
+     "u": "GAL",
+     "from": [
+      39.68,
+      14.72
+     ],
+     "to": [
+      33.16,
+      25.74
+     ]
+    },
+    {
+     "k": "move",
+     "u": "VEN",
+     "from": [
+      29.69,
+      14.89
+     ],
+     "to": [
+      25.5,
+      26.1
+     ],
+     "adv": 1
+    },
+    {
+     "k": "move",
+     "u": "TRJ",
+     "from": [
+      27.1,
+      15.52
+     ],
+     "to": [
+      27.64,
+      24.34
+     ]
+    },
+    {
+     "k": "move",
+     "u": "TEL",
+     "from": [
+      27.37,
+      11.93
+     ],
+     "to": [
+      24.09,
+      20.9
+     ],
+     "adv": 1
+    },
+    {
+     "k": "arrive",
+     "u": "AC",
+     "to": [
+      44.53,
+      27.02
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPF",
+     "from": [
+      20.23,
+      32.95
+     ],
+     "to": [
+      21.29,
+      35.75
+     ]
+    }
+   ],
+   "say": [
+    "Round two, and the Custodes come forward. The Galatus touches the centre objective and flips it.",
+    "The Allarus that lifted off drop back down on your expansion.",
+    "The Venatari and Trajann's squad close on the Poxwalkers, with the Telemon right behind.",
+    "Your foot Daemon Prince steps toward Mortarion in a reactive move."
+   ],
+   "log": [
+    "The Allarus by his expansion move onto it. The Galatus toes the centre objective and flips it.",
+    "The Allarus that had lifted off come back down on your expansion. Venatari advance toward the Poxwalkers; the Telemon follows them; Trajann + Allarus move into the centre objective.",
+    "Your foot Daemon Prince makes a reactive move toward Mortarion."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 21.93,
+     "y": 35.2,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.29,
+     "y": 35.75,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 22.94,
+     "y": 40.16,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 44.25,
+     "y": 36.52,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 49.54,
+     "y": 34.25,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 12.02,
+     "y": 32.67,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.64,
+     "y": 24.34,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 24.09,
+     "y": 20.9,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 44.53,
+     "y": 27.02,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 25.5,
+     "y": 26.1,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "TRJ",
+     "t": "PX"
+    },
+    {
+     "k": "kill",
+     "u": "PX",
+     "by": "TRJ"
+    },
+    {
+     "k": "shoot",
+     "u": "GAL",
+     "t": "TY"
+    },
+    {
+     "k": "shoot",
+     "u": "AB",
+     "t": "TY"
+    },
+    {
+     "k": "shoot",
+     "u": "AC",
+     "t": "TY"
+    },
+    {
+     "k": "shoot",
+     "u": "TEL",
+     "t": "TY"
+    },
+    {
+     "k": "kill",
+     "u": "TY",
+     "by": "TEL"
+    },
+    {
+     "k": "shoot",
+     "u": "VEN",
+     "t": "HB"
+    }
+   ],
+   "say": [
+    "Now the shooting. Trajann's squad wipes out the Poxwalkers.",
+    "The Galatus and both Allarus squads pour fire into Typhus's unit, and the Telemon finishes Typhus off.",
+    "Typhus's unit has soaked a whole turn of fire. Nothing has reached the Deathshroud or Mortarion."
+   ],
+   "log": [
+    "Trajann + Allarus shoot the Poxwalkers: 6 die, then the rest. Unit destroyed.",
+    "Galatus into Typhus + Poxwalkers: 2 die. Allarus on his expansion: 3 + 3 die. Allarus on your expansion: the last 2 die. Bolters into Typhus: 4 wounds left.",
+    "Telemon shoots Typhus: destroyed.",
+    "Venatari shoot a Blight-hauler: 7 wounds left."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Charge",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 30,
+     "m": 7,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.52,
+     "y": 35.94,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 21.3,
+     "y": 32.11,
+     "w": 16,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HB": {
+     "x": 14.64,
+     "y": 29.27,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 28,
+     "m": 4,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 14,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 15,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "VEN",
+     "t": "LOV",
+     "from": [
+      25.5,
+      26.1
+     ],
+     "to": [
+      26.08,
+      28.98
+     ],
+     "ok": true,
+     "roll": 8
+    },
+    {
+     "k": "charge",
+     "u": "TEL",
+     "t": "LOV",
+     "from": [
+      24.09,
+      20.9
+     ],
+     "to": [
+      25.64,
+      27.54
+     ],
+     "ok": true,
+     "roll": 6
+    },
+    {
+     "k": "charge",
+     "u": "TRJ",
+     "t": "LOV",
+     "from": [
+      27.64,
+      24.34
+     ],
+     "to": [
+      27.11,
+      28.94
+     ],
+     "ok": true
+    },
+    {
+     "k": "strat",
+     "u": "LOV",
+     "name": "Disgustingly Resilient",
+     "side": "a",
+     "cp": 2
+    },
+    {
+     "k": "strat",
+     "u": "M",
+     "t": "TEL",
+     "name": "Heroic Intervention",
+     "side": "a",
+     "cp": 1
+    },
+    {
+     "k": "charge",
+     "u": "AC",
+     "t": "HA",
+     "from": [
+      44.53,
+      27.02
+     ],
+     "to": [
+      47.47,
+      30.51
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "M",
+     "from": [
+      18.94,
+      34.61
+     ],
+     "to": [
+      21.3,
+      32.11
+     ],
+     "ok": true,
+     "hi": 1,
+     "t": "VEN"
+    }
+   ],
+   "say": [
+    "Three charges into the Lord of Virulence: the Venatari on an 8, the Telemon on a 6, then Trajann's squad.",
+    "Disgustingly Resilient goes on the Deathshroud: minus one damage.",
+    "Mortarion Heroically Intervenes into the Telemon! And the Allarus on your expansion charge Blight-hauler A."
+   ],
+   "log": [
+    "Venatari charge the Deathshroud (rolled 8); Telemon charges the Deathshroud (rolled 6); Trajann + Allarus charge the Deathshroud.",
+    "You use Disgustingly Resilient on the Deathshroud.",
+    "Mortarion Heroically Intervenes into the Telemon.",
+    "The Allarus on your expansion charge Blight-hauler A."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "b",
+   "phase": "Fight",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.52,
+     "y": 35.94,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 21.3,
+     "y": 32.11,
+     "w": 9,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 14.64,
+     "y": 29.27,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 16,
+     "m": 2,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 3,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 17,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 13,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "ability",
+     "u": "TEL",
+     "t": "M",
+     "name": "Tank shock"
+    },
+    {
+     "k": "fight",
+     "u": "AC",
+     "t": "HA"
+    },
+    {
+     "k": "kill",
+     "u": "HA",
+     "by": "AC"
+    },
+    {
+     "k": "fight",
+     "u": "TRJ",
+     "t": "LOV"
+    },
+    {
+     "k": "fight",
+     "u": "VEN",
+     "t": "LOV"
+    },
+    {
+     "k": "fight",
+     "u": "TEL",
+     "t": "M"
+    },
+    {
+     "k": "fight",
+     "u": "M",
+     "t": "TEL"
+    },
+    {
+     "k": "fight",
+     "u": "DRN",
+     "t": "AC"
+    },
+    {
+     "k": "fight",
+     "u": "LOV",
+     "t": "TRJ"
+    }
+   ],
+   "say": [
+    "The Telemon tank-shocks Mortarion first: 4 wounds.",
+    "Allarus with Lethal Hits destroy Blight-hauler A.",
+    "Trajann and the Venatari cut into the Deathshroud. The Lord of Virulence drops to one wound, and survives.",
+    "Mortarion and the Telemon trade blows: Mortarion is on 9, the Telemon on 3.",
+    "The Lord of Virulence swings back, and two Allarus fall."
+   ],
+   "log": [
+    "Telemon tank shocks Mortarion: 4 wounds to Mortarion, 1 to the Telemon.",
+    "The Allarus on your expansion fight first (Rendax for Lethal Hits): Blight-hauler A destroyed, no explosion.",
+    "Trajann into the Deathshroud: 2 Deathshroud die; one left on 1 wound, one on 2.",
+    "Venatari into the Deathshroud with Precision on the Lord of Virulence: he survives on 1 wound.",
+    "Telemon into Mortarion: 8 wounds through, 5 saved by Feel No Pain. Mortarion on 9.",
+    "Mortarion fights the Telemon: 9 wounds. Telemon on 3.",
+    "Bloat-drone on the Allarus: 1 wound.",
+    "Lord of Virulence into Trajann + Allarus: 2 Allarus die. A Deathshroud wounds a Venatari (3 wounds left)."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Command",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 30,
+     "y": 70,
+     "w": 18,
+     "m": 4,
+     "r": 1
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.52,
+     "y": 35.94,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 30,
+     "y": 70,
+     "w": 10,
+     "m": 1,
+     "r": 1
+    },
+    "M": {
+     "x": 21.3,
+     "y": 32.11,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 14.64,
+     "y": 29.27,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 16,
+     "m": 2,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 17,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 13,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "strat",
+     "u": "M",
+     "t": "TEL",
+     "name": "Leechspore Eruption",
+     "side": "a",
+     "cp": 1
+    },
+    {
+     "k": "ability",
+     "u": "TAL",
+     "name": "+1 CP"
+    }
+   ],
+   "say": [
+    "Death Guard Command phase. The Tallyman finds an extra CP.",
+    "Leechspore Eruption from Mortarion: the Telemon drops to 1 wound, and Mortarion heals to 11."
+   ],
+   "log": [
+    "Tallyman gains 1 CP.",
+    "Leechspore Eruption: Mortarion into the Telemon. 7 dice, 5 saved: Telemon on 1 wound. Mortarion heals to 11."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 21.34,
+     "y": 22.08,
+     "w": 18,
+     "m": 4,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.08,
+     "y": 32.75,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 21.3,
+     "y": 32.11,
+     "w": 11,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 16,
+     "m": 2,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 1,
+     "m": 1,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 17,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 13,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "arrive",
+     "u": "LOC",
+     "to": [
+      21.34,
+      22.08
+     ]
+    },
+    {
+     "k": "arrive",
+     "u": "DPW",
+     "to": [
+      35.11,
+      2.7
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPF",
+     "from": [
+      21.52,
+      35.94
+     ],
+     "to": [
+      23.08,
+      32.75
+     ]
+    },
+    {
+     "k": "move",
+     "u": "HB",
+     "from": [
+      14.64,
+      29.27
+     ],
+     "to": [
+      18.17,
+      28.98
+     ]
+    }
+   ],
+   "say": [
+    "Reserves arrive! The winged Prince lands behind his home, and Lord of Contagion's Deathshroud arrive by the centre.",
+    "The foot Prince gets within 2\" of the Telemon. Blight-hauler B swings toward the centre."
+   ],
+   "log": [
+    "The winged Daemon Prince arrives behind his home; Lord of Contagion + 3 Deathshroud arrive by the centre.",
+    "Foot Daemon Prince ends within 2\" of the Telemon; Blight-hauler B moves next to the centre, near the Telemon."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Shooting",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 21.34,
+     "y": 22.08,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.08,
+     "y": 32.75,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 21.3,
+     "y": 32.11,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 13,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "DRN",
+     "t": "AC"
+    },
+    {
+     "k": "shoot",
+     "u": "HB",
+     "t": "AC"
+    },
+    {
+     "k": "shoot",
+     "u": "LOC",
+     "t": "TRJ"
+    },
+    {
+     "k": "shoot",
+     "u": "LOV",
+     "t": "TRJ"
+    },
+    {
+     "k": "shoot",
+     "u": "DPF",
+     "t": "TEL"
+    },
+    {
+     "k": "kill",
+     "u": "TEL",
+     "by": "DPF"
+    },
+    {
+     "k": "explode",
+     "u": "TEL"
+    }
+   ],
+   "say": [
+    "The drone and the hauler chip the Allarus on your expansion down to one model on 2 wounds.",
+    "The Deathshroud shoot Trajann's last Allarus. Trajann is on 5.",
+    "And the foot Daemon Prince kills the Telemon. His Beacon is gone! It explodes and takes a Deathshroud with it."
+   ],
+   "log": [
+    "Bloat-drone shoots the Allarus on your expansion: 2 wounds. Blight-hauler B: one Allarus left on 2 wounds.",
+    "Deathshroud shoot Trajann + Allarus: the last Allarus dies, Trajann on 5. Lord of Virulence gets 1 shot, which wounds.",
+    "Foot Daemon Prince kills the Telemon (his Beacon unit). Mortarion tried first and did nothing.",
+    "Telemon explodes: a Deathshroud model dies (the Lord stands back up). Mortarion takes 1 wound (10 left)."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Charge",
+   "vp": [
+    7,
+    9
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 5,
+     "m": 1,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 13,
+     "m": 3,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "M",
+     "t": "VEN",
+     "from": [
+      21.3,
+      32.11
+     ],
+     "to": [
+      22.06,
+      31.62
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "DPF",
+     "t": "TRJ",
+     "from": [
+      23.08,
+      32.75
+     ],
+     "to": [
+      23.99,
+      31.9
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "LOC",
+     "t": "TRJ",
+     "from": [
+      21.34,
+      22.08
+     ],
+     "to": [
+      24.99,
+      26.41
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "DPW",
+     "from": [
+      35.11,
+      2.7
+     ],
+     "to": [
+      28.6,
+      1.7
+     ],
+     "ok": false,
+     "t": "PROA"
+    },
+    {
+     "k": "charge",
+     "u": "HB",
+     "from": [
+      18.17,
+      28.98
+     ],
+     "to": [
+      33.16,
+      25.74
+     ],
+     "ok": false,
+     "t": "GAL"
+    },
+    {
+     "k": "ability",
+     "u": "GAL",
+     "name": "Heroic Intervention failed"
+    }
+   ],
+   "say": [
+    "Mortarion charges the Venatari. The foot Prince and Lord of Contagion's Deathshroud charge Trajann.",
+    "The winged Prince and Blight-hauler B fail their charges, and the Galatus fails its Heroic Intervention."
+   ],
+   "log": [
+    "Mortarion charges the Venatari; the foot Daemon Prince charges the Venatari and Trajann; Lord of Contagion's Deathshroud charge Trajann.",
+    "The winged Daemon Prince fails its charge; Blight-hauler B fails its charge. The Galatus fails to Heroically Intervene."
+   ]
+  },
+  {
+   "round": 2,
+   "turn": "a",
+   "phase": "Fight",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 12.19,
+     "y": 18.05,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 33.16,
+     "y": 25.74,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 47.47,
+     "y": 30.51,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 28.6,
+     "y": 1.7,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "DPF",
+     "t": "TRJ"
+    },
+    {
+     "k": "fight",
+     "u": "LOV",
+     "t": "TRJ"
+    },
+    {
+     "k": "kill",
+     "u": "TRJ",
+     "by": "LOV"
+    },
+    {
+     "k": "fight",
+     "u": "M",
+     "t": "VEN"
+    },
+    {
+     "k": "kill",
+     "u": "VEN",
+     "by": "M"
+    },
+    {
+     "k": "fight",
+     "u": "AC",
+     "t": "DRN"
+    },
+    {
+     "k": "kill",
+     "u": "DRN",
+     "by": "AC"
+    },
+    {
+     "k": "leave",
+     "u": "AC"
+    }
+   ],
+   "say": [
+    "Trajann makes 6 saves and 9 Feel No Pain rolls against the Prince, and clings on with 1 wound...",
+    "...then the Lord of Virulence finishes him. The Captain-General is dead!",
+    "Mortarion's sweep wipes out the Venatari.",
+    "The Allarus kill the Bloat-drone and lift off again.",
+    "End of round two: Death Guard 18, Custodes 24. Four of his units are gone this round, for three of yours."
+   ],
+   "log": [
+    "Foot Daemon Prince into Trajann: 6 saves and 9 Feel No Pain rolls. Trajann survives on 1 wound.",
+    "Lord of Virulence kills Trajann.",
+    "Mortarion's sweep attacks kill all the Venatari.",
+    "The Allarus on your expansion fight the Bloat-drone and kill it, then lift off the table.",
+    "End of round 2: you 18, him 24."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Movement",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 4.82,
+     "y": 27.56,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.41,
+     "y": 23.42,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 33.06,
+     "y": 33.62,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "GAL",
+     "from": [
+      33.16,
+      25.74
+     ],
+     "to": [
+      22.41,
+      23.42
+     ]
+    },
+    {
+     "k": "move",
+     "u": "PROA",
+     "from": [
+      28.6,
+      1.7
+     ],
+     "to": [
+      17.44,
+      6.81
+     ]
+    },
+    {
+     "k": "move",
+     "u": "AB",
+     "from": [
+      12.19,
+      18.05
+     ],
+     "to": [
+      4.82,
+      27.56
+     ]
+    },
+    {
+     "k": "arrive",
+     "u": "AC",
+     "to": [
+      33.06,
+      33.62
+     ]
+    }
+   ],
+   "say": [
+    "Round three. The Galatus walks onto the centre, and the Prosecutors climb his home ruin.",
+    "Both Allarus squads set up 8\" from Mortarion. This is the trap."
+   ],
+   "log": [
+    "The Galatus moves onto the centre. Prosecutors climb the ruin on his home.",
+    "One Allarus unit stops 8\" from Mortarion near his expansion; the other comes back down 8\" away on your home side."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 4.82,
+     "y": 27.56,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.41,
+     "y": 23.42,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 33.06,
+     "y": 33.62,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "GAL",
+     "t": "LOC"
+    },
+    {
+     "k": "shoot",
+     "u": "AB",
+     "t": "M"
+    },
+    {
+     "k": "shoot",
+     "u": "AC",
+     "t": "M"
+    }
+   ],
+   "say": [
+    "The Galatus kills one of Lord of Contagion's Deathshroud.",
+    "Both Allarus squads open up on Mortarion and miss everything!"
+   ],
+   "log": [
+    "Galatus shoots Lord of Contagion's Deathshroud: 5 saves, 1 dies.",
+    "Both Allarus units shoot Mortarion: every shot misses."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Charge",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 8,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "AB",
+     "t": "M",
+     "from": [
+      4.82,
+      27.56
+     ],
+     "to": [
+      17.39,
+      30.52
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "AC",
+     "t": "M",
+     "from": [
+      33.06,
+      33.62
+     ],
+     "to": [
+      26.79,
+      32.47
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "GAL",
+     "t": "M",
+     "from": [
+      22.41,
+      23.42
+     ],
+     "to": [
+      22.33,
+      25.32
+     ],
+     "ok": true
+    },
+    {
+     "k": "strat",
+     "u": "M",
+     "name": "Disgustingly Resilient",
+     "side": "a",
+     "cp": 1
+    },
+    {
+     "k": "ability",
+     "u": "GAL",
+     "t": "M",
+     "name": "Crushing Impact"
+    }
+   ],
+   "say": [
+    "Then the charges: both Allarus squads and the Galatus, all into Mortarion.",
+    "Disgustingly Resilient on Mortarion. Crushing Impact deals 2 wounds each way."
+   ],
+   "log": [
+    "Both Allarus units charge Mortarion. The Galatus charges Mortarion and the foot Daemon Prince.",
+    "You use Disgustingly Resilient on Mortarion (1 CP with the foot Prince near).",
+    "Crushing Impact: Mortarion takes 2 (8 left), the Galatus takes 2 (6 left)."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "b",
+   "phase": "Fight",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 2,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 3,
+     "m": 1,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "GAL",
+     "t": "M"
+    },
+    {
+     "k": "fight",
+     "u": "AB",
+     "t": "M"
+    },
+    {
+     "k": "fight",
+     "u": "AC",
+     "t": "M"
+    },
+    {
+     "k": "fight",
+     "u": "M",
+     "t": "AB"
+    },
+    {
+     "k": "fight",
+     "u": "DPF",
+     "t": "GAL"
+    }
+   ],
+   "say": [
+    "The Galatus deals 3 more. Against the Allarus, Mortarion makes 14 saves but still falls to 2 wounds.",
+    "Mortarion's sweep is all saved. The foot Prince leaves the Galatus on 3."
+   ],
+   "log": [
+    "Galatus attacks Mortarion: 3 wounds (5 left).",
+    "Allarus attack Mortarion: 14 saves, 5 Feel No Pain rolls, 3 saved. Mortarion on 2 wounds.",
+    "Mortarion sweeps the Allarus: all saved. The foot Daemon Prince takes 3 off the Galatus (3 left)."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "a",
+   "phase": "Command",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "units": {
+    "LOV": {
+     "x": 26.73,
+     "y": 32.22,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 24.99,
+     "y": 26.41,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 23.99,
+     "y": 31.9,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 35.11,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 18.17,
+     "y": 28.98,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "strat",
+     "u": "M",
+     "t": "GAL",
+     "name": "Leechspore Eruption",
+     "side": "a",
+     "cp": 1
+    },
+    {
+     "k": "kill",
+     "u": "GAL",
+     "by": "M"
+    }
+   ],
+   "say": [
+    "Leechspore Eruption again! Mortarion kills the Galatus and heals back to 6."
+   ],
+   "log": [
+    "Leechspore Eruption: Mortarion into the Galatus, heals 4 and kills it. Mortarion on 6."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "DPW",
+     "from": [
+      35.11,
+      2.7
+     ],
+     "to": [
+      29.92,
+      2.7
+     ]
+    },
+    {
+     "k": "move",
+     "u": "HB",
+     "from": [
+      18.17,
+      28.98
+     ],
+     "to": [
+      8.15,
+      21.04
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LOV",
+     "from": [
+      26.73,
+      32.22
+     ],
+     "to": [
+      20.64,
+      31.11
+     ]
+    },
+    {
+     "k": "move",
+     "u": "LOC",
+     "from": [
+      24.99,
+      26.41
+     ],
+     "to": [
+      25.85,
+      29.31
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPF",
+     "from": [
+      23.99,
+      31.9
+     ],
+     "to": [
+      21.6,
+      31.4
+     ]
+    }
+   ],
+   "say": [
+    "The winged Prince climbs onto his home ruin, and Blight-hauler B takes his expansion. Everyone else surrounds the Allarus."
+   ],
+   "log": [
+    "Winged Daemon Prince moves up onto his home; Blight-hauler B moves onto his expansion. Everyone else circles the Allarus."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "a",
+   "phase": "Shooting",
+   "vp": [
+    18,
+    24
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 18,
+     "m": 3,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 14,
+     "m": 3,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "DPW",
+     "t": "PROA"
+    },
+    {
+     "k": "shoot",
+     "u": "M",
+     "t": "AB"
+    }
+   ],
+   "say": [
+    "The winged Prince picks off a Prosecutor. Mortarion's guns do nothing."
+   ],
+   "log": [
+    "Winged Daemon Prince kills a Prosecutor. Mortarion shoots the Allarus: nothing."
+   ]
+  },
+  {
+   "round": 3,
+   "turn": "a",
+   "phase": "Fight",
+   "vp": [
+    30,
+    52
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 10,
+     "m": 2,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 8,
+     "m": 2,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "LOV",
+     "t": "AB"
+    },
+    {
+     "k": "fight",
+     "u": "LOC",
+     "t": "AC"
+    },
+    {
+     "k": "fight",
+     "u": "AB",
+     "t": "M"
+    },
+    {
+     "k": "fight",
+     "u": "AC",
+     "t": "M"
+    },
+    {
+     "k": "kill",
+     "u": "M",
+     "by": "AB"
+    }
+   ],
+   "say": [
+    "The Deathshroud kill an Allarus, but Mortarion is still locked in combat, and the Allarus swing at him.",
+    "7 saves and 10 Feel No Pain rolls aren't enough. Mortarion is dead.",
+    "End of round three: Custodes 52, Death Guard 30. A 22-point gap."
+   ],
+   "log": [
+    "Deathshroud kill 1 Allarus; the Lord of Virulence leaves another on 2 wounds. Lord of Contagion and his last Deathshroud leave 3 Allarus standing.",
+    "The Allarus all attack Mortarion: 7 saves, 10 Feel No Pain rolls. Mortarion dies (no explosion).",
+    "End of round 3: you 30, him 52."
+   ]
+  },
+  {
+   "round": 4,
+   "turn": "b",
+   "phase": "Shooting",
+   "vp": [
+    30,
+    52
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 8,
+     "m": 2,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 26.79,
+     "y": 32.47,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "shoot",
+     "u": "AB",
+     "t": "LOC"
+    },
+    {
+     "k": "shoot",
+     "u": "AC",
+     "t": "LOC"
+    },
+    {
+     "k": "kill",
+     "u": "LOC",
+     "by": "AB"
+    }
+   ],
+   "say": [
+    "Round four. The Allarus shoot down Lord of Contagion and his last Deathshroud."
+   ],
+   "log": [
+    "All the Allarus shoot Lord of Contagion and his last Deathshroud: both die."
+   ]
+  },
+  {
+   "round": 4,
+   "turn": "b",
+   "phase": "Charge",
+   "vp": [
+    30,
+    52
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 12,
+     "m": 5,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 8,
+     "m": 2,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 23.86,
+     "y": 31.82,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "charge",
+     "u": "AB",
+     "t": "LOV",
+     "from": [
+      17.39,
+      30.52
+     ],
+     "to": [
+      17.39,
+      30.52
+     ],
+     "ok": true
+    },
+    {
+     "k": "charge",
+     "u": "AC",
+     "t": "LOV",
+     "from": [
+      26.79,
+      32.47
+     ],
+     "to": [
+      23.86,
+      31.82
+     ],
+     "ok": true
+    },
+    {
+     "k": "strat",
+     "u": "LOV",
+     "name": "Disgustingly Resilient",
+     "side": "a",
+     "cp": 1
+    }
+   ],
+   "say": [
+    "Both Allarus squads charge the Lord of Virulence. Disgustingly Resilient, once more."
+   ],
+   "log": [
+    "Both Allarus units charge the Deathshroud. You use Disgustingly Resilient."
+   ]
+  },
+  {
+   "round": 4,
+   "turn": "b",
+   "phase": "Fight",
+   "vp": [
+    30,
+    52
+   ],
+   "obj": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 6,
+     "m": 3,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 23.86,
+     "y": 31.82,
+     "w": 6,
+     "m": 1,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "AB",
+     "t": "LOV"
+    },
+    {
+     "k": "fight",
+     "u": "AC",
+     "t": "LOV"
+    },
+    {
+     "k": "fight",
+     "u": "LOV",
+     "t": "AB"
+    },
+    {
+     "k": "kill",
+     "u": "AB",
+     "by": "LOV"
+    }
+   ],
+   "say": [
+    "Only one Deathshroud falls. The reply leaves him with a single Allarus."
+   ],
+   "log": [
+    "The Allarus kill 1 Deathshroud. The Deathshroud hit back and leave him with 1 Allarus."
+   ]
+  },
+  {
+   "round": 4,
+   "turn": "a",
+   "phase": "Fight",
+   "vp": [
+    55,
+    60
+   ],
+   "obj": [
+    "a",
+    "a",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 20.64,
+     "y": 31.11,
+     "w": 6,
+     "m": 3,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 21.6,
+     "y": 31.4,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.92,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 23.86,
+     "y": 31.82,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.5,
+     "y": 7.05,
+     "w": 3,
+     "m": 3,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    },
+    "WS": {
+     "x": 49.52,
+     "y": 21.19,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "fight",
+     "u": "LOV",
+     "t": "AC"
+    },
+    {
+     "k": "kill",
+     "u": "AC",
+     "by": "LOV"
+    }
+   ],
+   "say": [
+    "The Deathshroud kill the last Allarus. The Custodes are down to Prosecutors and Witchseekers.",
+    "End of round four: Custodes 60, Death Guard 55, and you now hold most of the objectives."
+   ],
+   "log": [
+    "The Deathshroud kill his last Allarus. All he has left are Prosecutors and the Witchseekers.",
+    "End of round 4: you 55, him 60."
+   ]
+  },
+  {
+   "round": 5,
+   "turn": "a",
+   "phase": "Movement",
+   "vp": [
+    87,
+    63
+   ],
+   "obj": [
+    "a",
+    "a",
+    "b",
+    "a",
+    "a"
+   ],
+   "units": {
+    "LOV": {
+     "x": 16.77,
+     "y": 30.93,
+     "w": 6,
+     "m": 3,
+     "r": 0
+    },
+    "LOC": {
+     "x": 25.85,
+     "y": 29.31,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TY": {
+     "x": 22.1,
+     "y": 29.78,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "DPF": {
+     "x": 39.77,
+     "y": 31.07,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "DPW": {
+     "x": 29.31,
+     "y": 2.7,
+     "w": 10,
+     "m": 1,
+     "r": 0
+    },
+    "M": {
+     "x": 22.06,
+     "y": 31.62,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TAL": {
+     "x": 32.71,
+     "y": 41.4,
+     "w": 4,
+     "m": 1,
+     "r": 0
+    },
+    "DRN": {
+     "x": 46.64,
+     "y": 33.26,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HA": {
+     "x": 50.24,
+     "y": 33.8,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "HB": {
+     "x": 8.15,
+     "y": 21.04,
+     "w": 7,
+     "m": 1,
+     "r": 0
+    },
+    "PX": {
+     "x": 28.71,
+     "y": 29.66,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TRJ": {
+     "x": 27.11,
+     "y": 28.94,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AB": {
+     "x": 17.39,
+     "y": 30.52,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "TEL": {
+     "x": 25.64,
+     "y": 27.54,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "GAL": {
+     "x": 22.33,
+     "y": 25.32,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "AC": {
+     "x": 23.86,
+     "y": 31.82,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "VEN": {
+     "x": 26.08,
+     "y": 28.98,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROA": {
+     "x": 17.44,
+     "y": 6.81,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "PROB": {
+     "x": 8.81,
+     "y": 6.47,
+     "w": 0,
+     "m": 0,
+     "r": 0
+    },
+    "WS": {
+     "x": 54.6,
+     "y": 27.03,
+     "w": 4,
+     "m": 4,
+     "r": 0
+    }
+   },
+   "events": [
+    {
+     "k": "move",
+     "u": "LOV",
+     "from": [
+      20.64,
+      31.11
+     ],
+     "to": [
+      16.77,
+      30.93
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPF",
+     "from": [
+      21.6,
+      31.4
+     ],
+     "to": [
+      39.77,
+      31.07
+     ]
+    },
+    {
+     "k": "move",
+     "u": "DPW",
+     "from": [
+      29.92,
+      2.7
+     ],
+     "to": [
+      29.31,
+      2.7
+     ]
+    },
+    {
+     "k": "move",
+     "u": "WS",
+     "from": [
+      49.52,
+      21.19
+     ],
+     "to": [
+      54.6,
+      27.03
+     ]
+    }
+   ],
+   "say": [
+    "Final round. The Death Guard spread over every objective they can reach.",
+    "Both Prosecutor squads are gone; only four Witchseekers remain.",
+    "Full time: Death Guard 87, Custodes 63! From 22 down to a 24-point win."
+   ],
+   "log": [
+    "Your units spread onto the objectives: Deathshroud by the centre, winged Prince by his home, Blight-hauler B on his expansion, foot Prince toward your expansion.",
+    "Not described in detail: by the end both Prosecutor units were gone, and only the 4 Witchseekers on your expansion were left.",
+    "Final score: Death Guard 87, Custodes 63."
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "a": {
+    "primary": 2,
+    "secondary": 5
+   },
+   "b": {
+    "primary": 2,
+    "secondary": 7
+   }
+  },
+  {
+   "round": 2,
+   "a": {
+    "primary": 10,
+    "secondary": 8
+   },
+   "b": {
+    "primary": 12,
+    "secondary": 12
+   }
+  },
+  {
+   "round": 3,
+   "a": {
+    "primary": 20,
+    "secondary": 10
+   },
+   "b": {
+    "primary": 27,
+    "secondary": 25
+   }
+  },
+  {
+   "round": 4,
+   "a": {
+    "primary": 37,
+    "secondary": 18
+   },
+   "b": {
+    "primary": 30,
+    "secondary": 30
+   }
+  },
+  {
+   "round": 5,
+   "a": {
+    "primary": 59,
+    "secondary": 28
+   },
+   "b": {
+    "primary": 33,
+    "secondary": 30
+   }
+  }
+ ]
+}

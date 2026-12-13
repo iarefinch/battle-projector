@@ -115,6 +115,30 @@
     });
     if (!Object.keys(units).length) err('units', 'no units');
 
+    // Links from game units to army list entries (units[].list): valid indexes, each entry used once, points add up.
+    for (const side of SIDES) {
+      const list = (g.sides || {})[side] && g.sides[side].list;
+      const seen = new Map();
+      (g.units || []).forEach((u, i) => {
+        if (u.list === undefined || u.side !== side) return;
+        const p = `units[${i}].list`;
+        if (!list || !Array.isArray(list.units)) return err(p, `links to an army list, but sides.${side} has none`);
+        if (!Array.isArray(u.list) || !u.list.length) return err(p, 'should be a list of entry indexes');
+        let pts = 0;
+        for (const ix of u.list) {
+          const e = list.units[ix];
+          if (!e) { err(p, `no list entry ${ix}`); continue; }
+          if (seen.has(ix)) err(p, `entry ${ix} (${e.name}) is already linked to ${seen.get(ix)}`);
+          seen.set(ix, u.id);
+          pts += e.points;
+        }
+        if (u.pts && pts !== u.pts) warn(p, `linked entries add up to ${pts} points, the unit says ${u.pts}`);
+      });
+      if (list && Array.isArray(list.units) && seen.size && seen.size < list.units.length) {
+        warn(`sides.${side}.list`, `${list.units.length - seen.size} list entr${list.units.length - seen.size === 1 ? 'y is' : 'ies are'} not linked to a unit`);
+      }
+    }
+
     const unitRef = (p, id) => { if (id !== undefined && !units[id]) err(p, `unknown unit "${id}"`); };
     if (!Array.isArray(g.frames) || !g.frames.length) err('frames', 'no frames');
     (g.frames || []).forEach((f, i) => {
@@ -127,7 +151,7 @@
         const s = f.units[id];
         unitRef(`${p}.units`, id);
         if (!isNum(s.x) || !isNum(s.y)) err(`${p}.units.${id}`, 'needs x and y');
-        else if (!onBoard(s.x, s.y)) warn(`${p}.units.${id}`, 'is off the board');
+        else if (!s.r && !onBoard(s.x, s.y)) warn(`${p}.units.${id}`, 'is off the board');   // units in reserve (r: 1) sit off the board
         if (units[id] && s.w > units[id].w) warn(`${p}.units.${id}.w`, 'more wounds than the unit starts with');
       }
       (f.events || []).forEach((e, j) => {

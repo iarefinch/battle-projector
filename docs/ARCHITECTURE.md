@@ -17,7 +17,7 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | `data/changelog.json` | What has been built, newest first |
 | `games/` | One JSON file per game, plus `index.json` listing them ([format](game-format.md)) |
 | `photos/<game id>/` | That game's table photos, already straightened onto the board |
-| `tools/` | Node scripts: `validate.js` (games), `parse-list.js` (army lists); no dependencies |
+| `tools/` | Node scripts: `validate.js` (games), `parse-list.js` (army lists), `link-lists.js` (unit ↔ list links); no dependencies |
 | `tests/` | `node --test tests/*.test.js`; real exports in `tests/fixtures/` |
 | `docs/` | This page, the content rules, the game file format and the army list format |
 
@@ -49,7 +49,8 @@ anything defined by the files above it at load time, and anything at all once th
 | 10 | `report.js` | Report tab |
 | 11 | `data-io.js` | Import / export tab and local drafts |
 | 11a | `list-gwapp.js` | Reads 40k app list exports. No DOM; also used by Node tools and tests |
-| 11b | `list-panel.js` | Army lists panel on the Import / export tab |
+| 11b | `list-link.js` | Links game units to army list entries. No DOM; also used by Node tools and tests |
+| 11c | `list-panel.js` | Army lists panel on the Import / export tab |
 | 12 | `view3d.js` | 3D view (loads three.js from cdnjs on first use) |
 | 13 | `games.js` | Reads `games/index.json`, opens games, `?game=` links |
 | 14 | `boot.js` | Starts the page |
@@ -69,7 +70,7 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 - New features get their own file; a file that grows past one concern gets split.
 - Every file starts with a comment saying what it is for.
 - Anything that reads or writes game files goes through `js/format.js`, so the browser and the tools agree.
-- Readers that don't touch the page (`format.js`, `list-gwapp.js`) work in both the browser and Node, and have tests.
+- Readers that don't touch the page (`format.js`, `list-gwapp.js`, `list-link.js`) work in both the browser and Node, and have tests.
 - Before pushing: `node --test tests/*.test.js` and `node tools/validate.js` (GitHub runs both on every push).
 - Every change that's pushed gets an entry in `data/changelog.json` (date, area, title, items).
 - New pages: start from `changelog.html` (base styles, link bar, disclaimer) and add their own CSS and JS file.

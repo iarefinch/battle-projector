@@ -1,7 +1,8 @@
 /**
  * Army lists panel (Import / export tab): paste one or more 40k app exports, check what was read,
- * and attach a list to side A or B of the open game (stored in sides.<a|b>.list).
- * Parsing is done by js/list-gwapp.js; this file only handles the panel.
+ * and attach a list to side A or B of the open game (stored in sides.<a|b>.list). Attaching also links
+ * the side's units to list entries (units[].list) where the match is unambiguous.
+ * Parsing is done by js/list-gwapp.js and matching by js/list-link.js; this file only handles the panel.
  */
 const listPanel = (() => {
   let parsed = [];   // lists read from the last paste
@@ -42,13 +43,16 @@ const listPanel = (() => {
     const html = BattleFormat.SIDES.map(s => {
       const l = G.sides[s].list;
       if (!l || !l.units) return `<p class="hint"><b>${esc(sideName(s))}:</b> no list attached.</p>`;
-      return `<details class="listcard"><summary><b>${esc(sideName(s))}:</b> ${esc(l.name)} · ${l.points} points</summary>
+      const units = G.units.filter(u => u.side === s), linked = units.filter(u => Array.isArray(u.list)).length;
+      return `<details class="listcard"><summary><b>${esc(sideName(s))}:</b> ${esc(l.name)} · ${l.points} points · ${linked} of ${units.length} units linked</summary>
         ${header(l)}${listTable(l)}
         <div class="row"><button class="btn" data-detach="${s}">Remove list</button></div></details>`;
     }).join('');
     $('#lattached').innerHTML = html;
     $('#lattached').querySelectorAll('button[data-detach]').forEach(b => b.onclick = () => {
-      delete G.sides[b.dataset.detach].list;
+      const side = b.dataset.detach;
+      delete G.sides[side].list;
+      G.units.filter(u => u.side === side).forEach(u => delete u.list);
       saveDraft(); renderAttached(); renderPreview();
     });
   }
@@ -58,9 +62,15 @@ const listPanel = (() => {
     delete copy.warnings;                                   // checks are for the person pasting, not the file
     G.sides[side].list = copy;
     if (!G.sides[side].detachment && copy.detachments.length) G.sides[side].detachment = copy.detachments[0].name;
+    // Link the board's units to the new list; old links pointed into the previous list, so they go.
+    const units = G.units.filter(u => u.side === side);
+    units.forEach(u => delete u.list);
+    const { links, unmatched } = ListLink.suggest(G, side);
+    units.forEach(u => { if (links[u.id]) u.list = links[u.id]; });
     saveDraft();
     renderAttached(); renderPreview();
-    $('#lmsg').innerHTML = `<p class="hint">Attached “${esc(l.name)}” to ${esc(sideName(side))}. Export the game to keep it.</p>`;
+    const missing = unmatched.length ? ` Not matched: ${unmatched.map(id => (U[id] || {}).name || id).join(', ')}.` : '';
+    $('#lmsg').innerHTML = `<p class="hint">Attached “${esc(l.name)}” to ${esc(sideName(side))} and linked ${units.length - unmatched.length} of ${units.length} units.${esc(missing)} Export the game to keep it.</p>`;
   }
 
   function read() {
