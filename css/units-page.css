@@ -10,11 +10,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.units {
-  position: sticky;
-  top: 12px;
-  max-height: calc(100vh - 24px);
-  overflow: auto;
+/* The unit list stays in view beside the form on wide screens; on phones it scrolls away above it. */
+@media (min-width: 861px) {
+  .units {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
 }
 .units input[type='search'] {
   width: 100%;
