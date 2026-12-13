@@ -1,0 +1,50 @@
+{
+ "id": "test-horde/spore-cannon",
+ "name": "Spore Cannon",
+ "keywords": [
+  "Monster"
+ ],
+ "profiles": [
+  {
+   "name": "Spore Cannon",
+   "M": 5,
+   "T": 8,
+   "Sv": 4,
+   "W": 10,
+   "Ld": 8,
+   "OC": 2
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Spore barrage",
+   "type": "ranged",
+   "range": 36,
+   "A": "D6",
+   "skill": 4,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Blast",
+    "Indirect Fire"
+   ]
+  },
+  {
+   "name": "Lashing tendrils",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 4,
+   "S": 5,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  }
+ ],
+ "faction": "Test Horde",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

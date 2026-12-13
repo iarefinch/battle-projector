@@ -1,0 +1,46 @@
+Horde Test List (700 Points)
+
+Test Horde
+Test Swarm (0 Detachment Points)
+Take and Hold
+Strike Force (2'000 Points)
+
+ATTACHED UNITS
+
+Attached unit 1
+
+Horde Warboss (90 Points)
+  • Attached as: Leader (Character)
+  • 1x Bone cleaver
+
+Brute Pack (150 Points)
+  • Attached as: Bodyguard
+  • 3x Brute
+     ◦ 3x Crushing claws
+
+OTHER DATASHEETS
+
+Swarmlings (70 Points)
+  • 10x Swarmling
+     ◦ 10x Spitter
+     ◦ 10x Claws
+
+Swarmlings (70 Points)
+  • 10x Swarmling
+     ◦ 10x Spitter
+     ◦ 10x Claws
+
+Swarmlings (70 Points)
+  • 10x Swarmling
+     ◦ 10x Spitter
+     ◦ 10x Claws
+
+Spore Cannon (125 Points)
+  • 1x Spore barrage
+  • 1x Lashing tendrils
+
+Spore Cannon (125 Points)
+  • 1x Spore barrage
+  • 1x Lashing tendrils
+
+Exported with App Version: v0.0.0 (0), Data Version: test

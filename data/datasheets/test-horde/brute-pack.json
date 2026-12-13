@@ -1,0 +1,48 @@
+{
+ "id": "test-horde/brute-pack",
+ "name": "Brute Pack",
+ "keywords": [
+  "Infantry"
+ ],
+ "profiles": [
+  {
+   "name": "Brute",
+   "M": 6,
+   "T": 6,
+   "Sv": 4,
+   "W": 4,
+   "Ld": 7,
+   "OC": 1
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Crushing claws",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 7,
+   "AP": -2,
+   "D": 2,
+   "keywords": []
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Thick Hide",
+   "summary": "Fictional: ignores a wound on a 6.",
+   "effects": [
+    {
+     "type": "fnp",
+     "value": 6
+    }
+   ]
+  }
+ ],
+ "faction": "Test Horde",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

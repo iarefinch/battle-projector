@@ -1,0 +1,78 @@
+# Simulator
+
+Plays two armies against each other many times and summarises the results. It is an **approximation for
+comparing options** (lists, deployments, who goes first, play style), not a prediction of a real game.
+
+Use it on the [Simulator page](https://iarefinch.github.io/battle-projector/sim.html) or from the command line:
+
+```
+node tools/sim.js --a data/samples/test-legion.txt --b data/samples/test-horde.txt --n 1000
+node tools/sim.js --game games/<id>.json --n 1000             armies, fielding and board from a played game
+node tools/sim.js --a … --b … --replay 58 --out sim.json      save one game as a replay
+```
+
+## How it works
+
+```
+40k app export ──► list-gwapp ──► army list ──┐
+                                              ├─► datasheets.buildArmy ──► units ──► engine.play ──► result (+ replay frames)
+datasheet library (data/datasheets/) ─────────┘                                          │
+                                                                                         └─► batch.run ──► statistics
+```
+
+| File | Concern |
+| --- | --- |
+| `js/sim/rng.js` | Seeded random numbers and dice expressions (`D6+1`): the same seed replays the same game |
+| `js/sim/datasheets.js` | Loads the library; turns an army list into units with models, wounds and weapons |
+| `js/sim/combat.js` | Attack sequence: hit, wound, save, damage, Feel No Pain; expected damage for the AI |
+| `js/sim/geometry.js` | Distances, line of sight, cover, movement |
+| `js/sim/mission.js` | Objective control and scoring settings |
+| `js/sim/ai.js` | Decisions: who holds objectives, where to move, what to shoot, when to charge |
+| `js/sim/engine.js` | The game loop; records frames in the battle-replay format |
+| `js/sim/batch.js` | Many games → win rates, averages, margins, unit survival, seeds worth watching |
+| `js/sim/worker.js` | Runs batches in a Web Worker so the page stays responsive |
+
+All of them run unchanged in the browser, the worker and Node, and are covered by `tests/sim.test.js`.
+
+## What it models
+
+- **Deployment**: units alternate into their deployment zones (from the chosen battlefield), spread out.
+- **Movement**: up to the slowest model's Move; Advance adds D6 (then no shooting except Assault weapons, no charge).
+  Units never end a move within 1" of an enemy.
+- **Shooting**: each unit fires all its ranged weapons at the most valuable visible target in range, re-targeting
+  when a target dies. Line of sight is blocked by the battlefield's solid walls; standing in terrain or being seen
+  across a wall gives cover.
+- **Attacks**: hit and wound rolls (unmodified 6 always succeeds, 1 always fails), saves with AP, invulnerable saves,
+  cover (not better than 3+ against AP 0), damage per model with excess lost, Feel No Pain.
+  Weapon keywords: see [datasheet format](datasheet-format.md#weapon-keywords-the-simulator-understands).
+- **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
+  last model removed.
+- **Charges**: 2D6 against the distance (must end within 1"); chargers fight first, then the sides alternate.
+- **Scoring** (adjustable on the page): primary VP for objectives held at the end of your own turn from round 2
+  (5 per objective, up to 15 a turn and 50 a game) and kill points as a stand-in for secondaries
+  (3 per unit destroyed, up to 30). Objectives stay with the last side to hold them until the other side contests.
+
+## What it doesn't model (yet)
+
+Detachment rules, stratagems and CP use; most datasheet abilities (only Feel No Pain so far); real mission and
+secondary cards; battle-shock; reserves and Deep Strike; pile-in and consolidation; terrain slowing movement;
+Hazardous and Precision; Fights First; one model's choice between several ranged weapon profiles. These come with
+the datasheet effects and the coach.
+
+## The opponent
+
+Both sides use the same simple, readable rules, in three styles:
+
+| Style | Holds objectives with | Charges when the odds are at least |
+| --- | --- | --- |
+| Balanced | 3 cheapest scoring units | 35% (melee units), 60% (others) |
+| Aggressive | 1 | 25% / 50% |
+| For objectives | 5 | 50% / 75% |
+
+## Reading the results
+
+- Win rates are from both sides' point of view over all games; with "Half each" for the first turn,
+  the split by who went first shows how much going first matters.
+- The margin histogram shows how close games are; a typical game (the median) and each side's best win can be
+  opened in the replay viewer, phase by phase, by seed.
+- Results are only as good as the datasheets, the rules covered above and the opponent's decisions.

@@ -11,9 +11,10 @@ fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 index.html          replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
 align.html          straighten a table photo and read unit positions
+sim.html            simulator: many games between two lists, odds, watch any game
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
-data/               site data (changelog)
+data/               changelog, datasheet library, sample lists
 games/              one JSON file per game + index.json
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)
@@ -25,6 +26,8 @@ docs/               architecture and the game file format
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is split and loaded
 - [docs/game-format.md](docs/game-format.md): the game file format (version 2)
 - [docs/army-list-format.md](docs/army-list-format.md): army lists, and how 40k app exports are read
+- [docs/datasheet-format.md](docs/datasheet-format.md): the datasheet library (typed in by hand)
+- [docs/simulator.md](docs/simulator.md): what the simulator models, and what it doesn't yet
 
 ## Opening a game
 

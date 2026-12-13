@@ -1,0 +1,189 @@
+/**
+ * Attack resolution: hit, wound, save, damage, with the common weapon keywords.
+ *
+ * Works on simulator units from js/sim/datasheets.js (models with profile, current wounds w and
+ * weapons, already ordered for casualties). The rules are the core attack sequence, written from
+ * scratch in our own words (see docs/simulator.md for what's covered and what isn't).
+ *
+ * Shared by browser, worker and Node (global `SimCombat`).
+ */
+(function (root) {
+  'use strict';
+
+  const SimRng = typeof module === 'object' && module.exports ? require('./rng.js') : root.SimRng;
+
+  const alive = u => u.models.filter(m => m.w > 0);
+  const isDead = u => !u.models.some(m => m.w > 0);
+
+  /** Toughness used for wound rolls: the bodyguard's while any are left, else the first model's. */
+  function toughness(u) {
+    const a = alive(u);
+    const guard = a.find(m => !m.leader) || a[0];
+    return guard ? guard.profile.T : 1;
+  }
+
+  /** Roll needed to wound for Strength s against Toughness t. */
+  function woundTarget(s, t) {
+    if (s >= 2 * t) return 2;
+    if (s > t) return 3;
+    if (s === t) return 4;
+    if (s * 2 <= t) return 6;
+    return 5;
+  }
+
+  /** Best save for a model against an AP, counting invulnerable saves and cover. */
+  function saveTarget(model, ap, cover) {
+    let armour = model.profile.Sv - ap; // AP is negative, e.g. -2 makes 3+ into 5+
+    // Cover improves the armour save by 1, but not to better than 3+ against AP 0.
+    if (cover && !(model.profile.Sv <= 3 && ap === 0)) armour -= 1;
+    const inv = model.profile.inv || 7;
+    return Math.max(2, Math.min(armour, inv));
+  }
+
+  const hasKeyword = (u, kw) => [...u.kw].some(k => k.toLowerCase() === kw.toLowerCase());
+
+  /**
+   * Apply damage to the target, model by model in casualty order, with Feel No Pain.
+   * `carry` (mortal wounds) spills over into the next model; normal damage doesn't.
+   * Returns { lost: wounds removed, slain: models killed }.
+   */
+  function applyDamage(target, dmg, carry, rng) {
+    const saved = () => target.fnp && rng.d6() >= target.fnp; // Feel No Pain, per point of damage
+    let lost = 0,
+      slain = 0;
+    if (!carry) {
+      const m = target.models.find(x => x.w > 0);
+      if (!m) return { lost, slain };
+      let d = 0;
+      for (let i = 0; i < dmg; i++) if (!saved()) d++;
+      d = Math.min(d, m.w); // excess damage on one model is lost
+      m.w -= d;
+      lost = d;
+      if (d && m.w <= 0) slain = 1;
+      return { lost, slain };
+    }
+    for (let i = 0; i < dmg; i++) {
+      // mortal wounds spill into the next model
+      const m = target.models.find(x => x.w > 0);
+      if (!m) break;
+      if (saved()) continue;
+      m.w--;
+      lost++;
+      if (m.w <= 0) slain++;
+    }
+    return { lost, slain };
+  }
+
+  /**
+   * Resolve `count` models' attacks with one weapon against `target`.
+   * ctx: { distance (edge to edge, inches), stationary, cover, rng }
+   * Returns { attacks, hits, wounds, lost, slain }.
+   */
+  function attack(weapon, count, target, ctx) {
+    const { rng } = ctx,
+      f = weapon.flags;
+    const out = { attacks: 0, hits: 0, wounds: 0, lost: 0, slain: 0 };
+    const halfRange = weapon.type === 'ranged' && ctx.distance <= weapon.range / 2;
+
+    // Number of attacks.
+    for (let i = 0; i < count; i++) {
+      let a = SimRng.roll(weapon.A, ctx.rng);
+      if (f.blast) a += Math.floor(alive(target).length / 5);
+      if (f.rapid && halfRange) a += SimRng.roll(f.rapid, rng);
+      out.attacks += a;
+    }
+
+    // Hits: unmodified 6 always hits (critical), 1 always misses; modifiers capped at ±1.
+    let hits = 0,
+      autoWounds = 0;
+    const hitMod = Math.max(-1, Math.min(1, f.heavy && ctx.stationary ? 1 : 0));
+    for (let i = 0; i < out.attacks; i++) {
+      if (f.torrent) {
+        hits++;
+        continue;
+      }
+      const r = rng.d6();
+      const crit = r === 6;
+      if (crit || (r !== 1 && r + hitMod >= weapon.skill)) {
+        if (crit && f.lethal) autoWounds++;
+        else hits++;
+        if (crit && f.sustained) hits += SimRng.roll(f.sustained, rng);
+      }
+    }
+    out.hits = hits + autoWounds;
+
+    // Wounds: Anti-X makes lower rolls critical; critical wounds with Devastating Wounds become mortal wounds.
+    const T = toughness(target),
+      need = woundTarget(weapon.S, T);
+    const antiOn = f.anti.filter(a => hasKeyword(target, a.keyword)).reduce((n, a) => Math.min(n, a.on), 6);
+    let wounds = autoWounds,
+      mortal = 0;
+    for (let i = 0; i < hits; i++) {
+      let r = rng.d6();
+      if (f.twin && r < need && r < antiOn) r = rng.d6(); // re-roll a failed wound
+      const crit = r >= antiOn;
+      if (crit || (r !== 1 && r >= need)) {
+        if (crit && f.devastating)
+          mortal += SimRng.roll(weapon.D, rng) + (f.melta && halfRange ? SimRng.roll(f.melta, rng) : 0);
+        else wounds++;
+      }
+    }
+    out.wounds = wounds + (mortal ? 1 : 0);
+
+    // Saves and damage, one wound at a time against the model taking it.
+    for (let i = 0; i < wounds && !isDead(target); i++) {
+      const m = target.models.find(x => x.w > 0);
+      const sv = saveTarget(m, weapon.AP, ctx.cover && !f.ignoresCover);
+      const r = rng.d6();
+      if (r !== 1 && r >= sv) continue;
+      const d = SimRng.roll(weapon.D, rng) + (f.melta && halfRange ? SimRng.roll(f.melta, rng) : 0);
+      const res = applyDamage(target, d, false, rng);
+      out.lost += res.lost;
+      out.slain += res.slain;
+    }
+    if (mortal && !isDead(target)) {
+      const res = applyDamage(target, mortal, true, rng);
+      out.lost += res.lost;
+      out.slain += res.slain;
+    }
+    return out;
+  }
+
+  /**
+   * Expected wounds removed by `count` models firing `weapon` at `target` (no dice; used by the AI).
+   * Approximates keywords; good enough to rank targets and decide charges.
+   */
+  function expected(weapon, count, target, ctx = {}) {
+    if (isDead(target)) return 0;
+    const f = weapon.flags,
+      halfRange = weapon.type === 'ranged' && (ctx.distance || 0) <= weapon.range / 2;
+    let a =
+      SimRng.mean(weapon.A) +
+      (f.blast ? Math.floor(alive(target).length / 5) : 0) +
+      (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
+    a *= count;
+    const pHit = f.torrent
+      ? 1
+      : Math.max(1, 7 - Math.max(2, weapon.skill - (f.heavy && ctx.stationary ? 1 : 0))) / 6;
+    const pCrit = f.torrent ? 0 : 1 / 6;
+    let hits = a * pHit + (f.sustained ? a * pCrit * SimRng.mean(f.sustained) : 0);
+    const need = woundTarget(weapon.S, toughness(target));
+    let pWound = (7 - need) / 6;
+    if (f.twin) pWound = 1 - (1 - pWound) ** 2;
+    const lethal = f.lethal ? a * pCrit : 0;
+    const wounds = (hits - lethal) * pWound + lethal;
+    const m = alive(target)[0];
+    const sv = saveTarget(m, weapon.AP, ctx.cover && !f.ignoresCover);
+    const pFail = Math.min(1, (sv - 1) / 6);
+    const dmg = Math.min(
+      SimRng.mean(weapon.D) + (f.melta && halfRange ? SimRng.mean(f.melta) : 0),
+      m.profile.W,
+    );
+    const fnp = target.fnp ? (target.fnp - 1) / 6 : 1;
+    return wounds * pFail * dmg * fnp;
+  }
+
+  const api = { attack, expected, alive, isDead, toughness, woundTarget, saveTarget, applyDamage };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.SimCombat = api;
+})(this);

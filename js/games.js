@@ -1,6 +1,8 @@
 /**
  * Game library: reads games/index.json, opens a game by id, keeps ?game= in the URL.
+ * ?sim=1 opens the simulated game the simulator page left in this browser (localStorage SIM_KEY).
  */
+const SIM_KEY = 'battle-projector-sim';
 async function getJSON(u) {
   const r = await fetch(u, { cache: 'no-cache' });
   if (!r.ok) throw new Error(u + ' (' + r.status + ')');
@@ -28,12 +30,35 @@ async function boot() {
       g => `<option value="${esc(g.id)}">${esc(g.date)} · ${esc(g.title)}</option>`,
     ).join('');
     $('#pickwrap').style.display = GAMES.length > 1 ? '' : 'none';
-    sel.onchange = () => openGame(sel.value).catch(e => alertMsg(e));
-    await openGame(new URLSearchParams(location.search).get('game'));
+    sel.onchange = () => (sel.value === SIM_KEY ? openSim() : openGame(sel.value)).catch(e => alertMsg(e));
+    if (new URLSearchParams(location.search).get('sim')) await openSim();
+    else await openGame(new URLSearchParams(location.search).get('game'));
   } catch (e) {
     alertMsg(e);
   }
   if (G) requestAnimationFrame(tick);
+}
+/** Open the simulated game saved by sim.html, and add it to the picker. */
+async function openSim() {
+  let game = null;
+  try {
+    game = JSON.parse(localStorage.getItem(SIM_KEY));
+  } catch (e) {
+    game = null;
+  }
+  if (!game) throw new Error('No simulated game found in this browser. Run one on the Simulator page first.');
+  const sel = $('#gamepick');
+  if (![...sel.options].some(o => o.value === SIM_KEY)) {
+    sel.insertAdjacentHTML(
+      'afterbegin',
+      `<option value="${SIM_KEY}">Simulated · ${esc(game.meta.title)}</option>`,
+    );
+  }
+  $('#pickwrap').style.display = '';
+  SEED = game;
+  load(clone(SEED));
+  setView('watch');
+  sel.value = SIM_KEY;
 }
 /** Show a loading problem in the page title area. */
 function alertMsg(e) {

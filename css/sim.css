@@ -1,0 +1,298 @@
+/* Simulator page (sim.html). Builds on css/base.css.
+   Chart colours: validated categorical pair (blue / orange) instead of the sides' own colours,
+   which are too close to tell apart for colour-blind readers; every mark also has a text label. */
+.sim-viz {
+  --side-a: #257de0;
+  --side-b: #f47230;
+  --draw: #cfcfcf;
+  --surface: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) .sim-viz {
+    --side-a: #338ced;
+    --side-b: #e76624;
+    --draw: #4a4a4a;
+    --surface: #1d201e;
+  }
+}
+:root[data-theme='dark'] .sim-viz {
+  --side-a: #338ced;
+  --side-b: #e76624;
+  --draw: #4a4a4a;
+  --surface: #1d201e;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+.panel h2 {
+  font-size: 24px;
+  margin: 8px 0 10px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.row label,
+.grid2 label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font:
+    600 15px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 700px) {
+  .sides {
+    grid-template-columns: 1fr;
+  }
+}
+.side h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.key {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+.key.a {
+  background: var(--side-a, #257de0);
+}
+.key.b {
+  background: var(--side-b, #f47230);
+}
+.sim-viz .key.a {
+  background: var(--side-a);
+}
+.sim-viz .key.b {
+  background: var(--side-b);
+}
+textarea {
+  width: 100%;
+  min-height: 150px;
+  font:
+    13px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+}
+.status {
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 20px;
+}
+.status .ok {
+  color: var(--ok);
+}
+.status .bad {
+  color: var(--bad);
+}
+.status ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+details summary {
+  cursor: pointer;
+  font:
+    600 18px 'Barlow Condensed',
+    sans-serif;
+  min-height: 32px;
+}
+.hint {
+  font-size: 14px;
+  color: var(--mute);
+}
+.hide {
+  display: none !important;
+}
+progress {
+  width: 180px;
+  height: 10px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Results */
+.headline {
+  font:
+    700 clamp(28px, 4vw, 40px) 'Barlow Condensed',
+    sans-serif;
+  margin: 4px 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.card .v {
+  font:
+    700 28px 'Barlow Condensed',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.card .l {
+  font-size: 13px;
+  color: var(--mute);
+}
+.split {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+.split span {
+  display: block;
+  min-width: 2px;
+}
+.split .a {
+  background: var(--side-a);
+}
+.split .d {
+  background: var(--draw);
+}
+.split .b {
+  background: var(--side-b);
+}
+.split-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.split-row {
+  margin: 10px 0 14px;
+}
+.split-row h4 {
+  margin: 0;
+  font:
+    600 16px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+}
+.hist {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  align-items: end;
+  height: 160px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.hist .bar {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.hist .bar i {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  min-height: 1px;
+}
+.hist .bar.a i {
+  background: var(--side-a);
+}
+.hist .bar.b i {
+  background: var(--side-b);
+}
+.hist .bar:hover i,
+.hist .bar:focus i {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.hist-axis {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  font-size: 11px;
+  color: var(--mute);
+  text-align: center;
+  margin-top: 4px;
+}
+.tip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  z-index: 10;
+  max-width: 240px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 8px 0;
+}
+th,
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+th {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+}
+td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meter {
+  display: inline-block;
+  width: 70px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  vertical-align: middle;
+  margin-left: 8px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.watch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

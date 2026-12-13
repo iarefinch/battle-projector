@@ -1,0 +1,55 @@
+Legion Test List (705 Points)
+
+Test Legion
+Test Detachment (0 Detachment Points)
+Take and Hold
+Strike Force (2'000 Points)
+
+ATTACHED UNITS
+
+Attached unit 1
+
+Legion Captain (80 Points)
+  • Attached as: Leader (Character)
+  • 1x Master pistol
+  • 1x Relic sword
+
+Shield Wardens (100 Points)
+  • Attached as: Bodyguard (Battleline)
+  • 1x Warden Sergeant
+     ◦ 1x Carbine
+     ◦ 1x Shock maul
+  • 4x Warden
+     ◦ 1x Plasma lance
+     ◦ 3x Carbine
+     ◦ 4x Combat blade
+
+CHARACTERS
+
+OTHER DATASHEETS
+
+Siege Walker (175 Points)
+  • 1x Twin autocannon
+  • 1x Siege fist
+
+Shield Wardens (100 Points)
+  • 1x Warden Sergeant
+     ◦ 1x Carbine
+     ◦ 1x Combat blade
+  • 4x Warden
+     ◦ 4x Carbine
+     ◦ 4x Combat blade
+
+Siege Walker (175 Points)
+  • 1x Twin autocannon
+  • 1x Siege fist
+
+Shield Wardens (75 Points)
+  • 1x Warden Sergeant
+     ◦ 1x Carbine
+     ◦ 1x Combat blade
+  • 2x Warden
+     ◦ 2x Carbine
+     ◦ 2x Combat blade
+
+Exported with App Version: v0.0.0 (0), Data Version: test

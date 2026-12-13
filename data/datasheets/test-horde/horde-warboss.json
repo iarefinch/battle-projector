@@ -1,0 +1,45 @@
+{
+ "id": "test-horde/horde-warboss",
+ "name": "Horde Warboss",
+ "keywords": [
+  "Infantry",
+  "Character"
+ ],
+ "profiles": [
+  {
+   "name": "Horde Warboss",
+   "M": 6,
+   "T": 6,
+   "Sv": 3,
+   "inv": 5,
+   "W": 6,
+   "Ld": 6,
+   "OC": 1
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Bone cleaver",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 2,
+   "S": 8,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Devastating Wounds"
+   ]
+  }
+ ],
+ "leader": {
+  "canLead": [
+   "Brute Pack"
+  ]
+ },
+ "faction": "Test Horde",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

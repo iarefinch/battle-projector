@@ -11,6 +11,21 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "simulator",
+   "title": "Simulator rebuilt for the browser",
+   "items": [
+    "New Simulator page: pick two armies (pasted 40k app exports, a played game, or the test armies), a battlefield, who goes first and each side's play style, then run 100 to 5,000 games",
+    "1,000 games in about a second, in the background so the page stays responsive",
+    "Results: win rates, how much going first matters, average scores, how close the games are, and how often each unit survives",
+    "Watch any simulated game (a typical one, or each side's best win) in the replay viewer, phase by phase",
+    "Models movement, line of sight and cover, the full attack sequence with common weapon keywords, leaders joined to units, charges and fights, objective control and scoring",
+    "Starting a run from a played game fields the units exactly as they were on the table",
+    "Datasheet library format with a checker; two invented test factions until real datasheets are typed in",
+    "docs/simulator.md lists what is and isn't modelled yet; node tools/sim.js runs it from the command line"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "foundations",
    "title": "Viewer code tidied and documented",
    "items": [

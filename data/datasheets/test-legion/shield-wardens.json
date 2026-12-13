@@ -1,0 +1,85 @@
+{
+ "id": "test-legion/shield-wardens",
+ "name": "Shield Wardens",
+ "keywords": [
+  "Infantry",
+  "Battleline"
+ ],
+ "profiles": [
+  {
+   "name": "Warden",
+   "M": 6,
+   "T": 4,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  },
+  {
+   "name": "Warden Sergeant",
+   "M": 6,
+   "T": 4,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Carbine",
+   "type": "ranged",
+   "range": 24,
+   "A": 2,
+   "skill": 3,
+   "S": 4,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  },
+  {
+   "name": "Plasma lance",
+   "type": "ranged",
+   "range": 18,
+   "A": 1,
+   "skill": 3,
+   "S": 8,
+   "AP": -3,
+   "D": 2,
+   "keywords": []
+  },
+  {
+   "name": "Combat blade",
+   "type": "melee",
+   "range": 0,
+   "A": 2,
+   "skill": 3,
+   "S": 4,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  },
+  {
+   "name": "Shock maul",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 6,
+   "AP": -1,
+   "D": 2,
+   "keywords": []
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Hold the Line",
+   "summary": "Fictional: no game effect yet."
+  }
+ ],
+ "faction": "Test Legion",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

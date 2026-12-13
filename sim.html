@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap sim-viz">
+ <header>
+  <h1>Simulator</h1>
+  <p class="sub">Play two armies against each other hundreds of times and see how it tends to go. An approximation for
+  comparing options, not a prediction: see <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/simulator.md" target="_blank" rel="noopener">what it models</a>.</p>
+ </header>
+
+ <section class="panel" id="setup">
+  <h2>Armies</h2>
+  <div class="row">
+   <label>Start from <select id="from">
+    <option value="">Paste two lists</option>
+    <option value="samples">Test armies (fictional)</option>
+   </select></label>
+  </div>
+  <div class="sides">
+   <div class="side" data-side="a">
+    <h3><span class="key a" aria-hidden="true"></span>Side A</h3>
+    <textarea id="la" placeholder="Paste a 40k app export" aria-label="Army list for side A"></textarea>
+    <div class="status" id="sa" aria-live="polite"></div>
+   </div>
+   <div class="side" data-side="b">
+    <h3><span class="key b" aria-hidden="true"></span>Side B</h3>
+    <textarea id="lb" placeholder="Paste a 40k app export" aria-label="Army list for side B"></textarea>
+    <div class="status" id="sb" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <h2>Battlefield and settings</h2>
+  <div class="grid2">
+   <label>Battlefield <select id="board"><option value="">Open field, 5 objectives</option></select></label>
+   <label>First turn <select id="first">
+    <option value="alternate">Half each</option><option value="a">Side A</option><option value="b">Side B</option><option value="random">Random</option>
+   </select></label>
+   <label>Side A plays <select id="stylea"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option></select></label>
+   <label>Side B plays <select id="styleb"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option></select></label>
+   <label>Games <select id="n"><option>100</option><option>500</option><option selected>1000</option><option>5000</option></select></label>
+  </div>
+  <details>
+   <summary>Scoring</summary>
+   <div class="grid2">
+    <label>VP per objective held <input type="number" id="perObjective" value="5" min="0" max="15"></label>
+    <label>Primary cap per turn <input type="number" id="primaryPerTurn" value="15" min="0" max="50"></label>
+    <label>VP per unit destroyed <input type="number" id="perKill" value="3" min="0" max="10"></label>
+    <label>Kill points cap <input type="number" id="secondaryMax" value="30" min="0" max="45"></label>
+   </div>
+   <p class="hint">A generic stand-in for missions: primary for objectives held at the end of your own turn from round 2, and kill points in place of secondary cards.</p>
+  </details>
+  <div class="row">
+   <button class="btn pri" id="run" disabled>Run simulations</button>
+   <progress id="prog" max="1" value="0" class="hide"></progress>
+   <span class="hint" id="rmsg" aria-live="polite"></span>
+  </div>
+ </section>
+
+ <section class="panel hide" id="results" aria-live="polite"></section>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/list-gwapp.js"></script>
+<script src="js/sim/datasheets.js"></script>
+<script src="js/sim/geometry.js"></script>
+<script src="js/sim/mission.js"></script>
+<script src="js/sim-results.js"></script>
+<script src="js/sim-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+ "id": "test-legion/legion-captain",
+ "name": "Legion Captain",
+ "keywords": [
+  "Infantry",
+  "Character"
+ ],
+ "profiles": [
+  {
+   "name": "Legion Captain",
+   "M": 6,
+   "T": 4,
+   "Sv": 2,
+   "inv": 4,
+   "W": 5,
+   "Ld": 5,
+   "OC": 1
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Master pistol",
+   "type": "ranged",
+   "range": 12,
+   "A": 2,
+   "skill": 2,
+   "S": 5,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Relic sword",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 2,
+   "S": 6,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "leader": {
+  "canLead": [
+   "Shield Wardens"
+  ]
+ },
+ "faction": "Test Legion",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

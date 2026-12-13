@@ -1,0 +1,12 @@
+{
+ "id": "test-horde",
+ "name": "Test Horde",
+ "aliases": [],
+ "fictional": true,
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ },
+ "detachments": [],
+ "notes": "Fictional faction used to test the simulator."
+}

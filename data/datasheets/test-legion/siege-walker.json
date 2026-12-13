@@ -1,0 +1,51 @@
+{
+ "id": "test-legion/siege-walker",
+ "name": "Siege Walker",
+ "keywords": [
+  "Vehicle",
+  "Walker"
+ ],
+ "profiles": [
+  {
+   "name": "Siege Walker",
+   "M": 8,
+   "T": 9,
+   "Sv": 3,
+   "inv": 5,
+   "W": 12,
+   "Ld": 6,
+   "OC": 3
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Twin autocannon",
+   "type": "ranged",
+   "range": 48,
+   "A": 3,
+   "skill": 3,
+   "S": 9,
+   "AP": -1,
+   "D": 3,
+   "keywords": [
+    "Twin-linked"
+   ]
+  },
+  {
+   "name": "Siege fist",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 12,
+   "AP": -2,
+   "D": 3,
+   "keywords": []
+  }
+ ],
+ "faction": "Test Legion",
+ "source": {
+  "fictional": true,
+  "note": "Invented test data for the simulator; not a real faction."
+ }
+}

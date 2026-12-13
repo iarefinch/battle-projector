@@ -1,0 +1,263 @@
+/**
+ * Simulator page (sim.html): choose two armies and a battlefield, run a batch in a Web Worker
+ * (js/sim/worker.js), show the results (js/sim-results.js) and open any game in the Projector.
+ *
+ * Armies come from pasted 40k app exports, the fictional sample lists, or a played game (its
+ * lists, board and the way units were fielded). Stats come from the datasheet library.
+ */
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const esc = s =>
+    String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const SIM_KEY = 'battle-projector-sim'; // read by js/games.js (index.html?sim=1)
+  const SIDES = ['a', 'b'];
+
+  const st = {
+    lib: null,
+    games: [], // games/index.json entries
+    fromGame: null, // a played game the armies came from (lists + unit groups)
+    lists: { a: null, b: null },
+    armies: { a: null, b: null },
+    board: null,
+    boardName: '',
+    colors: {},
+    lastStats: null,
+  };
+
+  // ---------- loading ----------
+
+  async function getJSON(u) {
+    const r = await fetch(u, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${u} (${r.status})`);
+    return r.json();
+  }
+
+  async function init() {
+    SimResults.tooltips();
+    try {
+      st.lib = await SimData.loadLibrary('data/datasheets/');
+    } catch (e) {
+      $('#rmsg').textContent = `Couldn't load the datasheet library (${e.message}).`;
+      return;
+    }
+    try {
+      st.games = (await getJSON('games/index.json')).games || [];
+      const opts = st.games
+        .map(g => `<option value="${esc(g.file)}">${esc(g.date)} · ${esc(g.title)}</option>`)
+        .join('');
+      $('#from').insertAdjacentHTML('beforeend', `<optgroup label="A played game">${opts}</optgroup>`);
+      $('#board').insertAdjacentHTML(
+        'beforeend',
+        `<optgroup label="Battlefield from a game">${opts}</optgroup>`,
+      );
+    } catch (e) {
+      /* no games: paste and samples still work */
+    }
+    await setBoard();
+    update();
+  }
+
+  // ---------- armies ----------
+
+  /** Parse a side's textarea (unless the armies come from a game) and build its army. */
+  function readSide(s) {
+    const box = $(`#s${s}`);
+    st.armies[s] = null;
+    if (!st.fromGame) {
+      const text = $(`#l${s}`).value.trim();
+      st.lists[s] = null;
+      if (!text) {
+        box.innerHTML = '';
+        return;
+      }
+      try {
+        st.lists[s] = ListGWApp.parse(text);
+      } catch (e) {
+        box.innerHTML = `<span class="bad">${esc(e.message)}</span>`;
+        return;
+      }
+    }
+    const list = st.lists[s];
+    if (!list) {
+      box.innerHTML = '<span class="bad">This game has no army list for this side.</span>';
+      return;
+    }
+    const groups = st.fromGame
+      ? st.fromGame.units.filter(u => u.side === s && Array.isArray(u.list)).map(u => u.list)
+      : null;
+    const built = SimData.buildArmy(st.lib, list, s, groups && groups.length ? groups : null);
+    const fac = SimData.findFaction(st.lib, list.faction);
+    if (built.missing.length) {
+      const what = fac
+        ? `No datasheets yet for: ${built.missing.join(', ')}.`
+        : `No datasheets yet for ${list.faction}.`;
+      box.innerHTML = `<span class="bad">${esc(list.name)} · ${esc(list.faction)}: ${esc(what)}</span>
+        <div class="hint">Stats are typed in by hand into the datasheet library; until then this army can't be simulated.</div>`;
+      return;
+    }
+    st.armies[s] = built.units;
+    const warn = built.warnings.length
+      ? `<ul class="hint">${built.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`
+      : '';
+    box.innerHTML = `<span class="ok">✓ ${esc(list.name)}: ${esc(list.faction)}, ${list.points} points, ${built.units.length} units${fac && fac.fictional ? ' (fictional test faction)' : ''}</span>${warn}`;
+  }
+
+  function update() {
+    SIDES.forEach(readSide);
+    $('#run').disabled = !(st.armies.a && st.armies.b && st.board);
+  }
+  let timer = null;
+  ['#la', '#lb'].forEach(sel =>
+    $(sel).addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, 300);
+    }),
+  );
+
+  /** "Start from": paste, the fictional samples, or a played game. */
+  $('#from').onchange = async () => {
+    const v = $('#from').value;
+    st.fromGame = null;
+    st.colors = {};
+    ['#la', '#lb'].forEach(sel => {
+      $(sel).readOnly = false;
+    });
+    if (v === 'samples') {
+      $('#la').value = await (await fetch('data/samples/test-legion.txt')).text();
+      $('#lb').value = await (await fetch('data/samples/test-horde.txt')).text();
+    } else if (v) {
+      const g = await getJSON(v);
+      st.fromGame = g;
+      SIDES.forEach(s => {
+        st.lists[s] = g.sides[s].list || null;
+        st.colors[s] = g.sides[s].color;
+        const l = st.lists[s];
+        $(`#l${s}`).value = l
+          ? `From ${g.meta.title} (${g.meta.date}):\n${l.name}, ${l.faction}, ${l.points} points`
+          : '';
+        $(`#l${s}`).readOnly = true;
+      });
+      $('#board').value = v;
+      await setBoard();
+    } else {
+      ['#la', '#lb'].forEach(sel => {
+        $(sel).value = '';
+      });
+    }
+    update();
+  };
+
+  // ---------- battlefield ----------
+
+  async function setBoard() {
+    const v = $('#board').value;
+    if (!v) {
+      st.board = SimMission.OPEN_BOARD;
+      st.boardName = '';
+      return;
+    }
+    const g = await getJSON(v);
+    st.board = g.board;
+    st.boardName = [g.meta.deployment, g.meta.layout].filter(Boolean).join(', ');
+  }
+  $('#board').onchange = async () => {
+    await setBoard();
+    update();
+  };
+
+  // ---------- running ----------
+
+  const names = () => ({ a: st.lists.a.faction, b: st.lists.b.faction });
+  const cfg = () =>
+    Object.fromEntries(
+      ['perObjective', 'primaryPerTurn', 'perKill', 'secondaryMax'].map(k => [k, +$(`#${k}`).value]),
+    );
+  const playOpts = () => ({
+    board: st.board,
+    armies: st.armies,
+    names: names(),
+    cfg: cfg(),
+    style: { a: $('#stylea').value, b: $('#styleb').value },
+  });
+
+  function worker() {
+    return new Worker('js/sim/worker.js');
+  }
+
+  $('#run').onclick = () => {
+    const w = worker(),
+      n = +$('#n').value,
+      t0 = performance.now();
+    $('#run').disabled = true;
+    $('#prog').classList.remove('hide');
+    $('#prog').value = 0;
+    $('#rmsg').textContent = `Playing ${n.toLocaleString('en-GB')} games…`;
+    w.onmessage = e => {
+      const m = e.data;
+      if (m.type === 'progress') {
+        $('#prog').value = m.done / m.n;
+        return;
+      }
+      w.terminate();
+      $('#run').disabled = false;
+      $('#prog').classList.add('hide');
+      if (m.type === 'error') {
+        $('#rmsg').textContent = `Simulation failed: ${m.message}`;
+        return;
+      }
+      st.lastStats = m.stats;
+      $('#rmsg').textContent = '';
+      const el = $('#results');
+      SimResults.render(el, m.stats, {
+        names: names(),
+        units: [...st.armies.a, ...st.armies.b],
+        seconds: (performance.now() - t0) / 1000,
+      });
+      el.classList.remove('hide');
+      el.querySelectorAll('button[data-seed]').forEach(
+        b => (b.onclick = () => watch(+b.dataset.seed, b.dataset.first)),
+      );
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    w.postMessage({ type: 'batch', opts: { ...playOpts(), n, firstMode: $('#first').value, seedStart: 1 } });
+  };
+
+  /** Replay one seed with recording on, hand it to the Projector through localStorage, open it. */
+  function watch(seed, first) {
+    const tab = window.open('about:blank', '_blank'); // opened now, so pop-up blockers allow it
+    const w = worker();
+    w.onmessage = e => {
+      w.terminate();
+      if (e.data.type !== 'replay') {
+        if (tab) tab.close();
+        $('#rmsg').textContent = `Couldn't replay: ${e.data.message}`;
+        return;
+      }
+      try {
+        localStorage.setItem(SIM_KEY, JSON.stringify(e.data.game));
+      } catch (err) {
+        if (tab) tab.close();
+        $('#rmsg').textContent = 'This browser blocked saving the game for the viewer.';
+        return;
+      }
+      if (tab) tab.location = 'index.html?sim=1';
+      else location.href = 'index.html?sim=1';
+    };
+    w.postMessage({
+      type: 'replay',
+      opts: { ...playOpts(), seed, first },
+      info: {
+        board: st.board,
+        lists: st.lists,
+        names: names(),
+        colors: st.colors,
+        boardName: st.boardName,
+        style: playOpts().style,
+      },
+    });
+  }
+
+  init();
+})();
