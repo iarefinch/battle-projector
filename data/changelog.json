@@ -11,6 +11,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "foundations",
+   "title": "Army lists from the 40k app",
+   "items": [
+    "Paste a 40k app export into Import / export → Army lists, check what was read and attach it to a side of the game",
+    "Reads name, points, faction, detachments, force disposition, battle size, attached units, models, wargear, enhancements and the warlord",
+    "Several lists can be pasted at once; stripped indentation from chat apps is fine",
+    "Warns when points don't add up, the list is over its battle size or the export looks cut off",
+    "Tested against two real exports; GitHub now runs the tests on every push",
+    "docs/army-list-format.md describes the list format; node tools/parse-list.js reads lists from the command line"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "site",
    "title": "Changelog page and site links",
    "items": [

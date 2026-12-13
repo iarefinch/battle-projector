@@ -1,0 +1,89 @@
+# Army list format
+
+An army list is read once from an export and stored as the object below, in a game file under
+`sides.a.list` / `sides.b.list` and anywhere else that needs a list (simulator, datasheets, coach).
+Every importer produces this same shape, so nothing downstream cares where the list came from.
+
+| Source | Reader | Status |
+| --- | --- | --- |
+| Warhammer 40,000 app (Share → copy text) | [`js/list-gwapp.js`](../js/list-gwapp.js) | Done |
+| New Recruit: GW layout, JSON, WTC | | Planned |
+
+## Reading a 40k app export
+
+In the viewer: Import / export → Army lists → paste → Read list → attach to a side.
+From the command line: `node tools/parse-list.js list.txt --summary` (or without `--summary` for the JSON).
+
+What the reader understands, from top to bottom of an export:
+
+| Export line | Read as |
+| --- | --- |
+| `El Grande Americano (1'505 Points)` | `name`, `points` (thousands separators `'`, `’` or `,` are fine) |
+| `Death Guard` | `faction` |
+| `Virulent Vectorium (3 Detachment Points)` | an entry in `detachments` (an export can hold several) |
+| `Take and Hold` | `forceDisposition` |
+| `Strike Force (2'000 Points)` | `battleSize` (Combat Patrol, Incursion, Strike Force or Onslaught) |
+| `ATTACHED UNITS`, `CHARACTERS`, `BATTLELINE`, `OTHER DATASHEETS`… | each unit's `section` |
+| `Attached unit 2` | `group: 2` on the units that follow, until the next group or section |
+| `Plague Marines (125 Points)` | a unit |
+| `• Attached as: Bodyguard (Battleline)` | `attached: { role: "bodyguard", note: "Battleline" }` |
+| `• Warlord` | `warlord: true` |
+| `• Enhancements: Daemon Weapon of Nurgle` | `enhancements` |
+| `• 6x Plague Marine` followed by `◦` lines | a model row in `models`, with its `wargear` |
+| `• 1x Manreaper` with no `◦` lines after it | `wargear` on a single-model unit |
+| `◦ 1x Icon of Despair (Aura)` | `{ count: 1, name: "Icon of Despair", note: "Aura" }` |
+| `Exported with App Version: v2.9.0 (7), Data Version: v1'008` | `app` (also marks the end of one list) |
+
+Several exports pasted back to back are read as separate lists. Indentation stripped by a chat app is fine:
+`◦` always means a model's wargear.
+
+The reader adds `warnings` (shown when pasting, not saved in game files) when unit points don't add up to the
+list total, the list is over its battle size, a header line isn't recognised, or the export looks cut off.
+
+## The list object
+
+```json
+{
+ "source": "40k-app",
+ "name": "El Grande Americano",
+ "points": 1505,
+ "faction": "Death Guard",
+ "detachments": [{ "name": "Virulent Vectorium", "points": 3 }],
+ "forceDisposition": "Take and Hold",
+ "battleSize": { "name": "Strike Force", "points": 2000 },
+ "app": { "version": "v2.9.0", "data": "v1'008" },
+ "units": [
+  {
+   "name": "Plague Marines",
+   "points": 125,
+   "section": "ATTACHED UNITS",
+   "group": 2,
+   "attached": { "role": "bodyguard", "note": "Battleline" },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 7,
+   "models": [
+    { "count": 1, "name": "Plague Champion", "wargear": [{ "count": 1, "name": "Plasma gun" }, { "count": 1, "name": "Power fist" }] },
+    { "count": 6, "name": "Plague Marine", "wargear": [{ "count": 1, "name": "Icon of Despair", "note": "Aura" }] }
+   ],
+   "wargear": []
+  }
+ ]
+}
+```
+
+| Unit key | Meaning |
+| --- | --- |
+| `name`, `points` | As in the export |
+| `section` | The export heading the unit sits under |
+| `group` | Attached unit number, or `null` for units fielded on their own |
+| `attached` | `{ role: "leader" \| "bodyguard", note }`, or `null` |
+| `warlord`, `enhancements` | As in the export |
+| `models` | Model rows: `{ count, name, wargear: [{ count, name, note? }] }`; empty for single-model units |
+| `wargear` | Wargear of a single-model unit; empty when the unit has model rows |
+| `modelCount` | Total models (1 for a single-model unit) |
+
+`ListGWApp.fielded(list)` returns the units as they go on the table: each attached group becomes one entry
+named leader first (`Lord of Contagion + Deathshroud Terminators`, 425 points).
+
+Datasheet stats (Move, Toughness, weapons) are not in the export; they will come from the datasheet library.

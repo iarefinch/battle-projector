@@ -90,6 +90,11 @@
       if (!side.faction) err(`sides.${s}.faction`, 'missing');
       if (side.color && !/^#[0-9a-f]{3,8}$/i.test(side.color)) err(`sides.${s}.color`, 'should be a hex colour');
       if (side.secondaries && !Array.isArray(side.secondaries)) err(`sides.${s}.secondaries`, 'should be a list');
+      if (side.list !== undefined) {
+        const l = side.list;
+        if (!l || !Array.isArray(l.units)) err(`sides.${s}.list`, 'should be an army list with units (docs/army-list-format.md)');
+        else if (!isNum(l.points)) warn(`sides.${s}.list.points`, 'missing');
+      }
     }
 
     const b = g.board || {};

@@ -15,7 +15,7 @@ function normalize(g){
 }
 function load(g,keep){G=normalize(g);U={};G.units.forEach(u=>U[u.id]=u);fi=keep?Math.min(fi,G.frames.length-1):0;p=1;playing=false;sel=null;feedKey='';
  document.documentElement.style.setProperty('--a',G.sides.a.color);document.documentElement.style.setProperty('--b',G.sides.b.color);
- drawStatic();buildScrub();if(T)try{build3d()}catch(e){fail3d(e)}render();if(view==='report')drawReport();if(view==='edit')drawEditor();}
+ drawStatic();buildScrub();if(T)try{build3d()}catch(e){fail3d(e)}render();if(view==='report')drawReport();if(view==='edit')drawEditor();if(view==='data')listPanel.render();}
 const fac=s=>s?G.sides[s].faction:'';
 const col=s=>s==='b'?G.sides.b.color:G.sides.a.color;
 const nm=id=>U[id]?U[id].name:(id||'someone');

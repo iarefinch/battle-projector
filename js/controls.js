@@ -10,7 +10,7 @@ $('#ticks').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.f,
 $('#feed').onclick=e=>{const h=e.target.closest('h4');if(h)go(+h.dataset.f,false)};
 $('#armies').onclick=e=>{const li=e.target.closest('li');if(li){sel=sel===li.dataset.id?null:li.dataset.id;feedKey='';render();if(view==='edit')drawEditor()}};
 document.querySelectorAll('nav.views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
-function setView(v){view=v;document.querySelectorAll('nav.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function setView(v){view=v;if(v==='data')listPanel.render();document.querySelectorAll('nav.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  $('#main').classList.toggle('hide',v==='report'||v==='data');$('#report').classList.toggle('hide',v!=='report');$('#data').classList.toggle('hide',v!=='data');
  $('#feedp').classList.toggle('hide',v==='edit');$('#editp').classList.toggle('hide',v!=='edit');
  if(v==='edit'){playing=false;p=1;drawEditor()}if(v==='report')drawReport();if(v==='data')drawData();feedKey='';render()}

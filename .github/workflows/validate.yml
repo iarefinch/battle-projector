@@ -1,12 +1,13 @@
-# Checks every game file against the format on each push and pull request.
-name: Validate games
+# On every push and pull request: run the tests and check every game file against the format.
+name: Check
 on: [push, pull_request]
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test tests/*.test.js
       - run: node tools/validate.js

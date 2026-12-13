@@ -77,26 +77,17 @@
    <div class="row"><button class="btn" id="newsame">New game: same table and armies</button><button class="btn" id="newblank">New game: empty table</button><button class="btn" id="orig">Reload this game</button></div>
    <div id="draftbox"></div>
    <p class="hint">Edits in the Builder are kept as a draft in this browser only. Export the file to keep them anywhere else.</p>
-   <details><summary class="cond" style="font-size:20px;cursor:pointer">File format</summary>
-   <p class="hint">Format <code>battle-replay</code>, version 1. Board is in inches, x across the long edge, y down. Sides are <code>a</code> and <code>b</code>.</p>
-<pre class="scroll" style="font-size:13px">{ "format": "battle-replay", "version": 1,
-  "meta":  { "title", "date", "mission", "deployment",
-             "result": { "winner": "a", "score": [87, 63] } },
-  "sides": { "a": { "player", "faction", "color" }, "b": {…} },
-  "board": { "w": 60, "h": 44, "zones": { "a": [[x,y]…] },
-             "objectives": [{ "x", "y", "name" }],
-             "terrain": [{ "poly": [[x,y]…], "kind": "ruin|light|wall" }],
-             "solid": [[[x,y]…]] },
-  "units": [{ "id", "name", "label", "side", "w", "m", "pts", "r" }],
-  "damage": [{ "by", "t", "w" }],            // optional ledger
-  "frames": [{ "round", "turn": "a|b|", "phase",
-     "vp": [a, b], "obj": ["a","b",""…],
-     "units": { "<id>": { "x", "y", "w", "m", "r": 0|1 } },
-     "events": [{ "k": "move|arrive|shoot|charge|fight|kill|
-                       strat|ability|explode|leave|note",
-                  "u", "t", "from", "to", "dmg", "name", "by" }],
-     "say": ["commentary line"…] }] }</pre></details>
+   <p class="hint">The file format is described in <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/game-format.md" target="_blank" rel="noopener">docs/game-format.md</a>.</p>
   </div>
+ </div>
+ <div class="panel form" id="lists">
+  <h2>Army lists</h2>
+  <p class="hint">Paste one or more lists exported from the Warhammer 40,000 app (open the list, Share, copy the text). Check what was read, then attach each list to a side of this game.</p>
+  <div id="lattached"></div>
+  <textarea id="lpaste" placeholder="Paste a 40k app export here" aria-label="Paste army list"></textarea>
+  <div class="row"><button class="btn pri" id="lread">Read list</button></div>
+  <div id="lmsg"></div>
+  <div id="lprev"></div>
  </div>
 </section>
 
@@ -116,6 +107,8 @@
 <script src="js/builder.js"></script>
 <script src="js/report.js"></script>
 <script src="js/data-io.js"></script>
+<script src="js/list-gwapp.js"></script>
+<script src="js/list-panel.js"></script>
 <script src="js/view3d.js"></script>
 <script src="js/games.js"></script>
 <script src="js/boot.js"></script>

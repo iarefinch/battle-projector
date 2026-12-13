@@ -21,7 +21,7 @@ seen in the photos, `x` to the right and `y` down. Sides are always `"a"` and `"
 | `units` | array | yes | Every unit in the game, with its starting state ([units](#units)) |
 | `frames` | array | yes | The game, one frame per phase or step ([frames](#frames)) |
 | `rounds` | array | no | Score per round, split into primary and secondary ([rounds](#rounds)) |
-| `damage` | array | no | `{ by, w }` damage totals per unit, used only when events carry no `dmg` |
+| `damage` | array | no | `{ by, t, w }` damage records (dealt by, to, wounds), used only when events carry no `dmg` |
 
 ## meta
 
@@ -48,7 +48,7 @@ seen in the photos, `x` to the right and `y` down. Sides are always `"a"` and `"
 | `detachment` | string | Example: `Virulent Vectorium` |
 | `color` | hex string | Side colour in the viewer |
 | `secondaries` | string[] | Secondary missions drawn or chosen |
-| `list` | object | Reserved for army list import: `{ name, points, text }`, where `text` is the 40k app export |
+| `list` | object | The army list played, as read from an export ([army list format](army-list-format.md)) |
 
 ## board
 
@@ -127,7 +127,7 @@ of each round's last frame.
 
 | Version | Change |
 | --- | --- |
-| 2 | Added `meta.id` (matches the file name); `sides.*.secondaries` became a list; per-round `scores` pairs became `rounds` with named `primary` and `secondary`; reserved `sides.*.list` and `units[].datasheet` |
+| 2 | Added `meta.id` (matches the file name); `sides.*.secondaries` became a list; per-round `scores` pairs became `rounds` with named `primary` and `secondary`; added `sides.*.list` (army list) and `units[].datasheet` |
 | 1 | First format, written by the original single-page Projector |
 
 To change the format: bump `VERSION` in `js/format.js`, add a migration step for the old version, update

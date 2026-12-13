@@ -97,3 +97,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 svg.ph .t-ruin{fill:rgba(255,255,255,.06)}svg.ph .zone{opacity:.2}svg.ph .t-ruin,svg.ph .t-wall,svg.ph .t-light{stroke-opacity:.55}svg.ph .solid{opacity:.45}
 footer{color:var(--mute);font-size:14px;padding:26px 0 40px}
 code{font-size:14px}
+
+/* Army lists panel (js/list-panel.js) */
+#lists{margin-top:18px}
+.listcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.listcard h3{margin:0 0 2px}
+.listcard summary{cursor:pointer;min-height:32px}
+.listcard .listtbl{margin:10px 0}
+#lprev,#lattached{display:grid;gap:10px}
+.warn{margin:8px 0;padding-left:20px;color:var(--bad);font-size:14px}

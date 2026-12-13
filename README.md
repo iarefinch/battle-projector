@@ -16,11 +16,13 @@ data/               site data (changelog)
 games/              one JSON file per game + index.json
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)
+tests/              tests and real list exports (node --test tests/*.test.js)
 docs/               architecture and the game file format
 ```
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is split and loaded
 - [docs/game-format.md](docs/game-format.md): the game file format (version 2)
+- [docs/army-list-format.md](docs/army-list-format.md): army lists, and how 40k app exports are read
 
 ## Opening a game
 
