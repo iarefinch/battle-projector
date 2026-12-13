@@ -9,6 +9,7 @@
   const REPO = 'https://github.com/iarefinch/battle-projector';
   const LINKS = [
     { label: 'Replays', href: 'index.html' },
+    { label: 'Align photo', href: 'align.html' },
     { label: 'Changelog', href: 'changelog.html' },
     { label: 'Roadmap', href: 'https://claude.ai/artifact/L9uC2ca2c8U1i1Do4jumHh', title: 'Opens for the owner unless the doc is shared' },
     { label: 'Game format', href: `${REPO}/blob/main/docs/game-format.md` },

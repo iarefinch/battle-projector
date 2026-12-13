@@ -10,6 +10,7 @@ fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 ```
 index.html          replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
+align.html          straighten a table photo and read unit positions
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
 data/               site data (changelog)
@@ -36,7 +37,9 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
 ## Adding a game
 
 1. Save it as `games/<id>.json` (see the [format](docs/game-format.md)); `meta.id` must equal `<id>`.
-2. Put its photos in `photos/<id>/` and point each frame's `image` at them.
+2. Straighten each photo on the [Align photo](https://iarefinch.github.io/battle-projector/align.html) page (tap the four
+   mat corners), download it into `photos/<id>/` and point that frame's `image` at it. Tapping units there gives
+   their positions in inches for the frame's `units`.
 3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
 4. Run `node tools/validate.js`; fix anything it reports.
 

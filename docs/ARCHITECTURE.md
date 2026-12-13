@@ -9,10 +9,12 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | --- | --- |
 | `index.html` | Replay viewer: page markup only |
 | `changelog.html` | Changelog page, rendered from `data/changelog.json` |
+| `align.html` | Photo alignment: straighten a table photo from its mat corners, read unit positions |
 | `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
 | `css/site-nav.css` | The link bar at the top of every page |
 | `css/projector.css` | Replay viewer styling |
 | `css/changelog.css` | Changelog page styling |
+| `css/align.css` | Photo alignment page styling |
 | `js/` | Scripts, one concern per file (below) |
 | `data/changelog.json` | What has been built, newest first |
 | `games/` | One JSON file per game, plus `index.json` listing them ([format](game-format.md)) |
@@ -27,7 +29,8 @@ Every page loads `css/base.css`, `css/site-nav.css` and `css/site-footer.css`; h
 at the top of `<body>` and an empty `<footer class="site-footer">` at the bottom; and loads `js/site-nav.js` (links)
 and `js/site-footer.js` (the fan-made disclaimer). Change links or the disclaimer in those two files only.
 
-`changelog.html` uses `js/changelog.js` and `css/changelog.css` and nothing from the viewer.
+`changelog.html` uses `js/changelog.js` and `css/changelog.css`; `align.html` uses `js/homography.js` (perspective maths,
+no DOM, tested) and `js/align.js`. Neither uses the viewer's scripts.
 
 ## Viewer scripts
 

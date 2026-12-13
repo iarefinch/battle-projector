@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Align a photo · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/align.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap">
+ <header>
+  <h1>Align a photo</h1>
+  <p class="sub">Turn a table photo taken at an angle into a straight top-down board, then tap units to read their positions in inches.</p>
+ </header>
+
+ <section class="step" id="s1">
+  <h2><span class="n">1</span> Photo and board</h2>
+  <div class="row">
+   <label class="btn pri file">Choose photo<input type="file" id="photo" accept="image/*"></label>
+   <label>Board <input type="number" id="bw" value="60" min="10" max="120" step="1" inputmode="numeric" aria-label="Board width in inches"> ×
+   <input type="number" id="bh" value="44" min="10" max="120" step="1" inputmode="numeric" aria-label="Board height in inches"> inches</label>
+  </div>
+  <p class="hint">Photos stay in your browser; nothing is uploaded.</p>
+ </section>
+
+ <section class="step hide" id="s2">
+  <h2><span class="n">2</span> Mark the mat corners</h2>
+  <p class="prompt" id="prompt" aria-live="polite"></p>
+  <div class="stage" id="stage">
+   <canvas id="src" aria-label="Photo: tap the four mat corners"></canvas>
+   <canvas id="loupe" class="loupe hide" width="140" height="140" aria-hidden="true"></canvas>
+  </div>
+  <div class="row">
+   <button class="btn" id="turn" title="Change which photo corner is the board's top-left">Turn board 90°</button>
+   <button class="btn" id="reset">Start corners again</button>
+   <button class="btn pri" id="go" disabled>Straighten</button>
+  </div>
+  <p class="hint">Drag a corner to fine-tune it; a magnifier shows while you drag. The board's top-left is where x and y start in the replays.</p>
+ </section>
+
+ <section class="step hide" id="s3">
+  <h2><span class="n">3</span> Straightened board</h2>
+  <div class="stage"><canvas id="out" aria-label="Straightened board: tap a unit to record its position"></canvas></div>
+  <div class="row">
+   <label><input type="checkbox" id="grid" checked> 6" grid</label>
+   <button class="btn" id="dl">Download image</button>
+   <button class="btn" id="copyc">Copy corners</button>
+  </div>
+  <p class="hint" id="omsg"></p>
+ </section>
+
+ <section class="step hide" id="s4">
+  <h2><span class="n">4</span> Unit positions</h2>
+  <p class="hint">Pick a unit, then tap the middle of its models' bases on the straightened board. Tap again to move it.</p>
+  <div class="row">
+   <label>Game <select id="game"><option value="">None: type labels</option></select></label>
+   <label>Unit <select id="unit"></select><input id="label" placeholder="Label, e.g. LOC" class="hide" aria-label="Unit label"></label>
+  </div>
+  <textarea id="pos" readonly aria-label="Positions as JSON"></textarea>
+  <div class="row"><button class="btn" id="copyp">Copy positions</button><button class="btn" id="clearp">Clear positions</button></div>
+ </section>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/homography.js"></script>
+<script src="js/align.js"></script>
+</body>
+</html>
