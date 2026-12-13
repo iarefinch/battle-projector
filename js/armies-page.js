@@ -1,8 +1,8 @@
 /**
- * Units page (units.html): choose an army, browse its units and edit a datasheet with
- * js/unit-editor.js. Saves go through js/store.js: to the save service for everyone when logged in,
+ * Armies page (armies.html): choose an army, browse its units and edit a datasheet with
+ * js/unit-editor.js. The army's rules and detachments tabs are js/army-view.js. Saves go through js/store.js: to the save service for everyone when logged in,
  * otherwise into this browser until exported.
- * Also adds new armies (factions) and units.
+ * Also adds new armies and units, and edits an army's name and other names (army.json).
  */
 (function () {
   'use strict';
@@ -51,14 +51,13 @@
       .filter(s => st.L.factions[s].meta)
       .sort();
     if (!keep || !st.L.factions[st.faction])
-      st.faction = new URLSearchParams(location.search).get('army') || slugs[0] || '';
+      st.faction =
+        new URLSearchParams(location.search).get('army') ||
+        slugs.find(s => (st.L.factions[s].meta.detachments || []).length) ||
+        slugs[0] ||
+        '';
     if (!st.L.factions[st.faction]) st.faction = slugs[0] || '';
-    $('#faction').innerHTML = slugs
-      .map(s => {
-        const m = st.L.factions[s].meta;
-        return `<option value="${esc(s)}" ${s === st.faction ? 'selected' : ''}>${esc(m.name)}${m.fictional ? ' (fictional)' : ''}</option>`;
-      })
-      .join('');
+    renderPicker(slugs);
     renderFaction();
     renderList();
     if (st.file && fac() && fac().units[st.file]) open(st.file);
@@ -67,6 +66,31 @@
 
   // ---------- army ----------
 
+  /** The army picker, grouped (Imperium, Chaos, Xenos, Fictional), with what each army has so far. */
+  function renderPicker(slugs) {
+    const meta = s => st.L.factions[s].meta;
+    const groups = [...new Set(slugs.map(s => meta(s).group || (meta(s).fictional ? 'Fictional' : 'Other')))];
+    const order = ['Imperium', 'Chaos', 'Xenos', 'Other', 'Fictional'];
+    groups.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    $('#faction').innerHTML = groups
+      .map(
+        g =>
+          `<optgroup label="${esc(g)}">${slugs
+            .filter(s => (meta(s).group || (meta(s).fictional ? 'Fictional' : 'Other')) === g)
+            .sort((a, b) => meta(a).name.localeCompare(meta(b).name))
+            .map(s => {
+              const m = meta(s),
+                n = Object.keys(st.L.factions[s].units).length;
+              const what = [(m.detachments || []).length ? `${m.detachments.length} detachments` : '', n ? `${n} units` : '']
+                .filter(Boolean)
+                .join(', ');
+              return `<option value="${esc(s)}" ${s === st.faction ? 'selected' : ''}>${esc(m.name)}${what ? ` · ${what}` : ''}</option>`;
+            })
+            .join('')}</optgroup>`,
+      )
+      .join('');
+  }
+
   function renderFaction() {
     const f = fac();
     if (!f) {
@@ -74,6 +98,7 @@
       return;
     }
     const m = f.meta;
+    ArmyView.show(m, st.faction, Object.keys(f.units).length);
     $('#facform').innerHTML = `<div class="fields">
       <label class="f">Name (as in 40k app exports)<input id="fa-name" value="${esc(m.name)}"></label>
       <label class="f">Other names<input id="fa-aliases" value="${esc((m.aliases || []).join(', '))}" placeholder="comma separated"></label>
@@ -92,7 +117,7 @@
       };
       const { errors } = DatasheetCheck.faction(next);
       if (errors.length) return alert(errors.join('\n'));
-      attempt(() => Store.save(path('_faction.json'), next)).then(reload);
+      attempt(() => Store.save(path(Library.META), next)).then(reload);
     };
   }
 
@@ -115,10 +140,13 @@
     const meta = {
       id: s,
       name: name.trim(),
+      group: '',
       aliases: [],
-      source: { checked: '', data: '' },
+      source: { checked: '', sources: [] },
+      armyRules: [],
+      detachments: [],
     };
-    attempt(() => Store.save(Library.pathOf(s, '_faction.json'), meta)).then(ok => {
+    attempt(() => Store.save(Library.pathOf(s, Library.META), meta)).then(ok => {
       if (!ok) return;
       st.faction = s;
       st.file = '';

@@ -2,56 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Units · Battle Projector</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/site-nav.css">
-<link rel="stylesheet" href="css/site-footer.css">
-<link rel="stylesheet" href="css/site-account.css">
-<link rel="stylesheet" href="css/editor.css">
-<link rel="stylesheet" href="css/units-page.css">
+<title>Moved to Armies · Battle Projector</title>
+<meta name="robots" content="noindex">
+<script>location.replace('armies.html' + location.search.replace(/^\?/, '?view=units&') + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=armies.html?view=units">
 </head>
-<body>
-<nav class="site-nav" aria-label="Site"></nav>
-<div class="wrap">
- <header>
-  <h1>Units</h1>
-  <p class="sub">Each army's units: model stats, weapons, rules and abilities, typed in by hand. Rules come from the
-  <a href="rules.html">Rules</a> page; abilities are written in our own words.</p>
- </header>
- <div class="changes-bar"></div>
- <div class="row">
-  <label class="f">Army<select id="faction" aria-label="Army"></select></label>
-  <button class="btn" id="newfaction">+ New army</button>
-  <button class="btn pri" id="newunit">+ New unit</button>
- </div>
- <details id="facinfo" class="panel"><summary>Army details</summary><div id="facform"></div></details>
- <div class="layout">
-  <aside class="panel units">
-   <input type="search" id="q" placeholder="Search units" aria-label="Search units">
-   <ul id="unitlist"></ul>
-  </aside>
-  <main class="panel" id="main">
-   <p class="hint">Pick a unit, or add a new one.</p>
-  </main>
- </div>
-</div>
-<footer class="site-footer"></footer>
-<script src="js/site-nav.js"></script>
-<script src="js/site-footer.js"></script>
-<script src="js/api.js"></script>
-<script src="js/site-account.js"></script>
-<script src="js/sim/rng.js"></script>
-<script src="js/rules.js"></script>
-<script src="js/drafts.js"></script>
-<script src="js/library.js"></script>
-<script src="js/store.js"></script>
-<script src="js/datasheet-check.js"></script>
-<script src="js/changes-bar.js"></script>
-<script src="js/rule-picker.js"></script>
-<script src="js/unit-editor.js"></script>
-<script src="js/units-page.js"></script>
-</body>
+<body><p>The Units page is now part of <a href="armies.html?view=units">Armies</a>.</p></body>
 </html>

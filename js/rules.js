@@ -1,5 +1,5 @@
 /**
- * Universal rules (data/rules.json): reading and writing rule text such as "Sustained Hits 1",
+ * Weapon and unit rules (data/rules/rules.json): reading and writing rule text such as "Sustained Hits 1",
  * "Anti-Infantry 4+" or "Feel No Pain 5+" against the catalogue.
  *
  * Each catalogue rule has a `pattern`: literal text plus placeholders

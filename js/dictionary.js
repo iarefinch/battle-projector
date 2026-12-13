@@ -1,6 +1,8 @@
 /**
- * Dictionary: armies, detachments, enhancements and stratagems, core stratagems, universal rules and a
- * glossary, all in our own reworded shorthand (data/dictionary/, data/rules.json).
+ * Dictionary: every rule we've written down, in one searchable book. Game-wide rules (weapon and unit
+ * rules, core stratagems, terms) come from data/rules/; each army's rules, detachments, enhancements and
+ * stratagems from data/armies/<army>/army.json. All in our own reworded shorthand. Used by the Rules
+ * and Armies pages and the replay commentators.
  *
  * This module is pure: it doesn't fetch. `build(parts)` turns loaded files into a searchable book;
  * `load(getJson, base, factionIds?)` is a small helper that loads the files with whatever `getJson`
@@ -28,7 +30,7 @@
 
   /**
    * Turn loaded files into a book of entries.
-   * parts: { index, core, glossary, rules, factions: { id: factionFile } }
+   * parts: { index (data/armies/index.json), core, glossary, rules, factions: { id: army.json } }
    * Every entry: { kind, id, name, text, cp?, faction?, factionName?, detachment?, ref }
    * kind: 'core-stratagem' | 'stratagem' | 'enhancement' | 'detachment-rule' | 'army-rule' | 'rule' | 'term'
    */
@@ -109,29 +111,34 @@
   }
 
   /**
-   * Load the dictionary files. getJson(path) returns a promise of parsed JSON.
-   * factionIds: only these factions (ids or names); default all that have a file.
+   * Load the files. getJson(path) returns a promise of parsed JSON.
+   *   data/rules/   index.json → rules.json, core-stratagems.json, glossary.json (game-wide)
+   *   data/armies/  index.json → <army>/army.json for each army that has one (army-specific)
+   * armyIds: only these armies (ids or names); default every real army with an army.json.
    */
-  async function load(getJson, base = 'data/', factionIds) {
-    const index = await getJson(base + 'dictionary/index.json');
-    const want = factionIds && new Set(factionIds.map(slug));
-    const files = index.factions.filter(f => f.file && (!want || want.has(f.id)));
-    const [core, glossary, rules, ...facs] = await Promise.all([
-      getJson(base + 'dictionary/' + index.files.coreStratagems),
-      getJson(base + 'dictionary/' + index.files.glossary),
-      getJson(base + 'rules.json'),
-      ...files.map(f => getJson(base + 'dictionary/' + f.file)),
+  async function load(getJson, base = 'data/', armyIds) {
+    const [rulesIndex, armies] = await Promise.all([
+      getJson(base + 'rules/index.json'),
+      getJson(base + 'armies/index.json'),
+    ]);
+    const want = armyIds && new Set(armyIds.map(slug));
+    const ids = Object.entries(armies.factions)
+      .filter(([id, a]) => a.army && !a.fictional && (!want || want.has(id)))
+      .map(([id]) => id);
+    const F = rulesIndex.files;
+    const [rules, core, glossary, ...files] = await Promise.all([
+      getJson(base + 'rules/' + F.rules),
+      getJson(base + 'rules/' + F.coreStratagems),
+      getJson(base + 'rules/' + F.glossary),
+      ...ids.map(id => getJson(`${base}armies/${id}/army.json`)),
     ]);
     const factions = {};
-    facs.forEach(f => (factions[f.id] = f));
-    return build({ index, core, glossary, rules, factions });
+    files.forEach(f => (factions[f.id] = f));
+    return build({ index: armies, core, glossary, rules, factions });
   }
 
-  /**
-   * Check the dictionary files. Returns { errors, notes } (arrays of strings).
-   * Errors: missing fields, bad numbers, over-long text. Notes: entries flagged "check".
-   */
-  function check({ index, core, glossary, factions }) {
+  /** Shared field checks, collecting into errors and notes. */
+  function checker() {
     const errors = [],
       notes = [];
     const need = (v, where) => {
@@ -143,8 +150,7 @@
     };
     const cp = (v, where) => {
       const ok = Number.isInteger(v) ? v >= 0 && v <= 4 : /^[0-4] or [0-4]$/.test(String(v));
-      if (!ok)
-        errors.push(`${where}: CP should be 0-4`);
+      if (!ok) errors.push(`${where}: CP should be 0-4`);
     };
     const strat = (s, where) => {
       need(s.name, `${where}.name`);
@@ -155,40 +161,59 @@
       text(s.effect, `${where}.effect`);
       if (s.check) notes.push(`${where}: "${s.name}" marked to check`);
     };
-    (core.stratagems || []).forEach((s, i) => strat(s, `core-stratagems[${i}]`));
-    (glossary.terms || []).forEach((t, i) => {
-      need(t.term, `glossary[${i}].term`);
-      text(t.short, `glossary[${i}].short`);
-    });
-    for (const f of Object.values(factions)) {
-      const at = `factions/${f.id}`;
-      need(f.name, `${at}.name`);
-      need(f.source && f.source.checked, `${at}.source.checked`);
-      (f.armyRules || []).forEach((r, i) => text(r.effect, `${at}.armyRules[${i}]`));
-      const ids = new Set();
-      f.detachments.forEach((d, i) => {
-        const dw = `${at}.detachments[${i}] (${d.name})`;
-        if (ids.has(d.id)) errors.push(`${dw}: duplicate id`);
-        ids.add(d.id);
-        if (d.id !== slug(d.name)) errors.push(`${dw}: id should be "${slug(d.name)}"`);
-        if (!(Number.isInteger(d.dp) && d.dp >= 1 && d.dp <= 3)) errors.push(`${dw}.dp: 1-3`);
-        need(d.rule && d.rule.name, `${dw}.rule.name`);
-        text(d.rule && d.rule.effect, `${dw}.rule.effect`);
-        d.enhancements.forEach((e, j) => {
-          need(e.name, `${dw}.enhancements[${j}].name`);
-          if (!(Number.isInteger(e.points) && e.points >= 0)) errors.push(`${dw}.enhancements[${j}].points`);
-          text(e.effect, `${dw}.enhancements[${j}].effect`);
-          if (e.check) notes.push(`${dw}: enhancement "${e.name}" marked to check`);
-        });
-        d.stratagems.forEach((s, j) => strat(s, `${dw}.stratagems[${j}]`));
-      });
-      const listed = index.factions.find(x => x.id === f.id);
-      if (!listed || listed.file !== `factions/${f.id}.json`) errors.push(`${at}: not listed in index.json`);
-    }
-    return { errors, notes };
+    return { errors, notes, need, text, strat };
   }
 
-  const api = { build, load, check, slug, key, MAX_WORDS };
+  /**
+   * Check the game-wide files: core stratagems and glossary (rules.json has its own check in
+   * js/datasheet-check.js). A term may not repeat a weapon or unit rule: each thing is written once.
+   */
+  function checkGame({ core, glossary, rules }) {
+    const c = checker();
+    (core.stratagems || []).forEach((s, i) => c.strat(s, `core-stratagems[${i}]`));
+    const ruleIds = new Set(((rules && rules.rules) || []).map(r => r.id));
+    (glossary.terms || []).forEach((t, i) => {
+      c.need(t.term, `glossary[${i}].term`);
+      c.text(t.short, `glossary[${i}].short`);
+      if (ruleIds.has(t.id)) c.errors.push(`glossary[${i}] (${t.term}): already in rules.json; write it once`);
+    });
+    return { errors: c.errors, notes: c.notes };
+  }
+
+  /** Check one army.json: army rules, detachments, enhancements, stratagems. */
+  function checkArmy(f) {
+    const c = checker();
+    const at = `armies/${f.id}`;
+    c.need(f.name, `${at}.name`);
+    if (!f.fictional) c.need(f.source && f.source.checked, `${at}.source.checked`);
+    (f.armyRules || []).forEach((r, i) => c.text(r.effect, `${at}.armyRules[${i}]`));
+    const ids = new Set();
+    (f.detachments || []).forEach((d, i) => {
+      const dw = `${at}.detachments[${i}] (${d.name})`;
+      if (ids.has(d.id)) c.errors.push(`${dw}: duplicate id`);
+      ids.add(d.id);
+      if (d.id !== slug(d.name)) c.errors.push(`${dw}: id should be "${slug(d.name)}"`);
+      if (!(Number.isInteger(d.dp) && d.dp >= 1 && d.dp <= 3)) c.errors.push(`${dw}.dp: 1-3`);
+      c.need(d.rule && d.rule.name, `${dw}.rule.name`);
+      c.text(d.rule && d.rule.effect, `${dw}.rule.effect`);
+      d.enhancements.forEach((e, j) => {
+        c.need(e.name, `${dw}.enhancements[${j}].name`);
+        if (!(Number.isInteger(e.points) && e.points >= 0)) c.errors.push(`${dw}.enhancements[${j}].points`);
+        c.text(e.effect, `${dw}.enhancements[${j}].effect`);
+        if (e.check) c.notes.push(`${dw}: enhancement "${e.name}" marked to check`);
+      });
+      d.stratagems.forEach((s, j) => c.strat(s, `${dw}.stratagems[${j}]`));
+    });
+    return { errors: c.errors, notes: c.notes };
+  }
+
+  /** Check everything loaded: { core, glossary, rules, factions }. */
+  function check(parts) {
+    const all = [checkGame(parts), ...Object.values(parts.factions || {}).map(checkArmy)];
+    return { errors: all.flatMap(x => x.errors), notes: all.flatMap(x => x.notes) };
+  }
+
+  const api = { build, load, check, checkGame, checkArmy, slug, key, MAX_WORDS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Dictionary = api;
 })(this);

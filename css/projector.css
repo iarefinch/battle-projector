@@ -815,3 +815,50 @@ code {
 .award p {
   margin: 4px 0 0;
 }
+
+/* Unit card (js/unit-card.js): the selected unit's list entry, enhancement and detachment. */
+#unitcard {
+  margin-bottom: 14px;
+}
+.uc-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.uc-head h3 {
+  margin: 0;
+  flex: 1;
+  font-size: 20px;
+}
+.uc-state {
+  margin: 6px 0;
+  font-weight: 600;
+}
+.uc-entry h4 {
+  margin: 10px 0 2px;
+  font-size: 16px;
+}
+.uc-entry p {
+  margin: 2px 0;
+}
+.uc-enh {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.uc-badge {
+  font:
+    700 12px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.uc-det {
+  border-left: 3px solid var(--ink);
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: 0 8px 8px 0;
+  margin: 10px 0 6px;
+}

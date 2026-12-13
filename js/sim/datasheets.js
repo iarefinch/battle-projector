@@ -1,7 +1,7 @@
 /**
  * Datasheet library and army building for the simulator.
  *
- * The library (data/datasheets/, format in docs/datasheet-format.md) holds stats typed in by hand.
+ * The library (data/armies/, format in docs/datasheet-format.md) holds stats typed in by hand.
  * buildArmy() turns an army list (docs/army-list-format.md) into simulator units: one unit per
  * fielded group (a leader joins their bodyguard), each model with its own profile, wounds and
  * weapons. Anything it can't find is reported, never guessed.
@@ -47,7 +47,7 @@
   };
 
   /**
-   * A weapon's keywords → flags the combat code reads, using the rules catalogue (data/rules.json).
+   * A weapon's keywords → flags the combat code reads, using the rules catalogue (data/rules/rules.json).
    * Rules the simulator doesn't apply, and text the catalogue doesn't know, are kept in `other`.
    */
   function weaponFlags(keywords, catalogue) {
@@ -81,7 +81,7 @@
 
   /**
    * Build the library object from index.json, the datasheet files and the rules catalogue.
-   * `files` maps "faction-slug/file.json" → parsed JSON; `rules` is data/rules.json.
+   * `files` maps "faction-slug/file.json" → parsed JSON; `rules` is data/rules/rules.json.
    * Loading is done by js/library.js in the browser and tools/lib/fs-library.js in Node.
    */
   function makeLibrary(index, files, rules) {

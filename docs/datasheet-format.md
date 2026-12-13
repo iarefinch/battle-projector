@@ -4,27 +4,31 @@ The datasheet library holds the numbers the simulator (and later the unit cards)
 profiles, rules and abilities. It is **typed in by hand** from sources we own, and every rule is **paraphrased, never
 copied** ([content rules](content-rules.md)).
 
-Edit it on the [Units](https://iarefinch.github.io/battle-projector/units.html) page; the universal rules units and
-weapons can have are on the [Rules](https://iarefinch.github.io/battle-projector/rules.html) page (`data/rules.json`).
+Edit it on the [Armies](https://iarefinch.github.io/battle-projector/armies.html) page (Units tab); the weapon and
+unit rules datasheets pick from are on the [Rules](https://iarefinch.github.io/battle-projector/rules.html) page
+(`data/rules/rules.json`).
 Changes made on those pages stay in that browser (the simulator uses them straight away) until **Export changes**
 downloads a bundle, which `node tools/apply-changes.js <bundle.json>` writes into the repo.
 
 ```
-data/rules.json              the universal rules catalogue
-data/datasheets/
-  index.json                 every faction and its unit files (rebuild: node tools/datasheets.js --index)
-  <faction-slug>/
-    _faction.json            the faction: name, aliases, notes
+data/rules/rules.json        the weapon and unit rules catalogue
+data/armies/
+  index.json                 every army, its unit files and whether it has an army.json (rebuild: node tools/armies.js --index)
+  <army-slug>/
+    army.json                the army: name, aliases, army rules, detachments (see rules-data.md)
     <unit-slug>.json         one datasheet per unit
 ```
 
-Check everything with `node tools/datasheets.js` (GitHub runs it on every push).
+Check everything with `node tools/armies.js` (GitHub runs it on every push).
 
-## _faction.json
+## army.json
 
 ```json
-{ "id": "death-guard", "name": "Death Guard", "aliases": [], "source": { "checked": "Warhammer 40,000 app", "data": "v1'008" } }
+{ "id": "death-guard", "name": "Death Guard", "group": "Chaos", "aliases": [], "source": { "checked": "2026-12-13", … },
+  "armyRules": [ … ], "detachments": [ … ] }
 ```
+
+The rules part (army rules, detachments, enhancements, stratagems) is described in [rules-data.md](rules-data.md).
 
 `name` (or one of `aliases`) must match the faction line of a 40k app export, e.g. `Emperor’s Children` and
 `Emperor's Children` both work because apostrophes are folded.
@@ -68,7 +72,7 @@ Check everything with `node tools/datasheets.js` (GitHub runs it on every push).
 | `leader.canLead` | Units this character can join |
 | `source` | Where the numbers were checked, and the app data version |
 
-## The rules catalogue (data/rules.json)
+## The rules catalogue (data/rules/rules.json)
 
 Each universal rule has an `id` (never changes), a `name`, a `pattern` saying how it's written on datasheets (`{n}` for
 a number or dice, `{k}` for a keyword: `Feel No Pain {n}+`, `Anti-{k} {n}+`), `appliesTo` (`unit` or `weapon`),

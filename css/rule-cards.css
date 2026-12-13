@@ -1,4 +1,4 @@
-/* Dictionary page (dictionary.html). Builds on css/base.css and css/editor.css. */
+/* Rule cards (js/rule-cards.js) and the tab and search bits shared by the Rules and Armies pages. */
 .seg {
   display: flex;
   flex-wrap: wrap;
@@ -8,20 +8,6 @@
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-}
-#q {
-  flex: 1 1 180px;
-  min-height: 44px;
-}
-.pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0;
-}
-.pick select {
-  min-height: 44px;
-  flex: 1 1 200px;
 }
 .card {
   border: 1px solid var(--line);
@@ -78,4 +64,7 @@
 .src {
   font-size: 13px;
   color: var(--mute);
+}
+.tabs {
+  margin: 14px 0 4px;
 }

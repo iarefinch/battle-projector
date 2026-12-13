@@ -16,7 +16,7 @@ node tools/sim.js --a … --b … --replay 58 --out sim.json      save one game 
 ```
 40k app export ──► list-gwapp ──► army list ──┐
                                               ├─► datasheets.buildArmy ──► units ──► engine.play ──► result (+ replay frames)
-datasheet library (data/datasheets/) ─────────┘                                          │
+datasheets (data/armies/) ──────────────────┘                                          │
                                                                                          └─► batch.run ──► statistics
 ```
 

@@ -40,7 +40,6 @@ test('dictionary: search and detachment lookup', async () => {
 
 test('dictionary: checker catches long text and bad CP', () => {
   const bad = {
-    index: { factions: [] },
     core: { stratagems: [{ name: 'X', cp: 9, phase: 'Any', turn: 'yours', when: 'a', target: 'b', effect: 'word '.repeat(90) }] },
     glossary: { terms: [] },
     factions: {},
@@ -48,4 +47,20 @@ test('dictionary: checker catches long text and bad CP', () => {
   const { errors } = Dictionary.check(bad);
   assert.ok(errors.some(e => /CP/.test(e)));
   assert.ok(errors.some(e => /words/.test(e)));
+});
+
+test('dictionary: a term may not repeat a weapon or unit rule', () => {
+  const { errors } = Dictionary.checkGame({
+    core: { stratagems: [] },
+    glossary: { terms: [{ id: 'feel-no-pain', term: 'Feel No Pain', short: 'Ignore wounds.' }] },
+    rules: { rules: [{ id: 'feel-no-pain' }] },
+  });
+  assert.ok(errors.some(e => /write it once/.test(e)));
+});
+
+test('dictionary: armies come from data/armies and include the rules catalogue', async () => {
+  const book = await Dictionary.load(getJson);
+  assert.ok(book.faction('death-guard').detachments.length >= 9);
+  assert.equal(book.faction('test-legion'), null, 'fictional test armies are left out');
+  assert.equal(book.find('Feel No Pain 5+').kind, 'rule');
 });

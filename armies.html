@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armies · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/site-account.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/rule-cards.css">
+<link rel="stylesheet" href="css/armies-page.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap">
+ <header>
+  <h1>Armies</h1>
+  <p class="sub">Every army in one place: its army rules, detachments (with their enhancements and stratagems) and
+  its units' datasheets. All typed in by hand in our own words. Weapon and unit rules such as Lethal Hits come from the
+  <a href="rules.html">Rules</a> page.</p>
+ </header>
+ <div class="changes-bar"></div>
+ <div class="row">
+  <label class="f">Army<select id="faction" aria-label="Army"></select></label>
+  <button class="btn" id="newfaction">+ New army</button>
+ </div>
+ <div class="seg tabs" role="group" aria-label="View" id="views">
+  <button class="btn small" data-view="army" aria-pressed="true">Army rules</button>
+  <button class="btn small" data-view="detachments" aria-pressed="false">Detachments</button>
+  <button class="btn small" data-view="units" aria-pressed="false">Units</button>
+ </div>
+ <section id="view-army">
+  <div id="army-rules"></div>
+  <details id="facinfo" class="panel"><summary>Army details (name, other names, notes)</summary><div id="facform"></div></details>
+ </section>
+ <section id="view-detachments" class="hide"></section>
+ <section id="view-units" class="hide">
+  <div class="row"><button class="btn pri" id="newunit">+ New unit</button></div>
+  <div class="layout">
+   <aside class="panel units">
+    <input type="search" id="q" placeholder="Search units" aria-label="Search units">
+    <ul id="unitlist"></ul>
+   </aside>
+   <main class="panel" id="main">
+    <p class="hint">Pick a unit, or add a new one.</p>
+   </main>
+  </div>
+ </section>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/api.js"></script>
+<script src="js/site-account.js"></script>
+<script src="js/sim/rng.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/drafts.js"></script>
+<script src="js/library.js"></script>
+<script src="js/store.js"></script>
+<script src="js/datasheet-check.js"></script>
+<script src="js/changes-bar.js"></script>
+<script src="js/rule-picker.js"></script>
+<script src="js/unit-editor.js"></script>
+<script src="js/dictionary.js"></script>
+<script src="js/rule-cards.js"></script>
+<script src="js/army-view.js"></script>
+<script src="js/armies-page.js"></script>
+</body>
+</html>

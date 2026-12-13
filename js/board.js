@@ -220,6 +220,7 @@ function drawText() {
       .querySelectorAll('#ticks button')
       .forEach(b => b.classList.toggle('on', +b.dataset.r === F().round));
     drawArmies();
+    drawUnitCard();
   }
 }
 /** Update both army rosters: wounds left, in reserve or destroyed. */

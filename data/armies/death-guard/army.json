@@ -2,6 +2,7 @@
  "id": "death-guard",
  "name": "Death Guard",
  "group": "Chaos",
+ "aliases": [],
  "edition": "11th",
  "source": {
   "checked": "2026-12-13",

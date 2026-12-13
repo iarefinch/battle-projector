@@ -12,13 +12,12 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is. On our ow
 | `changelog.html` | Changelog page, rendered from `data/changelog.json` |
 | `align.html` | Photo alignment: straighten a table photo from its mat corners, read unit positions |
 | `sim.html` | Simulator: run many games between two lists, see the odds, watch any game ([simulator](simulator.md)) |
-| `units.html` | Units: edit each army's datasheets (stats, weapons, rules, abilities), add armies and units |
-| `dictionary.html` | Dictionary: browse and search armies, stratagems, rules and terms |
-| `rules.html` | Rules: the universal rules catalogue (data/rules.json); edit and add rules |
+| `armies.html` | Armies: each army's rules, detachments (enhancements, stratagems) and unit datasheets; edit units, add armies |
+| `rules.html` | Rules: weapon and unit rules (edit and add), core stratagems, terms; search across everything |
+| `units.html` | Redirects to Armies (old links) |
 | `js/sim/` | Simulator modules (no DOM; browser, worker and Node) |
-| `data/datasheets/` | Datasheet library ([format](datasheet-format.md)) |
-| `data/rules.json` | Universal rules catalogue |
-| `data/dictionary/` | Dictionary: armies, detachments, stratagems, core stratagems, glossary ([dictionary.md](dictionary.md)) |
+| `data/armies/` | One folder per army: `army.json` (army rules, detachments) + unit datasheets ([format](datasheet-format.md), [rules data](rules-data.md)) |
+| `data/rules/` | Game-wide rules: weapon and unit rules (`rules.json`), core stratagems, terms ([rules data](rules-data.md)) |
 | `api/` | Save service (PHP + SQLite): `session.php`, `games.php`, `photos.php`, `changes.php`, `export.php`; libraries in `api/lib/` (config, db, http, auth, validate); accounts via `api/bin/users.php` |
 | `data/samples/` | Sample army lists (fictional test factions) |
 | `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
@@ -63,15 +62,18 @@ localStorage (`index.html?sim=1`, read by `js/games.js`).
 | File | Concern |
 | --- | --- |
 | `js/rules.js` | Reads and writes rule text against the catalogue (no DOM; also Node) |
-| `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/datasheets.js`) |
+| `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/armies.js`) |
 | `js/drafts.js` | Unsaved changes kept in this browser, by repo path; exports the changes bundle |
-| `js/dictionary.js` | Loads, searches and checks the dictionary |
+| `js/dictionary.js` | Loads every rule (data/rules/ + each army.json) into one searchable book; checks them (also Node) |
+| `js/rule-cards.js` | HTML cards for stratagems, enhancements, detachments, terms (Rules and Armies pages) |
 | `js/commentator/` | Booth commentary and match report ([commentator.md](commentator.md)) |
-| `js/library.js` | Loads the library and catalogue: repo files, then shared edits from the server, then this browser's changes (Units, Rules, Simulator pages) |
+| `js/unit-card.js` | Viewer: card for the tapped unit (list entry, enhancement, detachment) |
+| `js/library.js` | Loads the library and catalogue: repo files, then shared edits from the server, then this browser's changes (Armies, Rules, Simulator pages) |
 | `js/changes-bar.js` | The "unsaved changes · Export · Discard" bar |
 | `js/rule-picker.js` | Rule chips with an add control and value prompts |
 | `js/unit-editor.js` | The datasheet form |
-| `js/units-page.js`, `js/rules-page.js` | The two pages |
+| `js/armies-page.js`, `js/army-view.js` | Armies page: units tab; army rules and detachments tabs |
+| `js/rules-page.js`, `js/rules-reference.js` | Rules page: weapon and unit rules tab; core stratagems, terms and search |
 
 Logged in on our own hosting, edits are saved for everyone on the server; otherwise they stay in the browser until
 exported. Either way `tools/apply-changes.js` writes an exported bundle into the repo.
@@ -120,7 +122,7 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 - Every file starts with a comment saying what it is for.
 - Anything that reads or writes game files goes through `js/format.js`, so the browser and the tools agree.
 - Readers that don't touch the page (`format.js`, `list-gwapp.js`, `list-link.js`) work in both the browser and Node, and have tests.
-- Before pushing: `node --test tests/*.test.js`, `node tools/validate.js` and `node tools/datasheets.js` (GitHub runs all three on every push, with PHP 8.4 for the save service's tests, then deploys to our hosting).
+- Before pushing: `node --test tests/*.test.js`, `node tools/validate.js`, `node tools/armies.js` and `node tools/rules.js` (GitHub runs all of them on every push, with PHP 8.4 for the save service's tests, then deploys to our hosting).
 - Every change that's pushed gets an entry in `data/changelog.json` (date, area, title, items).
 - New pages: start from `changelog.html` (base styles, link bar, disclaimer) and add their own CSS and JS file.
 - Rules text is always paraphrased, never copied: see [content-rules.md](content-rules.md).

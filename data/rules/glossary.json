@@ -1,5 +1,5 @@
 {
- "about": "Core game concepts in plain words, used by the Dictionary page and the commentator's rules corner.",
+ "about": "Core game concepts in plain words, used by the Rules page and the commentators' rules corner.",
  "source": {
   "edition": "11th",
   "checked": "2026-12-13",
@@ -67,12 +67,6 @@
    "category": "Attacks"
   },
   {
-   "id": "feel-no-pain",
-   "term": "Feel No Pain (FNP)",
-   "short": "After saves fail, roll a D6 for each wound about to be lost: on the value or more it's ignored.",
-   "category": "Defence"
-  },
-  {
    "id": "benefit-of-cover",
    "term": "Benefit of Cover",
    "short": "Ranged attacks against the unit are at -1 to hit (attacker's BS worsens by 1). Infantry, Beasts and Swarms in a terrain area, or units obscured by terrain, get it.",
@@ -120,12 +114,6 @@
    "changed": "11th edition: targets are chosen after the roll."
   },
   {
-   "id": "fights-first",
-   "term": "Fights First",
-   "short": "Fights before units without it. Units that charged this turn get it.",
-   "category": "Fight"
-  },
-  {
    "id": "pile-in",
    "term": "Pile in / Consolidate",
    "short": "Short moves (up to 3\") toward the enemy before and after fighting.",
@@ -136,13 +124,6 @@
    "term": "Snap Shooting",
    "short": "Shooting outside your own turn (e.g. Fire Overwatch): hits only on unmodified 6s.",
    "category": "Shooting"
-  },
-  {
-   "id": "close-quarters",
-   "term": "Close-Quarters shooting",
-   "short": "Shooting while engaged: only [Close-Quarters] weapons, at units you're engaged with. Monsters and Vehicles can shoot other weapons at -1 to hit.",
-   "category": "Shooting",
-   "changed": "11th edition: replaces Pistols and Big Guns Never Tire."
   },
   {
    "id": "objective-control",
@@ -173,13 +154,6 @@
    "term": "Strategic Reserves",
    "short": "Units held off the table that arrive later with an Ingress move.",
    "category": "Reserves"
-  },
-  {
-   "id": "deep-strike",
-   "term": "Deep Strike",
-   "short": "Can arrive from reserves anywhere more than 8\" from all enemies.",
-   "category": "Reserves",
-   "changed": "11th edition: 8\" (was 9\")."
   },
   {
    "id": "attached-unit",

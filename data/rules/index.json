@@ -1,0 +1,9 @@
+{
+ "about": "Game-wide rules in our own short wording: weapon and unit rules (rules.json, also read by the simulator), core stratagems and key terms. Army-specific rules live in data/armies/.",
+ "edition": "11th",
+ "files": {
+  "rules": "rules.json",
+  "coreStratagems": "core-stratagems.json",
+  "glossary": "glossary.json"
+ }
+}

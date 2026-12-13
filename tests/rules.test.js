@@ -1,5 +1,5 @@
 /**
- * Tests for the rules catalogue (js/rules.js, data/rules.json), the shared checks
+ * Tests for the rules catalogue (js/rules.js, data/rules/rules.json), the shared checks
  * (js/datasheet-check.js) and how unit rules reach the simulator.
  */
 'use strict';
@@ -10,7 +10,7 @@ const Check = require('../js/datasheet-check.js');
 const SimData = require('../js/sim/datasheets.js');
 const SimRng = require('../js/sim/rng.js');
 const SimCombat = require('../js/sim/combat.js');
-const CAT = require('../data/rules.json');
+const CAT = require('../data/rules/rules.json');
 
 test('the catalogue is valid and every rule matches its own example', () => {
   assert.deepEqual(Check.catalogue(CAT).errors, []);

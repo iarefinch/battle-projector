@@ -12,9 +12,8 @@ index.html          replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
 align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
-units.html          edit each army's units: stats, weapons, rules, abilities
-rules.html          the universal rules (Lethal Hits, Feel No Pain…), editable
-dictionary.html     armies, detachments, stratagems, core stratagems, rules and terms in short reworded form
+armies.html         each army: army rules, detachments, stratagems, and its units' datasheets (editable)
+rules.html          weapon and unit rules (editable), core stratagems, terms; search everything
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
 data/               changelog, rules catalogue, datasheet library, sample lists
@@ -33,7 +32,7 @@ docs/               architecture and the game file format
 - [docs/army-list-format.md](docs/army-list-format.md): army lists, and how 40k app exports are read
 - [docs/datasheet-format.md](docs/datasheet-format.md): the datasheet library (typed in by hand)
 - [docs/simulator.md](docs/simulator.md): what the simulator models, and what it doesn't yet
-- [docs/dictionary.md](docs/dictionary.md): the dictionary and how entries are written
+- [docs/rules-data.md](docs/rules-data.md): how rules, armies, detachments and stratagems are stored and written
 - [docs/commentator.md](docs/commentator.md): the booth commentators on replays and reports
 
 ## Opening a game
@@ -53,11 +52,11 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
 3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
 4. Run `node tools/validate.js`; fix anything it reports.
 
-## Saving edits from the Units and Rules pages
+## Saving edits from the Armies and Rules pages
 
 Edits stay in the browser that made them (and the simulator uses them there). To keep them: **Export changes**
 on either page, then `node tools/apply-changes.js battle-projector-changes-<date>.json`, check with
-`node tools/datasheets.js`, and push.
+`node tools/armies.js`, and push.
 
 ## Disclaimer
 

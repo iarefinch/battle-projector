@@ -1,8 +1,8 @@
 /**
- * Changes made on the Rules and Units pages, kept in this browser until they're saved to the repo.
+ * Changes made on the Rules and Armies pages, kept in this browser until they're saved to the repo.
  *
  * The site is static, so pages can't write files. Each changed file is stored here by its repo path
- * (e.g. data/datasheets/death-guard/plague-marines.json); js/library.js reads these over the repo's
+ * (e.g. data/armies/death-guard/plague-marines.json); js/library.js reads these over the repo's
  * files, so the simulator uses them straight away. "Export changes" downloads one bundle that
  * tools/apply-changes.js writes into the repo.
  *

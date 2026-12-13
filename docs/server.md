@@ -70,7 +70,7 @@ Deploys never touch `storage/`, `api/config.local.php`, `.well-known/`, `.user.i
 Shared edits show to everyone straight away, but they live in the database. To make them permanent:
 
 1. As admin, on the Units or Rules page: **Download for the repo** (a changes bundle).
-2. `node tools/apply-changes.js battle-projector-changes-<date>.json`, check with `node tools/datasheets.js`, push
+2. `node tools/apply-changes.js battle-projector-changes-<date>.json`, check with `node tools/armies.js`, push
    (or send me the file).
 3. Once the push is live: **Clear (after applying)**.
 
@@ -85,7 +85,7 @@ Copy `storage_dir` (database and photos). As admin, `api/export.php?what=games` 
 - Session cookies are HTTP-only, SameSite=Lax, and Secure on HTTPS. Use HTTPS.
 - Every write needs the `X-Battle-Projector` header that only the site's own pages send, which blocks cross-site
   request forgery.
-- Only `data/rules.json` and `data/datasheets/*` can be edited through the service; game files are size-limited and
+- Only `data/rules/rules.json` and `data/armies/*` can be edited through the service; game files are size-limited and
   checked; photos must be real images and are re-encoded.
 - `api/lib/`, `api/bin/`, the config files and the storage folder carry Apache `Require all denied` rules. On
   **nginx**, deny them in the server block instead:

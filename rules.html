@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/site-footer.css">
 <link rel="stylesheet" href="css/site-account.css">
 <link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/rule-cards.css">
 <link rel="stylesheet" href="css/rules-page.css">
 </head>
 <body>
@@ -18,23 +19,39 @@
 <div class="wrap">
  <header>
   <h1>Rules</h1>
-  <p class="sub">The universal rules units and weapons can have, such as Lethal Hits or Feel No Pain. Each rule says how it's
-  written on a datasheet and what it does, in our own words. Units pick rules from this list on the <a href="units.html">Units</a> page.</p>
+  <p class="sub">The game-wide rules in short, reworded form: weapon and unit rules (which units pick from on the
+  <a href="armies.html">Armies</a> page and the simulator applies), the core stratagems and key terms. Each army's own
+  rules, detachments and stratagems are on its page under <a href="armies.html">Armies</a>. Search looks through everything.</p>
  </header>
  <div class="changes-bar"></div>
  <div class="row">
-  <div class="seg" role="group" aria-label="Show">
-   <button class="btn small" data-kind="" aria-pressed="true">All</button>
-   <button class="btn small" data-kind="weapon" aria-pressed="false">Weapon rules</button>
-   <button class="btn small" data-kind="unit" aria-pressed="false">Unit rules</button>
-  </div>
-  <input type="search" id="q" placeholder="Search rules" aria-label="Search rules">
-  <button class="btn pri" id="add">Add a rule</button>
+  <input type="search" id="q" placeholder="Search all rules, stratagems and terms" aria-label="Search all rules">
  </div>
- <div id="editor"></div>
- <div id="list" aria-live="polite"></div>
- <p class="hint">Summaries are always written in our own words, never copied from the rules (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/content-rules.md" target="_blank" rel="noopener">content rules</a>).
- "Simulator" shows whether the simulator applies the rule; new rules are recorded until the simulator learns them.</p>
+ <div class="seg tabs" role="group" aria-label="Section" id="tabs">
+  <button class="btn small" data-tab="rules" aria-pressed="true">Weapon &amp; unit rules</button>
+  <button class="btn small" data-tab="core" aria-pressed="false">Core stratagems</button>
+  <button class="btn small" data-tab="terms" aria-pressed="false">Terms</button>
+ </div>
+
+ <section id="tab-rules">
+  <div class="row">
+   <div class="seg" role="group" aria-label="Show">
+    <button class="btn small" data-kind="" aria-pressed="true">All</button>
+    <button class="btn small" data-kind="weapon" aria-pressed="false">Weapon rules</button>
+    <button class="btn small" data-kind="unit" aria-pressed="false">Unit rules</button>
+   </div>
+   <button class="btn pri" id="add">Add a rule</button>
+  </div>
+  <div id="editor"></div>
+  <div id="list" aria-live="polite"></div>
+ </section>
+ <section id="tab-core" class="hide"></section>
+ <section id="tab-terms" class="hide"></section>
+ <section id="elsewhere" aria-live="polite"></section>
+
+ <p class="hint">Written in our own words from several sources and checked against the official app; never copied from the
+ rules text (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/content-rules.md" target="_blank" rel="noopener">content rules</a>).
+ Always check the exact wording in the official app or rulebook. "Simulator" shows whether the simulator applies a rule.</p>
 </div>
 <footer class="site-footer"></footer>
 <script src="js/site-nav.js"></script>
@@ -48,6 +65,9 @@
 <script src="js/store.js"></script>
 <script src="js/datasheet-check.js"></script>
 <script src="js/changes-bar.js"></script>
+<script src="js/dictionary.js"></script>
+<script src="js/rule-cards.js"></script>
 <script src="js/rules-page.js"></script>
+<script src="js/rules-reference.js"></script>
 </body>
 </html>

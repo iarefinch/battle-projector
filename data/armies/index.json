@@ -1,0 +1,232 @@
+{
+ "about": "Every army: its rules, detachments, enhancements and stratagems (army.json) and its unit datasheets, one folder each. Static hosting can't list folders, so every file is listed here. Rebuild with: node tools/datasheets.js --index",
+ "factions": {
+  "adepta-sororitas": {
+   "name": "Adepta Sororitas",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "adeptus-custodes": {
+   "name": "Adeptus Custodes",
+   "group": "Imperium",
+   "aliases": [],
+   "army": true,
+   "units": [],
+   "detachments": 13,
+   "checked": "2026-12-13"
+  },
+  "adeptus-mechanicus": {
+   "name": "Adeptus Mechanicus",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "aeldari": {
+   "name": "Aeldari",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "astra-militarum": {
+   "name": "Astra Militarum",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "black-templars": {
+   "name": "Black Templars",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "blood-angels": {
+   "name": "Blood Angels",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "chaos-daemons": {
+   "name": "Chaos Daemons",
+   "group": "Chaos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "chaos-knights": {
+   "name": "Chaos Knights",
+   "group": "Chaos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "chaos-space-marines": {
+   "name": "Chaos Space Marines",
+   "group": "Chaos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "dark-angels": {
+   "name": "Dark Angels",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "death-guard": {
+   "name": "Death Guard",
+   "group": "Chaos",
+   "aliases": [],
+   "army": true,
+   "units": [],
+   "detachments": 9,
+   "checked": "2026-12-13"
+  },
+  "deathwatch": {
+   "name": "Deathwatch",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "drukhari": {
+   "name": "Drukhari",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "emperors-children": {
+   "name": "Emperor's Children",
+   "group": "Chaos",
+   "aliases": [],
+   "army": true,
+   "units": [],
+   "detachments": 10,
+   "checked": "2026-12-13"
+  },
+  "genestealer-cults": {
+   "name": "Genestealer Cults",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "grey-knights": {
+   "name": "Grey Knights",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "imperial-agents": {
+   "name": "Imperial Agents",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "imperial-knights": {
+   "name": "Imperial Knights",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "leagues-of-votann": {
+   "name": "Leagues of Votann",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "necrons": {
+   "name": "Necrons",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "orks": {
+   "name": "Orks",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "space-marines": {
+   "name": "Space Marines",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "space-wolves": {
+   "name": "Space Wolves",
+   "group": "Imperium",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "tau-empire": {
+   "name": "T'au Empire",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "test-horde": {
+   "name": "Test Horde",
+   "group": "Fictional",
+   "aliases": [],
+   "fictional": true,
+   "army": true,
+   "units": [
+    "brute-pack.json",
+    "horde-warboss.json",
+    "spore-cannon.json",
+    "swarmlings.json"
+   ]
+  },
+  "test-legion": {
+   "name": "Test Legion",
+   "group": "Fictional",
+   "aliases": [],
+   "fictional": true,
+   "army": true,
+   "units": [
+    "legion-captain.json",
+    "shield-wardens.json",
+    "siege-walker.json"
+   ]
+  },
+  "thousand-sons": {
+   "name": "Thousand Sons",
+   "group": "Chaos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "tyranids": {
+   "name": "Tyranids",
+   "group": "Xenos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  },
+  "world-eaters": {
+   "name": "World Eaters",
+   "group": "Chaos",
+   "aliases": [],
+   "army": false,
+   "units": []
+  }
+ }
+}

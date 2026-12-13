@@ -1,5 +1,5 @@
 /**
- * The datasheet form on the Units page: basics, model profiles, unit rules, weapons (with their
+ * The datasheet form on the Armies page: basics, model profiles, unit rules, weapons (with their
  * rules), abilities (with the rules they grant) and source. Edits a working copy and calls
  * onChange(copy) after every change; saving is the page's job (js/units-page.js).
  *

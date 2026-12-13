@@ -11,6 +11,18 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "foundations",
+   "title": "One home for every rule: Armies and Rules pages",
+   "items": [
+    "Units is now Armies: each army's rules, detachments (with enhancements and stratagems) and units on one page, for all 28 armies (3 written up so far)",
+    "Rules now holds the game-wide rules: weapon and unit rules (still editable), core stratagems and terms, with one search across everything, armies included",
+    "The separate Dictionary page is gone: every rule is stored once (data/rules/ and data/armies/) and the pages, simulator and commentators all read it from there",
+    "Replays: tap a unit to see its list entry, wargear, warlord and what its enhancement does, plus its army's detachment rule",
+    "Old Units links still work"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "projector",
    "title": "Booth commentators",
    "items": [

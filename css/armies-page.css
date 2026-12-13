@@ -1,4 +1,4 @@
-/* Units page (units.html). Builds on css/base.css and css/editor.css. */
+/* Armies page (armies.html), Units tab. Builds on css/base.css and css/editor.css. */
 .layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);

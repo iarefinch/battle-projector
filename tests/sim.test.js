@@ -1,6 +1,6 @@
 /**
  * Tests for the simulator (js/sim/): dice, combat maths, geometry, army building, whole games
- * and batches. Uses the fictional test factions in data/datasheets/test-*.
+ * and batches. Uses the fictional test factions in data/armies/test-*.
  */
 'use strict';
 const test = require('node:test');
@@ -156,7 +156,12 @@ test('army building: leaders join their bodyguard, missing datasheets are report
   const real = ListGWApp.parse(
     fs.readFileSync(path.join(__dirname, 'fixtures', 'gwapp-2026-12-07-death-guard.txt'), 'utf8'),
   );
-  assert.deepEqual(SimData.buildArmy(lib, real, 'a').missing, ['faction "Death Guard"']);
+  // Death Guard is a known army now (data/armies/death-guard), but none of its units are typed in yet.
+  const dg = SimData.buildArmy(lib, real, 'a');
+  assert.ok(dg.missing.includes('Mortarion') && dg.missing.includes('Plague Marines'));
+  assert.equal(dg.units.length, 0);
+  const fake = { ...real, faction: 'Nobody Army' };
+  assert.deepEqual(SimData.buildArmy(lib, fake, 'a').missing, ['faction "Nobody Army"']);
 });
 
 test('a whole game: deterministic, scored, and a valid replay', () => {

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Write a changes bundle exported from the Rules or Units page into the repo.
+ * Write a changes bundle exported from the Rules or Armies page into the repo.
  *
  *   node tools/apply-changes.js battle-projector-changes-2026-12-13.json
  *
- * Only files under data/rules.json and data/datasheets/ are accepted. Afterwards the datasheet
- * index is rebuilt and everything is checked (tools/datasheets.js).
+ * Only data/rules/rules.json and files in data/armies/<army>/ are accepted. Afterwards the datasheet
+ * index is rebuilt and everything is checked (tools/armies.js).
  */
 'use strict';
 const fs = require('fs');
@@ -24,10 +24,10 @@ if (bundle.format !== 'battle-projector-changes') {
   process.exit(1);
 }
 
-const allowed = p => p === 'data/rules.json' || /^data\/datasheets\/[a-z0-9-]+\/[a-z0-9_-]+\.json$/.test(p);
+const allowed = p => p === 'data/rules/rules.json' || /^data\/armies\/[a-z0-9-]+\/[a-z0-9_-]+\.json$/.test(p);
 for (const p of [...Object.keys(bundle.files || {}), ...(bundle.deleted || [])]) {
   if (!allowed(p)) {
-    console.error(`Refusing ${p}: only data/rules.json and data/datasheets/ can be changed this way.`);
+    console.error(`Refusing ${p}: only data/rules/rules.json and data/armies/ can be changed this way.`);
     process.exit(1);
   }
 }
@@ -44,4 +44,4 @@ for (const p of bundle.deleted || []) {
     console.log(`deleted ${p}`);
   }
 }
-execFileSync(process.execPath, [path.join(__dirname, 'datasheets.js'), '--index'], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'armies.js'), '--index'], { stdio: 'inherit' });

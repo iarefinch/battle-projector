@@ -18,5 +18,5 @@ jobs:
       - run: for f in $(find api -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
       - run: node --test tests/*.test.js
       - run: node tools/validate.js
-      - run: node tools/datasheets.js
-      - run: node tools/dictionary.js
+      - run: node tools/armies.js
+      - run: node tools/rules.js

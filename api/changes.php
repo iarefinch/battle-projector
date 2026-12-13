@@ -31,7 +31,7 @@ switch (bp_method()) {
         $b = bp_body((int) bp_config()['max_change_bytes'] + 1000);
         $path = (string) ($b['path'] ?? '');
         if (!bp_change_path_ok($path)) {
-            bp_error(400, 'Only data/rules.json and files in data/datasheets/ can be edited.');
+            bp_error(400, 'Only data/rules/rules.json and files in data/armies/ can be edited.');
         }
         $data = $b['data'] ?? null;
         if ($data !== null && !is_array($data)) {

@@ -1,6 +1,7 @@
 /**
- * Rules page (rules.html): browse the universal rules catalogue (data/rules.json), edit a rule's
- * name, pattern, value type and summary, and add new rules. Saves go through js/store.js: for everyone
+ * Rules page (rules.html), the Weapon & unit rules tab: browse the catalogue (data/rules/rules.json),
+ * edit a rule's name, pattern, value type, summary and shorthand, and add new rules. The other tabs and
+ * search across everything are js/rules-reference.js. Saves go through js/store.js: for everyone
  * when logged in, otherwise in this browser until exported. Each rule shows how many datasheets use it.
  */
 (function () {
@@ -51,15 +52,16 @@
     const shown = st.cat.rules.filter(
       r =>
         (!st.kind || r.appliesTo === st.kind) &&
-        (!q || `${r.name} ${r.pattern} ${r.summary}`.toLowerCase().includes(q)),
+        (!q || `${r.name} ${r.pattern} ${r.summary} ${r.shorthand || ''}`.toLowerCase().includes(q)),
     );
     const card = r => {
       const changed = repo.get(r.id) !== JSON.stringify(r);
       return `<article class="rule" id="rule-${esc(r.id)}">
         <header><h3>${esc(r.name)}</h3><code>${esc(r.pattern)}</code>
           <span class="acts"><button class="btn small" data-edit="${esc(r.id)}">Edit</button></span></header>
-        <p>${esc(r.summary)}</p>
+        <p>${esc(r.summary)}</p>${r.changed ? `<p class="when">${esc(r.changed)}</p>` : ''}
         <div class="meta">
+          ${r.shorthand ? `<span class="tag" title="Shorthand">${esc(r.shorthand)}</span>` : ''}
           <span class="tag">${r.appliesTo === 'weapon' ? 'Weapon rule' : 'Unit rule'}</span>
           <span class="tag ${r.sim === 'yes' ? 'yes' : r.sim === 'partial' ? 'partial' : ''}">${esc(SIM_LABEL[r.sim] || SIM_LABEL['not yet'])}</span>
           ${r.example ? `<span class="tag">e.g. ${esc(r.example)}</span>` : ''}
@@ -123,6 +125,7 @@
         <label class="f">Written as<input id="e-pattern" value="${esc(r.pattern)}" placeholder="e.g. Feel No Pain {n}+"></label>
         <label class="f">Example<input id="e-example" value="${esc(r.example || '')}" placeholder="e.g. Feel No Pain 5+"></label>
         <label class="f wide">What it does, in your own words<textarea id="e-summary" placeholder="Short and plain; never copy the rule text">${esc(r.summary)}</textarea></label>
+        <label class="f wide">Shorthand (one line)<input id="e-short" value="${esc(r.shorthand || '')}" placeholder="e.g. Crit hit → auto-wound"></label>
       </div>
       <p class="hint">In “Written as”, use {n} for a number or dice and {k} for a keyword, exactly as the rule appears on datasheets.
       ${isNew ? 'New rules are recorded on units; the simulator applies them once it has learned them.' : `Simulator: ${esc(SIM_LABEL[r.sim] || '')}.`}</p>
@@ -178,7 +181,9 @@
       appliesTo: $('#e-applies').value,
       param: $('#e-param').value || null,
       summary: $('#e-summary').value.trim(),
+      shorthand: $('#e-short').value.trim() || undefined,
     };
+    if (!next.shorthand) delete next.shorthand;
     const ex = $('#e-example').value.trim();
     if (ex) next.example = ex;
     else delete next.example;

@@ -7,7 +7,7 @@
  *   node tools/sim.js --game games/<id>.json [--n 1000]       armies and board from a played game
  *   add --replay <seed> --out sim.json                         save one game as a replay file
  *
- * Lists are 40k app exports; stats come from data/datasheets/ (docs/datasheet-format.md).
+ * Lists are 40k app exports; stats come from data/armies/ (docs/datasheet-format.md).
  */
 'use strict';
 const fs = require('fs');
@@ -62,7 +62,7 @@ for (const s of ['a', 'b']) {
   built.warnings.forEach(w => console.log(`! ${w}`));
   if (built.missing.length) {
     console.error(
-      `${lists[s].faction}: no datasheet for ${built.missing.join(', ')}. Add them to data/datasheets/.`,
+      `${lists[s].faction}: no datasheet for ${built.missing.join(', ')}. Add them to data/armies/.`,
     );
     process.exit(1);
   }

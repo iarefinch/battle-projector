@@ -1,6 +1,6 @@
 /**
- * Checks for datasheets and faction files (docs/datasheet-format.md), shared by the Units page,
- * the Rules page and tools/datasheets.js, so the browser and the checker agree.
+ * Checks for datasheets and army files (docs/datasheet-format.md), shared by the Armies page,
+ * the Rules and Armies pages and tools/armies.js, so the browser and the checker agree.
  *
  *   DatasheetCheck.datasheet(ds, catalogue) → { errors: [...], notes: [...] }
  *
@@ -85,7 +85,7 @@
     return { errors, notes };
   }
 
-  /** A faction file (_faction.json). */
+  /** An army file's basics (army.json: id, name). Its rules and detachments: Dictionary.checkArmy. */
   function faction(f) {
     const errors = [];
     if (!f || !SLUG.test(f.id || '')) errors.push('id should be lowercase with dashes, e.g. death-guard');

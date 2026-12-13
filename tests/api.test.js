@@ -121,14 +121,14 @@ test('save service', { skip: !hasPhp && 'PHP not installed' }, async t => {
       profiles: [{ name: 'X', M: 6, T: 4, Sv: 3, W: 1, Ld: 7, OC: 1 }],
     };
     assert.equal(
-      (await bea('PUT', '/changes.php', { path: 'data/datasheets/test-legion/new-unit.json', data: ds }))
+      (await bea('PUT', '/changes.php', { path: 'data/armies/test-legion/new-unit.json', data: ds }))
         .status,
       200,
     );
     assert.equal(
       (
         await bea('PUT', '/changes.php', {
-          path: 'data/datasheets/test-legion/siege-walker.json',
+          path: 'data/armies/test-legion/siege-walker.json',
           data: null,
         })
       ).status,
@@ -136,17 +136,17 @@ test('save service', { skip: !hasPhp && 'PHP not installed' }, async t => {
     );
     assert.equal((await bea('PUT', '/changes.php', { path: 'js/sim/engine.js', data: {} })).status, 400);
     assert.equal(
-      (await bea('PUT', '/changes.php', { path: 'data/datasheets/../../api/x.json', data: {} })).status,
+      (await bea('PUT', '/changes.php', { path: 'data/armies/../../api/x.json', data: {} })).status,
       400,
     );
     const all = (await anon('GET', '/changes.php')).body;
-    assert.equal(all.files['data/datasheets/test-legion/new-unit.json'].name, 'New Unit');
-    assert.deepEqual(all.deleted, ['data/datasheets/test-legion/siege-walker.json']);
-    assert.equal(all.updated['data/datasheets/test-legion/new-unit.json'].by, 'Bea');
+    assert.equal(all.files['data/armies/test-legion/new-unit.json'].name, 'New Unit');
+    assert.deepEqual(all.deleted, ['data/armies/test-legion/siege-walker.json']);
+    assert.equal(all.updated['data/armies/test-legion/new-unit.json'].by, 'Bea');
     assert.equal((await bea('GET', '/export.php')).status, 403);
     const bundle = (await adam('GET', '/export.php')).body;
     assert.equal(bundle.format, 'battle-projector-changes');
-    assert.ok(bundle.files['data/datasheets/test-legion/new-unit.json']);
+    assert.ok(bundle.files['data/armies/test-legion/new-unit.json']);
     assert.equal((await adam('POST', '/export.php', { action: 'clear-changes' })).body.cleared, 2);
   });
 

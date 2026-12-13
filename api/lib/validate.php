@@ -32,8 +32,8 @@ function bp_game_problem(array $g): ?string
 /** Only the rules catalogue and datasheet files can be edited through the service. */
 function bp_change_path_ok(string $path): bool
 {
-    return $path === 'data/rules.json'
-        || (bool) preg_match('#^data/datasheets/[a-z0-9-]+/[a-z0-9_-]+\.json$#', $path);
+    return $path === 'data/rules/rules.json'
+        || (bool) preg_match('#^data/armies/[a-z0-9-]+/[a-z0-9_-]+\.json$#', $path);
 }
 
 /** A safe photo file name: lowercase letters, digits, dashes and underscores, .jpg. */

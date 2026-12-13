@@ -10,9 +10,8 @@
   const LINKS = [
     { label: 'Replays', href: 'index.html' },
     { label: 'Simulator', href: 'sim.html' },
-    { label: 'Units', href: 'units.html' },
+    { label: 'Armies', href: 'armies.html' },
     { label: 'Rules', href: 'rules.html' },
-    { label: 'Dictionary', href: 'dictionary.html' },
     { label: 'Align photo', href: 'align.html' },
     { label: 'Changelog', href: 'changelog.html' },
     {
