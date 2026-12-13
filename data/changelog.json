@@ -11,6 +11,48 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "foundations",
+   "title": "Viewer code tidied and documented",
+   "items": [
+    "All viewer code reformatted to one consistent style (Prettier, settings in the repo)",
+    "Every function now has a comment saying what it does, and the shared state is described in core.js",
+    "Checked against the previous version on both games: board, commentary, rosters, report, builder and playback are identical"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "area": "projector",
+   "title": "Align photo page",
+   "items": [
+    "Load a table photo, tap the four mat corners (drag to fine-tune, with a magnifier), and get a straight top-down board",
+    "Turn board 90° when the photo was taken from another side",
+    "Download the straightened image for the game's photos folder",
+    "Tap units on the straightened board to read their positions in inches, ready to paste into a frame",
+    "Tested on a warped copy of a 7 Dec photo: the straightened result matches the original"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "area": "foundations",
+   "title": "Game units linked to army lists",
+   "items": [
+    "Each unit on the board now points to the list entries fielded as it, including leaders joined on the table",
+    "Matching uses the names and checks the points add up; the 7 Dec game is fully linked (16 of 16 units)",
+    "Attaching a list in the viewer links the units automatically; node tools/link-lists.js does the same from the command line",
+    "The validator catches broken or doubled links"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "area": "games",
+   "title": "14 Nov Custodes game in the repo",
+   "items": [
+    "Death Guard 87 – 63 Adeptus Custodes, converted from the first replay page to the current format",
+    "The game picker now holds both games"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "site",
    "title": "Fan-made disclaimer and content rules",
    "items": [

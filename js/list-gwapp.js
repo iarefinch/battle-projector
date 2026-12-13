@@ -21,11 +21,11 @@
   const RE_COSTED = /^(.*\S)\s*\(\s*([\d'’,.\s]+?)\s*(?:points?|pts)\s*\)\s*$/i;
   const RE_DETACHMENT = /^(.*\S)\s*\(\s*([\d'’,]+)\s*detachment\s*points?\s*\)\s*$/i;
   const RE_FOOTER = /^exported with app version:\s*(\S+)(?:\s*\([^)]*\))?\s*,\s*data version:\s*(\S+)/i;
-  const RE_SECTION = /^[A-Z][A-Z0-9 &'’/-]+$/;          // ATTACHED UNITS, CHARACTERS, OTHER DATASHEETS…
+  const RE_SECTION = /^[A-Z][A-Z0-9 &'’/-]+$/; // ATTACHED UNITS, CHARACTERS, OTHER DATASHEETS…
   const RE_ATTACHED_GROUP = /^attached unit\s+(\d+)$/i;
-  const RE_BULLET = /^(\s*)([•◦▪●○\-*])\s*(.+)$/;        // "  • 1x Manreaper", "     ◦ 2x Plaguespurt gauntlet"
-  const SUB_BULLETS = '◦○';                               // second-level bullets in the app's export
-  const RE_COUNT = /^(\d+)\s*x\s+(.+)$/i;                 // "5x Manreaper"
+  const RE_BULLET = /^(\s*)([•◦▪●○\-*])\s*(.+)$/; // "  • 1x Manreaper", "     ◦ 2x Plaguespurt gauntlet"
+  const SUB_BULLETS = '◦○'; // second-level bullets in the app's export
+  const RE_COUNT = /^(\d+)\s*x\s+(.+)$/i; // "5x Manreaper"
 
   /**
    * Nesting level of a bullet line: 1 for unit lines (•), 2 for a model's wargear (◦).
@@ -55,7 +55,10 @@
     let cur = [];
     for (const line of lines) {
       cur.push(line);
-      if (RE_FOOTER.test(line.trim())) { out.push(cur); cur = []; }
+      if (RE_FOOTER.test(line.trim())) {
+        out.push(cur);
+        cur = [];
+      }
     }
     if (cur.some(l => l.trim())) out.push(cur);
     return out;
@@ -66,8 +69,12 @@
     const warnings = [];
     const list = {
       source: SOURCE,
-      name: '', points: null,
-      faction: '', detachments: [], forceDisposition: '', battleSize: null,
+      name: '',
+      points: null,
+      faction: '',
+      detachments: [],
+      forceDisposition: '',
+      battleSize: null,
       units: [],
       app: null,
       warnings,
@@ -80,7 +87,10 @@
 
     // 1. Title line: "El Grande Americano (1'505 Points)"
     const title = lines[i].trim().match(RE_COSTED);
-    if (!title) throw new Error(`The first line should be the list name and points, like "My list (2'000 Points)". Found: "${lines[i].trim()}"`);
+    if (!title)
+      throw new Error(
+        `The first line should be the list name and points, like "My list (2'000 Points)". Found: "${lines[i].trim()}"`,
+      );
     list.name = title[1];
     list.points = num(title[2]);
     i++;
@@ -89,7 +99,13 @@
     const header = [];
     for (; i < lines.length; i++) {
       const t = lines[i].trim();
-      if (!t) { if (header.length) { i++; break; } continue; }
+      if (!t) {
+        if (header.length) {
+          i++;
+          break;
+        }
+        continue;
+      }
       if (RE_SECTION.test(t) || RE_FOOTER.test(t)) break;
       header.push(t);
     }
@@ -97,7 +113,8 @@
       const d = t.match(RE_DETACHMENT);
       const c = t.match(RE_COSTED);
       if (d) list.detachments.push({ name: d[1], points: num(d[2]) });
-      else if (c && BATTLE_SIZES.some(b => c[1].toLowerCase() === b.toLowerCase())) list.battleSize = { name: c[1], points: num(c[2]) };
+      else if (c && BATTLE_SIZES.some(b => c[1].toLowerCase() === b.toLowerCase()))
+        list.battleSize = { name: c[1], points: num(c[2]) };
       else if (!list.faction) list.faction = t;
       else if (!list.forceDisposition) list.forceDisposition = t;
       else warnings.push(`Header line not recognised: "${t}"`);
@@ -106,24 +123,40 @@
     if (!list.detachments.length) warnings.push('No detachment line found.');
 
     // 3. Body: sections, attached-unit groups, units and their bullet lines.
-    let section = '', group = null, unit = null, model = null;
+    let section = '',
+      group = null,
+      unit = null,
+      model = null;
     for (; i < lines.length; i++) {
       const raw = lines[i];
       const t = raw.trim();
       if (!t) continue;
 
       const foot = t.match(RE_FOOTER);
-      if (foot) { list.app = { version: foot[1], data: foot[2] }; break; }
+      if (foot) {
+        list.app = { version: foot[1], data: foot[2] };
+        break;
+      }
 
       const g = t.match(RE_ATTACHED_GROUP);
-      if (g) { group = Number(g[1]); unit = model = null; continue; }
+      if (g) {
+        group = Number(g[1]);
+        unit = model = null;
+        continue;
+      }
 
       const b = raw.match(RE_BULLET);
       if (b) {
-        if (!unit) { warnings.push(`Line outside a unit: "${t}"`); continue; }
+        if (!unit) {
+          warnings.push(`Line outside a unit: "${t}"`);
+          continue;
+        }
         const depth = level(b);
         const text = b[3].trim();
-        if (depth === 2 && model) { model.wargear.push(item(text)); continue; }  // ◦ wargear of a model row
+        if (depth === 2 && model) {
+          model.wargear.push(item(text));
+          continue;
+        } // ◦ wargear of a model row
         model = null;
         let m;
         if ((m = text.match(/^attached as:\s*(.+)$/i))) {
@@ -147,16 +180,26 @@
         continue;
       }
 
-      if (RE_SECTION.test(t)) { section = t; group = null; unit = model = null; continue; }
+      if (RE_SECTION.test(t)) {
+        section = t;
+        group = null;
+        unit = model = null;
+        continue;
+      }
 
       const u = t.match(RE_COSTED);
       if (u) {
         unit = {
-          name: u[1], points: num(u[2]),
+          name: u[1],
+          points: num(u[2]),
           section,
           group: section.toUpperCase() === 'ATTACHED UNITS' ? group : null,
-          attached: null, warlord: false, enhancements: [],
-          models: [], wargear: [], modelCount: 0,
+          attached: null,
+          warlord: false,
+          enhancements: [],
+          models: [],
+          wargear: [],
+          modelCount: 0,
         };
         list.units.push(unit);
         model = null;
@@ -168,11 +211,16 @@
     // 4. Derived values and checks.
     for (const u of list.units) {
       u.modelCount = u.models.length ? u.models.reduce((n, m) => n + m.count, 0) : 1;
-      if (u.group !== null && !u.attached) warnings.push(`${u.name} is in an attached unit but has no "Attached as" line.`);
+      if (u.group !== null && !u.attached)
+        warnings.push(`${u.name} is in an attached unit but has no "Attached as" line.`);
     }
     const sum = list.units.reduce((n, u) => n + u.points, 0);
-    if (list.points !== null && sum !== list.points) warnings.push(`Unit points add up to ${sum}, but the list says ${list.points}.`);
-    if (list.battleSize && list.points > list.battleSize.points) warnings.push(`The list (${list.points}) is over the ${list.battleSize.name} limit (${list.battleSize.points}).`);
+    if (list.points !== null && sum !== list.points)
+      warnings.push(`Unit points add up to ${sum}, but the list says ${list.points}.`);
+    if (list.battleSize && list.points > list.battleSize.points)
+      warnings.push(
+        `The list (${list.points}) is over the ${list.battleSize.name} limit (${list.battleSize.points}).`,
+      );
     if (!list.app) warnings.push('No "Exported with App Version" line: the export may be cut off.');
     if (!list.units.length) throw new Error('No units found in the list.');
     return list;
@@ -189,11 +237,18 @@
 
   /** Units grouped as they are fielded: each attached group becomes one entry { name, points, units[] }. */
   function fielded(list) {
-    const out = [], byGroup = {};
+    const out = [],
+      byGroup = {};
     for (const u of list.units) {
-      if (u.group === null) { out.push({ name: u.name, points: u.points, units: [u] }); continue; }
+      if (u.group === null) {
+        out.push({ name: u.name, points: u.points, units: [u] });
+        continue;
+      }
       let e = byGroup[u.group];
-      if (!e) { e = byGroup[u.group] = { name: '', points: 0, units: [] }; out.push(e); }
+      if (!e) {
+        e = byGroup[u.group] = { name: '', points: 0, units: [] };
+        out.push(e);
+      }
       e.units.push(u);
       e.points += u.points;
     }

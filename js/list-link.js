@@ -16,14 +16,19 @@
 
   /** "Lord Exultant + Infractors (A)" → ["lord", "exultant", "infractor"] (plurals folded). */
   function tokens(s) {
-    return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
-      .split(/[^a-z0-9]+/).filter(t => t && !STOP.has(t) && !/^\d+$/.test(t))
+    return String(s)
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter(t => t && !STOP.has(t) && !/^\d+$/.test(t))
       .map(t => (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t));
   }
 
   /** Does list entry `name` plausibly appear in game unit `unitName`? At least half its words must. */
   function nameMatches(name, unitName) {
-    const want = tokens(name), have = new Set(tokens(unitName));
+    const want = tokens(name),
+      have = new Set(tokens(unitName));
     if (!want.length) return false;
     const hits = want.filter(t => have.has(t)).length;
     return hits / want.length >= 0.5;
@@ -35,7 +40,11 @@
     (function walk(start, cur) {
       if (cur.length) out.push(cur.slice());
       if (cur.length === max) return;
-      for (let i = start; i < items.length; i++) { cur.push(items[i]); walk(i + 1, cur); cur.pop(); }
+      for (let i = start; i < items.length; i++) {
+        cur.push(items[i]);
+        walk(i + 1, cur);
+        cur.pop();
+      }
     })(0, []);
     return out;
   }
@@ -56,28 +65,36 @@
       const parts = String(u.name).split('+');
       const covers = (i, part) => nameMatches(list.units[i].name, part);
       const cands = list.units.map((e, i) => (parts.some(p => covers(i, p)) ? i : -1)).filter(i => i >= 0);
-      const opts = subsets(cands, 4).filter(s =>
-        s.reduce((n, i) => n + list.units[i].points, 0) === u.pts &&
-        parts.every(p => s.some(i => covers(i, p))));
-      opts.sort((x, y) => y.length - x.length);   // prefer explaining more of the name
+      const opts = subsets(cands, 4).filter(
+        s =>
+          s.reduce((n, i) => n + list.units[i].points, 0) === u.pts &&
+          parts.every(p => s.some(i => covers(i, p))),
+      );
+      opts.sort((x, y) => y.length - x.length); // prefer explaining more of the name
       return { u, opts };
     });
     // Units with fewest options first: the search settles the clear cases before the ambiguous ones.
     options.sort((x, y) => x.opts.length - y.opts.length);
 
     let best = { links: {}, count: -1 };
-    const used = new Set(), links = {};
+    const used = new Set(),
+      links = {};
     (function search(k, count) {
-      if (k === options.length) { if (count > best.count) best = { links: { ...links }, count }; return; }
+      if (k === options.length) {
+        if (count > best.count) best = { links: { ...links }, count };
+        return;
+      }
       const { u, opts } = options[k];
       for (const s of opts) {
         if (s.some(i => used.has(i))) continue;
-        s.forEach(i => used.add(i)); links[u.id] = s;
+        s.forEach(i => used.add(i));
+        links[u.id] = s;
         search(k + 1, count + 1);
-        s.forEach(i => used.delete(i)); delete links[u.id];
-        if (best.count === options.length) return;                 // everything matched: stop early
+        s.forEach(i => used.delete(i));
+        delete links[u.id];
+        if (best.count === options.length) return; // everything matched: stop early
       }
-      search(k + 1, count);                                         // leave this unit unlinked
+      search(k + 1, count); // leave this unit unlinked
     })(0, 0);
 
     const usedAll = new Set(Object.values(best.links).flat());

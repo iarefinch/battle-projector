@@ -1,22 +1,117 @@
 /* Shared base for every page: colour tokens, type, layout wrapper, form controls. */
-:root{color-scheme:light dark;
- --bg:light-dark(#f2f1ec,#141615);--ink:light-dark(#1b1d1c,#e9e8e2);--mute:light-dark(#5d605b,#a3a69f);
- --line:light-dark(#d4d2ca,#2e312e);--card:light-dark(#ffffff,#1d201e);
- --mat:light-dark(#d5d1c5,#2c2f2b);--grid:light-dark(#c6c1b3,#353934);--ruin:light-dark(#57554f,#a9a69c);
- --ruinf:light-dark(rgba(70,68,60,.13),rgba(210,205,190,.08));--wall:light-dark(#8a6f55,#a8896a);--solid:light-dark(#3d7a66,#3f8a71);
- --a:#6f8a2a;--b:#b98a1f;--ok:#4c9a3c;--warn:#d39a1d;--bad:#c2382c;--kill:#c2382c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05}
-h1{font-size:clamp(32px,5vw,48px);margin:0;text-wrap:balance}
-h2{font-size:28px;margin:0 0 12px}h3{font-size:20px;margin:0 0 8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
-header{padding:22px 0 10px}
-.sub{color:var(--mute);margin:6px 0 0}
-button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
-.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:focus-visible,nav button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
-textarea{width:100%;min-height:120px;line-height:1.45}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f2f1ec, #141615);
+  --ink: light-dark(#1b1d1c, #e9e8e2);
+  --mute: light-dark(#5d605b, #a3a69f);
+  --line: light-dark(#d4d2ca, #2e312e);
+  --card: light-dark(#ffffff, #1d201e);
+  --mat: light-dark(#d5d1c5, #2c2f2b);
+  --grid: light-dark(#c6c1b3, #353934);
+  --ruin: light-dark(#57554f, #a9a69c);
+  --ruinf: light-dark(rgba(70, 68, 60, 0.13), rgba(210, 205, 190, 0.08));
+  --wall: light-dark(#8a6f55, #a8896a);
+  --solid: light-dark(#3d7a66, #3f8a71);
+  --a: #6f8a2a;
+  --b: #b98a1f;
+  --ok: #4c9a3c;
+  --warn: #d39a1d;
+  --bad: #c2382c;
+  --kill: #c2382c;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Barlow,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.cond {
+  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(3vw, 14px);
+}
+header {
+  padding: 22px 0 10px;
+}
+.sub {
+  color: var(--mute);
+  margin: 6px 0 0;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+.btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+}
+.btn.pri {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn:focus-visible,
+nav button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+select,
+input,
+textarea {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+}
+textarea {
+  width: 100%;
+  min-height: 120px;
+  line-height: 1.45;
+}

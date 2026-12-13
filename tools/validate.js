@@ -21,12 +21,21 @@ let failed = false;
 const index = JSON.parse(fs.readFileSync(path.join(GAMES, 'index.json'), 'utf8'));
 const listed = new Map((index.games || []).map(e => [e.file, e]));
 
-for (const name of fs.readdirSync(GAMES).filter(n => n.endsWith('.json') && n !== 'index.json').sort()) {
+for (const name of fs
+  .readdirSync(GAMES)
+  .filter(n => n.endsWith('.json') && n !== 'index.json')
+  .sort()) {
   const file = path.join(GAMES, name);
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   const before = raw.version;
   let game;
-  try { game = F.migrate(raw); } catch (e) { console.log(`✗ ${rel(file)}: ${e.message}`); failed = true; continue; }
+  try {
+    game = F.migrate(raw);
+  } catch (e) {
+    console.log(`✗ ${rel(file)}: ${e.message}`);
+    failed = true;
+    continue;
+  }
 
   const { errors, warnings } = F.validate(game);
 
@@ -39,7 +48,8 @@ for (const name of fs.readdirSync(GAMES).filter(n => n.endsWith('.json') && n !=
     listed.delete(`games/${name}`);
   }
   game.frames.forEach((f, i) => {
-    if (f.image && !/^(https?:|data:)/.test(f.image) && !fs.existsSync(path.join(ROOT, f.image))) errors.push(`frames[${i}].image: ${f.image} not found`);
+    if (f.image && !/^(https?:|data:)/.test(f.image) && !fs.existsSync(path.join(ROOT, f.image)))
+      errors.push(`frames[${i}].image: ${f.image} not found`);
   });
 
   if (MIGRATE && before !== game.version && !errors.length) {
@@ -49,11 +59,16 @@ for (const name of fs.readdirSync(GAMES).filter(n => n.endsWith('.json') && n !=
     errors.push(`version ${before || 1}; run with --migrate to upgrade`);
   }
 
-  console.log(`${errors.length ? '✗' : '✓'} ${rel(file)} (${game.frames.length} frames, ${game.units.length} units)`);
+  console.log(
+    `${errors.length ? '✗' : '✓'} ${rel(file)} (${game.frames.length} frames, ${game.units.length} units)`,
+  );
   errors.forEach(m => console.log(`   error   ${m}`));
   warnings.forEach(m => console.log(`   warning ${m}`));
   if (errors.length) failed = true;
 }
 
-for (const file of listed.keys()) { console.log(`✗ games/index.json lists ${file}, which doesn't exist`); failed = true; }
+for (const file of listed.keys()) {
+  console.log(`✗ games/index.json lists ${file}, which doesn't exist`);
+  failed = true;
+}
 process.exit(failed ? 1 : 0);

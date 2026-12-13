@@ -21,7 +21,8 @@
     for (let c = 0; c < n; c++) {
       let p = c;
       for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
-      if (Math.abs(M[p][c]) < 1e-12) throw new Error('The four corners are in a line or repeated; place them on the mat corners.');
+      if (Math.abs(M[p][c]) < 1e-12)
+        throw new Error('The four corners are in a line or repeated; place them on the mat corners.');
       [M[c], M[p]] = [M[p], M[c]];
       for (let r = c + 1; r < n; r++) {
         const f = M[r][c] / M[c][c];
@@ -43,11 +44,15 @@
    */
   function solve(src, dst) {
     if (src.length !== 4 || dst.length !== 4) throw new Error('Need exactly four corners.');
-    const A = [], b = [];
+    const A = [],
+      b = [];
     for (let i = 0; i < 4; i++) {
-      const [x, y] = src[i], [u, v] = dst[i];
-      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
-      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+      const [x, y] = src[i],
+        [u, v] = dst[i];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
+      b.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
+      b.push(v);
     }
     return [...solveLinear(A, b), 1];
   }
@@ -61,16 +66,33 @@
   /** Inverse of H (adjugate / determinant), normalised so the last element is 1. */
   function invert(H) {
     const [a, b, c, d, e, f, g, h, i] = H;
-    const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+    const A = e * i - f * h,
+      B = -(d * i - f * g),
+      C = d * h - e * g;
     const det = a * A + b * B + c * C;
     if (Math.abs(det) < 1e-12) throw new Error('This mapping cannot be inverted.');
-    const inv = [A, -(b * i - c * h), b * f - c * e, B, a * i - c * g, -(a * f - c * d), C, -(a * h - b * g), a * e - b * d];
+    const inv = [
+      A,
+      -(b * i - c * h),
+      b * f - c * e,
+      B,
+      a * i - c * g,
+      -(a * f - c * d),
+      C,
+      -(a * h - b * g),
+      a * e - b * d,
+    ];
     const k = inv[8];
     return inv.map(v => v / k);
   }
 
   /** The board's corners in inches, in the order the alignment page asks for them: TL, TR, BR, BL. */
-  const boardCorners = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
+  const boardCorners = (w, h) => [
+    [0, 0],
+    [w, 0],
+    [w, h],
+    [0, h],
+  ];
 
   const api = { solve, apply, invert, boardCorners };
   if (typeof module === 'object' && module.exports) module.exports = api;

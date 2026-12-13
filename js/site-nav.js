@@ -11,7 +11,11 @@
     { label: 'Replays', href: 'index.html' },
     { label: 'Align photo', href: 'align.html' },
     { label: 'Changelog', href: 'changelog.html' },
-    { label: 'Roadmap', href: 'https://claude.ai/artifact/L9uC2ca2c8U1i1Do4jumHh', title: 'Opens for the owner unless the doc is shared' },
+    {
+      label: 'Roadmap',
+      href: 'https://claude.ai/artifact/L9uC2ca2c8U1i1Do4jumHh',
+      title: 'Opens for the owner unless the doc is shared',
+    },
     { label: 'Game format', href: `${REPO}/blob/main/docs/game-format.md` },
     { label: 'Code', href: REPO },
   ];
@@ -35,7 +39,11 @@
       a.href = l.href;
       a.textContent = l.label;
       if (l.title) a.title = l.title;
-      if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; a.classList.add('ext'); }
+      if (/^https?:/.test(l.href)) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.classList.add('ext');
+      }
       if (l.href === here) a.setAttribute('aria-current', 'page');
       inner.append(a);
     }

@@ -71,6 +71,8 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 ## Conventions
 
 - New features get their own file; a file that grows past one concern gets split.
+- Code is formatted with Prettier using `.prettierrc.json` (`prettier --write js tests tools css`).
+- Every function has a short comment saying what it does; non-obvious steps get a line of why.
 - Every file starts with a comment saying what it is for.
 - Anything that reads or writes game files goes through `js/format.js`, so the browser and the tools agree.
 - Readers that don't touch the page (`format.js`, `list-gwapp.js`, `list-link.js`) work in both the browser and Node, and have tests.

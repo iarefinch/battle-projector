@@ -17,7 +17,12 @@ if (!file) {
 }
 const text = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
 let lists;
-try { lists = P.parseAll(text); } catch (e) { console.error(e.message); process.exit(1); }
+try {
+  lists = P.parseAll(text);
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 
 if (flags.includes('--summary')) {
   for (const l of lists) {

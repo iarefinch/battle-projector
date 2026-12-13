@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const L = require('../js/list-link.js');
 const F = require('../js/format.js');
 
-const fresh = () => JSON.parse(JSON.stringify(require('../games/2026-12-07-death-guard-vs-emperors-children.json')));
+const fresh = () =>
+  JSON.parse(JSON.stringify(require('../games/2026-12-07-death-guard-vs-emperors-children.json')));
 const names = (g, side, ix) => ix.map(i => g.sides[side].list.units[i].name);
 
 test('every unit on both sides links, each list entry used once', () => {
@@ -22,7 +23,8 @@ test('every unit on both sides links, each list entry used once', () => {
 
 test('leaders joined on the table are matched with their unit', () => {
   const g = fresh();
-  const a = L.suggest(g, 'a').links, b = L.suggest(g, 'b').links;
+  const a = L.suggest(g, 'a').links,
+    b = L.suggest(g, 'b').links;
   assert.deepEqual(names(g, 'a', a.PM).sort(), ['Biologus Putrifier', 'Plague Marines']);
   assert.deepEqual(names(g, 'a', a.TYP).sort(), ['Poxwalkers', 'Typhus']);
   assert.deepEqual(names(g, 'b', b.INFA).sort(), ['Infractors', 'Lord Exultant']);
@@ -45,7 +47,8 @@ test('name matching folds plurals and ignores numbers', () => {
 test('validator: the saved links are clean; reused or broken links are reported', () => {
   const g = fresh();
   assert.deepEqual(F.validate(g).errors, []);
-  const pm = g.units.find(u => u.id === 'PM'), px = g.units.find(u => u.id === 'PX');
+  const pm = g.units.find(u => u.id === 'PM'),
+    px = g.units.find(u => u.id === 'PX');
   px.list = [pm.list[0]];
   assert.match(F.validate(g).errors.join(), /already linked/);
   px.list = [99];

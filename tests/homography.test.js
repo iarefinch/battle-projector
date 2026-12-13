@@ -9,7 +9,12 @@ const Hm = require('../js/homography.js');
 
 const close = (a, b, eps = 1e-6) => a.every((v, i) => Math.abs(v - b[i]) < eps);
 // A photo taken at an angle: the far edge of the mat looks shorter than the near edge.
-const PHOTO = [[412, 230], [1590, 262], [1880, 1180], [130, 1120]];
+const PHOTO = [
+  [412, 230],
+  [1590, 262],
+  [1880, 1180],
+  [130, 1120],
+];
 const BOARD = Hm.boardCorners(60, 44);
 
 test('the four corners land exactly on the board corners', () => {
@@ -18,8 +23,13 @@ test('the four corners land exactly on the board corners', () => {
 });
 
 test('board → photo → board round-trips', () => {
-  const H = Hm.solve(PHOTO, BOARD), Hi = Hm.invert(H);
-  for (const pt of [[30, 22], [3.5, 40], [57, 1.2]]) {
+  const H = Hm.solve(PHOTO, BOARD),
+    Hi = Hm.invert(H);
+  for (const pt of [
+    [30, 22],
+    [3.5, 40],
+    [57, 1.2],
+  ]) {
     assert.ok(close(Hm.apply(H, Hm.apply(Hi, pt)), pt));
   }
 });
@@ -34,5 +44,17 @@ test('recovers a known perspective', () => {
 });
 
 test('rejects corners that are in a line', () => {
-  assert.throws(() => Hm.solve([[0, 0], [1, 1], [2, 2], [3, 3]], BOARD), /in a line/);
+  assert.throws(
+    () =>
+      Hm.solve(
+        [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+          [3, 3],
+        ],
+        BOARD,
+      ),
+    /in a line/,
+  );
 });
