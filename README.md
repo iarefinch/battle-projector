@@ -3,14 +3,16 @@
 Replays of our Warhammer 40,000 games: a top-down board with units moving round by round, shots, charges and
 fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 
-**Live:** https://iarefinch.github.io/battle-projector/ · **Roadmap:** kept in the Battle Projector roadmap doc
+**Live:** https://iarefinch.github.io/battle-projector/ · [Changelog](https://iarefinch.github.io/battle-projector/changelog.html) · **Roadmap:** kept in the Battle Projector roadmap doc
 
 ## Layout
 
 ```
-index.html          page markup
-css/                styling
-js/                 viewer scripts, one concern per file
+index.html          replay viewer (markup only)
+changelog.html      what has been built, from data/changelog.json
+css/                styling: base.css shared, one file per page
+js/                 scripts, one concern per file
+data/               site data (changelog)
 games/              one JSON file per game + index.json
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)

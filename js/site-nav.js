@@ -1,0 +1,39 @@
+/**
+ * Site-wide link bar. Fills every <nav class="site-nav"> on the page from the list below,
+ * so the links are defined once for all pages. Marks the current page.
+ * Needs css/site-nav.css.
+ */
+(function () {
+  'use strict';
+
+  const REPO = 'https://github.com/iarefinch/battle-projector';
+  const LINKS = [
+    { label: 'Replays', href: 'index.html' },
+    { label: 'Changelog', href: 'changelog.html' },
+    { label: 'Roadmap', href: 'https://claude.ai/artifact/L9uC2ca2c8U1i1Do4jumHh', title: 'Opens for the owner unless the doc is shared' },
+    { label: 'Game format', href: `${REPO}/blob/main/docs/game-format.md` },
+    { label: 'Code', href: REPO },
+  ];
+
+  const here = location.pathname.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('nav.site-nav').forEach(nav => {
+    const inner = document.createElement('div');
+    inner.className = 'site-nav-inner';
+    const brand = document.createElement('a');
+    brand.className = 'brand';
+    brand.href = 'index.html';
+    brand.textContent = 'Battle Projector';
+    inner.append(brand);
+    for (const l of LINKS) {
+      const a = document.createElement('a');
+      a.href = l.href;
+      a.textContent = l.label;
+      if (l.title) a.title = l.title;
+      if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; a.classList.add('ext'); }
+      if (l.href === here) a.setAttribute('aria-current', 'page');
+      inner.append(a);
+    }
+    nav.append(inner);
+  });
+})();

@@ -7,21 +7,34 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 
 | Path | Concern |
 | --- | --- |
-| `index.html` | Page markup only |
-| `css/projector.css` | All styling |
-| `js/` | Viewer scripts, one concern per file (below) |
+| `index.html` | Replay viewer: page markup only |
+| `changelog.html` | Changelog page, rendered from `data/changelog.json` |
+| `css/base.css` | Shared by every page: colour tokens, type, layout wrapper, form controls |
+| `css/site-nav.css` | The link bar at the top of every page |
+| `css/projector.css` | Replay viewer styling |
+| `css/changelog.css` | Changelog page styling |
+| `js/` | Scripts, one concern per file (below) |
+| `data/changelog.json` | What has been built, newest first |
 | `games/` | One JSON file per game, plus `index.json` listing them ([format](game-format.md)) |
 | `photos/<game id>/` | That game's table photos, already straightened onto the board |
 | `tools/` | Node scripts for maintenance (no dependencies) |
 | `docs/` | This page and the file format |
 
-## Scripts
+## Shared across pages
 
-The scripts are classic `<script>` tags that share top-level names, so **order matters**: each file may use
+Every page loads `css/base.css` and `css/site-nav.css`, has an empty `<nav class="site-nav">` at the top of `<body>`,
+and loads `js/site-nav.js`, which fills in the links. Add or change a link in `js/site-nav.js` only.
+
+`changelog.html` uses `js/changelog.js` and `css/changelog.css` and nothing from the viewer.
+
+## Viewer scripts
+
+The viewer's scripts are classic `<script>` tags that share top-level names, so **order matters**: each file may use
 anything defined by the files above it at load time, and anything at all once the page is running.
 
 | Order | File | Concern |
 | --- | --- | --- |
+| 0 | `site-nav.js` | Link bar (independent of the rest) |
 | 1 | `format.js` | File format: version, `migrate`, `validate`. Also used by Node tools |
 | 2 | `core.js` | Small helpers (`$`, `esc`, `clone`) and the shared state (`G`, `U`, `fi`, `p`, `view`…) |
 | 3 | `model.js` | `normalize` (migrate + defaults) and `load` |
@@ -53,3 +66,5 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 - Every file starts with a comment saying what it is for.
 - Anything that reads or writes game files goes through `js/format.js`, so the browser and the tools agree.
 - Before pushing game files: `node tools/validate.js`.
+- Every change that's pushed gets an entry in `data/changelog.json` (date, area, title, items).
+- New pages: start from `changelog.html` (base styles, link bar) and add their own CSS and JS file.

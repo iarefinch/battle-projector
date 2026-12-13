@@ -6,15 +6,18 @@
 <title>Battle Projector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
 <link rel="stylesheet" href="css/projector.css">
 </head>
 <body>
+<nav class="site-nav" aria-label="Site"></nav>
 <div class="wrap">
 <header>
  <h1 id="title">Battle replay</h1>
  <p class="sub" id="subtitle"></p>
  <label class="flab" id="pickwrap" style="display:none;margin-top:10px">Game <select id="gamepick" aria-label="Choose a game"></select></label>
- <nav aria-label="Views">
+ <nav class="views" aria-label="Views">
   <button data-v="watch" aria-pressed="true">Watch</button>
   <button data-v="report" aria-pressed="false">Report</button>
   <button data-v="edit" aria-pressed="false">Builder</button>
@@ -101,6 +104,7 @@
 </div>
 
 <!-- Scripts share globals and run in this order; see docs/ARCHITECTURE.md. -->
+<script src="js/site-nav.js"></script>
 <script src="js/format.js"></script>
 <script src="js/core.js"></script>
 <script src="js/model.js"></script>

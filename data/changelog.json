@@ -1,0 +1,111 @@
+{
+ "about": "What has been built, newest first. Add an entry with every change that's pushed; changelog.html renders this file.",
+ "areas": {
+  "projector": "Replays",
+  "games": "Games",
+  "simulator": "Simulator",
+  "foundations": "Foundations",
+  "site": "Site",
+  "planning": "Planning"
+ },
+ "entries": [
+  {
+   "date": "2026-12-13",
+   "area": "site",
+   "title": "Changelog page and site links",
+   "items": [
+    "This changelog: every milestone so far, filterable by area",
+    "A link bar at the top of every page: Replays, Changelog, Roadmap, Game format and Code",
+    "Shared styles moved to css/base.css so new pages match the replay viewer"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "area": "foundations",
+   "title": "Viewer split by concern, game format v2",
+   "items": [
+    "index.html is now page markup only; styles live in css/ and the code in 14 small files in js/, one job each",
+    "Game file format version 2: a fixed id per game, secondaries as a list, round scores with named primary and secondary",
+    "Older game files still open: the viewer upgrades them as they load",
+    "tools/validate.js checks every game file, and GitHub runs it on every push",
+    "docs/game-format.md and docs/ARCHITECTURE.md describe the format and the code"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "area": "site",
+   "title": "On GitHub and live on the web",
+   "items": [
+    "Code moved into the iarefinch/battle-projector repository",
+    "Each game is its own file in games/, with its photos in photos/; the page went from 1.3 MB to 68 KB",
+    "Game picker and a shareable ?game= link for every game",
+    "Live on GitHub Pages"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "area": "planning",
+   "title": "Roadmap rebuilt",
+   "items": [
+    "Four phases: Foundations, Capture, Insight, Polish",
+    "Workstreams for the report builder, datasheets, replays, game reports, simulator, coach and commentator",
+    "A 26-item backlog with phase and status for each item"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "area": "games",
+   "title": "Death Guard vs Emperor's Children replayed",
+   "items": [
+    "The 7 Dec game (33–45) rebuilt from the live turn log and 16 table photos, each straightened onto the board",
+    "Positions read off the photos to about 2 inches"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "area": "projector",
+   "title": "Battle Projector",
+   "items": [
+    "Match-day broadcast style: scorebug, lower-third commentary and a play-by-play feed",
+    "Top-down board over the table photos, with moves, shots, charges and fights drawn on",
+    "3D view, post-game Report tab, Builder for editing frames, and JSON import / export"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "area": "simulator",
+   "title": "Simulator: full games and batch runs",
+   "items": [
+    "Plays full 5-round games of Death Guard against Custodes or Emperor's Children",
+    "Movement, staging behind terrain, line of sight, shooting, charges, fights and Virulent Vectorium stratagems",
+    "1,000 games in about 35 seconds, with win rates per deployment and first-turn combination",
+    "Layouts: Dawn of War, Crucible of Battle, and approximations of Tipping Point, Search and Destroy, Hammer and Anvil"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "area": "planning",
+   "title": "First roadmap",
+   "items": [
+    "Where the simulator and Projector stood, how game info is stored, and a prioritised to-do list"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "area": "games",
+   "title": "Death Guard vs Custodes battle report",
+   "items": [
+    "The 14 Nov game rebuilt from 17 photos and notes, to about 2 inches",
+    "A battle report page with the numbers from the game"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "area": "projector",
+   "title": "First battle replay",
+   "items": [
+    "The first replay page: the 14 Nov game played back on a top-down board"
+   ]
+  }
+ ]
+}
