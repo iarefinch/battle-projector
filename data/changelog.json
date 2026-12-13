@@ -11,6 +11,15 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "games",
+   "title": "7 Dec game: army lists attached",
+   "items": [
+    "Both lists as played on 7 Dec are stored in the game: El Grande Americano (1,490 points) and LOVE STARNESH (1,500 points)",
+    "Read from the 40k app exports of that day (app data version v995)"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "foundations",
    "title": "Army lists from the 40k app",
    "items": [

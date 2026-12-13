@@ -98,3 +98,15 @@ test('checks: wrong total, cut-off export, not a list', () => {
   assert.equal(P.looksLike(DG), true);
   assert.equal(P.looksLike('hello'), false);
 });
+
+test('7 Dec list: a leader fielded on its own and a battleline section', () => {
+  const l = P.parse(fixture('gwapp-2026-12-07-death-guard.txt'));
+  assert.equal(l.points, 1490);
+  assert.deepEqual(l.warnings, []);
+  const bio = l.units.find(u => u.name === 'Biologus Putrifier');
+  assert.equal(bio.section, 'CHARACTERS');
+  assert.equal(bio.group, null);
+  assert.equal(bio.attached, null);
+  assert.equal(l.units.find(u => u.name === 'Plague Marines').section, 'BATTLELINE');
+  assert.equal(P.fielded(l).length, 8);
+});
