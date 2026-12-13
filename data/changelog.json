@@ -11,6 +11,16 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "area": "site",
+   "title": "Fan-made disclaimer and content rules",
+   "items": [
+    "Every page now ends with a disclaimer: unofficial and fan-made, not affiliated with Games Workshop, trademarks belong to GW, rules and data typed in by hand and paraphrased",
+    "An 'Unofficial fan tool' badge next to the name in the link bar",
+    "docs/content-rules.md: rules text is always paraphrased, never copied; numbers and names typed in by hand from our own sources; no GW artwork"
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "area": "games",
    "title": "7 Dec game: army lists attached",
    "items": [

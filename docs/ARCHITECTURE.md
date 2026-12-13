@@ -19,12 +19,13 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is.
 | `photos/<game id>/` | That game's table photos, already straightened onto the board |
 | `tools/` | Node scripts: `validate.js` (games), `parse-list.js` (army lists); no dependencies |
 | `tests/` | `node --test tests/*.test.js`; real exports in `tests/fixtures/` |
-| `docs/` | This page, the game file format and the army list format |
+| `docs/` | This page, the content rules, the game file format and the army list format |
 
 ## Shared across pages
 
-Every page loads `css/base.css` and `css/site-nav.css`, has an empty `<nav class="site-nav">` at the top of `<body>`,
-and loads `js/site-nav.js`, which fills in the links. Add or change a link in `js/site-nav.js` only.
+Every page loads `css/base.css`, `css/site-nav.css` and `css/site-footer.css`; has an empty `<nav class="site-nav">`
+at the top of `<body>` and an empty `<footer class="site-footer">` at the bottom; and loads `js/site-nav.js` (links)
+and `js/site-footer.js` (the fan-made disclaimer). Change links or the disclaimer in those two files only.
 
 `changelog.html` uses `js/changelog.js` and `css/changelog.css` and nothing from the viewer.
 
@@ -71,4 +72,5 @@ games/index.json ──► games.js ──► games/<id>.json ──► model.no
 - Readers that don't touch the page (`format.js`, `list-gwapp.js`) work in both the browser and Node, and have tests.
 - Before pushing: `node --test tests/*.test.js` and `node tools/validate.js` (GitHub runs both on every push).
 - Every change that's pushed gets an entry in `data/changelog.json` (date, area, title, items).
-- New pages: start from `changelog.html` (base styles, link bar) and add their own CSS and JS file.
+- New pages: start from `changelog.html` (base styles, link bar, disclaimer) and add their own CSS and JS file.
+- Rules text is always paraphrased, never copied: see [content-rules.md](content-rules.md).

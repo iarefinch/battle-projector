@@ -1,0 +1,7 @@
+/* Site-wide disclaimer at the bottom of every page (filled by js/site-footer.js). */
+footer.site-footer{border-top:1px solid var(--line);margin-top:24px;padding:0;color:var(--mute);font-size:13px;line-height:1.5}
+.site-footer-inner{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 32px}
+.site-footer p{margin:0 0 8px;max-width:80ch}
+.site-footer strong{color:var(--ink)}
+.site-footer a{color:inherit}
+.site-footer .fine{font-size:12px;opacity:.85}

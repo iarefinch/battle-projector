@@ -24,6 +24,10 @@
     brand.className = 'brand';
     brand.href = 'index.html';
     brand.textContent = 'Battle Projector';
+    const badge = document.createElement('span');
+    badge.className = 'fan';
+    badge.textContent = 'Unofficial fan tool';
+    brand.append(badge);
     inner.append(brand);
     for (const l of LINKS) {
       const a = document.createElement('a');

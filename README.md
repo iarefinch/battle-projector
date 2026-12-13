@@ -20,6 +20,7 @@ tests/              tests and real list exports (node --test tests/*.test.js)
 docs/               architecture and the game file format
 ```
 
+- [docs/content-rules.md](docs/content-rules.md): rules text is always paraphrased; data is typed in by hand
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is split and loaded
 - [docs/game-format.md](docs/game-format.md): the game file format (version 2)
 - [docs/army-list-format.md](docs/army-list-format.md): army lists, and how 40k app exports are read
@@ -38,3 +39,10 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
 2. Put its photos in `photos/<id>/` and point each frame's `image` at them.
 3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
 4. Run `node tools/validate.js`; fix anything it reports.
+
+## Disclaimer
+
+Battle Projector is an unofficial, free, fan-made tool, not affiliated with, endorsed or approved by Games Workshop.
+Warhammer 40,000 and all associated names and marks are trademarks of Games Workshop Limited, used without permission;
+no challenge to their status is intended. Rules and unit data are typed in by hand and rules are always paraphrased,
+never copied (see [content rules](docs/content-rules.md)). Check the official Warhammer 40,000 app or your codex.
