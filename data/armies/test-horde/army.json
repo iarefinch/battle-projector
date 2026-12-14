@@ -10,5 +10,35 @@
  },
  "notes": "Fictional faction used to test the simulator.",
  "armyRules": [],
- "detachments": []
+ "detachments": [
+  {
+   "id": "test-swarm",
+   "name": "Test Swarm",
+   "dp": 1,
+   "rule": {
+    "name": "Endless Tide",
+    "effect": "Fictional: Swarmlings that are destroyed come back on a 6."
+   },
+   "enhancements": [
+    {
+     "name": "Test Trophy",
+     "points": 20,
+     "effect": "Fictional: +1 Attack on the bearer's melee weapons.",
+     "restriction": "Character"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Frenzy",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Fight",
+     "turn": "either",
+     "when": "Fight phase",
+     "target": "Your unit",
+     "effect": "Fictional: re-roll hit rolls of 1."
+    }
+   ]
+  }
+ ]
 }

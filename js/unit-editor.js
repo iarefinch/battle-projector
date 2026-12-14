@@ -1,7 +1,8 @@
 /**
- * The datasheet form on the Armies page: basics, model profiles, unit rules, weapons (with their
- * rules), abilities (with the rules they grant) and source. Edits a working copy and calls
- * onChange(copy) after every change; saving is the page's job (js/units-page.js).
+ * The datasheet form on the Armies page: basics, model profiles, unit size and points, default
+ * wargear and options (js/unit-editor-composition.js), unit rules, weapons (with their rules),
+ * abilities (with the rules they grant) and source. Edits a working copy and calls
+ * onChange(copy) after every change; saving is the page's job (js/armies-page.js).
  *
  *   UnitEditor.render(el, datasheet, { catalogue, onChange })
  */
@@ -73,6 +74,8 @@ const UnitEditor = (() => {
         </table></div>
         <button class="btn small" id="addp">+ Model type</button>
         <p class="hint">Saves and rolls as the number needed: 3 for 3+. Inv is the invulnerable save (leave blank if none).</p>
+
+        <div id="composition"></div>
 
         <h3>Unit rules</h3>
         <div id="urules"></div>
@@ -166,6 +169,8 @@ const UnitEditor = (() => {
         draw();
         changed();
       };
+      // Unit size, points, default wargear and options (redrawn with the form, so new models and weapons show)
+      CompositionEditor.mount(el.querySelector('#composition'), ds, { changed });
       // Unit rules
       RulePicker.mount(el.querySelector('#urules'), {
         texts: ds.rules,

@@ -13,6 +13,7 @@
   const node = typeof module === 'object' && module.exports;
   const SimRng = node ? require('./sim/rng.js') : root.SimRng;
   const Rules = node ? require('./rules.js') : root.Rules;
+  const M = node ? require('./datasheet-model.js') : root.DatasheetModel;
 
   const STATS = ['M', 'T', 'Sv', 'W', 'Ld', 'OC'];
   const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -82,7 +83,55 @@
       need(a.summary, `${where}: needs a short summary in your own words`);
       notes.push(...ruleNotes(a.rules, catalogue, where));
     });
+    composition(ds, errors, notes);
     return { errors, notes };
+  }
+
+  const posInt = v => Number.isInteger(v) && v > 0;
+
+  /** Unit sizes and points, default wargear and wargear options (all optional, but checked if there). */
+  function composition(ds, errors, notes) {
+    const hasProfile = n => !!M.profile(ds, n);
+    const c = ds.composition;
+    if (!c) {
+      notes.push('no unit sizes or points yet: army lists can\'t check this unit\'s points');
+    } else {
+      (c.models || []).forEach((m, i) => {
+        const where = `composition model ${m.profile || i + 1}`;
+        if (!hasProfile(m.profile)) errors.push(`${where}: no model profile called "${m.profile}"`);
+        if (!(Number.isInteger(m.min) && m.min >= 0 && posInt(m.max) && m.min <= m.max))
+          errors.push(`${where}: min and max should be whole numbers, min ≤ max`);
+      });
+      const r = M.range(ds);
+      if (!(c.points || []).length) errors.push('composition: needs at least one unit size with its points');
+      (c.points || []).forEach((p, i) => {
+        const where = `unit size ${p.models || i + 1}`;
+        if (!posInt(p.models)) errors.push(`${where}: models should be a whole number`);
+        if (!(Number.isInteger(p.points) && p.points >= 0)) errors.push(`${where}: points should be a whole number`);
+        if (r && posInt(p.models) && (p.models < r.min || p.models > r.max))
+          errors.push(`${where}: the models allow ${r.min}–${r.max} in a unit`);
+      });
+      const n = (c.points || []).map(p => p.models);
+      if (new Set(n).size !== n.length) errors.push('composition: the same unit size is listed twice');
+    }
+    (ds.loadout || []).forEach((l, i) => {
+      const where = `default wargear ${l.profile || i + 1}`;
+      if (!hasProfile(l.profile)) errors.push(`${where}: no model profile called "${l.profile}"`);
+      (l.gear || []).forEach(g => {
+        if (!M.knowsGear(ds, g)) errors.push(`${where}: "${g}" isn't one of the unit's weapons or wargear`);
+      });
+    });
+    (ds.options || []).forEach((o, i) => {
+      const where = `option ${i + 1}`;
+      if (!o.summary) errors.push(`${where}: needs a short summary in your own words`);
+      if (o.profile && !hasProfile(o.profile)) errors.push(`${where}: no model profile called "${o.profile}"`);
+      if (!(o.choices || []).length) errors.push(`${where}: needs at least one choice`);
+      [...(o.replace || []), ...(o.choices || []).flat()].forEach(g => {
+        if (!M.knowsGear(ds, g)) errors.push(`${where}: "${g}" isn't one of the unit's weapons or wargear`);
+      });
+      for (const k of ['per', 'max'])
+        if (o[k] !== undefined && o[k] !== null && !posInt(o[k])) errors.push(`${where}: ${k} should be a whole number`);
+    });
   }
 
   /** An army file's basics (army.json: id, name). Its rules and detachments: Dictionary.checkArmy. */

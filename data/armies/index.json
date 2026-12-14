@@ -86,6 +86,9 @@
    "aliases": [],
    "army": true,
    "units": [],
+   "lists": [
+    "el-grande-americano.json"
+   ],
    "detachments": 9,
    "checked": "2026-12-13"
   },
@@ -109,6 +112,9 @@
    "aliases": [],
    "army": true,
    "units": [],
+   "lists": [
+    "love-starnesh.json"
+   ],
    "detachments": 10,
    "checked": "2026-12-13"
   },
@@ -193,6 +199,9 @@
     "horde-warboss.json",
     "spore-cannon.json",
     "swarmlings.json"
+   ],
+   "lists": [
+    "horde-test-list.json"
    ]
   },
   "test-legion": {
@@ -205,6 +214,9 @@
     "legion-captain.json",
     "shield-wardens.json",
     "siege-walker.json"
+   ],
+   "lists": [
+    "legion-test-list.json"
    ]
   },
   "thousand-sons": {

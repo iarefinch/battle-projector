@@ -58,7 +58,7 @@
       const changed = repo.get(r.id) !== JSON.stringify(r);
       return `<article class="rule" id="rule-${esc(r.id)}">
         <header><h3>${esc(r.name)}</h3><code>${esc(r.pattern)}</code>
-          <span class="acts"><button class="btn small" data-edit="${esc(r.id)}">Edit</button></span></header>
+          <span class="acts edit-only"><button class="btn small" data-edit="${esc(r.id)}">Edit</button></span></header>
         <p>${esc(r.summary)}</p>${r.changed ? `<p class="when">${esc(r.changed)}</p>` : ''}
         <div class="meta">
           ${r.shorthand ? `<span class="tag" title="Shorthand">${esc(r.shorthand)}</span>` : ''}
@@ -232,6 +232,10 @@
     render();
   };
   $('#add').onclick = () => edit(null);
+  // Leaving editor mode closes an open form.
+  window.addEventListener('edit-mode', e => {
+    if (!e.detail.on) $('#editor').innerHTML = '';
+  });
 
   // Logging in or out changes where saves go and which shared edits are shown.
   window.addEventListener('account-changed', () =>

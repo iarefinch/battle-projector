@@ -1,0 +1,220 @@
+{
+ "id": "legion-test-list",
+ "source": "40k-app",
+ "name": "Legion Test List",
+ "points": 705,
+ "faction": "Test Legion",
+ "detachments": [
+  {
+   "name": "Test Detachment",
+   "points": 0
+  }
+ ],
+ "forceDisposition": "Take and Hold",
+ "battleSize": {
+  "name": "Strike Force",
+  "points": 2000
+ },
+ "units": [
+  {
+   "name": "Legion Captain",
+   "points": 80,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "leader",
+    "note": "Character"
+   },
+   "warlord": true,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Master pistol"
+    },
+    {
+     "count": 1,
+     "name": "Relic sword"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Shield Wardens",
+   "points": 100,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "bodyguard",
+    "note": "Battleline"
+   },
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Warden Sergeant",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Carbine"
+      },
+      {
+       "count": 1,
+       "name": "Shock maul"
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "name": "Warden",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Plasma lance"
+      },
+      {
+       "count": 3,
+       "name": "Carbine"
+      },
+      {
+       "count": 4,
+       "name": "Combat blade"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 5
+  },
+  {
+   "name": "Siege Walker",
+   "points": 175,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Twin autocannon"
+    },
+    {
+     "count": 1,
+     "name": "Siege fist"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Shield Wardens",
+   "points": 100,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Warden Sergeant",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Carbine"
+      },
+      {
+       "count": 1,
+       "name": "Combat blade"
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "name": "Warden",
+     "wargear": [
+      {
+       "count": 4,
+       "name": "Carbine"
+      },
+      {
+       "count": 4,
+       "name": "Combat blade"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 5
+  },
+  {
+   "name": "Siege Walker",
+   "points": 175,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Twin autocannon"
+    },
+    {
+     "count": 1,
+     "name": "Siege fist"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Shield Wardens",
+   "points": 75,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Warden Sergeant",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Carbine"
+      },
+      {
+       "count": 1,
+       "name": "Combat blade"
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "name": "Warden",
+     "wargear": [
+      {
+       "count": 2,
+       "name": "Carbine"
+      },
+      {
+       "count": 2,
+       "name": "Combat blade"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 3
+  }
+ ],
+ "app": {
+  "version": "v0.0.0",
+  "data": "test"
+ }
+}

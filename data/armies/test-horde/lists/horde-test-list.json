@@ -1,0 +1,193 @@
+{
+ "id": "horde-test-list",
+ "source": "40k-app",
+ "name": "Horde Test List",
+ "points": 700,
+ "faction": "Test Horde",
+ "detachments": [
+  {
+   "name": "Test Swarm",
+   "points": 0
+  }
+ ],
+ "forceDisposition": "Take and Hold",
+ "battleSize": {
+  "name": "Strike Force",
+  "points": 2000
+ },
+ "units": [
+  {
+   "name": "Horde Warboss",
+   "points": 90,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "leader",
+    "note": "Character"
+   },
+   "warlord": true,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Bone cleaver"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Brute Pack",
+   "points": 150,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "bodyguard",
+    "note": ""
+   },
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 3,
+     "name": "Brute",
+     "wargear": [
+      {
+       "count": 3,
+       "name": "Crushing claws"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 3
+  },
+  {
+   "name": "Swarmlings",
+   "points": 70,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 10,
+     "name": "Swarmling",
+     "wargear": [
+      {
+       "count": 10,
+       "name": "Spitter"
+      },
+      {
+       "count": 10,
+       "name": "Claws"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 10
+  },
+  {
+   "name": "Swarmlings",
+   "points": 70,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 10,
+     "name": "Swarmling",
+     "wargear": [
+      {
+       "count": 10,
+       "name": "Spitter"
+      },
+      {
+       "count": 10,
+       "name": "Claws"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 10
+  },
+  {
+   "name": "Swarmlings",
+   "points": 70,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 10,
+     "name": "Swarmling",
+     "wargear": [
+      {
+       "count": 10,
+       "name": "Spitter"
+      },
+      {
+       "count": 10,
+       "name": "Claws"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 10
+  },
+  {
+   "name": "Spore Cannon",
+   "points": 125,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Spore barrage"
+    },
+    {
+     "count": 1,
+     "name": "Lashing tendrils"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Spore Cannon",
+   "points": 125,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Spore barrage"
+    },
+    {
+     "count": 1,
+     "name": "Lashing tendrils"
+    }
+   ],
+   "modelCount": 1
+  }
+ ],
+ "app": {
+  "version": "v0.0.0",
+  "data": "test"
+ }
+}

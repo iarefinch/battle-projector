@@ -11,6 +11,19 @@
  "entries": [
   {
    "date": "2026-12-14",
+   "area": "foundations",
+   "title": "Editor mode, fuller datasheets and army lists",
+   "items": [
+    "Editor mode: a switch at the bottom of every page. Off by default, so pages are for reading; on, it shows the tools for changing rules, armies, units, lists and games",
+    "Datasheets now hold the unit's make-up, points for each unit size, default wargear and wargear options with their limits",
+    "Armies → Units shows each datasheet as a card to read: points, stats, weapons, rules with their shorthand, abilities, options. The form appears in editor mode",
+    "Armies → Lists: each army's saved lists, checked against its datasheets and rules (points per size, enhancements, warlord, leaders, option limits, battle size). Tap a unit for its datasheet with the wargear it carries highlighted",
+    "In editor mode, import a list from the 40k app or build one from the datasheets: sizes, options, enhancements, warlord and leaders, with points worked out",
+    "Your 7 Dec lists are saved under Death Guard and Emperor's Children; they light up as datasheets get typed in"
+   ]
+  },
+  {
+   "date": "2026-12-14",
    "area": "projector",
    "title": "Replays library, two commentators, calmer feed",
    "items": [

@@ -1,0 +1,273 @@
+/**
+ * Armies page (armies.html), Lists tab: an army's saved lists (data/armies/<army>/lists/), each
+ * read against the army's datasheets and rules (js/list-check.js): points per unit size, model counts,
+ * wargear options, enhancements, warlord, leaders, battle size. Every unit opens its datasheet with
+ * the wargear it carries highlighted (js/datasheet-card.js).
+ *
+ * In editor mode (js/edit-mode.js) lists can be imported from a 40k app export, built from the
+ * datasheets (js/list-builder.js), edited, downloaded and deleted.
+ *
+ *   ArmyLists.show(ctx)   ctx: { L, slug, fac, save(path, json), remove(path, inRepo), reload() }
+ * URL: armies.html?army=<id>&view=lists[&list=<list id>]
+ */
+const ArmyLists = (() => {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const esc = s =>
+    String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const slug = s =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'list';
+  const st = { ctx: null, open: new URLSearchParams(location.search).get('list') || '', mode: 'view' };
+  const file = id => `${Library.LISTS}${id}.json`;
+  const lists = () => Object.values((st.ctx && st.ctx.fac().lists) || {}).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const host = () => $('#view-lists');
+
+  function remember() {
+    const u = new URL(location.href);
+    if (st.open) u.searchParams.set('list', st.open);
+    else u.searchParams.delete('list');
+    history.replaceState(null, '', u);
+  }
+
+  /** Check a list against this army's datasheets and rules. */
+  const checked = list => ListCheck.check(list, { army: st.ctx.fac().meta, datasheets: st.ctx.fac().units });
+
+  /** "1,490 / 2,000 pts" with a bar. */
+  function pointsBar(total, limit) {
+    const pct = limit ? Math.min(100, Math.round((total / limit) * 100)) : 0;
+    return `<div class="ptsbar ${limit && total > limit ? 'over' : ''}"><span><b>${total.toLocaleString('en')}</b>${
+      limit ? ` / ${limit.toLocaleString('en')}` : ''
+    } pts</span>${limit ? `<i style="width:${pct}%"></i>` : ''}</div>`;
+  }
+
+  const issueCount = r => r.issues.length + r.units.reduce((t, u) => t + u.issues.filter(i => !/^No datasheet/.test(i)).length, 0);
+  const missing = r => r.units.filter(u => !u.ds).length;
+
+  // ---------- all lists ----------
+
+  function renderIndex() {
+    const ls = lists();
+    host().innerHTML = `<div class="row edit-only">
+        <button class="btn pri" id="l-build">Build a new list</button>
+        <button class="btn" id="l-import">Import from the 40k app</button></div>
+      ${
+        ls.length
+          ? `<div class="cards">${ls
+              .map(l => {
+                const r = checked(l),
+                  n = issueCount(r),
+                  miss = missing(r);
+                return `<div class="card"><h3><a href="?army=${esc(st.ctx.slug)}&view=lists&list=${esc(l.id)}" data-open="${esc(l.id)}">${esc(l.name)}</a></h3>
+                ${pointsBar(r.total, r.limit)}
+                <p class="when">${esc((l.detachments || []).map(d => d.name).join(', ') || 'No detachment')} · ${(l.units || []).length} units${l.battleSize ? ` · ${esc(l.battleSize.name)}` : ''}</p>
+                <p class="when">${n ? `⚠ ${n} thing${n === 1 ? '' : 's'} to look at` : '✓ No problems found'}${miss ? ` · ${miss} unit${miss === 1 ? '' : 's'} without a datasheet yet` : ''}</p>
+                ${l.notes ? `<p class="hint">${esc(l.notes)}</p>` : ''}</div>`;
+              })
+              .join('')}</div>`
+          : `<p class="hint">No lists for ${esc(st.ctx.fac().meta.name)} yet.${EditMode.on ? '' : ' Turn on Editor mode (bottom of the page) to import or build one.'}</p>`
+      }`;
+    host()
+      .querySelectorAll('[data-open]')
+      .forEach(a =>
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          st.open = a.dataset.open;
+          remember();
+          render();
+          window.scrollTo({ top: $('#views').offsetTop - 8 });
+        }),
+      );
+    $('#l-build').onclick = () => build(null);
+    $('#l-import').onclick = renderImport;
+  }
+
+  // ---------- one list ----------
+
+  function renderList(list) {
+    const r = checked(list);
+    const army = st.ctx.fac().meta;
+    const dets = (list.detachments || []).map(d => ({ d, rules: (army.detachments || []).find(x => DatasheetModel.same(x.name, d.name)) }));
+    const groups = ListGWApp.fielded(list);
+    const unitHtml = x => {
+      const u = x.unit,
+        ds = x.ds;
+      const enh = (u.enhancements || [])
+        .map(e => {
+          const found = dets.map(d => d.rules && d.rules.enhancements.find(k => DatasheetModel.same(k.name, e))).find(Boolean);
+          return `<p class="enh"><b>${esc(e)}${found ? ` (${found.points} pts)` : ''}:</b> ${found ? esc(found.effect) : '<span class="hint">not in the chosen detachment</span>'}</p>`;
+        })
+        .join('');
+      const modelsTxt = (u.models || []).length ? u.models.map(m => `${m.count} ${m.name}`).join(', ') : '1 model';
+      const ptsOk = x.expected === null || x.expected === undefined || x.expected === u.points;
+      return `<details class="lunit ${x.issues.some(i => !/^No datasheet/.test(i)) ? 'warn' : ''}">
+        <summary><span class="ln">${esc(u.name)}${u.warlord ? ' <span class="uc-badge">Warlord</span>' : ''}${
+          (u.enhancements || []).length ? ' <span class="tag">Enhancement</span>' : ''
+        }</span><span class="lm">${esc(modelsTxt)}</span><span class="lp ${ptsOk ? '' : 'bad'}">${u.points} pts</span></summary>
+        ${x.issues.length ? `<ul class="issues">${x.issues.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
+        ${enh}
+        ${
+          ds
+            ? DatasheetCard.html(ds, { catalogue: st.ctx.L.rules, carried: x.carried })
+            : `<p class="hint">Carries: ${esc(Object.entries(x.carried).map(([g, n]) => `${n}× ${g}`).join(', ') || 'nothing listed')}</p>`
+        }</details>`;
+    };
+    let i = 0;
+    const body = groups
+      .map(g => {
+        const xs = g.units.map(() => r.units[i++]);
+        return g.units.length > 1
+          ? `<div class="lgroup"><p class="lgroup-name">${esc(g.name)} · ${g.points} pts</p>${xs.map(unitHtml).join('')}</div>`
+          : unitHtml(xs[0]);
+      })
+      .join('');
+    host().innerHTML = `<p><a href="?army=${esc(st.ctx.slug)}&view=lists" id="l-back">← All ${esc(army.name)} lists</a></p>
+      <div class="lhead"><h2>${esc(list.name)}</h2>${pointsBar(r.total, r.limit)}
+        <p class="when">${(list.units || []).length} units${list.battleSize ? ` · ${esc(list.battleSize.name)}` : ''}${
+          list.app ? ` · 40k app data ${esc(list.app.data)}` : list.source === 'builder' ? ' · built here' : ''
+        }</p>${list.notes ? `<p class="hint">${esc(list.notes)}</p>` : ''}</div>
+      ${dets
+        .map(({ d, rules }) =>
+          rules
+            ? `<div class="card"><h3><a href="?army=${esc(st.ctx.slug)}&view=detachments&det=${esc(rules.id)}">${esc(rules.name)}</a> <span class="tag">${rules.dp} DP</span></h3>
+              <p><b>${esc(rules.rule.name)}:</b> ${esc(rules.rule.effect)}</p><p class="when">${rules.stratagems.length} stratagems · tap the name for them and the enhancements</p></div>`
+            : `<div class="card"><h3>${esc(d.name)}</h3><p class="hint">Not in ${esc(army.name)}'s written-up rules.</p></div>`,
+        )
+        .join('')}
+      ${r.issues.length ? `<ul class="issues">${r.issues.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div class="lunits">${body}</div>
+      <p class="hint">Tap a unit for its datasheet; the wargear it carries is highlighted.${
+        missing(r) ? ` ${missing(r)} unit${missing(r) === 1 ? ' has' : 's have'} no datasheet typed in yet.` : ''
+      }</p>
+      <div class="row edit-only">
+        <button class="btn" id="l-edit">Edit list</button>
+        <button class="btn" id="l-dl">Download</button>
+        <button class="btn danger" id="l-del">Delete list</button>
+      </div>`;
+    $('#l-back').onclick = e => {
+      e.preventDefault();
+      st.open = '';
+      remember();
+      render();
+    };
+    $('#l-edit').onclick = () => build(list);
+    $('#l-dl').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 1) + '\n'], { type: 'application/json' }));
+      a.download = `${list.id}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    $('#l-del').onclick = async () => {
+      if (!confirm(`Delete the list ${list.name}?`)) return;
+      const f = st.ctx.fac();
+      if (await st.ctx.remove(Library.pathOf(st.ctx.slug, file(list.id)), f.fromRepo.has(file(list.id)))) {
+        st.open = '';
+        remember();
+        st.ctx.reload();
+      }
+    };
+  }
+
+  // ---------- import and build (editor mode) ----------
+
+  /** A list id not used by another list of this army. */
+  function freeId(name, keep) {
+    const base = slug(name);
+    let id = base,
+      n = 2;
+    while (id !== keep && st.ctx.fac().lists[file(id)]) id = `${base}-${n++}`;
+    return id;
+  }
+
+  async function saveList(list, keep) {
+    list.id = keep || freeId(list.name);
+    delete list.warnings;
+    if (await st.ctx.save(Library.pathOf(st.ctx.slug, file(list.id)), list)) {
+      st.open = list.id;
+      st.mode = 'view';
+      remember();
+      await st.ctx.reload();
+    }
+  }
+
+  function renderImport() {
+    st.mode = 'import';
+    host().innerHTML = `<div class="panel"><h3>Import a list from the 40k app</h3>
+      <p class="hint">In the app: your list → Share → copy as text. Paste it here; several lists at once are fine.</p>
+      <textarea id="l-paste" rows="10" placeholder="Paste the export here"></textarea>
+      <div class="row"><button class="btn pri" id="l-read">Read</button><button class="btn" id="l-cancel">Cancel</button></div>
+      <div id="l-preview"></div></div>`;
+    $('#l-cancel').onclick = () => {
+      st.mode = 'view';
+      render();
+    };
+    $('#l-read').onclick = () => {
+      const read = ListGWApp.parseAll($('#l-paste').value);
+      const army = st.ctx.fac().meta;
+      const mine = l => [army.name, ...(army.aliases || [])].some(n => DatasheetModel.same(n, l.faction));
+      $('#l-preview').innerHTML = read.length
+        ? read
+            .map(
+              (l, i) => `<div class="card"><h3>${esc(l.name)}</h3>${pointsBar(l.points || 0, l.battleSize && l.battleSize.points)}
+          <p class="when">${esc(l.faction)} · ${(l.units || []).length} units · ${esc((l.detachments || []).map(d => d.name).join(', '))}</p>
+          ${(l.warnings || []).length ? `<ul class="issues">${l.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+          ${mine(l) ? `<button class="btn pri" data-save="${i}">Save to ${esc(army.name)}</button>` : `<p class="hint">This is a ${esc(l.faction)} list: open that army to save it there.</p>`}</div>`,
+            )
+            .join('')
+        : '<p class="msg err">No list found in that text.</p>';
+      $('#l-preview')
+        .querySelectorAll('[data-save]')
+        .forEach(b => (b.onclick = () => saveList(read[+b.dataset.save])));
+    };
+  }
+
+  function build(list) {
+    st.mode = 'build';
+    ListBuilder.render(host(), {
+      army: st.ctx.fac().meta,
+      datasheets: st.ctx.fac().units,
+      catalogue: st.ctx.L.rules,
+      list,
+      onSave: next => saveList(next, list && list.id),
+      onCancel: () => {
+        st.mode = 'view';
+        render();
+      },
+    });
+  }
+
+  // ---------- entry ----------
+
+  function render() {
+    if (!st.ctx || !st.ctx.fac()) return;
+    if (st.mode !== 'view' && EditMode.on) return; // keep an open import or builder
+    st.mode = 'view';
+    const list = st.open && lists().find(l => l.id === st.open);
+    if (list) renderList(list);
+    else renderIndex();
+  }
+
+  /** Show the lists of the current army (called whenever the army or the library changes). */
+  function show(ctx) {
+    if (st.ctx && st.ctx.slug !== ctx.slug) {
+      st.open = '';
+      st.mode = 'view';
+      st.ctx = ctx;
+      remember();
+    }
+    st.ctx = ctx;
+    render();
+  }
+
+  window.addEventListener('edit-mode', e => {
+    if (!e.detail.on) st.mode = 'view';
+    render();
+  });
+
+  return { show, count: () => lists().length };
+})();

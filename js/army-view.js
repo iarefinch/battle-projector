@@ -2,14 +2,15 @@
  * Armies page (armies.html), the army half: tabs for an army's rules, its detachments (rule,
  * enhancements, stratagems) and its units, from data/armies/<army>/army.json. The Units tab (browse and
  * edit datasheets) is js/armies-page.js, which calls ArmyView.show() whenever the army changes.
- * URL: armies.html?army=death-guard&view=army | detachments | units[&det=virulent-vectorium]
+ * URL: armies.html?army=death-guard&view=army | detachments | units | lists[&det=…][&list=…]
+ * (the Lists tab is js/army-lists.js)
  */
 const ArmyView = (() => {
   'use strict';
 
   const $ = s => document.querySelector(s);
   const C = RuleCards;
-  const VIEWS = ['army', 'detachments', 'units'];
+  const VIEWS = ['army', 'detachments', 'units', 'lists'];
   const q = new URLSearchParams(location.search);
   const st = { view: VIEWS.includes(q.get('view')) ? q.get('view') : null, det: q.get('det') || '', meta: null, id: '' };
 
@@ -75,13 +76,16 @@ const ArmyView = (() => {
     const m = st.meta;
     const n = (m && m.detachments && m.detachments.length) || 0;
     $('#views [data-view=detachments]').textContent = `Detachments${n ? ` (${n})` : ''}`;
+    const nl = st.lists || 0;
+    $('#views [data-view=lists]').textContent = `Lists${nl ? ` (${nl})` : ''}`;
     if (!m) return;
     renderArmy();
     renderDetachments();
   }
 
   /** Show an army (its army.json, or the stand-in from the index). unitCount picks the first tab. */
-  function show(meta, id, unitCount = 0) {
+  function show(meta, id, unitCount = 0, listCount = 0) {
+    st.lists = listCount;
     const changed = id !== st.id;
     if (changed && st.id) st.det = '';
     st.meta = meta;

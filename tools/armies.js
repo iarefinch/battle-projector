@@ -2,7 +2,8 @@
 /**
  * Check every army in data/armies/ and rebuild its index.
  * Each army folder holds army.json (army rules, detachments, enhancements, stratagems) and one file per
- * unit datasheet. The index lists every army, including those with no folder yet.
+ * unit datasheet, plus saved army lists in lists/. The index lists every army, including those with
+ * no folder yet.
  *
  *   node tools/armies.js           check everything; exits 1 on errors
  *   node tools/armies.js --notes   also list notes (entries marked "check", rules the simulator skips)
@@ -17,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const Check = require('../js/datasheet-check.js');
 const Dictionary = require('../js/dictionary.js');
+const ListCheck = require('../js/list-check.js');
 
 const DATA = path.join(__dirname, '..', 'data');
 const DIR = path.join(DATA, 'armies');
@@ -68,6 +70,24 @@ for (const slug of ids) {
     if (ds.id !== want) res.errors.push(`id "${ds.id}" should be "${want}" (folder/file name)`);
     report(`${slug}/${f}`, res);
   }
+  // Saved army lists: they must read, and their checks against the datasheets show as notes.
+  const listDir = path.join(DIR, slug, 'lists');
+  const lists = fs.existsSync(listDir)
+    ? fs
+        .readdirSync(listDir)
+        .filter(f => f.endsWith('.json'))
+        .sort()
+    : [];
+  const sheets = units.map(f => read(path.join(DIR, slug, f)));
+  for (const f of lists) {
+    const list = read(path.join(listDir, f));
+    const errors = [];
+    if (list.id !== f.replace(/\.json$/, '')) errors.push(`id "${list.id}" should match the file name`);
+    if (!Array.isArray(list.units)) errors.push('units missing');
+    const r = errors.length ? { issues: [], units: [] } : ListCheck.check(list, { army, datasheets: sheets });
+    const notes = [...r.issues, ...r.units.flatMap(u => u.issues.map(i => `${u.unit.name}: ${i}`))];
+    report(`${slug}/lists/${f}`, { errors, notes });
+  }
   const name = (army && army.name) || was.name || slug;
   index.factions[slug] = {
     name,
@@ -76,6 +96,7 @@ for (const slug of ids) {
     ...((army && army.fictional) || was.fictional ? { fictional: true } : {}),
     army: has,
     units,
+    ...(lists.length ? { lists } : {}),
     ...(army && !army.fictional
       ? { detachments: (army.detachments || []).length, checked: army.source && army.source.checked }
       : {}),

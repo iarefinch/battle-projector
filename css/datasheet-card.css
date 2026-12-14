@@ -1,0 +1,81 @@
+/* Datasheet card (js/datasheet-card.js): a unit's datasheet to read, on the Armies page and in lists. */
+.ds-card h4 {
+  margin: 14px 0 4px;
+  font-size: 17px;
+}
+.ds-card p {
+  margin: 4px 0;
+}
+.ds-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ds-points .pts {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 14px;
+}
+.ds-kw .tag {
+  margin: 0 4px 4px 0;
+}
+.ds-stats,
+.ds-weapons {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 15px;
+}
+.ds-stats th,
+.ds-stats td,
+.ds-weapons th,
+.ds-weapons td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+.ds-stats td:first-child,
+.ds-stats th:first-child,
+.ds-weapons td:first-child,
+.ds-weapons th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.ds-weapons .wt th {
+  background: var(--bg);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+}
+.ds-weapons .wk {
+  margin-top: 2px;
+}
+.ds-weapons tr.unused {
+  opacity: 0.4;
+}
+.ds-weapons tr.carried td:first-child {
+  font-weight: 600;
+}
+.tag.rule {
+  margin: 0 4px 4px 0;
+  cursor: help;
+}
+.ds-abilities,
+.ds-options {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.ds-key {
+  margin-top: 10px;
+}
+.ds-key summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 32px;
+}
+.ds-key ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}

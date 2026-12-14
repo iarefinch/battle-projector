@@ -12,7 +12,7 @@
     { label: 'Simulator', href: 'sim.html' },
     { label: 'Armies', href: 'armies.html' },
     { label: 'Rules', href: 'rules.html' },
-    { label: 'Align photo', href: 'align.html' },
+    { label: 'Align photo', href: 'align.html', edit: true },
     { label: 'Changelog', href: 'changelog.html' },
     {
       label: 'Roadmap',
@@ -35,7 +35,7 @@
     brand.href = 'index.html';
     brand.textContent = 'Battle Projector';
     const badge = document.createElement('span');
-    badge.className = 'fan';
+    badge.className = 'fan badge';
     badge.textContent = 'Unofficial fan tool';
     brand.append(badge);
     inner.append(brand);
@@ -44,6 +44,7 @@
       a.href = l.href;
       a.textContent = l.label;
       if (l.title) a.title = l.title;
+      if (l.edit) a.classList.add('edit-only'); // an editing tool (js/edit-mode.js)
       if (/^https?:/.test(l.href)) {
         a.target = '_blank';
         a.rel = 'noopener';

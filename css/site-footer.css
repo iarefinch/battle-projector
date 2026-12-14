@@ -26,3 +26,29 @@ footer.site-footer {
   font-size: 12px;
   opacity: 0.85;
 }
+/* Editor mode switch (js/edit-mode.js). */
+.site-footer .edit-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.site-footer .edit-switch label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.site-footer .edit-switch input {
+  width: 20px;
+  height: 20px;
+}
+html.editing .site-nav .badge::after {
+  content: ' · editing';
+}

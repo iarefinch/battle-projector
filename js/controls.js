@@ -60,3 +60,8 @@ function setView(v) {
   feedKey = '';
   render();
 }
+
+// Leaving editor mode (js/edit-mode.js) closes the Builder and Import / export.
+window.addEventListener('edit-mode', e => {
+  if (!e.detail.on && (view === 'edit' || view === 'data')) setView('watch');
+});

@@ -92,7 +92,8 @@
             .map(s => {
               const m = meta(s),
                 n = Object.keys(st.L.factions[s].units).length;
-              const what = [(m.detachments || []).length ? `${m.detachments.length} detachments` : '', n ? `${n} units` : '']
+              const nd = (m.detachments || []).length;
+              const what = [nd ? `${nd} detachment${nd === 1 ? '' : 's'}` : '', n ? `${n} unit${n === 1 ? '' : 's'}` : '']
                 .filter(Boolean)
                 .join(', ');
               return `<option value="${esc(s)}" ${s === st.faction ? 'selected' : ''}>${esc(m.name)}${what ? ` · ${what}` : ''}</option>`;
@@ -109,7 +110,15 @@
       return;
     }
     const m = f.meta;
-    ArmyView.show(m, st.faction, Object.keys(f.units).length);
+    ArmyView.show(m, st.faction, Object.keys(f.units).length, Object.keys(f.lists || {}).length);
+    ArmyLists.show({
+      L: st.L,
+      slug: st.faction,
+      fac,
+      save: (p, json) => attempt(() => Store.save(p, json)),
+      remove: (p, inRepo) => attempt(() => Store.remove(p, inRepo)),
+      reload: () => reload(),
+    });
     $('#facform').innerHTML = `<div class="fields">
       <label class="f">Name (as in 40k app exports)<input id="fa-name" value="${esc(m.name)}"></label>
       <label class="f">Other names<input id="fa-aliases" value="${esc((m.aliases || []).join(', '))}" placeholder="comma separated"></label>
@@ -167,6 +176,15 @@
 
   // ---------- unit list ----------
 
+  /** "5–10 models · from 100 pts" (or what's missing). */
+  function unitSummary(ds) {
+    const r = DatasheetModel.range(ds),
+      sz = DatasheetModel.sizes(ds);
+    const models = r ? (r.min === r.max ? `${r.min} model${r.min === 1 ? '' : 's'}` : `${r.min}–${r.max} models`) : '';
+    const pts = sz.length ? (sz.length > 1 ? `from ${sz[0].points} pts` : `${sz[0].points} pts`) : 'no points yet';
+    return [models, pts].filter(Boolean).join(' · ');
+  }
+
   function renderList() {
     const f = fac();
     if (!f) {
@@ -185,7 +203,7 @@
           const tag = tagFor(file);
           return `<li><button data-file="${esc(file)}" aria-current="${file === st.file}">
         <span>${esc(ds.name)} ${tag}</span>
-        <span class="sub">${(ds.profiles || []).length} model type${(ds.profiles || []).length === 1 ? '' : 's'} · ${(ds.weapons || []).length} weapons · ${(ds.abilities || []).length} abilities</span></button></li>`;
+        <span class="sub">${esc(unitSummary(ds))}</span></button></li>`;
         })
         .join('') || '<li class="hint">No units yet.</li>';
     $('#unitlist')
@@ -229,12 +247,21 @@
       `<p class="hint">${fac() ? 'Pick a unit, or add a new one.' : 'Add an army to start.'}</p>`;
   }
 
+  /** Open a unit: its datasheet to read, or the form in editor mode (js/edit-mode.js). */
   function open(file, scroll) {
     st.file = file;
     const f = fac(),
       ds = f.units[file],
       p = path(file),
       inRepo = f.fromRepo.has(file);
+    if (!EditMode.on) {
+      $('#main').innerHTML = `<div class="unit-head"><h2>${esc(ds.name)}</h2>
+        <span>${f.meta.fictional ? '<span class="tag fictional">Fictional</span>' : ''}</span></div>
+        ${DatasheetCard.html(ds, { catalogue: st.L.rules })}`;
+      renderList();
+      if (scroll && innerWidth < 860) $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     st.work = JSON.parse(JSON.stringify(ds));
     $('#main').innerHTML = `
       <div class="unit-head"><h2>${esc(ds.name)}</h2>
@@ -326,6 +353,11 @@
       e.preventDefault();
       e.returnValue = '';
     }
+  });
+
+  // Editor mode on or off: reopen the unit as a form or as a card.
+  window.addEventListener('edit-mode', () => {
+    if (st.file && fac() && fac().units[st.file]) open(st.file);
   });
 
   // Logging in or out changes where saves go and which shared edits are shown.

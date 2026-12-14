@@ -24,7 +24,7 @@ if (bundle.format !== 'battle-projector-changes') {
   process.exit(1);
 }
 
-const allowed = p => p === 'data/rules/rules.json' || /^data\/armies\/[a-z0-9-]+\/[a-z0-9_-]+\.json$/.test(p);
+const allowed = p => p === 'data/rules/rules.json' || /^data\/armies\/[a-z0-9-]+\/(lists\/)?[a-z0-9_-]+\.json$/.test(p);
 for (const p of [...Object.keys(bundle.files || {}), ...(bundle.deleted || [])]) {
   if (!allowed(p)) {
     console.error(`Refusing ${p}: only data/rules/rules.json and data/armies/ can be changed this way.`);

@@ -10,5 +10,35 @@
  },
  "notes": "Fictional faction used to test the simulator.",
  "armyRules": [],
- "detachments": []
+ "detachments": [
+  {
+   "id": "test-detachment",
+   "name": "Test Detachment",
+   "dp": 1,
+   "rule": {
+    "name": "Shield Drill",
+    "effect": "Fictional: Battleline units get +1 OC."
+   },
+   "enhancements": [
+    {
+     "name": "Test Banner",
+     "points": 15,
+     "effect": "Fictional: the bearer's unit gets +1 to charge rolls.",
+     "restriction": "Character"
+    }
+   ],
+   "stratagems": [
+    {
+     "name": "Brace",
+     "cp": 1,
+     "type": "Battle Tactic",
+     "phase": "Shooting",
+     "turn": "opponent's",
+     "when": "After an enemy picks targets",
+     "target": "Your unit",
+     "effect": "Fictional: attacks against it -1 to wound."
+    }
+   ]
+  }
+ ]
 }

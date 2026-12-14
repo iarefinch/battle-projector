@@ -8,7 +8,8 @@
  *   const L = await Library.load();
  *   L.rules        the rules catalogue as it stands after the layers
  *   L.repoRules    the repo's catalogue (for "undo my changes")
- *   L.factions     { slug: { meta: army.json, units: { file: datasheet }, fromRepo: Set(file) } }
+ *   L.factions     { slug: { meta: army.json, units: { file: datasheet }, lists: { 'lists/<id>.json': list },
+ *                  fromRepo: Set(file) } }
  *                  (armies without an army.json yet get a stand-in meta from the index)
  *   L.index, L.files   the shapes SimData.makeLibrary expects
  *   L.state(path)  'draft' (this browser) | 'shared' (on the server, not yet in the repo) | null
@@ -21,7 +22,9 @@ const Library = (() => {
   const RULES = `${ROOT}rules/rules.json`;
   const META = 'army.json';
   const pathOf = (slug, file) => `${DS}${slug}/${file}`;
-  const PATH = /^data\/armies\/([a-z0-9-]+)\/([^/]+\.json)$/;
+  const PATH = /^data\/armies\/([a-z0-9-]+)\/((?:lists\/)?[^/]+\.json)$/;
+  const LISTS = 'lists/';
+  const blank = () => ({ meta: null, units: {}, lists: {}, fromRepo: new Set() });
 
   async function getJSON(u) {
     const r = await fetch(u, { cache: 'no-cache' });
@@ -35,14 +38,16 @@ const Library = (() => {
       const m = path.match(PATH);
       if (!m) continue;
       const [, slug, file] = m;
-      const f = (factions[slug] = factions[slug] || { meta: null, units: {}, fromRepo: new Set() });
+      const f = (factions[slug] = factions[slug] || blank());
       if (file === META) f.meta = json;
+      else if (file.startsWith(LISTS)) f.lists[file] = json;
       else f.units[file] = json;
     }
     for (const path of layer.deleted || []) {
       const m = path.match(PATH);
       if (!m || !factions[m[1]]) continue;
       if (m[2] === META) delete factions[m[1]];
+      else if (m[2].startsWith(LISTS)) delete factions[m[1]].lists[m[2]];
       else delete factions[m[1]].units[m[2]];
     }
   }
@@ -54,7 +59,7 @@ const Library = (() => {
     // 1. Repo files.
     await Promise.all(
       Object.entries(index.factions || {}).map(async ([slug, fac]) => {
-        const f = (factions[slug] = { meta: null, units: {}, fromRepo: new Set() });
+        const f = (factions[slug] = blank());
         const standIn = {
           id: slug,
           name: fac.name,
@@ -71,6 +76,12 @@ const Library = (() => {
           (fac.units || []).map(async file => {
             f.units[file] = await getJSON(pathOf(slug, file));
             f.fromRepo.add(file);
+          }),
+        );
+        await Promise.all(
+          (fac.lists || []).map(async file => {
+            f.lists[LISTS + file] = await getJSON(pathOf(slug, LISTS + file));
+            f.fromRepo.add(LISTS + file);
           }),
         );
       }),
@@ -113,5 +124,5 @@ const Library = (() => {
     return { rules, repoRules, factions, index: outIndex, files, server, pathOf, rulesPath: RULES, state };
   }
 
-  return { load, pathOf, META };
+  return { load, pathOf, META, LISTS };
 })();

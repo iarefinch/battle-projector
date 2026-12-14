@@ -115,3 +115,10 @@ textarea {
   min-height: 120px;
   line-height: 1.45;
 }
+
+/* Editor mode (js/edit-mode.js): editing controls only while it's on. */
+html:not(.editing) .edit-only,
+html:not(.editing) .changes-bar,
+html.editing .view-only {
+  display: none !important;
+}

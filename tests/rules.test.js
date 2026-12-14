@@ -83,7 +83,11 @@ const unit = extra => ({
 });
 
 test('datasheet check: clean sheet, broken numbers, unknown and unsimulated rules', () => {
-  assert.deepEqual(Check.datasheet(unit(), CAT), { errors: [], notes: [] });
+  // A sheet without unit sizes is fine, with a note that lists can't check its points.
+  assert.deepEqual(Check.datasheet(unit(), CAT), {
+    errors: [],
+    notes: ["no unit sizes or points yet: army lists can't check this unit's points"],
+  });
   const broken = unit({
     weapons: [{ name: 'Gun', type: 'ranged', range: 0, A: 'lots', skill: 9, S: 4, AP: 2, D: 1 }],
   });

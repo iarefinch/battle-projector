@@ -86,4 +86,18 @@ list total, the list is over its battle size, a header line isn't recognised, or
 `ListGWApp.fielded(list)` returns the units as they go on the table: each attached group becomes one entry
 named leader first (`Lord of Contagion + Deathshroud Terminators`, 425 points).
 
-Datasheet stats (Move, Toughness, weapons) are not in the export; they will come from the datasheet library.
+Datasheet stats (Move, Toughness, weapons) are not in the export; they come from the army's datasheets.
+
+## Saved lists
+
+Each army keeps its lists in `data/armies/<army>/lists/<id>.json`: the list object above plus `id` (the file
+name), optional `notes`, and `source: "builder"` for lists built on the Armies page. Units built there also carry
+`build: { size, options: [{ n, choice }] }` (the size and options picked), so they reopen as they were.
+
+On the Armies page → Lists, every list is checked against the army's datasheets and rules
+([js/list-check.js](../js/list-check.js)): points for each unit size (enhancement points count in the unit, as in
+the app), model counts, wargear known to the datasheet and option limits, enhancements (Characters only, once
+each, from the chosen detachment), one warlord, leaders joining units they can lead, and the battle size. These
+are advice: a list that breaks one is still shown. In editor mode lists can be imported from the app, built from
+the datasheets ([js/list-build.js](../js/list-build.js), [js/list-builder.js](../js/list-builder.js)), edited,
+downloaded and deleted. `node tools/armies.js --notes` shows the same checks.

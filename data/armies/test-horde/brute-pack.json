@@ -41,5 +41,32 @@
  "source": {
   "fictional": true,
   "note": "Invented test data for the simulator; not a real faction."
- }
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Brute",
+    "min": 3,
+    "max": 6
+   }
+  ],
+  "points": [
+   {
+    "models": 3,
+    "points": 150
+   },
+   {
+    "models": 6,
+    "points": 300
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Brute",
+   "gear": [
+    "Crushing claws"
+   ]
+  }
+ ]
 }

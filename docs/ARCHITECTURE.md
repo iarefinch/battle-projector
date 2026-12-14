@@ -13,7 +13,7 @@ Any web server (GitHub Pages, your own hosting) can serve it as it is. On our ow
 | `changelog.html` | Changelog page, rendered from `data/changelog.json` |
 | `align.html` | Photo alignment: straighten a table photo from its mat corners, read unit positions |
 | `sim.html` | Simulator: run many games between two lists, see the odds, watch any game ([simulator](simulator.md)) |
-| `armies.html` | Armies: each army's rules, detachments (enhancements, stratagems) and unit datasheets; edit units, add armies |
+| `armies.html` | Armies: each army's rules, detachments (enhancements, stratagems), unit datasheets and saved lists; editing in editor mode |
 | `rules.html` | Rules: weapon and unit rules (edit and add), core stratagems, terms; search across everything |
 | `units.html` | Redirects to Armies (old links) |
 | `js/sim/` | Simulator modules (no DOM; browser, worker and Node) |
@@ -66,6 +66,12 @@ localStorage (`replay.html?sim=1`, read by `js/games.js`).
 | `js/datasheet-check.js` | Checks for datasheets, factions and the catalogue (no DOM; also used by `tools/armies.js`) |
 | `js/drafts.js` | Unsaved changes kept in this browser, by repo path; exports the changes bundle |
 | `js/dictionary.js` | Loads every rule (data/rules/ + each army.json) into one searchable book; checks them (also Node) |
+| `js/edit-mode.js` | Editor mode switch in every footer: shows `.edit-only` controls (not security) |
+| `js/datasheet-model.js` | What a datasheet allows: sizes, points, default wargear, option limits (also Node) |
+| `js/datasheet-card.js` | A datasheet to read (Armies → Units, lists) |
+| `js/list-check.js`, `js/list-build.js` | Army lists checked against datasheets; units built from them (also Node) |
+| `js/army-lists.js`, `js/list-builder.js` | Armies → Lists: view, import, build |
+| `js/unit-editor-composition.js` | Datasheet form: unit sizes and points, default wargear, options |
 | `js/rule-cards.js` | HTML cards for stratagems, enhancements, detachments, terms (Rules and Armies pages) |
 | `js/commentator/` | Booth commentary and match report ([commentator.md](commentator.md)) |
 | `js/game-index.js` | The replays library's list: games/index.json + games saved on the server |

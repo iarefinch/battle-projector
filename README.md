@@ -13,7 +13,7 @@ replay.html         replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
 align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
-armies.html         each army: army rules, detachments, stratagems, and its units' datasheets (editable)
+armies.html         each army: army rules, detachments, stratagems, unit datasheets and army lists
 rules.html          weapon and unit rules (editable), core stratagems, terms; search everything
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
@@ -58,6 +58,12 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
 Edits stay in the browser that made them (and the simulator uses them there). To keep them: **Export changes**
 on either page, then `node tools/apply-changes.js battle-projector-changes-<date>.json`, check with
 `node tools/armies.js`, and push.
+
+## Editor mode
+
+Editing controls (rules, armies, units, lists, the replay Builder and Import / export, Align photo) only show
+with **Editor mode** on, at the bottom of every page (or `?edit=1` in a link). It's remembered per browser. It
+only tidies the pages for people who just want to look; it isn't security.
 
 ## Disclaimer
 

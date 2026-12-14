@@ -17,6 +17,7 @@ data/armies/
   <army-slug>/
     army.json                the army: name, aliases, army rules, detachments (see rules-data.md)
     <unit-slug>.json         one datasheet per unit
+    lists/<list-id>.json     saved army lists (docs/army-list-format.md)
 ```
 
 Check everything with `node tools/armies.js` (GitHub runs it on every push).
@@ -70,7 +71,25 @@ The rules part (army rules, detachments, enhancements, stratagems) is described 
 | `wargear` | Names of non-weapon wargear in exports (`Icon of Despair`), so they aren't reported as unknown |
 | `abilities` | `name`, `summary` (**paraphrased**), and optional `rules`: universal rules the ability gives the unit (an ability that works as Feel No Pain 5+ lists `Feel No Pain 5+`), so tools can apply it |
 | `leader.canLead` | Units this character can join |
+| `composition` | What the unit is made of and what it costs: `models` `[{ profile, min, max }]` (one per model type) and `points` `[{ models, points }]` (one per unit size the app offers) |
+| `loadout` | Each model type's default wargear: `[{ profile, gear: ["Carbine", "Combat blade"] }]` |
+| `options` | Wargear swaps: `[{ summary, profile?, replace: [...], choices: [[...], ...], per?, max? }]`. `summary` is **in our own words**; `profile` = which models (none = any); `replace` = gear given up (none = an extra); `choices` = alternatives, each a list of gear; `per` N = one per N models in the unit; `max` N = at most N; neither = every model |
 | `source` | Where the numbers were checked, and the app data version |
+
+Example of the unit-building part (the fictional Shield Wardens):
+
+```json
+"composition": {
+ "models": [{ "profile": "Warden Sergeant", "min": 1, "max": 1 }, { "profile": "Warden", "min": 2, "max": 9 }],
+ "points": [{ "models": 3, "points": 75 }, { "models": 5, "points": 100 }, { "models": 10, "points": 190 }]
+},
+"loadout": [{ "profile": "Warden", "gear": ["Carbine", "Combat blade"] }],
+"options": [{ "summary": "One Warden in every five can swap its carbine for a plasma lance.", "profile": "Warden",
+              "replace": ["Carbine"], "choices": [["Plasma lance"]], "per": 5 }]
+```
+
+Army lists are checked against these (js/list-check.js) and built from them (js/list-build.js). The rules
+behind them are in js/datasheet-model.js, which the page, the checks and the builder share.
 
 ## The rules catalogue (data/rules/rules.json)
 

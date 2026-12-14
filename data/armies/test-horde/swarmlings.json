@@ -51,5 +51,33 @@
  },
  "rules": [
   "Stealth"
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Swarmling",
+    "min": 10,
+    "max": 20
+   }
+  ],
+  "points": [
+   {
+    "models": 10,
+    "points": 70
+   },
+   {
+    "models": 20,
+    "points": 140
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Swarmling",
+   "gear": [
+    "Spitter",
+    "Claws"
+   ]
+  }
  ]
 }
