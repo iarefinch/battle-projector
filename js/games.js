@@ -1,7 +1,8 @@
 /**
- * Game library: the repo's games plus games saved on the save service (js/game-index.js);
- * opens a game by id and keeps ?game= in the URL.
- * ?sim=1 opens the simulated game the simulator page left in this browser (localStorage SIM_KEY).
+ * Opening games in the replay viewer (replay.html): ?game=<id> opens a game from the library
+ * (the repo's games plus games saved on the save service, js/game-index.js), the newest if none
+ * is named. ?sim=1 opens the simulated game the simulator page left in this browser
+ * (localStorage SIM_KEY). Choosing a game happens on the replays library page (index.html).
  */
 const SIM_KEY = 'battle-projector-sim';
 async function getJSON(u) {
@@ -16,17 +17,14 @@ async function openGame(id) {
   SEED = await getJSON(g.file);
   load(clone(SEED));
   setView('watch');
-  $('#gamepick').value = g.id;
   const u = new URL(location.href);
   u.searchParams.set('game', g.id);
   history.replaceState(null, '', u);
 }
-/** Read the game library, fill the game picker and open the game named in ?game=. */
+/** Read the game library and open the game named in ?game= (or the simulated one, ?sim=1). */
 async function boot() {
   try {
     await refreshGames();
-    const sel = $('#gamepick');
-    sel.onchange = () => (sel.value === SIM_KEY ? openSim() : openGame(sel.value)).catch(e => alertMsg(e));
     if (new URLSearchParams(location.search).get('sim')) await openSim();
     else await openGame(new URLSearchParams(location.search).get('game'));
   } catch (e) {
@@ -34,21 +32,11 @@ async function boot() {
   }
   if (G) requestAnimationFrame(tick);
 }
-/** (Re)read every game and fill the picker; games saved on the server are marked. */
+/** (Re)read every game in the library (after saving or deleting one on the server). */
 async function refreshGames() {
   GAMES = await GameIndex.list();
-  const sel = $('#gamepick'),
-    current = sel.value;
-  const sim = [...sel.options].find(o => o.value === SIM_KEY);
-  sel.innerHTML = GAMES.map(
-    g =>
-      `<option value="${esc(g.id)}">${esc(g.date)} · ${esc(g.title)}${g.source === 'saved' ? ' (saved)' : ''}</option>`,
-  ).join('');
-  if (sim) sel.prepend(sim);
-  if (current) sel.value = current;
-  $('#pickwrap').style.display = GAMES.length > 1 || sim ? '' : 'none';
 }
-/** Open the simulated game saved by sim.html, and add it to the picker. */
+/** Open the simulated game saved by sim.html. */
 async function openSim() {
   let game = null;
   try {
@@ -57,18 +45,9 @@ async function openSim() {
     game = null;
   }
   if (!game) throw new Error('No simulated game found in this browser. Run one on the Simulator page first.');
-  const sel = $('#gamepick');
-  if (![...sel.options].some(o => o.value === SIM_KEY)) {
-    sel.insertAdjacentHTML(
-      'afterbegin',
-      `<option value="${SIM_KEY}">Simulated · ${esc(game.meta.title)}</option>`,
-    );
-  }
-  $('#pickwrap').style.display = '';
   SEED = game;
   load(clone(SEED));
   setView('watch');
-  sel.value = SIM_KEY;
 }
 /** Show a loading problem in the page title area. */
 function alertMsg(e) {

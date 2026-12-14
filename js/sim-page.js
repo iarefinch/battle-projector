@@ -11,7 +11,7 @@
   const $ = s => document.querySelector(s);
   const esc = s =>
     String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const SIM_KEY = 'battle-projector-sim'; // read by js/games.js (index.html?sim=1)
+  const SIM_KEY = 'battle-projector-sim'; // read by js/games.js (replay.html?sim=1)
   const SIDES = ['a', 'b'];
 
   const st = {
@@ -247,8 +247,8 @@
         $('#rmsg').textContent = 'This browser blocked saving the game for the viewer.';
         return;
       }
-      if (tab) tab.location = 'index.html?sim=1';
-      else location.href = 'index.html?sim=1';
+      if (tab) tab.location = 'replay.html?sim=1';
+      else location.href = 'replay.html?sim=1';
     };
     w.postMessage({
       type: 'replay',

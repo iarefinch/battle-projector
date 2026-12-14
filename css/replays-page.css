@@ -1,0 +1,86 @@
+/* Replays library (index.html). Builds on css/base.css. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.filters input {
+  flex: 1 1 260px;
+}
+.filters input,
+.filters select {
+  min-height: 44px;
+}
+.filters select {
+  flex: 1 1 140px;
+  max-width: 220px;
+}
+@media (max-width: 600px) {
+  .filters select {
+    max-width: none;
+  }
+}
+.count {
+  color: var(--mute);
+  margin: 6px 0 10px;
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 14px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.game:hover,
+.game:focus-visible {
+  border-color: var(--ink);
+}
+.game .date,
+.game .mission {
+  color: var(--mute);
+  font-size: 14px;
+}
+.game .side {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+}
+.game .army {
+  font: 600 20px 'Barlow Condensed', sans-serif;
+}
+.game .vp {
+  font: 700 22px 'Barlow Condensed', sans-serif;
+  text-align: right;
+}
+.game .who {
+  grid-column: 1 / -1;
+  color: var(--mute);
+  font-size: 13px;
+}
+.game .side.won .army::after {
+  content: ' · won';
+  font: 600 14px 'Barlow', sans-serif;
+  color: var(--mute);
+}
+.game .side:not(.won) .vp {
+  color: var(--mute);
+}
+.game.sim {
+  border-style: dashed;
+  margin-bottom: 12px;
+  max-width: 420px;
+}
+.more {
+  text-align: center;
+  margin: 16px 0;
+}

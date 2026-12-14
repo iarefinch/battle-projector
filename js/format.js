@@ -221,7 +221,29 @@
     return { errors, warnings };
   }
 
-  const api = { FORMAT, VERSION, SIDES, EVENT_KINDS, slug, migrate, validate };
+  /**
+   * A game's entry in the replays library (games/index.json, and the save service's list): just what
+   * the library shows and filters on, so the index stays small however many games there are.
+   */
+  function summary(g, file) {
+    const side = s => (g.sides && g.sides[s]) || {};
+    const r = (g.meta && g.meta.result) || {};
+    return {
+      id: g.meta.id,
+      title: g.meta.title,
+      date: g.meta.date || '',
+      file,
+      factions: [side('a').faction || '', side('b').faction || ''],
+      players: [side('a').player || '', side('b').player || ''],
+      detachments: [side('a').detachment || '', side('b').detachment || ''],
+      mission: g.meta.mission || '',
+      deployment: g.meta.deployment || '',
+      score: r.score || null,
+      winner: r.winner || '',
+    };
+  }
+
+  const api = { FORMAT, VERSION, SIDES, EVENT_KINDS, slug, migrate, validate, summary };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BattleFormat = api;
 })(this);

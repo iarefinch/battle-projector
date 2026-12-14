@@ -23,7 +23,9 @@
     { label: 'Code', href: REPO },
   ];
 
-  const here = location.pathname.split('/').pop() || 'index.html';
+  // The replay viewer belongs to Replays.
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const here = page === 'replay.html' ? 'index.html' : page;
 
   document.querySelectorAll('nav.site-nav').forEach(nav => {
     const inner = document.createElement('div');

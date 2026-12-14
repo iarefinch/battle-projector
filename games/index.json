@@ -1,4 +1,5 @@
 {
+ "about": "Replays library: one summary per game, newest first. Generated: node tools/validate.js --index",
  "games": [
   {
    "id": "2026-12-07-death-guard-vs-emperors-children",
@@ -9,10 +10,21 @@
     "Death Guard",
     "Emperor's Children"
    ],
+   "players": [
+    "You",
+    "Opponent"
+   ],
+   "detachments": [
+    "Virulent Vectorium",
+    "Carnival of Excess"
+   ],
+   "mission": "Inescapable Dominion vs Secure Asset",
+   "deployment": "Crucible of Battle",
    "score": [
     33,
     45
-   ]
+   ],
+   "winner": "b"
   },
   {
    "id": "2026-11-14-death-guard-vs-custodes",
@@ -23,10 +35,21 @@
     "Death Guard",
     "Adeptus Custodes"
    ],
+   "players": [
+    "You",
+    "Opponent"
+   ],
+   "detachments": [
+    "Virulent Vectorium",
+    ""
+   ],
+   "mission": "Take and Hold",
+   "deployment": "Dawn of War",
    "score": [
     87,
     63
-   ]
+   ],
+   "winner": "a"
   }
  ]
 }

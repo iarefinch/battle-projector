@@ -1,7 +1,7 @@
 /**
  * "Saved games" panel on the Import / export tab: save the open game on the save service so
- * everyone can open it from the game picker, or delete a saved copy. Shown only where the
- * service runs (our own hosting). Uses js/api.js; refreshes the picker through refreshGames().
+ * everyone can open it from the replays library, or delete a saved copy. Shown only where the
+ * service runs (our own hosting). Uses js/api.js; refreshes the library through refreshGames().
  */
 const serverPanel = (() => {
   'use strict';
@@ -45,8 +45,7 @@ const serverPanel = (() => {
     try {
       await Api.games.save(game);
       await refreshGames();
-      $('#gamepick').value = game.meta.id;
-      msg.textContent = `Saved “${game.meta.title}”. Everyone can open it from the game picker.`;
+      msg.textContent = `Saved “${game.meta.title}”. Everyone can open it from the replays library.`;
     } catch (e) {
       msg.textContent = `Couldn't save: ${e.message}`;
     }

@@ -8,7 +8,8 @@ fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 ## Layout
 
 ```
-index.html          replay viewer (markup only)
+index.html          replays library: search and filter every game
+replay.html         replay viewer (markup only)
 changelog.html      what has been built, from data/changelog.json
 align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
@@ -17,7 +18,7 @@ rules.html          weapon and unit rules (editable), core stratagems, terms; se
 css/                styling: base.css shared, one file per page
 js/                 scripts, one concern per file
 data/               changelog, rules catalogue, datasheet library, sample lists
-games/              one JSON file per game + index.json
+games/              one JSON file per game + index.json (generated library summaries)
 photos/<game id>/   table photos for that game
 tools/              maintenance scripts (Node, no dependencies)
 tests/              tests and real list exports (node --test tests/*.test.js)
@@ -40,7 +41,7 @@ docs/               architecture and the game file format
 `?game=<id>` opens a specific game, e.g. `?game=2026-12-07-death-guard-vs-emperors-children`.
 With more than one game, a picker appears under the title.
 
-The page reads files from `games/`, so it must be served by a web server; opening `index.html` straight from disk
+The page reads files from `games/`, so it must be served by a web server; opening the pages straight from disk
 won't load the games. Locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 ## Adding a game
@@ -49,8 +50,8 @@ won't load the games. Locally: `python3 -m http.server` in this folder, then ope
 2. Straighten each photo on the [Align photo](https://iarefinch.github.io/battle-projector/align.html) page (tap the four
    mat corners), download it into `photos/<id>/` and point that frame's `image` at it. Tapping units there gives
    their positions in inches for the frame's `units`.
-3. Add `{ "id", "title", "date", "file" }` to `games/index.json`.
-4. Run `node tools/validate.js`; fix anything it reports.
+3. Run `node tools/validate.js --index` to add it to the replays library, then `node tools/validate.js`; fix
+   anything it reports. (The index is generated from the games; never edit it by hand.)
 
 ## Saving edits from the Armies and Rules pages
 

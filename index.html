@@ -3,134 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Battle Projector</title>
+<title>Replays · Battle Projector</title>
+<script>
+// Old links to a game (index.html?game=… or ?sim=1) now open the replay viewer.
+if (/[?&](game|sim)=/.test(location.search)) location.replace('replay.html' + location.search + location.hash);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site-nav.css">
 <link rel="stylesheet" href="css/site-footer.css">
 <link rel="stylesheet" href="css/site-account.css">
-<link rel="stylesheet" href="css/projector.css">
+<link rel="stylesheet" href="css/replays-page.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Site"></nav>
 <div class="wrap">
-<header>
- <h1 id="title">Battle replay</h1>
- <p class="sub" id="subtitle"></p>
- <label class="flab" id="pickwrap" style="display:none;margin-top:10px">Game <select id="gamepick" aria-label="Choose a game"></select></label>
- <nav class="views" aria-label="Views">
-  <button data-v="watch" aria-pressed="true">Watch</button>
-  <button data-v="report" aria-pressed="false">Report</button>
-  <button data-v="edit" aria-pressed="false">Builder</button>
-  <button data-v="data" aria-pressed="false">Import / export</button>
- </nav>
-</header>
-
-<div class="grid" id="main">
- <div class="st0">
-  <div class="stage">
-   <div class="bug"><div class="side a"><span class="vp" id="vpa">0</span><span class="nm" id="na">Side A</span></div>
-    <div class="mid"><b id="rnd">Deployment</b><span id="ph"></span></div>
-    <div class="side b"><span class="nm" id="nb">Side B</span><span class="vp" id="vpb">0</span></div></div>
-   <div class="fig"><svg id="map" viewBox="-0.5 -0.5 61 45" role="img" aria-label="Battlefield replay">
-    <defs><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
-    <g id="gp"></g><g id="gs"></g><g id="go"></g><g id="gt"></g><g id="gu"></g><g id="gf"></g></svg><div id="three" class="hide"></div>
-    <div class="vt" role="group" aria-label="View"><button id="v2" aria-pressed="true">2D</button><button id="v3" aria-pressed="false">3D</button><button id="vp" aria-pressed="true" class="hide">Table photo</button></div>
-    <div class="cams hide" id="cams"><button data-c="over">Overview</button><button data-c="low">Low</button><button data-c="top">Top</button><button data-c="follow" aria-pressed="false">Follow action</button></div>
-    <div class="msg3 hide" id="msg3"></div></div>
-   <div class="third"><span class="tag" id="tag">LIVE</span><p id="cap" aria-live="polite"></p></div>
-   <div class="ctl">
-    <button class="btn" id="prev" aria-label="Previous phase">◀</button>
-    <button class="btn pri" id="play" style="min-width:86px">Play</button>
-    <button class="btn" id="next" aria-label="Next phase">▶</button>
-    <select id="speed" aria-label="Speed"><option value=".6">Slow</option><option value="1" selected>Normal</option><option value="1.6">Fast</option><option value="2.5">Faster</option></select>
-    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Phase">
-    <span class="flab" id="flab"></span>
-   </div>
-   <div class="ticks" id="ticks" aria-label="Jump to round"></div>
-  </div>
+ <header>
+  <h1>Replays</h1>
+  <p class="sub">Every game we've recorded. Search or filter, then open one to watch it back with commentary.</p>
+ </header>
+ <div class="filters" role="search">
+  <input type="search" id="q" placeholder="Search armies, players, missions, detachments" aria-label="Search replays">
+  <select id="army" aria-label="Army"></select>
+  <select id="player" aria-label="Player"></select>
+  <select id="year" aria-label="Year"></select>
+  <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
  </div>
- <div class="armies" id="armies"></div>
- <aside>
-  <div class="panel hide" id="unitcard" aria-live="polite"></div>
-  <div class="panel" id="feedp"><div class="feedhead"><h2>Commentary</h2><div class="seg" id="voice" role="group" aria-label="Commentary voice"><button data-voice="booth" aria-pressed="true" title="Commentators, worked out from the game">Booth</button><button data-voice="report" aria-pressed="false" title="The battle report's own lines">Report</button></div></div><div class="feed" id="feed"></div></div>
-  <div class="panel hide" id="editp"></div>
- </aside>
-</div>
-
-<section id="report" class="hide"></section>
-
-<section id="data" class="hide">
- <div class="grid">
-  <div class="panel form">
-   <h2>Export this game</h2>
-   <p class="hint">Saves the whole replay (table, units, every phase, commentary) as one <code>.json</code> file you can keep, share or load back in here.</p>
-   <div class="row"><button class="btn pri hide" id="dl">Download .json</button><button class="btn" id="copy">Copy JSON</button><button class="btn" id="show">Show JSON</button></div>
-   <div id="xmsg"></div>
-   <textarea id="xout" class="hide" readonly aria-label="Game JSON"></textarea>
-   <h2 style="margin-top:14px">Import a game</h2>
-   <div class="row"><input type="file" id="file" accept=".json,application/json" aria-label="Game file"></div>
-   <textarea id="paste" placeholder="…or paste a battle-replay JSON here" aria-label="Paste game JSON"></textarea>
-   <div class="row"><button class="btn pri" id="loadp">Load pasted game</button></div>
-   <div id="imsg"></div>
-  </div>
-  <div class="panel form">
-   <h2>Start a game</h2>
-   <div class="row"><button class="btn" id="newsame">New game: same table and armies</button><button class="btn" id="newblank">New game: empty table</button><button class="btn" id="orig">Reload this game</button></div>
-   <div id="draftbox"></div>
-   <p class="hint">Edits in the Builder are kept as a draft in this browser only. Export the file to keep them anywhere else.</p>
-   <p class="hint">The file format is described in <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/game-format.md" target="_blank" rel="noopener">docs/game-format.md</a>.</p>
-  </div>
- </div>
- <div class="panel form hide" id="server">
-  <h2>Saved games</h2>
-  <div id="srv-body"></div>
-  <p class="hint" id="srv-msg" aria-live="polite"></p>
- </div>
- <div class="panel form" id="lists">
-  <h2>Army lists</h2>
-  <p class="hint">Paste one or more lists exported from the Warhammer 40,000 app (open the list, Share, copy the text). Check what was read, then attach each list to a side of this game.</p>
-  <div id="lattached"></div>
-  <textarea id="lpaste" placeholder="Paste a 40k app export here" aria-label="Paste army list"></textarea>
-  <div class="row"><button class="btn pri" id="lread">Read list</button></div>
-  <div id="lmsg"></div>
-  <div id="lprev"></div>
- </div>
-</section>
-
-<footer id="foot"></footer>
+ <p class="count" id="count" aria-live="polite"></p>
+ <div id="sim"></div>
+ <div class="games" id="games"></div>
+ <div class="more"><button class="btn" id="more" hidden>Show more</button></div>
 </div>
 <footer class="site-footer"></footer>
-
-<!-- Scripts share globals and run in this order; see docs/ARCHITECTURE.md. -->
 <script src="js/site-nav.js"></script>
 <script src="js/site-footer.js"></script>
 <script src="js/api.js"></script>
 <script src="js/site-account.js"></script>
-<script src="js/format.js"></script>
-<script src="js/core.js"></script>
-<script src="js/model.js"></script>
-<script src="js/dictionary.js"></script>
-<script src="js/commentator/insight.js"></script>
-<script src="js/commentator/voices.js"></script>
-<script src="js/commentator/commentator.js"></script>
-<script src="js/commentary.js"></script>
-<script src="js/unit-card.js"></script>
-<script src="js/board.js"></script>
-<script src="js/playback.js"></script>
-<script src="js/controls.js"></script>
-<script src="js/map-interaction.js"></script>
-<script src="js/builder.js"></script>
-<script src="js/report.js"></script>
-<script src="js/data-io.js"></script>
-<script src="js/list-gwapp.js"></script>
-<script src="js/list-link.js"></script>
-<script src="js/list-panel.js"></script>
-<script src="js/server-panel.js"></script>
 <script src="js/game-index.js"></script>
-<script src="js/view3d.js"></script>
-<script src="js/games.js"></script>
-<script src="js/boot.js"></script>
+<script src="js/replays-page.js"></script>
 </body>
 </html>

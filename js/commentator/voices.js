@@ -1,10 +1,10 @@
 /**
  * Commentator voices: the phrase banks and faction flavour the commentators speak with.
  *
- * Two speakers share the booth:
- *  - caller:  play-by-play, says what just happened, with energy
- *  - analyst: colour, says what it means (odds, totals, swings), calmer
- * A third label, rules, marks "rules corner" asides from the dictionary.
+ * Two characters share the booth (both made up for this project):
+ *  - caller:  Rex Varga, play-by-play: what just happened, with energy
+ *  - analyst: Mina Holt, analysis: what it means (odds, totals, swings), calmer
+ * Mina also hosts the rules corner (who: 'rules'): what a rule or stratagem does.
  *
  * All lines are our own writing. Templates use {placeholders}; fill(template, values) fills them.
  * pick(bank, seed) chooses a line with a seeded hash, so the same moment always reads the same.
@@ -15,9 +15,9 @@
   'use strict';
 
   const SPEAKERS = {
-    caller: { label: 'Play-by-play' },
-    analyst: { label: 'Analyst' },
-    rules: { label: 'Rules corner' },
+    caller: { name: 'Rex Varga', short: 'Rex', initials: 'RV', label: 'Play-by-play' },
+    analyst: { name: 'Mina Holt', short: 'Mina', initials: 'MH', label: 'Analysis' },
+    rules: { name: 'Mina Holt', short: 'Rules', initials: 'MH', label: 'Rules corner' },
   };
 
   /** Small, stable string hash (FNV-1a), for seeded choices. */

@@ -2,7 +2,8 @@
 /**
  * Games saved by players (the same battle-replay files as games/ in the repo).
  *
- *   GET                 → { games: [{ id, title, date, factions, score, updated, updated_by }] }
+ *   GET                 → { games: [{ id, title, date, factions, players, detachments, mission, deployment,
+ *                            score, winner, updated, updated_by }] } (the same fields as games/index.json)
  *   GET  ?id=<id>       → the game file
  *   PUT  <game file>    → { id, updated }      save (create or replace); logged in
  *   DELETE ?id=<id>     → { ok }               the player who last saved it, or an admin
@@ -29,10 +30,16 @@ switch (bp_method()) {
         $games = [];
         foreach (bp_q('SELECT id, title, date, data, updated, updated_by FROM games ORDER BY date DESC, updated DESC') as $r) {
             $g = json_decode($r['data'], true);
+            $side = fn ($s, $k) => $g['sides'][$s][$k] ?? '';
             $games[] = [
                 'id' => $r['id'], 'title' => $r['title'], 'date' => $r['date'],
-                'factions' => [$g['sides']['a']['faction'] ?? '', $g['sides']['b']['faction'] ?? ''],
+                'factions' => [$side('a', 'faction'), $side('b', 'faction')],
+                'players' => [$side('a', 'player'), $side('b', 'player')],
+                'detachments' => [$side('a', 'detachment'), $side('b', 'detachment')],
+                'mission' => $g['meta']['mission'] ?? '',
+                'deployment' => $g['meta']['deployment'] ?? '',
                 'score' => $g['meta']['result']['score'] ?? null,
+                'winner' => $g['meta']['result']['winner'] ?? '',
                 'updated' => $r['updated'], 'updated_by' => $r['updated_by'],
             ];
         }

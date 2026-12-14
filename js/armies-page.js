@@ -47,8 +47,9 @@
 
   async function reload(keep = true) {
     st.L = await Library.load();
+    const asked = new URLSearchParams(location.search).get('army');
     const slugs = Object.keys(st.L.factions)
-      .filter(s => st.L.factions[s].meta)
+      .filter(s => st.L.factions[s].meta && (listed(s) || s === asked))
       .sort();
     if (!keep || !st.L.factions[st.faction])
       st.faction =
@@ -65,6 +66,16 @@
   }
 
   // ---------- army ----------
+
+  /**
+   * Which armies the picker shows: those with their rules written up, plus armies added in this
+   * browser or on the server. Armies still to write and the fictional test armies are hidden (a link
+   * with ?army=<id> still opens them).
+   */
+  function listed(s) {
+    const m = st.L.factions[s].meta;
+    return (m.armyRules || []).length > 0 || !!st.L.state(Library.pathOf(s, Library.META));
+  }
 
   /** The army picker, grouped (Imperium, Chaos, Xenos, Fictional), with what each army has so far. */
   function renderPicker(slugs) {

@@ -10,6 +10,19 @@
  },
  "entries": [
   {
+   "date": "2026-12-14",
+   "area": "projector",
+   "title": "Replays library, two commentators, calmer feed",
+   "items": [
+    "The home page is now a Replays library: search, filter by army, player and year, and a dozen games at a time with Show more, so it stays tidy however many games we add",
+    "The game dropdown is gone; each replay has its own page and links back to the library. Old links still work",
+    "The library's list is generated from the game files, holds only a short summary per game, and is checked on every push",
+    "Commentary: Rex Varga calls the action, Mina Holt does the analysis and the rules corner. Pick any mix, plus the battle report's own lines",
+    "The feed keeps the four newest lines and fades the older ones; Full log shows everything",
+    "Armies shows only the armies with their rules written up (Custodes, Death Guard, Emperor's Children)"
+   ]
+  },
+  {
    "date": "2026-12-13",
    "area": "foundations",
    "title": "One home for every rule: Armies and Rules pages",

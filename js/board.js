@@ -177,6 +177,47 @@ function shown() {
     ? L.length
     : Math.min(L.length, Math.floor((p * L.length) / 0.9) + 1);
 }
+/** How many of the newest lines the feed shows while watching; older ones fade and go (Full log shows all). */
+const FEED_KEEP = 4;
+/** One feed line; `age` 0 is the newest, higher ages fade. */
+const feedLine = (s, cls) => `<p class="w-${s.who}${cls}">${lineHtml(s)}</p>`;
+/** Every line so far, under its frame heading (the Full log). */
+function feedLog(k) {
+  let h = '';
+  for (let i = 0; i <= fi; i++) {
+    const Ls = lines(i),
+      m = i < fi ? Ls.length : k;
+    h +=
+      `<h4 data-f="${i}" class="${i === fi ? 'cur' : ''}">${esc(ftitle(G.frames[i]))}</h4>` +
+      Ls.slice(0, m)
+        .map((s, j) => feedLine(s, i === fi && j === m - 1 && playing ? ' new' : ''))
+        .join('');
+  }
+  return h;
+}
+/**
+ * The newest few lines, older ones fading. Paused, the whole current frame stays readable even if
+ * it has more lines than that.
+ */
+function feedLatest(k) {
+  const recent = [];
+  for (let i = fi; i >= 0 && recent.length < FEED_KEEP + 8; i--) {
+    const Ls = lines(i).slice(0, i === fi ? k : undefined);
+    for (let j = Ls.length - 1; j >= 0; j--) recent.push({ s: Ls[j], i, newest: i === fi && j === Ls.length - 1 });
+  }
+  const keep = playing ? FEED_KEEP : Math.max(FEED_KEEP, Math.min(k, lines(fi).length));
+  const show = recent.slice(0, keep).reverse();
+  return (
+    `<h4 class="cur">${esc(ftitle(G.frames[fi]))}</h4>` +
+    show
+      .map((x, n) => {
+        const age = show.length - 1 - n;
+        const fade = x.i === fi && !playing ? 0 : Math.min(age, FEED_KEEP - 1);
+        return feedLine(x.s, ` age-${fade}${x.i !== fi ? ' prev' : ''}${x.newest && playing ? ' new' : ''}`);
+      })
+      .join('')
+  );
+}
 /** Update the scoreboard, phase label and lower-third commentary for the current moment. */
 function drawText() {
   const f = F(),
@@ -191,31 +232,19 @@ function drawText() {
     k = shown();
   const cur = L[k - 1];
   $('#cap').textContent = cur ? lineText(cur) : '';
-  $('#tag').textContent = voice === 'booth' ? 'BOOTH' : f.say.length ? 'LIVE' : 'AUTO';
-  $('#tag').className = 'tag' + (cur && cur.who ? ' ' + cur.who : '');
+  $('#tag').textContent = cur ? (SPEAKER[cur.who] || {}).short || '' : '';
+  $('#tag').className = 'tag' + (cur ? ' ' + cur.who : '');
   $('#flab').textContent = `${fi + 1} / ${G.frames.length}`;
   $('#scrub').value = fi;
   $('#play').textContent = playing ? 'Pause' : fi >= G.frames.length - 1 && p >= 1 ? 'Replay' : 'Play';
   const key = fi + ':' + k + ':' + G.frames.length;
   if (key !== feedKey) {
     feedKey = key;
-    let h = '';
-    for (let i = 0; i <= fi; i++) {
-      const Ls = lines(i),
-        m = i < fi ? Ls.length : k;
-      h +=
-        `<h4 data-f="${i}" class="${i === fi ? 'cur' : ''}">${esc(ftitle(G.frames[i]))}</h4>` +
-        Ls.slice(0, m)
-          .map(
-            (s, j) =>
-              `<p class="${s.who ? 'w-' + s.who : ''}${i === fi && j === m - 1 && playing ? ' new' : ''}">${lineHtml(s)}</p>`,
-          )
-          .join('');
-    }
     const fd = $('#feed');
-    fd.innerHTML = h;
+    fd.innerHTML = fullLog ? feedLog(k) : feedLatest(k);
+    fd.classList.toggle('log', fullLog);
     const c = fd.querySelector('h4.cur');
-    if (c) fd.scrollTop = playing ? fd.scrollHeight : c.offsetTop - fd.offsetTop - 8;
+    if (fullLog && c) fd.scrollTop = playing ? fd.scrollHeight : c.offsetTop - fd.offsetTop - 8;
     document
       .querySelectorAll('#ticks button')
       .forEach(b => b.classList.toggle('on', +b.dataset.r === F().round));
