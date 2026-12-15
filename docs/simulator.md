@@ -71,22 +71,30 @@ simulator applies carry a `sim` description beside the text ([js/sim/effects.js]
 | --- | --- | --- |
 | Army rule | `status`, `range` (`byRound`, `max`), `effects` on enemies with the status | Nurgle's Gift: enemies within 3"/6"/9" are Afflicted, -1 Toughness |
 | Army rule option | `effects` added to the status; the list's `choices` picks one, else the first | Rattlejoint Ague: `{ "Sv": 1 }` |
+| Army rule | `actAfterAdvance`, `keyword`/`notKeyword` for who has it | Thrill Seekers: shoot and charge after Advancing, but not at a target another unit picked this phase |
+| Detachment rule | `pairing`: `keyword`, `range`, `effects` | Daemonic Empowerment: Legions of Excess and the rest of the army give each other `sustained` within 6" |
 | Detachment rule | `secureObjective`, `status` | Worldblight: secures a held objective; enemies on it are Afflicted |
-| Stratagem | `use` (`defend`, `attack`, `command`), `effects`, optional `phase`, `keyword`, `vsStatus` | Disgustingly Resilient: `{ "use": "defend", "effects": { "damage": -1 } }` |
+| Stratagem | `use: "charge"`: a unit that Advanced may charge an enemy engaged with the rest of the army | Sycophantic Surge |
+| Stratagem | `use: "afterKill"`: `by` (who killed), `range`, `effects` | Sustained by Agony: `heal`, `returnModels`; Ecstatic Slaughter: `charge` |
+| Stratagem | `use` (`defend`, `attack`, `command`), `effects`, optional `phase`, `keyword`, `notKeyword`, `vsStatus` | Disgustingly Resilient: `{ "use": "defend", "effects": { "damage": -1 } }` |
 
 Status effects: `T`, `Sv` (worse by n), `M`, `OC` (to a minimum of 1 per model), `hitMelee` and `hitRanged` (to the
 unit's own attacks), `givesCover` (its ranged targets count as in cover). Stratagem effects: `damage` (to attacks
-on the unit, never below 1), `rerollHits`, `rerollWounds`, `statusRange` (inches until your next Command phase).
+on the unit, never below 1), `hit` (to attacks on the unit), `rerollHits`, `rerollWounds`, `statusRange` (inches until
+your next Command phase), `heal` (wounds back on one model), `returnModels`, `charge`. `sustained` gives weapons
+[Sustained Hits n]; a weapon that already has it scores critical hits on 5+ instead.
 
 Each turn starts with a Command phase: both players gain 1 CP (`cpPerCommand`), then the active side secures an
 objective and uses command stratagems. Stratagems are used by simple rules: each once per phase, one per unit
 per phase, CP paid. A defensive one goes on a unit worth 100+ points facing an attack that could take 30% of its
-wounds; Plaguesurge when the extra range reaches another enemy unit; attack re-rolls whenever they apply. The
+wounds; -1 to hit only when cover or Stealth doesn't give it already; healing when it gives back 3 or more wounds;
+a charge after a kill only for a unit that can still fight; Plaguesurge when the extra range reaches another enemy unit; attack re-rolls whenever they apply. The
 results show how often each stratagem was used.
 
 ## What it doesn't model (yet)
 
-Stratagems and rules without a `sim` description (core stratagems included); abilities that don't map to a universal rule; real mission and
+Stratagems and rules without a `sim` description (core stratagems included; so are Violent Crescendo, Dark
+Apparitions and Strategic Commander's extra CP); falling back; abilities that don't map to a universal rule; real mission and
 secondary cards; battle-shock; reserves, Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and
 consolidation; terrain slowing movement; Pistol, Hazardous, Precision, Lance and Extra Attacks; one model's choice
 between several ranged weapon profiles. The Rules page marks each rule's status. These come with

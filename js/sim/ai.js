@@ -17,6 +17,7 @@
   const SimGeo = node ? require('./geometry.js') : root.SimGeo;
   const SimCombat = node ? require('./combat.js') : root.SimCombat;
   const SimMission = node ? require('./mission.js') : root.SimMission;
+  const SimEffects = node ? require('./effects.js') : root.SimEffects;
 
   const STYLES = {
     balanced: { holders: 3, chargeOdds: 0.35 },
@@ -92,6 +93,7 @@
     for (const v of enemiesOf(st, u)) {
       const d = SimGeo.gap(u, v);
       if (d > maxRange(u)) continue;
+      if (!SimEffects.mayPick(st, u, v)) continue;
       if (v.loneOperative && d > 12) continue; // Lone Operative: only shot at from within 12"
       const indirect = weaponGroups(u, 'ranged').some(g => g.weapon.flags.indirect && d <= g.weapon.range);
       if (!indirect && !SimGeo.canSee(st.board, u, v)) continue;
@@ -113,15 +115,18 @@
     return ok / 36;
   }
 
-  /** The enemy u should charge this turn, or null. */
-  function chargeTarget(st, u) {
-    if (u.advanced || engaged(st, u)) return null;
+  /**
+   * The enemy u should charge, or null. Units that Advanced can't charge unless an army rule lets them
+   * (u.actsAfterAdvance) or `allow`, a filter on targets, is given: a stratagem is letting it charge.
+   */
+  function chargeTarget(st, u, allow) {
+    if ((u.advanced && !u.actsAfterAdvance && !allow) || engaged(st, u)) return null;
     const style = STYLES[st.style[u.side]] || STYLES.balanced;
     let best = null,
       bestV = 0;
     for (const v of enemiesOf(st, u)) {
       const d = SimGeo.gap(u, v);
-      if (d > 12) continue;
+      if (d > 12 || (allow ? !allow(v) : !SimEffects.mayPick(st, u, v))) continue;
       const odds = p2d6(Math.ceil(d - 1));
       const melee = power(st, u, v, 'melee');
       const onObjective = (st.board.objectives || []).some(o => SimGeo.dist(v.pos, o) - v.r <= 3);
@@ -173,7 +178,12 @@
       if (isMelee(st, u)) {
         const v = foes.reduce((a, b) => (SimGeo.gap(u, a) <= SimGeo.gap(u, b) ? a : b));
         const d = SimGeo.gap(u, v);
-        orders[u.id] = { to: v.pos, advance: d > u.move + 8, stopGap: SimGeo.ENGAGEMENT + 0.1 };
+        // Advancing normally gives up the charge, so only from far away; with the right rule it's free speed.
+        orders[u.id] = {
+          to: v.pos,
+          advance: d > u.move + (u.actsAfterAdvance ? 4 : 8),
+          stopGap: SimGeo.ENGAGEMENT + 0.1,
+        };
       } else {
         const range = maxRange(u);
         const t = shootingTarget(st, u);
@@ -182,7 +192,12 @@
           continue;
         } // stay still and shoot
         const v = foes.reduce((a, b) => (SimGeo.gap(u, a) <= SimGeo.gap(u, b) ? a : b));
-        orders[u.id] = { to: v.pos, advance: false, stopGap: Math.max(SimGeo.ENGAGEMENT + 0.1, range - 1) };
+        const short = SimGeo.gap(u, v) > u.move + range; // an Advance is free when it can still shoot
+        orders[u.id] = {
+          to: v.pos,
+          advance: !!u.actsAfterAdvance && short,
+          stopGap: Math.max(SimGeo.ENGAGEMENT + 0.1, range - 1),
+        };
       }
     }
     return orders;

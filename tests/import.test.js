@@ -319,6 +319,7 @@ test('New Recruit web page: list and datasheets, enhancement and detachment reco
   assert.deepEqual(cap.abilities.map(a => a.name), ['Rally Point']);
   assert.equal(cap.profiles[0].inv, 4);
   assert.deepEqual(w.profiles.map(p => [p.name, p.W]), [['Warden Sergeant', 3], ['Warden', 2]]);
+  assert.ok(w.keywords.includes('Legion Allies') && !cap.keywords.includes('Test Legion'), 'allies keep their faction as a keyword');
   assert.deepEqual([weapon(w, 'Flame projector').skill, weapon(w, 'Carbine').type], [null, 'ranged']);
   assert.deepEqual(r.sheets.flatMap(M.gaps), []);
   assert.match(r.notes['Legion Captain'].join(), /Who it can lead/);

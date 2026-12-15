@@ -16,7 +16,11 @@
  "armyRules": [
   {
    "name": "Thrill Seekers",
-   "effect": "Your units can shoot and declare charges after Advancing or Falling Back. If they do, they can't pick units they were engaged with at the start of the turn, or units another of your units already charged or attacked this phase."
+   "effect": "Your units can shoot and declare charges after Advancing or Falling Back. If they do, they can't pick units they were engaged with at the start of the turn, or units another of your units already charged or attacked this phase.",
+   "sim": {
+    "actAfterAdvance": true,
+    "notKeyword": "Legions of Excess"
+   }
   },
   {
    "name": "Pact of Excess",
@@ -318,14 +322,22 @@
    "dp": 3,
    "rule": {
     "name": "Daemonic Empowerment",
-    "effect": "Your units within 6\" of a friendly Legions of Excess unit (and vice versa) are Empowered: [Sustained Hits 1], and unmodified hits of 5+ are crits. Legions of Excess allowance: Incursion 500, Strike Force 1000, Onslaught 1500 points; none can be Warlord."
+    "effect": "Your Emperor's Children units within 6\" of a friendly Legions of Excess unit, and Legions of Excess units within 6\" of a friendly Emperor's Children unit, are Empowered: their weapons have [Sustained Hits 1]. A weapon that already has it keeps it and scores critical hits on unmodified 5+. Legions of Excess allowance: Incursion 500, Strike Force 1000, Onslaught 1500 points; none can be Warlord.",
+    "sim": {
+     "pairing": {
+      "keyword": "Legions of Excess",
+      "range": 6,
+      "effects": {
+       "sustained": 1
+      }
+     }
+    }
    },
    "enhancements": [
     {
      "name": "Empyric Suffusion",
      "points": 15,
-     "effect": "Bearer's unit can use Heroic Intervention; that use costs 1CP more.",
-     "check": true
+     "effect": "Heroic Intervention costs 1CP less when it's used on the bearer's unit."
     },
     {
      "name": "Dark Blessings",
@@ -352,9 +364,25 @@
      "type": "Battle Tactic",
      "phase": "Fight",
      "turn": "either",
-     "when": "Fight phase",
-     "target": "Your Legions of Excess unit",
-     "effect": "Regain 3 wounds (Daemonettes return D3+3 models)."
+     "when": "After your Emperor's Children unit destroys an enemy unit",
+     "target": "Your Legions of Excess unit within 6\" of it",
+     "effect": "Daemonettes: up to D3+3 destroyed models return. Any other unit: one model regains up to 3 wounds.",
+     "sim": {
+      "use": "afterKill",
+      "phase": "fight",
+      "by": {
+       "notKeyword": "Legions of Excess"
+      },
+      "keyword": "Legions of Excess",
+      "range": 6,
+      "effects": {
+       "heal": 3,
+       "returnModels": {
+        "keyword": "Daemonettes",
+        "models": "D3+3"
+       }
+      }
+     }
     },
     {
      "name": "Ecstatic Slaughter",
@@ -362,10 +390,21 @@
      "type": "Strategic Ploy",
      "phase": "Fight",
      "turn": "either",
-     "when": "Fight phase",
-     "target": "Your Emperor's Children unit",
-     "effect": "It may declare a charge.",
-     "check": true
+     "when": "After your Legions of Excess unit destroys an enemy unit",
+     "target": "Your Emperor's Children unit within 6\" of it that isn't engaged",
+     "effect": "It may declare a charge. If it has already fought this phase, it can't fight again.",
+     "sim": {
+      "use": "afterKill",
+      "phase": "fight",
+      "by": {
+       "keyword": "Legions of Excess"
+      },
+      "notKeyword": "Legions of Excess",
+      "range": 6,
+      "effects": {
+       "charge": true
+      }
+     }
     },
     {
      "name": "Violent Crescendo",
@@ -374,8 +413,8 @@
      "phase": "Fight",
      "turn": "either",
      "when": "Fight phase",
-     "target": "Your Slaanesh Beasts, Infantry or Mounted unit",
-     "effect": "Pile in and consolidate up to 6\"."
+     "target": "Your Slaanesh Beasts, Infantry or Mounted unit that hasn't fought yet",
+     "effect": "Until the end of the phase it piles in and consolidates up to 6\" instead of 3\", and only has to end as close as it can to the nearest enemy unit."
     },
     {
      "name": "Sycophantic Surge",
@@ -385,7 +424,14 @@
      "turn": "yours",
      "when": "Your Charge phase",
      "target": "Your Legions of Excess unit",
-     "effect": "It can charge after Advancing or Falling Back."
+     "effect": "It can charge even if it Advanced or Fell Back, as long as at least one target is engaged with a friendly Emperor's Children unit.",
+     "sim": {
+      "use": "charge",
+      "keyword": "Legions of Excess",
+      "effects": {
+       "charge": true
+      }
+     }
     },
     {
      "name": "Uncanny Reactions",
@@ -393,9 +439,17 @@
      "type": "Battle Tactic",
      "phase": "Shooting",
      "turn": "opponent's",
-     "when": "Opponent's Shooting phase",
-     "target": "Your Slaanesh unit",
-     "effect": "Attacks against it: -1 to hit."
+     "when": "Opponent's Shooting phase, after a unit picks targets",
+     "target": "Your Slaanesh unit that was picked",
+     "effect": "Attacks against it are -1 to hit until the end of the phase.",
+     "sim": {
+      "use": "defend",
+      "phase": "shooting",
+      "keyword": "Slaanesh",
+      "effects": {
+       "hit": -1
+      }
+     }
     },
     {
      "name": "Dark Apparitions",
@@ -404,8 +458,8 @@
      "phase": "Fight",
      "turn": "opponent's",
      "when": "End of opponent's Fight phase",
-     "target": "Your Daemonettes (and a nearby Emperor's Children unit)",
-     "effect": "They go into reserves and can arrive more than 6\" from enemies (8\" for the Emperor's Children unit)."
+     "target": "Your Daemonettes that aren't engaged",
+     "effect": "They go into Strategic Reserves. Arriving by Deep Strike in your next Movement phase, they can set up more than 6\" from enemies if they are wholly within 8\" of a friendly Emperor's Children unit."
     }
    ]
   },

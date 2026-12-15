@@ -46,7 +46,7 @@
     };
     c.move = c.baseMove = Math.min(...c.models.map(m => m.profile.M));
     c.status = {};
-    c.mods = { T: 0, Sv: 0, M: 0, OC: 0, hitMelee: 0, hitRanged: 0, givesCover: false };
+    c.mods = { T: 0, Sv: 0, M: 0, OC: 0, hitMelee: 0, hitRanged: 0, givesCover: false, sustained: 0 };
     c.pos = { x: 0, y: 0 };
     c.reserve = false;
     c.moved = c.advanced = c.charged = c.fought = false;
@@ -160,7 +160,9 @@
       for (let t = 1; t >= 0; t -= 0.1) {
         const p = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
         if (
-          !st.units.some(v => v.side !== side && SimAI.active(v) && SimGeo.dist(p, v.pos) - u.r - v.r < SimGeo.ENGAGEMENT)
+          !st.units.some(
+            v => v.side !== side && SimAI.active(v) && SimGeo.dist(p, v.pos) - u.r - v.r < SimGeo.ENGAGEMENT,
+          )
         ) {
           to = p;
           break;
@@ -190,7 +192,7 @@
     for (const u of st.units.filter(x => x.side === side && SimAI.active(x))) {
       if (SimAI.engaged(st, u)) continue; // units in combat don't shoot (Pistols aside, not modelled)
       let groups = SimAI.weaponGroups(u, 'ranged');
-      if (u.advanced) groups = groups.filter(g => g.weapon.flags.assault);
+      if (u.advanced && !u.actsAfterAdvance) groups = groups.filter(g => g.weapon.flags.assault);
       if (!groups.length) continue;
       let target = SimAI.shootingTarget(st, u);
       if (!target) continue;
@@ -204,12 +206,14 @@
         }
         const distance = SimGeo.gap(u, target);
         if (distance > g.weapon.range) continue;
+        const cover = SimGeo.hasCover(st.board, u, target);
+        SimEffects.pick(st, u, target);
         const res = SimCombat.attack(g.weapon, g.count, target, {
           rng: st.rng,
           distance,
           stationary: !u.moved,
-          cover: SimGeo.hasCover(st.board, u, target),
-          mods: SimEffects.attackMods(st, u, target, 'shooting', groups, events),
+          cover,
+          mods: SimEffects.attackMods(st, u, target, 'shooting', groups, events, cover),
         });
         dealt += res.lost;
         if (SimCombat.isDead(target)) {
@@ -226,29 +230,36 @@
     frame(st, side, 'Shooting', events);
   }
 
+  /** One declared charge: roll 2D6 and, if it's enough, move into engagement. */
+  function chargeAt(st, u, v, events) {
+    const need = SimGeo.gap(u, v) - SimGeo.ENGAGEMENT; // must end within engagement range
+    const roll = st.rng.d6() + st.rng.d6();
+    const ok = roll >= need;
+    const from = { ...u.pos };
+    SimEffects.pick(st, u, v);
+    if (ok) {
+      u.pos = SimGeo.toward(u.pos, v.pos, 99, u.r + v.r + 0.5);
+      u.charged = true;
+    }
+    events.push({
+      k: 'charge',
+      u: u.id,
+      t: v.id,
+      roll,
+      ok,
+      from: [round1(from.x), round1(from.y)],
+      to: [round1(u.pos.x), round1(u.pos.y)],
+    });
+  }
+
   function charge(st, side) {
     const events = [];
     phaseStart(st);
     for (const u of st.units.filter(x => x.side === side && SimAI.active(x))) {
-      const v = SimAI.chargeTarget(st, u);
-      if (!v) continue;
-      const need = SimGeo.gap(u, v) - SimGeo.ENGAGEMENT; // must end within engagement range
-      const roll = st.rng.d6() + st.rng.d6();
-      const ok = roll >= need;
-      const from = { ...u.pos };
-      if (ok) {
-        u.pos = SimGeo.toward(u.pos, v.pos, 99, u.r + v.r + 0.5);
-        u.charged = true;
-      }
-      events.push({
-        k: 'charge',
-        u: u.id,
-        t: v.id,
-        roll,
-        ok,
-        from: [round1(from.x), round1(from.y)],
-        to: [round1(u.pos.x), round1(u.pos.y)],
-      });
+      const v =
+        SimAI.chargeTarget(st, u) ||
+        SimEffects.chargeStrat(st, u, allow => SimAI.chargeTarget(st, u, allow), events);
+      if (v) chargeAt(st, u, v, events);
     }
     st.obj = control(st);
     frame(st, side, 'Charge', events);
@@ -256,7 +267,9 @@
 
   /** One unit fights: picks the engaged enemy it hurts most and attacks with its melee weapons. */
   function fightWith(st, u, events) {
-    const foes = st.units.filter(v => v.side !== u.side && SimAI.active(v) && SimGeo.gap(u, v) <= SimGeo.ENGAGEMENT);
+    const foes = st.units.filter(
+      v => v.side !== u.side && SimAI.active(v) && SimGeo.gap(u, v) <= SimGeo.ENGAGEMENT,
+    );
     if (!foes.length || SimCombat.isDead(u)) return;
     const target = foes.reduce((a, b) =>
       SimAI.power(st, u, a, 'melee') >= SimAI.power(st, u, b, 'melee') ? a : b,
@@ -269,8 +282,11 @@
       dealt += SimCombat.attack(g.weapon, g.count, target, { rng: st.rng, distance: 0, mods }).lost;
     }
     events.push({ k: 'fight', u: u.id, t: target.id, dmg: dealt });
-    if (SimCombat.isDead(target)) killed(st, target, u, events);
     u.fought = true;
+    if (!SimCombat.isDead(target)) return;
+    killed(st, target, u, events);
+    const next = SimEffects.afterKill(st, u, 'fight', events, x => SimAI.chargeTarget(st, x, () => true));
+    if (next) chargeAt(st, next.unit, next.target, events);
   }
 
   function fight(st, side) {

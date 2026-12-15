@@ -104,7 +104,7 @@
   }
 
   /** Read one unit: its entry in the list and its datasheet. */
-  function readUnit(top, { catalogue, skipRules }) {
+  function readUnit(top, { catalogue, skipRules, faction }) {
     const label = P.name(top.name);
     const notes = [];
     const entry = L.unit(label, 0);
@@ -136,6 +136,9 @@
       )
         sheet.keywords.push(k);
     }
+
+    // An ally from another faction keeps that faction as a keyword: rules ask for it ("Legions of Excess").
+    if (factions.length && !factions.some(f => M.same(f, faction))) sheet.keywords.push(...factions);
 
     const addRule = text => {
       const r = P.rule(text, catalogue);
@@ -314,7 +317,7 @@
     let group = 0;
 
     const addUnit = (n, joined) => {
-      const u = readUnit(n, { catalogue, skipRules });
+      const u = readUnit(n, { catalogue, skipRules, faction: list.faction });
       list.units.push(u.entry);
       sheets.push(u.sheet);
       notes[u.sheet.name] = [...new Set([...(notes[u.sheet.name] || []), ...u.notes])];

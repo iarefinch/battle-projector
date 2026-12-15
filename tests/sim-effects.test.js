@@ -140,3 +140,125 @@ test('effects: a whole game with Death Guard uses its stratagems and stays repro
   for (let s = 1; s <= 40; s++) play(s).strats[0].forEach(x => used.add(x));
   assert.ok(used.has('Creeping Blight') && used.has('Plaguesurge'), [...used].join());
 });
+
+// ---------- Emperor's Children, Carnival of Excess ----------
+
+const EC = read('data/armies/emperors-children/army.json');
+const EC_LIST = read('data/armies/emperors-children/lists/love-starnesh-dec-2026.json');
+const LOE = ['Infantry', 'Slaanesh', 'Legions of Excess'];
+const KIDS = ['Infantry', 'Slaanesh'];
+const plain = { anti: [], other: [] };
+const ready = (units, cp = 5) => {
+  const st = state(units, SimEffects.fromArmy(EC, EC_LIST));
+  st.cp.a = cp;
+  st.rng = SimRng.create(3);
+  SimEffects.newPhase(st);
+  SimEffects.refresh(st);
+  return st;
+};
+
+test('carnival: both kinds of unit are Empowered within 6", and only as a mixed pair', () => {
+  const kids = unit('kids', 'a', 10, { kw: KIDS }),
+    daemon = unit('daemon', 'a', 18, { kw: LOE }), // 6" gap
+    other = unit('other', 'a', 2, { kw: KIDS }), // near kids, 14" from the daemon
+    foe = unit('foe', 'b', 20);
+  ready([kids, daemon, other, foe]);
+  assert.deepEqual([kids, daemon, other, foe].map(u => u.mods.sustained), [1, 1, 0, 0]);
+  assert.deepEqual([kids.actsAfterAdvance, daemon.actsAfterAdvance], [true, false], 'Thrill Seekers: not the daemons');
+});
+
+test('carnival: gained Sustained Hits adds hits; a weapon that has it crits on 5+ instead', () => {
+  const gun = flags => ({ name: 'Gun', type: 'melee', range: 0, A: 1, skill: 4, S: 4, AP: 0, D: 1, flags: { ...plain, ...flags } });
+  const hits = (flags, sustained) =>
+    SimCombat.attack(gun(flags), 6000, unit('t', 'b', 0, { n: 1 }), { rng: SimRng.create(5), distance: 0, mods: { sustained } }).hits / 6000;
+  const near = (x, y) => assert.ok(Math.abs(x - y) < 0.03, `${x} vs ${y}`);
+  near(hits({}, 0), 3 / 6);
+  near(hits({}, 1), 4 / 6); // a 6 hits twice
+  near(hits({ sustained: 1 }, 0), 4 / 6);
+  near(hits({ sustained: 1 }, 1), 5 / 6); // 5s and 6s hit twice
+});
+
+test('carnival: a unit that Advanced cannot pick a target another unit already picked', () => {
+  const one = unit('one', 'a', 10, { kw: KIDS }),
+    two = unit('two', 'a', 14, { kw: KIDS }),
+    foe = unit('foe', 'b', 20);
+  const st = ready([one, two, foe]);
+  SimEffects.pick(st, one, foe);
+  assert.ok(SimEffects.mayPick(st, two, foe), 'no limit when it did not Advance');
+  two.advanced = true;
+  assert.ok(!SimEffects.mayPick(st, two, foe));
+  one.advanced = true;
+  assert.ok(SimEffects.mayPick(st, one, foe), 'its own target stays open');
+  SimEffects.newPhase(st);
+  assert.ok(SimEffects.mayPick(st, two, foe), 'a new phase starts fresh');
+});
+
+test('carnival: Uncanny Reactions only when shot at, and not when cover already gives -1', () => {
+  const big = { weapon: { name: 'Gun', type: 'ranged', range: 24, A: 6, skill: 3, S: 8, AP: -2, D: 2, flags: plain }, count: 10 };
+  const mods = (phase, cover) => {
+    const kids = unit('kids', 'a', 10, { kw: KIDS, pts: 150 }),
+      foe = unit('foe', 'b', 20);
+    const st = ready([kids, foe]);
+    return SimEffects.attackMods(st, foe, kids, phase, [big], [], cover).hit;
+  };
+  assert.equal(mods('shooting', false), -1);
+  assert.equal(mods('shooting', true), 0);
+  assert.equal(mods('fight', false), 0);
+});
+
+test('carnival: Sustained by Agony returns Daemonettes or heals one model, after an Emperor’s Children kill', () => {
+  const setup = (kw, hurt, killerKw = KIDS) => {
+    const killer = unit('killer', 'a', 10, { kw: killerKw }),
+      daemon = unit('daemon', 'a', 14, { kw, n: 10, W: hurt.W || 1 });
+    hurt.fn(daemon);
+    const st = ready([killer, daemon, unit('foe', 'b', 11)]);
+    SimEffects.afterKill(st, killer, 'fight', [], () => null);
+    return { st, daemon };
+  };
+  const five = { fn: u => u.models.slice(0, 5).forEach(m => (m.w = 0)) };
+  const back = setup([...LOE, 'Daemonettes'], five);
+  const left = back.daemon.models.filter(m => m.w > 0).length;
+  assert.ok(left >= 9 && left <= 10, `D3+3 of 5 lost come back: ${left}`);
+  assert.equal(back.st.cp.a, 4);
+  const heal = setup(LOE, { W: 18, fn: u => (u.models[0].w = 10) });
+  assert.equal(heal.daemon.models[0].w, 13);
+  assert.equal(setup(LOE, { W: 18, fn: u => (u.models[0].w = 17) }).st.cp.a, 5, 'not for a scratch');
+  assert.equal(setup([...LOE, 'Daemonettes'], five, LOE).st.cp.a, 5, 'a daemon’s kill does not count');
+});
+
+test('carnival: Ecstatic Slaughter and Sycophantic Surge let the right units charge', () => {
+  const killer = unit('killer', 'a', 10, { kw: LOE }),
+    kids = unit('kids', 'a', 14, { kw: KIDS }),
+    foe = unit('foe', 'b', 24);
+  let st = ready([killer, kids, foe]);
+  assert.deepEqual(SimEffects.afterKill(st, killer, 'fight', [], () => foe), { unit: kids, target: foe });
+  st = ready([killer, kids, foe]);
+  kids.fought = true;
+  assert.equal(SimEffects.afterKill(st, killer, 'fight', [], () => foe), null, 'it could not fight again');
+  // Surge: an Advanced daemon may charge only an enemy that Emperor's Children are engaged with.
+  const daemon = unit('daemon', 'a', 10, { kw: LOE }),
+    far = unit('far', 'b', 30);
+  const friends = unit('friends', 'a', 20, { kw: KIDS }),
+    near = unit('near', 'b', 23.5);
+  daemon.advanced = true;
+  st = ready([daemon, friends, near, far]);
+  const choose = allow => [far, near].find(allow) || null;
+  assert.equal(SimEffects.chargeStrat(st, daemon, choose, []), near);
+  daemon.advanced = false;
+  assert.equal(SimEffects.chargeStrat(st, daemon, choose, []), null, 'only needed after an Advance');
+});
+
+test('carnival: whole games use all four stratagems, stay reproducible and never overheal', () => {
+  const lib = loadLibraryFs();
+  const a = SimData.buildArmy(lib, EC_LIST, 'a').units;
+  const b = SimData.buildArmy(lib, LIST, 'b').units;
+  const play = seed => SimEngine.play({ board: SimMission.OPEN_BOARD, armies: { a, b }, seed, record: true });
+  assert.deepEqual(play(7).vp, play(7).vp);
+  const used = new Set();
+  for (let s = 1; s <= 80; s++) {
+    const r = play(s);
+    r.strats[0].forEach(x => used.add(x));
+    for (const f of r.frames) for (const u of r.units) assert.ok(f.units[u.id].w <= u.startW && f.units[u.id].m <= u.startM);
+  }
+  assert.deepEqual([...used].sort(), ['Ecstatic Slaughter', 'Sustained by Agony', 'Sycophantic Surge', 'Uncanny Reactions']);
+});

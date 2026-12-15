@@ -62,6 +62,15 @@
     return Math.max(-1, Math.min(1, mod));
   }
 
+  /**
+   * A weapon's flags with [Sustained Hits n] gained from a rule: a weapon that already has Sustained Hits
+   * keeps its own and scores critical hits on 5+ instead.
+   */
+  function withSustained(f, n) {
+    if (!n) return f;
+    return f.sustained ? { ...f, critHit: Math.min(f.critHit || 6, 5) } : { ...f, sustained: n };
+  }
+
   /** Extra attacks from [Blast] / [Blast X]: X (default 1) per five models in the target. */
   function blastBonus(f, target) {
     if (!f.blast) return 0;
@@ -109,13 +118,13 @@
   /**
    * Resolve `count` models' attacks with one weapon against `target`.
    * ctx: { distance (edge to edge, inches), stationary, cover, plunging, rng, mods }
-   * mods (js/sim/effects.js): { hit, cover, T, Sv, damage, rerollHits, rerollWounds }
+   * mods (js/sim/effects.js): { hit, cover, T, Sv, damage, rerollHits, rerollWounds, sustained }
    * Returns { attacks, hits, wounds, lost, slain }.
    */
   function attack(weapon, count, target, ctx) {
     const { rng } = ctx,
-      f = weapon.flags,
-      mods = ctx.mods || {};
+      mods = ctx.mods || {},
+      f = withSustained(weapon.flags, mods.sustained);
     const out = { attacks: 0, hits: 0, wounds: 0, lost: 0, slain: 0 };
     const halfRange = weapon.type === 'ranged' && ctx.distance <= weapon.range / 2;
 
@@ -194,10 +203,7 @@
     if (isDead(target)) return 0;
     const f = weapon.flags,
       halfRange = weapon.type === 'ranged' && (ctx.distance || 0) <= weapon.range / 2;
-    let a =
-      SimRng.mean(weapon.A) +
-      blastBonus(f, target) +
-      (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
+    let a = SimRng.mean(weapon.A) + blastBonus(f, target) + (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
     a *= count;
     const mod = hitModifier(weapon, target, ctx);
     const pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;

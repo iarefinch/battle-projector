@@ -11,6 +11,17 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "area": "foundations",
+   "title": "Emperor's Children rules in the simulator",
+   "items": [
+    "Thrill Seekers: Emperor's Children shoot and charge after Advancing",
+    "Carnival of Excess: Emperor's Children and Legions of Excess give each other Sustained Hits 1 within 6\"",
+    "Stratagems: Uncanny Reactions, Sycophantic Surge, Ecstatic Slaughter and Sustained by Agony. Violent Crescendo and Dark Apparitions aren't simulated yet",
+    "Carnival of Excess texts corrected: Empyric Suffusion makes Heroic Intervention 1CP cheaper (it said dearer), and the stratagems say who they're for and when"
+   ]
+  },
+  {
+   "date": "2026-12-15",
    "area": "simulator",
    "title": "Army rules, detachment rules and stratagems in the simulator",
    "items": [
