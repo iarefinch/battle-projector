@@ -47,7 +47,16 @@ jobs:
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts; else ssh-keyscan -p "$PORT" "$HOST" > ~/.ssh/known_hosts; fi
+          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          else
+            # Ask the server for its host key; no answer means GitHub can't reach DEPLOY_HOST on DEPLOY_PORT.
+            ssh-keyscan -T 15 -p "$PORT" "$HOST" > ~/.ssh/known_hosts 2> keyscan.log || true
+            if [ ! -s ~/.ssh/known_hosts ]; then
+              cat keyscan.log
+              echo "::error::No answer from DEPLOY_HOST on port $PORT. DEPLOY_HOST must be only the server name (e.g. py54x.ftp.infomaniak.com: no ssh, no user@, no spaces). If it is, the hosting may be briefly blocking GitHub after failed logins: wait 15 minutes and run again."
+              exit 1
+            fi
+          fi
       - name: Check the target folder is ours
         if: steps.on.outputs.go == 'true'
         run: |
