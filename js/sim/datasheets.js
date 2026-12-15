@@ -15,6 +15,7 @@
   const node = typeof module === 'object' && module.exports;
   const ListGWApp = node ? require('../list-gwapp.js') : root.ListGWApp;
   const Rules = node ? require('../rules.js') : root.Rules;
+  const Grants = node ? require('../grants.js') : root.Grants;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -122,8 +123,26 @@
   };
   const isOtherWargear = (ds, name) => (ds.wargear || []).some(w => loose(w) === loose(name));
 
-  /** A weapon ready for combat: numbers plus keyword flags read through the rules catalogue. */
-  const prepWeapon = (w, catalogue) => ({
+  /**
+   * A weapon ready for combat: numbers plus keyword flags read through the rules catalogue, with
+   * anything others give it (grants: keywords, changed numbers, critical hits on 5+; js/grants.js).
+   */
+  const prepWeapon = (w, catalogue, grants = []) => {
+    const gs = Grants ? Grants.forWeapon(grants, w) : [];
+    if (!gs.length) return plainWeapon(w, catalogue);
+    const keywords = [...(w.keywords || [])];
+    gs.forEach(g => (g.rules || []).forEach(r => keywords.some(k => loose(k) === loose(r)) || keywords.push(r)));
+    const mod = (v, k) => {
+      const by = gs.reduce((t, g) => t + ((g.mods && g.mods[k]) || 0), 0);
+      if (!by) return v;
+      return typeof v === 'number' ? v + by : `${v}${by > 0 ? '+' : ''}${by}`;
+    };
+    const p = plainWeapon({ ...w, keywords, A: mod(w.A, 'A'), S: mod(w.S, 'S'), AP: mod(w.AP || 0, 'AP'), D: mod(w.D, 'D') }, catalogue);
+    const crit = Math.min(...gs.map(g => g.crit || 6));
+    if (crit < 6) p.flags.critHit = crit;
+    return p;
+  };
+  const plainWeapon = (w, catalogue) => ({
     name: w.name,
     group: baseName(w.name), // profiles of one weapon share a group; a model uses one per attack
     type: w.type,
@@ -149,7 +168,7 @@
     );
 
   /** Models for one list entry, with weapons spread over the models of each row. */
-  function entryModels(ds, entry, warnings, catalogue) {
+  function entryModels(ds, entry, warnings, catalogue, grants = []) {
     const models = [];
     const rows = entry.models.length
       ? entry.models
@@ -170,7 +189,7 @@
         // Weapons every model carries go to all of them; special weapons go to a few, spread out.
         for (let k = 0; k < item.count; k++) {
           const m = models[start + ((offset + k) % row.count)];
-          ws.forEach(w => m.weapons.push(prepWeapon(w, catalogue)));
+          ws.forEach(w => m.weapons.push(prepWeapon(w, catalogue, grants)));
         }
         if (item.count < row.count) offset += item.count;
       }
@@ -227,14 +246,22 @@
         fnp = null,
         ok = true;
       const flagsSeen = []; // unit-rule flags of each datasheet fielded together
-      for (const entry of f.units) {
-        const ds = findDatasheet(faction, entry.name);
+      const sheets = f.units.map(entry => findDatasheet(faction, entry.name));
+      // What each part gives the others while attached (abilities' grants; enhancements need army.json).
+      const gained = Grants
+        ? Grants.forGroup(
+            f.units.map((u, k) => ({ unit: u, ds: sheets[k] })),
+            { army: lib.armies && lib.armies[faction.id] },
+          )
+        : f.units.map(() => []);
+      for (const [k, entry] of f.units.entries()) {
+        const ds = sheets[k];
         if (!ds) {
           missing.push(entry.name);
           ok = false;
           continue;
         }
-        const ms = entryModels(ds, entry, warnings, lib.rules);
+        const ms = entryModels(ds, entry, warnings, lib.rules, gained[k]);
         const leader =
           !!(entry.attached && entry.attached.role === 'leader') ||
           (f.units.length > 1 && (ds.keywords || []).includes('Character'));

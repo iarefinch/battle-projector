@@ -140,3 +140,47 @@ test('options: limits per unit size and each choice once', () => {
   bad.models[0].wargear = [{ count: 3, name: 'Gun' }, { count: 1, name: 'Spewer' }, { count: 1, name: 'Flail' }];
   assert.match(ListCheck.checkUnit(bad, ds).issues.join(), /taken 2× but allowed 1×/);
 });
+
+const Grants = require('../js/grants.js');
+
+test('grants: leaders, bodyguards and enhancements give the right parts of a unit', () => {
+  const D = path.join(__dirname, '..', 'data', 'armies', 'death-guard');
+  const dg = f => JSON.parse(fs.readFileSync(path.join(D, f + '.json'), 'utf8'));
+  const army = dg('army');
+  const lead = name => ({ name, attached: { role: 'leader' }, group: 1 });
+  const body = name => ({ name, attached: { role: 'bodyguard' }, group: 1 });
+  // Biologus Putrifier + Plague Marines: Lethal Hits and crits on 5+ for everyone, the Putrifier too.
+  const g1 = Grants.forGroup([{ unit: lead('Biologus Putrifier'), ds: dg('biologus-putrifier') }, { unit: body('Plague Marines'), ds: dg('plague-marines') }], { army });
+  assert.equal(g1[1][0].from.name, 'Foul Infusion');
+  assert.deepEqual(g1[1][0].rules, ['Lethal Hits']);
+  assert.equal(g1[0].length, 1, 'the leader is part of the unit');
+  // Lord of Contagion (with an enhancement) + Deathshroud.
+  const lord = { ...lead('Lord of Contagion'), enhancements: ['Daemon Weapon of Nurgle'] };
+  const g2 = Grants.forGroup([{ unit: lord, ds: dg('lord-of-contagion') }, { unit: body('Deathshroud Terminators'), ds: dg('deathshroud-terminators') }], {
+    army,
+    detachments: [army.detachments.find(d => d.name === 'Virulent Vectorium')],
+  });
+  const names = l => l.map(g => g.from.name).sort();
+  assert.deepEqual(names(g2[0]), ['Daemon Weapon of Nurgle', 'Silent Bodyguard', 'Vector of Disease'], 'the Lord: his own enhancement, FNP from the bodyguard, his own aura');
+  assert.deepEqual(names(g2[1]), ['Vector of Disease'], 'the bodyguard: only Vector of Disease');
+  assert.equal(Grants.describe(g2[0].find(g => g.from.name === 'Silent Bodyguard')), 'Feel No Pain 4+');
+  // On its own nothing is given to others.
+  assert.deepEqual(Grants.forGroup([{ unit: { name: 'Lord of Contagion' }, ds: dg('lord-of-contagion') }], { army })[0], []);
+  // Checks catch bad grants.
+  assert.ok(Grants.check([{ to: 'everyone' }], 'x').length >= 2);
+});
+
+test('grants: the simulator uses granted keywords and critical hits', () => {
+  const { loadLibraryFs } = require('../tools/lib/fs-library.js');
+  const SimData = require('../js/sim/datasheets.js');
+  const lib = loadLibraryFs();
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'armies', 'death-guard', 'lists', 'el-grande-americano-1505.json'), 'utf8'));
+  const a = SimData.buildArmy(lib, list, 'a');
+  const pm = a.units.find(u => /Putrifier/.test(u.name));
+  const plasma = pm.models.flatMap(m => m.weapons).find(w => /^Plasma gun/.test(w.name));
+  assert.equal(plasma.flags.lethal, true, 'Foul Infusion gives the plasma gun Lethal Hits');
+  assert.equal(plasma.flags.critHit, 5);
+  const ds = a.units.find(u => /Deathshroud/.test(u.name));
+  const reaper = ds.models.flatMap(m => m.weapons).find(w => /^Manreaper/.test(w.name));
+  assert.ok(reaper.flags.sustained && reaper.flags.lance !== undefined ? true : reaper.flags.sustained, 'Vector of Disease gives Sustained Hits');
+});

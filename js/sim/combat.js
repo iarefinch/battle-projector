@@ -119,7 +119,7 @@
       out.attacks += a;
     }
 
-    // Hits: unmodified 6 always hits (critical), 1 always misses; modifiers capped at ±1.
+    // Hits: unmodified 6 always hits (critical; some rules make 5+ critical), 1 always misses; modifiers capped at ±1.
     let hits = 0,
       autoWounds = 0;
     const hitMod = hitModifier(weapon, target, ctx);
@@ -129,7 +129,7 @@
         continue;
       }
       const r = rng.d6();
-      const crit = r === 6;
+      const crit = r >= (f.critHit || 6);
       if (crit || (r !== 1 && r + hitMod >= weapon.skill)) {
         if (crit && f.lethal) autoWounds++;
         else hits++;
@@ -190,7 +190,7 @@
     a *= count;
     const mod = hitModifier(weapon, target, ctx);
     const pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;
-    const pCrit = f.torrent ? 0 : 1 / 6;
+    const pCrit = f.torrent ? 0 : (7 - (f.critHit || 6)) / 6;
     let hits = a * pHit + (f.sustained ? a * pCrit * SimRng.mean(f.sustained) : 0);
     const need = woundTarget(weapon.S, toughness(target));
     let pWound = (7 - need) / 6;

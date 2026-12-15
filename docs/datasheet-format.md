@@ -114,6 +114,31 @@ behind them are in js/datasheet-model.js, which the page, the checks and the bui
   them already applied: weapon keywords from a leader, an enhancement listed as an ability. Type each unit's own
   datasheet (check against Wahapedia) and keep the effect where it comes from: the leader's ability or the enhancement.
 
+### Grants: what abilities and enhancements give
+
+An ability (on a datasheet) or an enhancement (in army.json) can say in data what it gives, so the site can show it
+where it lands and the simulator can use it:
+
+```json
+{ "name": "Foul Infusion", "summary": "…in our own words…",
+  "grants": [{ "to": "unit", "weapons": "all", "rules": ["Lethal Hits"], "crit": 5 }] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `to` | `unit`: every model of the attached unit, the giver included (a leader's "this unit"); `bodyguard`: the led units only; `leader`: the leaders only (e.g. Silent Bodyguard); `self`: the giver alone (an enhancement's bearer) |
+| `weapons` | `all`, `melee` or `ranged`: which weapons the weapon effects reach |
+| `rules` | weapon keywords gained, e.g. `["Sustained Hits 1", "Lance"]` |
+| `mods` | weapon numbers changed, e.g. `{ "S": 1, "A": 1 }` |
+| `crit` | critical hits on this unmodified roll or better, e.g. `5` |
+| `unitRules` | unit rules gained, e.g. `["Feel No Pain 4+"]` |
+| `note` | anything else, in our own words (shown, not simulated) |
+
+Grants to others (`unit`, `bodyguard`, `leader`) only work while the unit is attached. On the Armies page → Lists, a
+unit's datasheet shows gained keywords as marked ✦ chips (hover: the rule and where it came from), changed numbers in
+bold, and a "Gained in this list" box. The simulator applies `rules`, `mods` and `crit` from abilities (not yet
+enhancements or `unitRules`). The logic is in [js/grants.js](../js/grants.js).
+
 ## The rules catalogue (data/rules/rules.json)
 
 Each universal rule has an `id` (never changes), a `name`, a `pattern` saying how it's written on datasheets (`{n}` for

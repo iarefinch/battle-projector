@@ -55,25 +55,59 @@
      "name": "Daemon Weapon of Nurgle",
      "points": 10,
      "effect": "Bearer's melee attacks: crit hits on 5+.",
-     "restriction": "Death Guard model"
+     "restriction": "Death Guard model",
+     "grants": [
+      {
+       "to": "self",
+       "weapons": "melee",
+       "crit": 5
+      }
+     ]
     },
     {
      "name": "Furnace of Plagues",
      "points": 25,
      "effect": "Bearer's melee weapons: +1 S, +1 A and [Devastating Wounds].",
-     "restriction": "Death Guard model"
+     "restriction": "Death Guard model",
+     "grants": [
+      {
+       "to": "self",
+       "weapons": "melee",
+       "mods": {
+        "S": 1,
+        "A": 1
+       },
+       "rules": [
+        "Devastating Wounds"
+       ]
+      }
+     ]
     },
     {
      "name": "Arch Contaminator",
      "points": 25,
      "effect": "While the bearer's unit is in range of an objective you control: re-roll wound rolls.",
-     "restriction": "Death Guard model"
+     "restriction": "Death Guard model",
+     "grants": [
+      {
+       "to": "unit",
+       "note": "re-roll wound rolls while in range of an objective you control"
+      }
+     ]
     },
     {
      "name": "Revolting Regeneration",
      "points": 30,
      "effect": "Bearer has Feel No Pain 5+.",
-     "restriction": "Death Guard model"
+     "restriction": "Death Guard model",
+     "grants": [
+      {
+       "to": "self",
+       "unitRules": [
+        "Feel No Pain 5+"
+       ]
+      }
+     ]
     }
    ],
    "stratagems": [
@@ -353,7 +387,16 @@
      "name": "Fell Harvester",
      "points": 10,
      "effect": "+2 A to the bearer's melee weapons.",
-     "restriction": "Death Guard model"
+     "restriction": "Death Guard model",
+     "grants": [
+      {
+       "to": "self",
+       "weapons": "melee",
+       "mods": {
+        "A": 2
+       }
+      }
+     ]
     },
     {
      "name": "Entropic Knell",
@@ -550,7 +593,13 @@
      "name": "Vile Vigour",
      "points": 15,
      "effect": "While leading: +1\" Move and re-roll Advance rolls.",
-     "restriction": "Terminator"
+     "restriction": "Terminator",
+     "grants": [
+      {
+       "to": "unit",
+       "note": "+1\" Move and re-roll Advance rolls"
+      }
+     ]
     },
     {
      "name": "Warprot Talisman",
@@ -562,7 +611,13 @@
      "name": "Helm of the Fly King",
      "points": 20,
      "effect": "While leading: the unit can only be shot by attackers within 18\".",
-     "restriction": "Terminator"
+     "restriction": "Terminator",
+     "grants": [
+      {
+       "to": "unit",
+       "note": "can only be shot from within 18\""
+      }
+     ]
     }
    ],
    "stratagems": [
@@ -754,7 +809,13 @@
      "name": "Rejuvenating Swarm",
      "points": 30,
      "effect": "Attacks against the unit with S higher than its T: -1 to wound.",
-     "restriction": "Death Guard Infantry (not Terminator)"
+     "restriction": "Death Guard Infantry (not Terminator)",
+     "grants": [
+      {
+       "to": "unit",
+       "note": "attacks with S higher than its T are -1 to wound"
+      }
+     ]
     },
     {
      "name": "Host of the Hybridised Pox",

@@ -72,7 +72,17 @@
  "abilities": [
   {
    "name": "Foul Infusion",
-   "summary": "While he leads a unit, its weapons have [Lethal Hits] and score critical hits on unmodified 5+."
+   "summary": "While he leads a unit, its weapons have [Lethal Hits] and score critical hits on unmodified 5+.",
+   "grants": [
+    {
+     "to": "unit",
+     "weapons": "all",
+     "rules": [
+      "Lethal Hits"
+     ],
+     "crit": 5
+    }
+   ]
   },
   {
    "name": "Extraction of Fresh Disease",

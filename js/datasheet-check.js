@@ -14,6 +14,7 @@
   const SimRng = node ? require('./sim/rng.js') : root.SimRng;
   const Rules = node ? require('./rules.js') : root.Rules;
   const M = node ? require('./datasheet-model.js') : root.DatasheetModel;
+  const Grants = node ? require('./grants.js') : root.Grants;
 
   const STATS = ['M', 'T', 'Sv', 'W', 'Ld', 'OC'];
   const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -87,6 +88,16 @@
       notes.push(...ruleNotes(a.rules, catalogue, where));
     });
     composition(ds, errors, notes);
+    // What abilities give to the unit, its leader or bodyguard (js/grants.js).
+    (ds.abilities || []).forEach(a => {
+      if (!a.grants) return;
+      if (Grants) errors.push(...Grants.check(a.grants, `ability ${a.name}`));
+      a.grants.forEach(g =>
+        [...(g.rules || []), ...(g.unitRules || [])].forEach(t => {
+          if (catalogue && !Rules.parse(t, catalogue).id) notes.push(`ability ${a.name}: grants "${t}", which isn't in the rules catalogue`);
+        }),
+      );
+    });
     return { errors, notes };
   }
 

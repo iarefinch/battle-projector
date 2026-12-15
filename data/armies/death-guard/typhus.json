@@ -58,7 +58,13 @@
  "abilities": [
   {
    "name": "The Destroyer Hive",
-   "summary": "While he leads a unit, melee attacks against that unit are -1 to hit."
+   "summary": "While he leads a unit, melee attacks against that unit are -1 to hit.",
+   "grants": [
+    {
+     "to": "unit",
+     "note": "melee attacks against this unit are -1 to hit"
+    }
+   ]
   },
   {
    "name": "Eater Plague (Psychic)",

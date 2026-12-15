@@ -83,7 +83,15 @@
  "abilities": [
   {
    "name": "Silent Bodyguard",
-   "summary": "A Character leading this unit has Feel No Pain 4+."
+   "summary": "A Character leading this unit has Feel No Pain 4+.",
+   "grants": [
+    {
+     "to": "leader",
+     "unitRules": [
+      "Feel No Pain 4+"
+     ]
+    }
+   ]
   },
   {
    "name": "Death Approaches",

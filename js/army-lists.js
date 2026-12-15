@@ -93,7 +93,8 @@ const ArmyLists = (() => {
     const army = st.ctx.fac().meta;
     const dets = (list.detachments || []).map(d => ({ d, rules: (army.detachments || []).find(x => DatasheetModel.same(x.name, d.name)) }));
     const groups = ListGWApp.fielded(list);
-    const unitHtml = x => {
+    const detRules = dets.map(d => d.rules).filter(Boolean);
+    const unitHtml = (x, granted = []) => {
       const u = x.unit,
         ds = x.ds;
       const enh = (u.enhancements || [])
@@ -106,13 +107,15 @@ const ArmyLists = (() => {
       const ptsOk = x.expected === null || x.expected === undefined || x.expected === u.points;
       return `<details class="lunit ${x.issues.some(i => !/^No datasheet/.test(i)) ? 'warn' : ''}">
         <summary><span class="ln">${esc(u.name)}${u.warlord ? ' <span class="uc-badge">Warlord</span>' : ''}${
+          granted.length ? ` <span class="tag rule granted" title="${esc(granted.map(g => Grants.describe(g)).join('; '))}">✦ ${granted.length} gained</span>` : ''
+        }${
           (u.enhancements || []).length ? ' <span class="tag">Enhancement</span>' : ''
         }</span><span class="lm">${esc(modelsTxt)}</span><span class="lp ${ptsOk ? '' : 'bad'}">${u.points} pts</span></summary>
         ${x.issues.length ? `<ul class="issues">${x.issues.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
         ${enh}
         ${
           ds
-            ? DatasheetCard.html(ds, { catalogue: st.ctx.L.rules, carried: x.carried })
+            ? DatasheetCard.html(ds, { catalogue: st.ctx.L.rules, carried: x.carried, granted })
             : `<p class="hint">Carries: ${esc(Object.entries(x.carried).map(([g, n]) => `${n}× ${g}`).join(', ') || 'nothing listed')}</p>`
         }</details>`;
     };
@@ -120,9 +123,14 @@ const ArmyLists = (() => {
     const body = groups
       .map(g => {
         const xs = g.units.map(() => r.units[i++]);
+        // What each part of the unit gains from the others and from enhancements (js/grants.js).
+        const gained = Grants.forGroup(
+          xs.map(x => ({ unit: x.unit, ds: x.ds })),
+          { army, detachments: detRules },
+        );
         return g.units.length > 1
-          ? `<div class="lgroup"><p class="lgroup-name">${esc(g.name)} · ${g.points} pts</p>${xs.map(unitHtml).join('')}</div>`
-          : unitHtml(xs[0]);
+          ? `<div class="lgroup"><p class="lgroup-name">${esc(g.name)} · ${g.points} pts</p>${xs.map((x, k) => unitHtml(x, gained[k])).join('')}</div>`
+          : unitHtml(xs[0], gained[0]);
       })
       .join('');
     host().innerHTML = `<p><a href="?army=${esc(st.ctx.slug)}&view=lists" id="l-back">← All ${esc(army.name)} lists</a></p>

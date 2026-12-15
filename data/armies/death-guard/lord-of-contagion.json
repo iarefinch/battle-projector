@@ -57,7 +57,17 @@
  "abilities": [
   {
    "name": "Vector of Disease",
-   "summary": "While he leads a unit, the melee weapons of its models gain [Sustained Hits 1] and [Lance]. (Whether he gets them himself isn't spelled out: New Recruit gives them to him too.)"
+   "summary": "While he leads a unit, the melee weapons of every model in it (him included) gain [Sustained Hits 1] and [Lance].",
+   "grants": [
+    {
+     "to": "unit",
+     "weapons": "melee",
+     "rules": [
+      "Sustained Hits 1",
+      "Lance"
+     ]
+    }
+   ]
   },
   {
    "name": "Unholy Resilience",

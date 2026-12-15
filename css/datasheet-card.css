@@ -79,3 +79,31 @@
   margin: 4px 0;
   padding-left: 18px;
 }
+
+/* What a unit gains from others (js/grants.js): marked chips, changed numbers, the list. */
+.tag.rule.granted {
+  border: 1px dashed #2f6f4f;
+  background: #e3f1e8;
+  color: #1d4a33;
+}
+.ds-weapons .mod {
+  font-weight: 700;
+  color: #1d4a33;
+  border-bottom: 1px dashed #2f6f4f;
+  cursor: help;
+}
+.ds-gained {
+  border-left: 3px solid #2f6f4f;
+  background: #eef6f1;
+  border-radius: 0 10px 10px 0;
+  padding: 6px 10px;
+  margin: 8px 0;
+}
+.ds-gained h4 {
+  margin: 0 0 4px;
+  color: #1d4a33;
+}
+.ds-gained ul {
+  margin: 0;
+  padding-left: 18px;
+}

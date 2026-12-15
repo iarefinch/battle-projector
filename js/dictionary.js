@@ -198,6 +198,8 @@
       c.text(d.rule && d.rule.effect, `${dw}.rule.effect`);
       d.enhancements.forEach((e, j) => {
         c.need(e.name, `${dw}.enhancements[${j}].name`);
+        const G = typeof module === 'object' && module.exports ? require('./grants.js') : root.Grants;
+        if (e.grants && G) c.errors.push(...G.check(e.grants, `${dw}.enhancements[${j}] (${e.name})`));
         if (!(Number.isInteger(e.points) && e.points >= 0)) c.errors.push(`${dw}.enhancements[${j}].points`);
         c.text(e.effect, `${dw}.enhancements[${j}].effect`);
         if (e.check) c.notes.push(`${dw}: enhancement "${e.name}" marked to check`);

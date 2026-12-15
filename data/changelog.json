@@ -12,6 +12,17 @@
   {
    "date": "2026-12-15",
    "area": "foundations",
+   "title": "See what units gain from each other",
+   "items": [
+    "In army lists, rules a unit gains from its leader, its bodyguard or an enhancement are marked ✦; hover one to see the rule and where it came from, and each datasheet lists them under \"Gained in this list\"",
+    "Changed weapon numbers (e.g. +1 Strength from an enhancement) are shown in bold with their source",
+    "The Lord of Contagion now gets Sustained Hits and Lance himself: \"this unit\" includes the leader",
+    "The simulator applies keywords and critical hits on 5+ given by leaders (e.g. Foul Infusion, Vector of Disease)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "foundations",
    "title": "Death Guard datasheets",
    "items": [
     "Nine Death Guard datasheets typed in: Mortarion, Typhus, Lord of Contagion, Biologus Putrifier, Daemon Prince of Nurgle, Plague Marines (all options), Deathshroud Terminators, Poxwalkers, Foetid Bloat-drone",

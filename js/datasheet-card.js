@@ -3,9 +3,12 @@
  * weapons, unit rules and abilities (each rule with its shorthand from the Rules page), what the unit
  * is made of, its default wargear and wargear options, and who it can lead.
  *
- *   DatasheetCard.html(ds, { catalogue, carried })
+ *   DatasheetCard.html(ds, { catalogue, carried, granted })
  *     carried: optional { gearName: count } from an army list; weapons the unit doesn't carry are
  *     dimmed and carried ones show how many.
+ *     granted: optional, what this unit gains from others in its attached unit or from an enhancement
+ *     (js/grants.js): shown as marked chips (hover: the rule and where it came from), changed stats,
+ *     and a "Gained in this list" list.
  *
  * Used on the Armies page (Units tab when not editing, and inside army lists). Needs js/rules.js and
  * js/datasheet-model.js; styles in css/datasheet-card.css.
@@ -19,13 +22,31 @@ const DatasheetCard = (() => {
   const ap = v => (v ? String(v) : '0');
   const M = () => DatasheetModel;
 
-  /** A rule as a chip; its shorthand from the catalogue shows on hover and in the rules key below. */
-  function ruleChip(text, catalogue, seen) {
+  /**
+   * A rule as a chip; its shorthand from the catalogue shows on hover and in the rules key below.
+   * from: where a granted rule came from ("Biologus Putrifier (Foul Infusion)"); marks the chip.
+   */
+  function ruleChip(text, catalogue, seen, from) {
     const r = Rules.parse(text, catalogue);
     const rule = r.id && Rules.byId(catalogue, r.id);
     if (rule) seen.set(rule.id, rule);
-    return `<span class="tag rule" title="${esc(rule ? rule.shorthand || rule.summary : 'Not in the rules catalogue')}">${esc(text)}</span>`;
+    const what = rule ? rule.shorthand || rule.summary : 'Not in the rules catalogue';
+    return from
+      ? `<span class="tag rule granted" title="${esc(`${text}: ${what}. Gained from ${from}`)}">✦ ${esc(text)}</span>`
+      : `<span class="tag rule" title="${esc(what)}">${esc(text)}</span>`;
   }
+
+  /** A weapon characteristic with any granted change: "9" for S 8 +1, marked, with the source on hover. */
+  function modded(v, k, gs) {
+    const ch = gs.filter(g => g.mods && g.mods[k]);
+    if (!ch.length) return null;
+    const by = ch.reduce((t, g) => t + g.mods[k], 0);
+    const n = Number(v);
+    const shown = Number.isFinite(n) ? n + by : `${v}${by > 0 ? '+' : ''}${by}`;
+    const src = ch.map(g => G().sourceText(g.from, g.to === 'self')).join(', ');
+    return `<span class="mod" title="${esc(`${k} ${v} ${by > 0 ? '+' : ''}${by} from ${src}`)}">${esc(shown)}</span>`;
+  }
+  const G = () => (typeof Grants !== 'undefined' ? Grants : null);
 
   /** Points per unit size: "5 models · 100 pts | 10 models · 190 pts". */
   function pointsLine(ds) {
@@ -51,7 +72,7 @@ const DatasheetCard = (() => {
         .join('')}</tbody></table></div>`;
   }
 
-  function weaponsTable(ds, catalogue, seen, carried) {
+  function weaponsTable(ds, catalogue, seen, carried, granted = []) {
     const rows = type =>
       (ds.weapons || [])
         .filter(w => w.type === type)
@@ -60,11 +81,24 @@ const DatasheetCard = (() => {
             ? Object.entries(carried).find(([g]) => M().same(g, w.name) || M().same(g, M().base(w.name)))
             : null;
           const cls = carried ? (n ? 'carried' : 'unused') : '';
+          // What others give this weapon: keywords it doesn't have yet, changed numbers, critical hits.
+          const gs = G() ? G().forWeapon(granted, w) : [];
+          const own = (w.keywords || []).map(k => k.toLowerCase());
+          const extra = gs.flatMap(g =>
+            (g.rules || [])
+              .filter(r => !own.includes(r.toLowerCase()))
+              .map(r => ruleChip(r, catalogue, seen, G().sourceText(g.from, g.to === 'self'))),
+          );
+          gs.filter(g => g.crit).forEach(g =>
+            extra.push(
+              `<span class="tag rule granted" title="${esc(`Critical hits on unmodified ${g.crit}+. Gained from ${G().sourceText(g.from, g.to === 'self')}`)}">✦ Crits on ${g.crit}+</span>`,
+            ),
+          );
+          const kws = [...(w.keywords || []).map(k => ruleChip(k, catalogue, seen)), ...[...new Set(extra)]];
+          const cell = (k, v) => modded(v, k, gs) || esc(v);
           return `<tr class="${cls}"><td>${n && n[1] > 1 ? `<b>${n[1]}×</b> ` : ''}${esc(w.name)}${
-            (w.keywords || []).length
-              ? `<div class="wk">${w.keywords.map(k => ruleChip(k, catalogue, seen)).join('')}</div>`
-              : ''
-          }</td><td>${type === 'melee' ? 'Melee' : `${esc(w.range)}"`}</td><td>${esc(w.A)}</td><td>${plus(w.skill)}</td><td>${esc(w.S)}</td><td>${ap(w.AP)}</td><td>${esc(w.D)}</td></tr>`;
+            kws.length ? `<div class="wk">${kws.join('')}</div>` : ''
+          }</td><td>${type === 'melee' ? 'Melee' : `${esc(w.range)}"`}</td><td>${cell('A', w.A)}</td><td>${plus(w.skill)}</td><td>${cell('S', w.S)}</td><td>${modded(w.AP, 'AP', gs) || ap(w.AP)}</td><td>${cell('D', w.D)}</td></tr>`;
         })
         .join('');
     const r = rows('ranged'),
@@ -100,9 +134,20 @@ const DatasheetCard = (() => {
     return parts.join('');
   }
 
-  function html(ds, { catalogue, carried } = {}) {
+  /** "Gained in this list": every grant that reaches this unit (leaders, bodyguards, enhancements), with its source. */
+  function gainedList(granted) {
+    if (!granted.length || !G()) return '';
+    return `<div class="ds-gained"><h4>✦ Gained in this list</h4><ul>${granted
+      .map(g => `<li>${esc(G().describe(g))} <span class="hint">from ${esc(G().sourceText(g.from, g.to === 'self'))}</span></li>`)
+      .join('')}</ul></div>`;
+  }
+
+  function html(ds, { catalogue, carried, granted = [] } = {}) {
     const seen = new Map();
-    const unitRules = (ds.rules || []).map(t => ruleChip(t, catalogue, seen)).join('');
+    const unitRules = [
+      ...(ds.rules || []).map(t => ruleChip(t, catalogue, seen)),
+      ...granted.flatMap(g => (g.unitRules || []).map(t => ruleChip(t, catalogue, seen, G().sourceText(g.from, g.to === 'self')))),
+    ].join('');
     const abilities = (ds.abilities || [])
       .map(
         a => `<li><b>${esc(a.name)}:</b> ${esc(a.summary)}${
@@ -110,7 +155,7 @@ const DatasheetCard = (() => {
         }</li>`,
       )
       .join('');
-    const weapons = weaponsTable(ds, catalogue, seen, carried);
+    const weapons = weaponsTable(ds, catalogue, seen, carried, granted);
     const key = [...seen.values()]
       .map(r => `<li><b>${esc(r.name)}:</b> ${esc(r.shorthand || r.summary)}</li>`)
       .join('');
@@ -118,6 +163,7 @@ const DatasheetCard = (() => {
       <div class="ds-points">${pointsLine(ds)}</div>
       ${(ds.keywords || []).length ? `<p class="ds-kw">${ds.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join('')}</p>` : ''}
       ${statsTable(ds)}
+      ${gainedList(granted)}
       ${weapons}
       ${unitRules ? `<h4>Unit rules</h4><p>${unitRules}</p>` : ''}
       ${abilities ? `<h4>Abilities</h4><ul class="ds-abilities">${abilities}</ul>` : ''}
