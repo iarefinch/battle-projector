@@ -11,6 +11,7 @@ const ListGWApp = require('../js/list-gwapp.js');
 const F = require('../js/format.js');
 const SimRng = require('../js/sim/rng.js');
 const SimData = require('../js/sim/datasheets.js');
+const SimAI = require('../js/sim/ai.js');
 const SimCombat = require('../js/sim/combat.js');
 const SimGeo = require('../js/sim/geometry.js');
 const SimEngine = require('../js/sim/engine.js');
@@ -156,10 +157,15 @@ test('army building: leaders join their bodyguard, missing datasheets are report
   const real = ListGWApp.parse(
     fs.readFileSync(path.join(__dirname, 'fixtures', 'gwapp-2026-12-07-death-guard.txt'), 'utf8'),
   );
-  // Death Guard is a known army now (data/armies/death-guard), but none of its units are typed in yet.
+  // The 7 Dec Death Guard list builds from the real datasheets (data/armies/death-guard).
   const dg = SimData.buildArmy(lib, real, 'a');
-  assert.ok(dg.missing.includes('Mortarion') && dg.missing.includes('Plague Marines'));
-  assert.equal(dg.units.length, 0);
+  assert.deepEqual(dg.missing, []);
+  assert.ok(dg.units.some(u => u.name === 'Mortarion'));
+  // Multi-profile weapons: a Deathshroud model swings one Manreaper profile, not both.
+  const ds = dg.units.find(u => /Deathshroud/.test(u.name));
+  const melee = SimAI.weaponGroups(ds, 'melee');
+  assert.equal(melee.length, 1);
+  assert.match(melee[0].weapon.name, /^Manreaper – /);
   const fake = { ...real, faction: 'Nobody Army' };
   assert.deepEqual(SimData.buildArmy(lib, fake, 'a').missing, ['faction "Nobody Army"']);
 });
