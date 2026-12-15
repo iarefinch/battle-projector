@@ -10,6 +10,17 @@
  },
  "entries": [
   {
+   "date": "2026-12-15",
+   "area": "foundations",
+   "title": "Wargear limits by unit size, and your own hosting",
+   "items": [
+    "Wargear options can now have a different limit at each unit size (e.g. 1 / 2 / 3 at 5 / 7 / 10 models) and pools where each weapon can be taken only once",
+    "The list builder has a count per weapon choice, and list checks flag a weapon taken twice from a once-each pool",
+    "The site now also runs on our own hosting with logins and saving, updated automatically on every change",
+    "3D view: its graphics library comes from our own site, and it says clearly when a browser has 3D graphics switched off"
+   ]
+  },
+  {
    "date": "2026-12-14",
    "area": "foundations",
    "title": "Editor mode, fuller datasheets and army lists",

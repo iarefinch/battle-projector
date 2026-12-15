@@ -250,16 +250,21 @@ table.stats td:not(:first-child):not(:last-child) input {
   padding-left: 18px;
 }
 .builder .bopt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 4px 0 8px;
+}
+.builder .bopt label {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  margin-left: 6px;
 }
 .builder .bopt input {
   width: 64px;
   min-height: 36px;
 }
-.builder .f.check {
+.f.check {
   flex-direction: row;
   align-items: center;
   gap: 8px;

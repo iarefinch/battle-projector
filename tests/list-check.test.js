@@ -74,7 +74,7 @@ const ListBuild = require('../js/list-build.js');
 
 test('list build: sizes, options and points from the datasheet', () => {
   const sw = datasheets[1];
-  const u = ListBuild.unit(sw, { size: 10, options: [{ n: 1 }, { n: 5 }] });
+  const u = ListBuild.unit(sw, { size: 10, options: [{ counts: [1] }, { n: 5 }] }); // new and old settings
   assert.equal(u.points, 190);
   assert.deepEqual(u.models.map(m => [m.count, m.name]), [[1, 'Warden Sergeant'], [9, 'Warden']]);
   const warden = u.models[1].wargear;
@@ -84,7 +84,7 @@ test('list build: sizes, options and points from the datasheet', () => {
   // A built unit passes the list checks, and its settings read back.
   assert.deepEqual(ListCheck.checkUnit(u, sw).issues, []);
   const back = ListBuild.fromUnit({ ...u, build: undefined }, sw);
-  assert.deepEqual(back, { size: 10, options: [{ n: 1, choice: 0 }, { n: 2, choice: 0 }] });
+  assert.deepEqual(back, { size: 10, options: [{ counts: [1] }, { counts: [2] }] });
   // Single-model units carry their wargear on the unit, like an app export.
   const cap = ListBuild.unit(datasheets[0], { enhancements: ['Test Banner'], enhancementPoints: 15, warlord: true });
   assert.equal(cap.points, 95);
@@ -101,4 +101,42 @@ test('list build: leaders join bodyguards and sections follow', () => {
   assert.equal(units[2].section, 'OTHER DATASHEETS');
   assert.deepEqual(ListBuild.leadsOf(units), { 0: 1 });
   assert.equal(ListGWApp.fielded({ units })[0].name, 'Legion Captain + Shield Wardens');
+});
+
+test('options: limits per unit size and each choice once', () => {
+  // A made-up squad whose special weapons depend on its size, each weapon once.
+  const ds = {
+    id: 'test-legion/rot-squad',
+    name: 'Rot Squad',
+    keywords: ['Infantry'],
+    profiles: [{ name: 'Rotter', M: 5, T: 5, Sv: 3, W: 2, Ld: 6, OC: 1 }],
+    weapons: ['Gun', 'Spewer', 'Launcher', 'Flail'].map(name => ({ name, type: 'ranged', range: 12, A: 1, skill: 3, S: 4, AP: 0, D: 1 })),
+    composition: { models: [{ profile: 'Rotter', min: 5, max: 10 }], points: [{ models: 5, points: 90 }, { models: 7, points: 125 }, { models: 10, points: 180 }] },
+    loadout: [{ profile: 'Rotter', gear: ['Gun'] }],
+    options: [
+      { summary: 'Special weapons, each once', profile: 'Rotter', replace: ['Gun'], choices: [['Spewer'], ['Launcher'], ['Flail']], bySize: { 5: 1, 7: 2, 10: 3 }, unique: true },
+    ],
+  };
+  const o = ds.options[0];
+  assert.equal(M.optionLimit(o, 5), 1);
+  assert.equal(M.optionLimit(o, 7), 2);
+  assert.equal(M.optionLimit(o, 10), 3);
+  assert.equal(M.limitText(o), '1 / 2 / 3 at 5 / 7 / 10 models, each choice once');
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'rules', 'rules.json'), 'utf8'));
+  assert.deepEqual(Check.datasheet(ds, cat).errors, []);
+  assert.ok(Check.datasheet({ ...ds, options: [{ ...o, bySize: { 6: 1 } }] }, cat).errors.some(e => /isn't one of the unit sizes/.test(e)));
+
+  // Builder: at 7 models two different weapons; asking for more is clamped, and duplicates drop to one.
+  const u = ListBuild.unit(ds, { size: 7, options: [{ counts: [2, 1, 1] }] });
+  assert.deepEqual(u.build.options[0].counts, [1, 1, 0]);
+  assert.deepEqual(ListCheck.checkUnit(u, ds).issues, []);
+  // A list that took the same weapon twice, or too many, is flagged.
+  const bad = { name: 'Rot Squad', points: 125, modelCount: 7, models: [{ count: 7, name: 'Rotter', wargear: [{ count: 5, name: 'Gun' }, { count: 2, name: 'Spewer' }] }] };
+  const issues = ListCheck.checkUnit(bad, ds).issues.join(' | ');
+  assert.match(issues, /Spewer taken 2×, but each choice only once/);
+  bad.modelCount = 5;
+  bad.points = 90;
+  bad.models[0].count = 5;
+  bad.models[0].wargear = [{ count: 3, name: 'Gun' }, { count: 1, name: 'Spewer' }, { count: 1, name: 'Flail' }];
+  assert.match(ListCheck.checkUnit(bad, ds).issues.join(), /taken 2× but allowed 1×/);
 });

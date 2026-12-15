@@ -73,7 +73,7 @@ The rules part (army rules, detachments, enhancements, stratagems) is described 
 | `leader.canLead` | Units this character can join |
 | `composition` | What the unit is made of and what it costs: `models` `[{ profile, min, max }]` (one per model type) and `points` `[{ models, points }]` (one per unit size the app offers) |
 | `loadout` | Each model type's default wargear: `[{ profile, gear: ["Carbine", "Combat blade"] }]` |
-| `options` | Wargear swaps: `[{ summary, profile?, replace: [...], choices: [[...], ...], per?, max? }]`. `summary` is **in our own words**; `profile` = which models (none = any); `replace` = gear given up (none = an extra); `choices` = alternatives, each a list of gear; `per` N = one per N models in the unit; `max` N = at most N; neither = every model |
+| `options` | Wargear swaps: `[{ summary, profile?, replace: [...], choices: [[...], ...], per?, max? }]`. `summary` is **in our own words**; `profile` = which models (none = any); `replace` = gear given up (none = an extra); `choices` = alternatives, each a list of gear; `per` N = one per N models in the unit; `max` N = at most N; `bySize` `{ "5": 1, "7": 2, "10": 3 }` = the limit at each unit size (wins over the others; an unlisted size uses the nearest smaller one); `unique: true` = each choice at most once (pools of different weapons); none = every model |
 | `source` | Where the numbers were checked, and the app data version |
 
 Example of the unit-building part (the fictional Shield Wardens):
@@ -86,6 +86,14 @@ Example of the unit-building part (the fictional Shield Wardens):
 "loadout": [{ "profile": "Warden", "gear": ["Carbine", "Combat blade"] }],
 "options": [{ "summary": "One Warden in every five can swap its carbine for a plasma lance.", "profile": "Warden",
               "replace": ["Carbine"], "choices": [["Plasma lance"]], "per": 5 }]
+```
+
+Options whose limits depend on the unit size, with a pool of weapons that can each be taken once:
+
+```json
+{ "summary": "Up to 1/2/3 Rotters (at 5/7/10 models) can each swap their gun for a different special weapon.",
+  "profile": "Rotter", "replace": ["Gun"], "choices": [["Spewer"], ["Launcher"], ["Flail"]],
+  "bySize": { "5": 1, "7": 2, "10": 3 }, "unique": true }
 ```
 
 Army lists are checked against these (js/list-check.js) and built from them (js/list-build.js). The rules

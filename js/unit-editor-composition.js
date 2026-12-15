@@ -72,12 +72,18 @@ const CompositionEditor = (() => {
             <label class="f wide">Choices<input data-o="${i}" data-k="choices" value="${esc((o.choices || []).map(DatasheetModel.choiceText).join('; '))}" placeholder="Plasma gun; Melta gun; Power fist + Pistol"></label>
             <label class="f">1 per … models<input data-o="${i}" data-k="per" value="${esc(o.per ?? '')}" inputmode="numeric" placeholder="any"></label>
             <label class="f">At most<input data-o="${i}" data-k="max" value="${esc(o.max ?? '')}" inputmode="numeric" placeholder="no cap"></label>
+            <label class="f wide">Limit at each unit size<input data-o="${i}" data-k="bySize" value="${esc(
+              o.bySize ? Object.entries(o.bySize).map(([s, n]) => `${s}:${n}`).join(', ') : '',
+            )}" placeholder="e.g. 5:1, 7:2, 10:3 (models:limit)"></label>
+            <label class="f check"><input type="checkbox" data-o="${i}" data-k="unique" ${o.unique ? 'checked' : ''}> Each choice only once</label>
           </div>
           <div class="row"><button class="btn small danger" data-delo="${i}">Remove option</button></div></div>`,
           )
           .join('')}</div>
         <button class="btn small" id="addo">+ Wargear option</button>
-        <p class="hint">Choices are separated by ";" and a choice of several items joined with "+". Leave both limits empty if every model can take it.</p>`;
+        <p class="hint">Choices are separated by ";" and a choice of several items joined with "+". Limits: "1 per … models"
+        scales with the unit; "Limit at each unit size" sets it per size (it wins over the others); leave all empty if every
+        model can take it. "Each choice only once" is for pools of different weapons.</p>`;
       bind();
     }
 
@@ -146,7 +152,14 @@ const CompositionEditor = (() => {
           else if (k === 'profile') v ? (o.profile = v) : delete o.profile;
           else if (k === 'replace') o.replace = list(v);
           else if (k === 'choices') o.choices = list(v, ';').map(c => list(c, '+'));
-          else {
+          else if (k === 'unique') inp.checked ? (o.unique = true) : delete o.unique;
+          else if (k === 'bySize') {
+            const pairs = list(v)
+              .map(p => p.split(':').map(x => Math.round(Number(x))))
+              .filter(([s, n]) => s > 0 && n >= 0);
+            if (pairs.length) o.bySize = Object.fromEntries(pairs);
+            else delete o.bySize;
+          } else {
             const n = int(v);
             if (n) o[k] = n;
             else delete o[k];

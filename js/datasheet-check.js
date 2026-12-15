@@ -131,6 +131,14 @@
       });
       for (const k of ['per', 'max'])
         if (o[k] !== undefined && o[k] !== null && !posInt(o[k])) errors.push(`${where}: ${k} should be a whole number`);
+      if (o.bySize) {
+        const listed = M.sizes(ds).map(s => s.models);
+        for (const [size, n] of Object.entries(o.bySize)) {
+          if (!(Number.isInteger(n) && n >= 0)) errors.push(`${where}: the limit at ${size} models should be a whole number`);
+          if (listed.length && !listed.includes(Number(size)))
+            errors.push(`${where}: ${size} models isn't one of the unit sizes (${listed.join(', ')})`);
+        }
+      }
     });
   }
 

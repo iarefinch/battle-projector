@@ -3,7 +3,8 @@
  * a chosen size with its default wargear and the options taken, in the same shape a 40k app export
  * gives (docs/army-list-format.md), so built and imported lists work the same everywhere.
  *
- *   ListBuild.unit(ds, { size, options: [{ n, choice }], enhancements, warlord, enhancementPoints })
+ *   ListBuild.unit(ds, { size, options: [{ counts: [per choice] }], enhancements, warlord, enhancementPoints })
+ *     (older settings { n, choice } still read: n of that one choice)
  *   ListBuild.fromUnit(u, ds)        the builder settings behind an existing (e.g. imported) unit
  *   ListBuild.regroup(units, leads, datasheets)   set groups, attached roles and sections from
  *                                    leads: { leaderIndex: bodyguardIndex }
@@ -36,14 +37,38 @@
     const gear = new Map();
     const add = (name, n) => gear.set(name, (gear.get(name) || 0) + n);
     M.loadout(ds, profile).forEach(g => add(g, count));
-    for (const t of taken) {
-      for (const r of t.option.replace || []) {
-        const have = [...gear.keys()].find(g => M.same(g, r));
-        if (have) gear.set(have, Math.max(0, gear.get(have) - t.n));
-      }
-      for (const g of t.option.choices[t.choice] || []) add(g, t.n);
-    }
+    for (const t of taken)
+      t.counts.forEach((n, ci) => {
+        if (!n) return;
+        for (const r of t.option.replace || []) {
+          const have = [...gear.keys()].find(g => M.same(g, r));
+          if (have) gear.set(have, Math.max(0, gear.get(have) - n));
+        }
+        for (const g of t.option.choices[ci] || []) add(g, n);
+      });
     return [...gear].filter(([, n]) => n > 0).map(([name, n]) => ({ count: n, name }));
+  }
+
+  /** Counts per choice from builder settings, old ({ n, choice }) or new ({ counts }). */
+  function countsOf(s, o) {
+    const k = (o.choices || []).length;
+    const out = new Array(k).fill(0);
+    if (!s) return out;
+    if (Array.isArray(s.counts)) s.counts.slice(0, k).forEach((n, i) => (out[i] = Math.max(0, Math.round(n) || 0)));
+    else if (s.n) out[Math.min(s.choice || 0, k - 1)] = s.n;
+    return out;
+  }
+
+  /** Clamp counts to the option's rules: each choice once if unique, and the total within the limit. */
+  function clamp(counts, o, limit) {
+    const out = counts.map(n => (o.unique ? Math.min(1, n) : n));
+    let over = out.reduce((a, b) => a + b, 0) - limit;
+    for (let i = out.length - 1; i >= 0 && over > 0; i--) {
+      const cut = Math.min(out[i], over);
+      out[i] -= cut;
+      over -= cut;
+    }
+    return out;
   }
 
   /** The smallest listed size, or the composition's minimum. */
@@ -58,10 +83,10 @@
     const types = split(ds, n);
     const bigType = types.slice().sort((a, b) => b.count - a.count)[0];
     const chosen = (ds.options || []).map((o, i) => {
-      const s = options[i] || {};
       const ofType = o.profile ? (types.find(t => M.same(t.profile, o.profile)) || { count: 0 }).count : n;
       const max = M.optionLimit(o, n, ofType);
-      return { option: o, n: Math.max(0, Math.min(max, s.n || 0)), choice: Math.min(s.choice || 0, (o.choices || []).length - 1), max };
+      const counts = clamp(countsOf(options[i], o), o, max);
+      return { option: o, counts, total: counts.reduce((a, b) => a + b, 0), max };
     });
     const rows = types.map(t => ({
       count: t.count,
@@ -70,7 +95,7 @@
         ds,
         t.profile,
         t.count,
-        chosen.filter(c => c.n && (c.option.profile ? M.same(c.option.profile, t.profile) : t === bigType)),
+        chosen.filter(c => c.total && (c.option.profile ? M.same(c.option.profile, t.profile) : t === bigType)),
       ),
     }));
     const single = n === 1 && rows.length === 1;
@@ -86,20 +111,19 @@
       modelCount: n,
       models: single ? [] : rows,
       wargear: single ? rows[0].wargear : [],
-      build: { size: n, options: chosen.map(c => ({ n: c.n, choice: c.choice })) },
+      build: { size: n, options: chosen.map(c => ({ counts: c.counts })) },
     };
   }
 
-  /** Builder settings for a unit that wasn't built here (an import): its size and the options it took. */
+  /** Builder settings for a unit: as built here, or read from its wargear (an import). */
   function fromUnit(u, ds) {
-    if (u.build) return u.build;
+    if (u.build)
+      return { size: u.build.size, options: (ds.options || []).map((o, i) => ({ counts: countsOf(u.build.options[i], o) })) };
     return {
       size: u.modelCount || 1,
-      options: (ds.options || []).map(o => {
-        const per = (o.choices || []).map(c => Check.optionTaken({ ...o, choices: [c] }, ds, u));
-        const best = per.indexOf(Math.max(0, ...per));
-        return { n: per.reduce((a, b) => a + b, 0), choice: Math.max(0, best) };
-      }),
+      options: (ds.options || []).map(o => ({
+        counts: (o.choices || []).map(c => Check.optionTaken({ ...o, choices: [c] }, ds, u)),
+      })),
     };
   }
 

@@ -89,6 +89,11 @@
       const limit = M.optionLimit(o, n, ofType ? ofType[1] : n);
       const taken = optionTaken(o, ds, u);
       if (taken > limit) issues.push(`Option taken ${taken}× but allowed ${limit}× (${o.summary})`);
+      if (o.unique)
+        (o.choices || []).forEach(c => {
+          const n = optionTaken({ ...o, choices: [c] }, ds, u);
+          if (n > 1) issues.push(`${M.choiceText(c)} taken ${n}×, but each choice only once (${o.summary})`);
+        });
     });
     if ((u.enhancements || []).length && !isCharacter(ds)) issues.push('Enhancements go on Characters only.');
     if (u.warlord && !isCharacter(ds)) issues.push('The warlord should be a Character.');

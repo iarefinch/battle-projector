@@ -73,16 +73,16 @@ const ListBuilder = (() => {
           const types = ListBuild.split(d, b.size);
           const ofType = o.profile ? (types.find(t => M.same(t.profile, o.profile)) || { count: 0 }).count : b.size;
           const max = M.optionLimit(o, b.size, ofType);
-          const s = b.options[k] || { n: 0, choice: 0 };
+          const counts = (b.options[k] || {}).counts || [];
           if (!max) return `<li class="hint">${esc(o.summary)} (not at this size)</li>`;
-          return `<li><label>${esc(o.summary)}
-            <span class="bopt">${
-              o.choices.length > 1
-                ? `<select data-oc="${i}:${k}" aria-label="Choice">${o.choices
-                    .map((c, ci) => `<option value="${ci}" ${ci === s.choice ? 'selected' : ''}>${esc(M.choiceText(c))}</option>`)
-                    .join('')}</select>`
-                : ''
-            }<input type="number" min="0" max="${max}" value="${Math.min(s.n, max)}" data-on="${i}:${k}" aria-label="How many"> <span class="hint">of ${max}</span></span></label></li>`;
+          const per = o.unique ? 1 : max;
+          return `<li>${esc(o.summary)} <span class="hint">(${esc(M.limitText(o))}: ${max} here)</span>
+            <span class="bopt">${o.choices
+              .map(
+                (c, ci) => `<label>${o.choices.length > 1 ? esc(M.choiceText(c)) : 'How many'}
+                <input type="number" min="0" max="${per}" value="${counts[ci] || 0}" data-oc="${i}:${k}:${ci}"></label>`,
+              )
+              .join('')}</span></li>`;
         })
         .join('');
       const canLead = ((d.leader || {}).canLead || []);
@@ -217,15 +217,14 @@ const ListBuilder = (() => {
             redraw();
           }),
       );
-      el.querySelectorAll('[data-on],[data-oc]').forEach(inp => {
+      // One count per choice; the build clamps them to the option's limits.
+      el.querySelectorAll('[data-oc]').forEach(inp => {
         inp.onchange = () => {
-          const [i, k] = at(inp.dataset.on || inp.dataset.oc);
+          const [i, k, ci] = at(inp.dataset.oc);
           const u = w.units[i],
             b = ListBuild.fromUnit(u, ds(u));
-          const opts = b.options.map(x => ({ ...x }));
-          opts[k] = opts[k] || { n: 0, choice: 0 };
-          if (inp.dataset.on) opts[k].n = Math.max(0, +inp.value || 0);
-          else opts[k].choice = +inp.value;
+          const opts = b.options.map(x => ({ counts: (x.counts || []).slice() }));
+          opts[k].counts[ci] = Math.max(0, +inp.value || 0);
           rebuild(i, { options: opts });
           redraw();
         };

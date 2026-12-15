@@ -51,29 +51,66 @@
     ((ds.loadout || []).find(l => same(l.profile, profileName)) || { gear: [] }).gear;
 
   /**
+   * The bySize limit for a unit of n models: the entry for that size, else the nearest smaller listed
+   * size, else 0. null when the option has no bySize.
+   */
+  function bySizeLimit(opt, n) {
+    if (!opt.bySize) return null;
+    const sizes = Object.keys(opt.bySize)
+      .map(Number)
+      .filter(k => k <= n)
+      .sort((a, b) => b - a);
+    return sizes.length ? opt.bySize[sizes[0]] : 0;
+  }
+
+  /**
    * How many times an option can be taken in a unit with `unitModels` models (and `ofType` models of
-   * the option's model type): `per` N → one per full N models; `max` N → at most N; neither → every
-   * model of that type. Both → the smaller.
+   * the option's model type): `bySize` → the limit set for that unit size; `per` N → one per full N
+   * models; `max` N → at most N; none → every model of that type. Several → the smallest.
    */
   function optionLimit(opt, unitModels, ofType = unitModels) {
     let n = ofType;
+    const sized = bySizeLimit(opt, unitModels);
+    if (sized !== null) n = Math.min(n, sized);
     if (opt.per) n = Math.min(n, Math.floor(unitModels / opt.per));
     if (opt.max) n = Math.min(n, opt.max);
     return Math.max(0, n);
   }
 
-  /** The option's limit in plain words: "1 per 5 models", "up to 2", "any". */
+  /** The option's limit in plain words: "1 per 5 models", "up to 2", "1 / 2 / 3 at 5 / 7 / 10 models", "any". */
   function limitText(opt) {
     const parts = [];
+    if (opt.bySize) {
+      const k = Object.keys(opt.bySize)
+        .map(Number)
+        .sort((a, b) => a - b);
+      parts.push(`${k.map(x => opt.bySize[x]).join(' / ')} at ${k.join(' / ')} models`);
+    }
     if (opt.per) parts.push(`1 per ${opt.per} models`);
     if (opt.max) parts.push(`up to ${opt.max}`);
-    return parts.join(', ') || 'any number';
+    const text = parts.join(', ') || 'any number';
+    return opt.unique ? `${text}, each choice once` : text;
   }
 
   /** A gear choice as text: ["Plasma gun", "Power fist"] → "Plasma gun + Power fist". */
   const choiceText = c => (c || []).join(' + ');
 
-  const api = { key, same, models, sizes, range, pointsFor, gearNames, knowsGear, profile, loadout, optionLimit, limitText, choiceText };
+  const api = {
+    key,
+    same,
+    models,
+    sizes,
+    range,
+    pointsFor,
+    gearNames,
+    knowsGear,
+    profile,
+    loadout,
+    bySizeLimit,
+    optionLimit,
+    limitText,
+    choiceText,
+  };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.DatasheetModel = api;
 })(this);
