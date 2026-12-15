@@ -31,7 +31,7 @@ const ArmyView = (() => {
     const m = st.meta;
     $('#army-rules').innerHTML =
       (m.armyRules || []).length
-        ? `<div class="cards">${m.armyRules.map(C.armyRule).join('')}</div>${C.source(m)}`
+        ? `<div class="cards">${m.armyRules.map(C.armyRule).join('')}</div>`
         : m.fictional
           ? '<p class="hint">A fictional test army: units only, for the simulator.</p>'
           : todo(m.name);
@@ -50,7 +50,7 @@ const ArmyView = (() => {
         .map(x => `<option value="${x.id}" ${x.id === st.det ? 'selected' : ''}>${C.esc(x.name)} (${x.dp} DP)</option>`)
         .join('')}</select></label></div>
       ${d ? C.detachment(d) : `<div class="cards">${ds.map(x => C.detachmentSummary(x, `armies.html?army=${st.id}&view=detachments&det=${x.id}`)).join('')}</div>`}
-      ${C.source(m)}`;
+      `;
     $('#det').onchange = e => {
       st.det = e.target.value;
       remember();

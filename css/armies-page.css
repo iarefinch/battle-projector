@@ -273,3 +273,36 @@ table.stats td:not(:first-child):not(:last-child) input {
   min-height: 44px;
   flex: 1 1 240px;
 }
+
+/* List viewer: the ✦ mark on units that gain something, and rearranging units. */
+.gained-mark {
+  color: light-dark(#2f6f4f, #6fbf93);
+  font-weight: 700;
+}
+.lorder {
+  margin: 8px 0 0;
+}
+.lrow {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.lrow > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.lmove {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.lunits.arranging .lmove {
+  display: flex;
+}
+.lunits.arranging .lrow {
+  cursor: grab;
+}
+.lrow.dragging {
+  opacity: 0.5;
+}

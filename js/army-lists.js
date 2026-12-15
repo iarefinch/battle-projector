@@ -34,6 +34,24 @@ const ArmyLists = (() => {
     history.replaceState(null, '', u);
   }
 
+  // The player's own unit order per list, in this browser only (js/list-order.js gives the default).
+  const orderKey = list => `bp.listOrder.${st.ctx.slug}.${list.id}`;
+  function savedOrder(list) {
+    try {
+      return JSON.parse(localStorage.getItem(orderKey(list)) || 'null');
+    } catch {
+      return null;
+    }
+  }
+  function saveOrder(list, keys) {
+    try {
+      if (keys) localStorage.setItem(orderKey(list), JSON.stringify(keys));
+      else localStorage.removeItem(orderKey(list));
+    } catch {
+      /* storage off: the order just isn't kept */
+    }
+  }
+
   /** Check a list against this army's datasheets and rules. */
   const checked = list => ListCheck.check(list, { army: st.ctx.fac().meta, datasheets: st.ctx.fac().units });
 
@@ -94,9 +112,11 @@ const ArmyLists = (() => {
     const dets = (list.detachments || []).map(d => ({ d, rules: (army.detachments || []).find(x => DatasheetModel.same(x.name, d.name)) }));
     const groups = ListGWApp.fielded(list);
     const detRules = dets.map(d => d.rules).filter(Boolean);
-    const unitHtml = (x, granted = []) => {
+    const unitHtml = (x, granted = [], attached = false, badge = '') => {
       const u = x.unit,
         ds = x.ds;
+      // Gained from others or from enhancements; what a unit gives with its own abilities doesn't count.
+      const gained = granted.filter(g => !(g.from.kind === 'ability' && ds && DatasheetModel.same(g.from.unit, ds.name)));
       const enh = (u.enhancements || [])
         .map(e => {
           const found = dets.map(d => d.rules && d.rules.enhancements.find(k => DatasheetModel.same(k.name, e))).find(Boolean);
@@ -106,8 +126,8 @@ const ArmyLists = (() => {
       const modelsTxt = (u.models || []).length ? u.models.map(m => `${m.count} ${m.name}`).join(', ') : '1 model';
       const ptsOk = x.expected === null || x.expected === undefined || x.expected === u.points;
       return `<details class="lunit ${x.issues.some(i => !/^No datasheet/.test(i)) ? 'warn' : ''}">
-        <summary><span class="ln">${esc(u.name)}${u.warlord ? ' <span class="uc-badge">Warlord</span>' : ''}${
-          granted.length ? ` <span class="tag rule granted" title="${esc(granted.map(g => Grants.describe(g)).join('; '))}">✦ ${granted.length} gained</span>` : ''
+        <summary><span class="ln">${esc(u.name)}${badge ? ` <span class="uc-badge">${esc(badge)}</span>` : ''}${
+          gained.length ? ` <span class="gained-mark" title="Gains abilities in this list: ${esc(gained.map(g => Grants.describe(g)).join('; '))}">✦</span>` : ''
         }${
           (u.enhancements || []).length ? ' <span class="tag">Enhancement</span>' : ''
         }</span><span class="lm">${esc(modelsTxt)}</span><span class="lp ${ptsOk ? '' : 'bad'}">${u.points} pts</span></summary>
@@ -115,29 +135,34 @@ const ArmyLists = (() => {
         ${enh}
         ${
           ds
-            ? DatasheetCard.html(ds, { catalogue: st.ctx.L.rules, carried: x.carried, granted })
+            ? DatasheetCard.html(ds, { catalogue: st.ctx.L.rules, carried: x.carried, granted, attached, list: true })
             : `<p class="hint">Carries: ${esc(Object.entries(x.carried).map(([g, n]) => `${n}× ${g}`).join(', ') || 'nothing listed')}</p>`
         }</details>`;
     };
     let i = 0;
-    const body = groups
-      .map(g => {
-        const xs = g.units.map(() => r.units[i++]);
+    const fielded = groups.map(g => {
+      const xs = g.units.map(() => r.units[i++]);
+      return { g, xs, entries: xs.map(x => ({ unit: x.unit, ds: x.ds })) };
+    });
+    const sorted = ListOrder.sort(fielded, savedOrder(list));
+    const body = sorted
+      .map(({ g, xs, entries, key }) => {
         // What each part of the unit gains from the others and from enhancements (js/grants.js).
-        const gained = Grants.forGroup(
-          xs.map(x => ({ unit: x.unit, ds: x.ds })),
-          { army, detachments: detRules },
-        );
-        return g.units.length > 1
-          ? `<div class="lgroup"><p class="lgroup-name">${esc(g.name)} · ${g.points} pts</p>${xs.map((x, k) => unitHtml(x, gained[k])).join('')}</div>`
-          : unitHtml(xs[0], gained[0]);
+        const gained = Grants.forGroup(entries, { army, detachments: detRules });
+        const badge = ListOrder.label(entries);
+        const lead = xs.findIndex(x => x.unit.warlord || (x.ds && (x.ds.abilities || []).some(a => /^supreme commander$/i.test(a.name))));
+        const inner =
+          g.units.length > 1
+            ? `<div class="lgroup"><p class="lgroup-name">${esc(g.name)} · ${g.points} pts</p>${xs
+                .map((x, k) => unitHtml(x, gained[k], true, k === lead ? badge : ''))
+                .join('')}</div>`
+            : unitHtml(xs[0], gained[0], false, badge);
+        return `<div class="lrow" data-key="${esc(key)}"><span class="lmove"><button type="button" class="btn small" data-mv="-1" aria-label="Move up">↑</button><button type="button" class="btn small" data-mv="1" aria-label="Move down">↓</button></span>${inner}</div>`;
       })
       .join('');
     host().innerHTML = `<p><a href="?army=${esc(st.ctx.slug)}&view=lists" id="l-back">← All ${esc(army.name)} lists</a></p>
       <div class="lhead"><h2>${esc(list.name)}</h2>${pointsBar(r.total, r.limit)}
-        <p class="when">${(list.units || []).length} units${list.battleSize ? ` · ${esc(list.battleSize.name)}` : ''}${
-          list.app ? ` · 40k app data ${esc(list.app.data)}` : list.source === 'builder' ? ' · built here' : ''
-        }</p>${list.notes ? `<p class="hint">${esc(list.notes)}</p>` : ''}</div>
+        <p class="when">${(list.units || []).length} units${list.battleSize ? ` · ${esc(list.battleSize.name)}` : ''}</p>${list.notes ? `<p class="hint">${esc(list.notes)}</p>` : ''}</div>
       ${dets
         .map(({ d, rules }) =>
           rules
@@ -147,8 +172,11 @@ const ArmyLists = (() => {
         )
         .join('')}
       ${r.issues.length ? `<ul class="issues">${r.issues.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div class="row lorder"><button class="btn small" id="l-arrange" aria-pressed="false">Rearrange units</button>${
+        savedOrder(list) ? '<button class="btn small" id="l-reset">Default order</button>' : ''
+      }</div>
       <div class="lunits">${body}</div>
-      <p class="hint">Tap a unit for its datasheet; the wargear it carries is highlighted.${
+      <p class="hint">Tap a unit for its datasheet; the wargear it carries is highlighted. ✦ = gains abilities from another unit or an enhancement.${
         missing(r) ? ` ${missing(r)} unit${missing(r) === 1 ? ' has' : 's have'} no datasheet typed in yet.` : ''
       }</p>
       <div class="row edit-only">
@@ -162,6 +190,7 @@ const ArmyLists = (() => {
       remember();
       render();
     };
+    arrange(list);
     $('#l-edit').onclick = () => build(list);
     $('#l-dl').onclick = () => {
       const a = document.createElement('a');
@@ -179,6 +208,62 @@ const ArmyLists = (() => {
         st.ctx.reload();
       }
     };
+  }
+
+  /** Rearranging: ↑/↓ buttons and dragging (both shown after "Rearrange units"); kept per list. */
+  function arrange(list) {
+    const box = $('.lunits'),
+      btn = $('#l-arrange');
+    const keys = () => [...box.querySelectorAll('.lrow')].map(r => r.dataset.key);
+    const store = () => {
+      saveOrder(list, keys());
+      if (!$('#l-reset')) btn.insertAdjacentHTML('afterend', '<button class="btn small" id="l-reset">Default order</button>'), reset();
+    };
+    const reset = () => {
+      const b = $('#l-reset');
+      if (b)
+        b.onclick = () => {
+          saveOrder(list, null);
+          renderList(list);
+        };
+    };
+    reset();
+    btn.onclick = () => {
+      const on = !box.classList.toggle('arranging') ? false : true;
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? 'Done' : 'Rearrange units';
+      box.querySelectorAll('.lrow').forEach(r => (r.draggable = on));
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-mv]');
+      if (!b) return;
+      const row = b.closest('.lrow');
+      const to = b.dataset.mv === '-1' ? row.previousElementSibling : row.nextElementSibling;
+      if (!to) return;
+      if (b.dataset.mv === '-1') to.before(row);
+      else to.after(row);
+      store();
+      b.focus();
+    });
+    let dragged = null;
+    box.addEventListener('dragstart', e => {
+      dragged = e.target.closest('.lrow');
+      if (dragged) dragged.classList.add('dragging');
+    });
+    box.addEventListener('dragover', e => {
+      const over = e.target.closest('.lrow');
+      if (!dragged || !over || over === dragged) return;
+      e.preventDefault();
+      const r = over.getBoundingClientRect();
+      if (e.clientY < r.top + r.height / 2) over.before(dragged);
+      else over.after(dragged);
+    });
+    box.addEventListener('dragend', () => {
+      if (!dragged) return;
+      dragged.classList.remove('dragging');
+      dragged = null;
+      store();
+    });
   }
 
   // ---------- import and build (editor mode) ----------

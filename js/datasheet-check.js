@@ -86,6 +86,11 @@
       need(a.name, `${where}: name missing`);
       need(a.summary, `${where}: needs a short summary in your own words`);
       notes.push(...ruleNotes(a.rules, catalogue, where));
+      // A dice roll shown as a table: { intro?, dice, results: [{ on, effect }] }.
+      if (a.roll) {
+        need((a.roll.results || []).length, `${where}: roll needs results`);
+        (a.roll.results || []).forEach((x, k) => need(x.on && x.effect, `${where}: roll result ${k + 1} needs "on" and "effect"`));
+      }
     });
     composition(ds, errors, notes);
     // What abilities give to the unit, its leader or bodyguard (js/grants.js).

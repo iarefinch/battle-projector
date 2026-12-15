@@ -69,11 +69,5 @@ const RuleCards = (() => {
     <p class="when">${KIND[e.kind]}${e.factionName ? ` · ${esc(e.factionName)}` : ''}${e.detachment ? ` · ${esc(e.detachment)}` : ''}</p>
     <p>${esc(e.text)}</p></div>`;
 
-  /** "checked 2026-12-13 · sources" line for an army. */
-  const source = f =>
-    f.source && !f.fictional
-      ? `<p class="src">${esc(f.source.version || '')} · checked ${esc(f.source.checked)} · ${esc((f.source.sources || []).join(', '))}</p>`
-      : '';
-
-  return { esc, stratagem, enhancement, armyRule, detachmentSummary, detachment, term, result, link, source };
+  return { esc, stratagem, enhancement, armyRule, detachmentSummary, detachment, term, result, link };
 })();

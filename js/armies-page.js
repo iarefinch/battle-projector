@@ -54,7 +54,7 @@
     if (!keep || !st.L.factions[st.faction])
       st.faction =
         new URLSearchParams(location.search).get('army') ||
-        slugs.find(s => (st.L.factions[s].meta.detachments || []).length) ||
+        inPickerOrder(slugs).find(s => (st.L.factions[s].meta.detachments || []).length) ||
         slugs[0] ||
         '';
     if (!st.L.factions[st.faction]) st.faction = slugs[0] || '';
@@ -77,12 +77,21 @@
     return (m.armyRules || []).length > 0 || !!st.L.state(Library.pathOf(s, Library.META));
   }
 
-  /** The army picker, grouped (Imperium, Chaos, Xenos, Fictional), with what each army has so far. */
+  // Picker groups in this order (Chaos first for now); the first written-up army opens by default.
+  const GROUPS = ['Chaos', 'Imperium', 'Xenos', 'Other', 'Fictional'];
+  const groupOf = s => st.L.factions[s].meta.group || (st.L.factions[s].meta.fictional ? 'Fictional' : 'Other');
+  const inPickerOrder = slugs =>
+    [...slugs].sort(
+      (a, b) =>
+        GROUPS.indexOf(groupOf(a)) - GROUPS.indexOf(groupOf(b)) ||
+        st.L.factions[a].meta.name.localeCompare(st.L.factions[b].meta.name),
+    );
+
+  /** The army picker, grouped (Chaos, Imperium, Xenos, Fictional), with what each army has so far. */
   function renderPicker(slugs) {
     const meta = s => st.L.factions[s].meta;
-    const groups = [...new Set(slugs.map(s => meta(s).group || (meta(s).fictional ? 'Fictional' : 'Other')))];
-    const order = ['Imperium', 'Chaos', 'Xenos', 'Other', 'Fictional'];
-    groups.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    const groups = [...new Set(slugs.map(groupOf))];
+    groups.sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b));
     $('#faction').innerHTML = groups
       .map(
         g =>

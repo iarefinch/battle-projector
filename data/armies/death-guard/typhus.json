@@ -68,7 +68,16 @@
   },
   {
    "name": "Eater Plague (Psychic)",
-   "summary": "Your Shooting phase: pick a visible enemy unit within 18\" and roll a D6. 1: his own unit suffers D3 mortal wounds. 2–5: the target suffers D6 mortal wounds. 6: the target suffers D3+3."
+   "summary": "Your Shooting phase: pick a visible enemy unit within 18\" and roll a D6. 1: his own unit suffers D3 mortal wounds. 2–5: the target suffers D6 mortal wounds. 6: the target suffers D3+3.",
+   "roll": {
+    "intro": "Your Shooting phase: pick a visible enemy unit within 18\" and roll a D6.",
+    "dice": "D6",
+    "results": [
+     { "on": "1", "effect": "His own unit suffers D3 mortal wounds." },
+     { "on": "2–5", "effect": "The target suffers D6 mortal wounds." },
+     { "on": "6", "effect": "The target suffers D3+3 mortal wounds." }
+    ]
+   }
   }
  ],
  "leader": {

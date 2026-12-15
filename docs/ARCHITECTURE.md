@@ -68,8 +68,10 @@ localStorage (`replay.html?sim=1`, read by `js/games.js`).
 | `js/dictionary.js` | Loads every rule (data/rules/ + each army.json) into one searchable book; checks them (also Node) |
 | `js/edit-mode.js` | Editor mode switch in every footer: shows `.edit-only` controls (not security) |
 | `js/datasheet-model.js` | What a datasheet allows: sizes, points, default wargear, option limits (also Node) |
-| `js/datasheet-card.js` | A datasheet to read (Armies → Units, lists) |
+| `js/datasheet-card.js` | A datasheet to read (Armies → Units; in lists without points and unit building) |
+| `js/rule-tip.js` | Tap or hover a rule or ability tag for what it does |
 | `js/list-check.js`, `js/list-build.js` | Army lists checked against datasheets; units built from them (also Node) |
+| `js/list-order.js` | Default unit order in a list (Supreme Commander, Warlord, characters, …) and saved orders (also Node) |
 | `js/army-lists.js`, `js/list-builder.js` | Armies → Lists: view, import, build |
 | `js/unit-editor-composition.js` | Datasheet form: unit sizes and points, default wargear, options |
 | `js/rule-cards.js` | HTML cards for stratagems, enhancements, detachments, terms (Rules and Armies pages) |

@@ -12,6 +12,20 @@
   {
    "date": "2026-12-15",
    "area": "foundations",
+   "title": "Datasheets that are easier to read",
+   "items": [
+    "Each datasheet starts with \"Unit Abilities\": every rule and ability as tags (unit, shooting, melee), with anything gained in the list starred ✦",
+    "Tap or hover any tag to see what it does, and where it came from if it was gained; the \"What these rules do\" box is gone",
+    "Abilities gained from another unit (e.g. Typhus's -1 to hit) are listed under Abilities with who gave them; a leader's own ability is highlighted as active instead",
+    "Dice rolls are shown as a table (Typhus's Eater Plague), and the key numbers in abilities are in bold",
+    "In army lists, datasheets leave out points and wargear options (the list is already built), and a unit shows just ✦ when it gains something",
+    "Units in a list are sorted: Supreme Commander, Warlord, characters, Battleline, transports, vehicles, the rest; you can rearrange them",
+    "Source lines are gone from datasheets and rules pages, and Chaos comes first in the army picker"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "foundations",
    "title": "See what units gain from each other",
    "items": [
     "In army lists, rules a unit gains from its leader, its bodyguard or an enhancement are marked ✦; hover one to see the rule and where it came from, and each datasheet lists them under \"Gained in this list\"",

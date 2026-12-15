@@ -58,52 +58,143 @@
 .ds-weapons tr.carried td:first-child {
   font-weight: 600;
 }
-.tag.rule {
+/* Rule and ability tags: buttons, so they can be tapped for what they do (js/rule-tip.js). */
+button.tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  cursor: pointer;
+  line-height: 1.4;
+  min-height: 26px;
+}
+button.tag:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.tag.rule,
+.tag.abil {
   margin: 0 4px 4px 0;
-  cursor: help;
+}
+.tag.abil {
+  color: var(--ink);
 }
 .ds-abilities,
 .ds-options {
   margin: 4px 0;
   padding-left: 18px;
 }
-.ds-key {
-  margin-top: 10px;
+
+/* Unit Abilities: every rule and ability at a glance, in rows. */
+.ds-ua {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px 2px;
+  margin: 8px 0;
 }
-.ds-key summary {
-  cursor: pointer;
-  font-weight: 600;
-  min-height: 32px;
+.ds-ua h4 {
+  margin: 0 0 6px;
 }
-.ds-key ul {
-  margin: 4px 0;
-  padding-left: 18px;
+.ua-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 6px;
+  align-items: start;
+}
+.ua-label {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+  padding-top: 3px;
+}
+.ds-ua .hint {
+  margin: 2px 0 4px;
+  font-size: 13px;
 }
 
-/* What a unit gains from others (js/grants.js): marked chips, changed numbers, the list. */
-.tag.rule.granted {
-  border: 1px dashed #2f6f4f;
-  background: #e3f1e8;
-  color: #1d4a33;
+/* Abilities in full: key numbers bold, active ones highlighted, gained ones marked, rolls as tables. */
+.ds-abilities li {
+  margin: 0 0 8px;
+}
+.ds-abilities li.active {
+  list-style: none;
+  margin-left: -18px;
+  border-left: 3px solid var(--warn);
+  background: light-dark(#fff6e0, #2d2614);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 10px;
+}
+.tag.abil.active {
+  border-color: var(--warn);
+  background: light-dark(#fff6e0, #2d2614);
+}
+.tag.on {
+  border-color: var(--warn);
+  color: light-dark(#7a4b00, #f0c76a);
+}
+.ds-abilities li.gained {
+  list-style: none;
+  margin-left: -18px;
+  border-left: 3px dashed var(--gain-line);
+  background: var(--gain-bg);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 10px;
+}
+.ds-roll {
+  border-collapse: collapse;
+  margin: 6px 0 2px;
+  font-size: 15px;
+}
+.ds-roll th,
+.ds-roll td {
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: left;
+}
+.ds-roll td:first-child,
+.ds-roll th:first-child {
+  text-align: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ds-roll th {
+  background: var(--bg);
+}
+
+/* What a unit gains from others (js/grants.js): marked tags and changed numbers. */
+.ds-card {
+  --gain-line: light-dark(#2f6f4f, #6fbf93);
+  --gain-bg: light-dark(#e3f1e8, #17291f);
+  --gain-ink: light-dark(#1d4a33, #a9e0c2);
+}
+.tag.granted {
+  border: 1px dashed var(--gain-line);
+  background: var(--gain-bg);
+  color: var(--gain-ink);
 }
 .ds-weapons .mod {
   font-weight: 700;
-  color: #1d4a33;
-  border-bottom: 1px dashed #2f6f4f;
+  color: var(--gain-ink);
+  border-bottom: 1px dashed var(--gain-line);
   cursor: help;
 }
-.ds-gained {
-  border-left: 3px solid #2f6f4f;
-  background: #eef6f1;
-  border-radius: 0 10px 10px 0;
-  padding: 6px 10px;
-  margin: 8px 0;
+
+/* The box a tapped tag opens (js/rule-tip.js). */
+.rule-tip {
+  position: absolute;
+  z-index: 50;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-size: 15px;
 }
-.ds-gained h4 {
-  margin: 0 0 4px;
-  color: #1d4a33;
+.rule-tip p {
+  margin: 4px 0 0;
 }
-.ds-gained ul {
-  margin: 0;
-  padding-left: 18px;
+.rule-tip .from {
+  color: light-dark(#1d4a33, #a9e0c2);
+  font-weight: 600;
 }

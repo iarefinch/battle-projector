@@ -69,7 +69,7 @@ The rules part (army rules, detachments, enhancements, stratagems) is described 
 | `rules` | Universal rules the unit has, written as on datasheets and known to the rules catalogue: `Feel No Pain 5+`, `Stealth`, `Deep Strike` |
 | `weapons` | `type` `ranged` or `melee`; `range` in inches (0 for melee); `A` and `D` a number or dice (`D6`, `D3+1`, `2D6`); `skill` is BS or WS (3 for 3+); `S`; `AP` 0 or negative; `keywords`: weapon rules from the catalogue (`Lethal Hits`, `Anti-Infantry 4+`) |
 | `wargear` | Names of non-weapon wargear in exports (`Icon of Despair`), so they aren't reported as unknown |
-| `abilities` | `name`, `summary` (**paraphrased**), and optional `rules`: universal rules the ability gives the unit (an ability that works as Feel No Pain 5+ lists `Feel No Pain 5+`), so tools can apply it |
+| `abilities` | `name`, `summary` (**paraphrased**), and optional `rules`: universal rules the ability gives the unit (an ability that works as Feel No Pain 5+ lists `Feel No Pain 5+`), so tools can apply it. Optional `roll` for a dice table: `{ "intro": "…roll a D6.", "dice": "D6", "results": [{ "on": "2–5", "effect": "…" }] }`, shown as a table (keep `summary` as the full sentence too) |
 | `leader.canLead` | Units this character can join |
 | `composition` | What the unit is made of and what it costs: `models` `[{ profile, min, max }]` (one per model type) and `points` `[{ models, points }]` (one per unit size the app offers) |
 | `loadout` | Each model type's default wargear: `[{ profile, gear: ["Carbine", "Combat blade"] }]` |
@@ -135,8 +135,11 @@ where it lands and the simulator can use it:
 | `note` | anything else, in our own words (shown, not simulated) |
 
 Grants to others (`unit`, `bodyguard`, `leader`) only work while the unit is attached. On the Armies page → Lists, a
-unit's datasheet shows gained keywords as marked ✦ chips (hover: the rule and where it came from), changed numbers in
-bold, and a "Gained in this list" box. The simulator applies `rules`, `mods` and `crit` from abilities (not yet
+unit's datasheet shows every rule and ability as tags in a "Unit Abilities" box (unit, shooting, melee), with gained
+ones starred ✦. Gained weapon keywords are also marked on the weapons, changed numbers are bold, and gained general
+abilities (`note`, `unitRules`) are listed under Abilities with who they came from. The giver's own ability is not
+"gained": it is highlighted as active in its Abilities instead. Every tag can be tapped or hovered for what it does
+([js/rule-tip.js](../js/rule-tip.js)). The simulator applies `rules`, `mods` and `crit` from abilities (not yet
 enhancements or `unitRules`). The logic is in [js/grants.js](../js/grants.js).
 
 ## The rules catalogue (data/rules/rules.json)
