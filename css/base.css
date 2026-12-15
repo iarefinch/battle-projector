@@ -122,3 +122,16 @@ html:not(.editing) .changes-bar,
 html.editing .view-only {
   display: none !important;
 }
+
+/* Tags: small labels, used on every page */
+.tag {
+  display: inline-block;
+  font:
+    600 12px Barlow,
+    sans-serif;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--mute);
+  white-space: nowrap;
+}

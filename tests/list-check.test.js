@@ -174,7 +174,7 @@ test('grants: the simulator uses granted keywords and critical hits', () => {
   const { loadLibraryFs } = require('../tools/lib/fs-library.js');
   const SimData = require('../js/sim/datasheets.js');
   const lib = loadLibraryFs();
-  const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'armies', 'death-guard', 'lists', 'el-grande-americano-1505.json'), 'utf8'));
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'armies', 'death-guard', 'lists', 'el-grande-americano.json'), 'utf8'));
   const a = SimData.buildArmy(lib, list, 'a');
   const pm = a.units.find(u => /Putrifier/.test(u.name));
   const plasma = pm.models.flatMap(m => m.weapons).find(w => /^Plasma gun/.test(w.name));

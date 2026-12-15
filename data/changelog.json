@@ -12,6 +12,19 @@
   {
    "date": "2026-12-15",
    "area": "foundations",
+   "title": "Replays keep the rules they were played with",
+   "items": [
+    "A saved game now carries a copy of the datasheets, detachment and rule summaries its army lists used, so a replay still shows what was true on the day after GW changes points or rules",
+    "Tap a unit in a replay to see its datasheet (Death Guard in the 7 Dec game so far); Emperor's Children follow once their datasheets are typed in",
+    "Games get their copy when they're saved or downloaded from the replay page, opened from the simulator, or with node tools/snapshot.js",
+    "The two El Grande Americano lists are now one (1,475 pts): Typhus 90, Mortarion 375 and Daemon Prince 170, and the datasheets match",
+    "The simulator can use any saved army list for either side",
+    "Abilities with options or dice results show a two-column table (Mortarion's Lord of the Death Guard, Typhus's Eater Plague)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "foundations",
    "title": "Datasheets that are easier to read",
    "items": [
     "Each datasheet starts with \"Unit Abilities\": every rule and ability as tags (unit, shooting, melee), with anything gained in the list starred ✦",

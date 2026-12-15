@@ -2,8 +2,9 @@
  * Simulator page (sim.html): choose two armies and a battlefield, run a batch in a Web Worker
  * (js/sim/worker.js), show the results (js/sim-results.js) and open any game in the Projector.
  *
- * Armies come from pasted 40k app exports, the fictional sample lists, or a played game (its
- * lists, board and the way units were fielded). Stats come from the datasheet library.
+ * Armies come from the saved army lists (Armies → Lists), pasted 40k app exports, the fictional
+ * sample lists, or a played game (its lists, board and the way units were fielded). Stats come from
+ * the datasheet library.
  */
 (function () {
   'use strict';
@@ -16,6 +17,8 @@
 
   const st = {
     lib: null,
+    L: null, // the loaded library (js/library.js), for game snapshots
+    saved: [], // saved army lists: [{ key, army, list }]
     games: [], // every game (js/game-index.js)
     fromGame: null, // a played game the armies came from (lists + unit groups)
     lists: { a: null, b: null },
@@ -37,8 +40,9 @@
   async function init() {
     SimResults.tooltips();
     try {
-      const L = await Library.load();
+      const L = (st.L = await Library.load());
       st.lib = SimData.makeLibrary(L.index, L.files, L.rules);
+      savedLists(L);
       const n = Drafts.count();
       if (n)
         $('#rmsg').textContent =
@@ -66,11 +70,46 @@
 
   // ---------- armies ----------
 
+  /** Every saved army list, grouped by army, in each side's "Army list" picker. */
+  function savedLists(L) {
+    st.saved = Object.entries(L.factions)
+      .filter(([, f]) => f.meta && !f.meta.fictional)
+      .flatMap(([slug, f]) => Object.entries(f.lists || {}).map(([file, list]) => ({ key: `${slug}/${file}`, army: f.meta.name, list })))
+      .sort((a, b) => a.army.localeCompare(b.army) || String(a.list.name).localeCompare(String(b.list.name)));
+    const armies = [...new Set(st.saved.map(x => x.army))];
+    const html = armies
+      .map(
+        a =>
+          `<optgroup label="${esc(a)}">${st.saved
+            .filter(x => x.army === a)
+            .map(x => `<option value="${esc(x.key)}">${esc(x.list.name)} · ${x.list.points} pts</option>`)
+            .join('')}</optgroup>`,
+      )
+      .join('');
+    SIDES.forEach(s => $(`#p${s}`).insertAdjacentHTML('beforeend', html));
+  }
+
+  /** A side's picker: a saved list fills that side (read-only); "Paste" empties it for an export. */
+  SIDES.forEach(s =>
+    $(`#p${s}`).addEventListener('change', () => {
+      if (st.fromGame) {
+        st.fromGame = null;
+        $('#from').value = '';
+      }
+      const x = st.saved.find(y => y.key === $(`#p${s}`).value);
+      $(`#l${s}`).readOnly = !!x;
+      $(`#l${s}`).value = x ? `${x.list.name}, ${x.list.faction}, ${x.list.points} points (saved list)` : '';
+      update();
+    }),
+  );
+
   /** Parse a side's textarea (unless the armies come from a game) and build its army. */
   function readSide(s) {
     const box = $(`#s${s}`);
     st.armies[s] = null;
-    if (!st.fromGame) {
+    const saved = !st.fromGame && st.saved.find(y => y.key === $(`#p${s}`).value);
+    if (saved) st.lists[s] = saved.list;
+    else if (!st.fromGame) {
       const text = $(`#l${s}`).value.trim();
       st.lists[s] = null;
       if (!text) {
@@ -125,6 +164,7 @@
   $('#from').onchange = async () => {
     const v = $('#from').value;
     st.fromGame = null;
+    SIDES.forEach(s => ($(`#p${s}`).value = ''));
     st.colors = {};
     ['#la', '#lb'].forEach(sel => {
       $(sel).readOnly = false;
@@ -229,6 +269,9 @@
     w.postMessage({ type: 'batch', opts: { ...playOpts(), n, firstMode: $('#first').value, seedStart: 1 } });
   };
 
+  /** Save today's datasheets and rules with a simulated game, like a played one (js/game-snapshot.js). */
+  const snapshot = game => GameSnapshot.fromLibrary(game, st.L);
+
   /** Replay one seed with recording on, hand it to the Projector through localStorage, open it. */
   function watch(seed, first) {
     const tab = window.open('about:blank', '_blank'); // opened now, so pop-up blockers allow it
@@ -240,6 +283,7 @@
         $('#rmsg').textContent = `Couldn't replay: ${e.data.message}`;
         return;
       }
+      snapshot(e.data.game);
       try {
         localStorage.setItem(SIM_KEY, JSON.stringify(e.data.game));
       } catch (err) {

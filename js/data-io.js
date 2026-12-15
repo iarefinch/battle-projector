@@ -61,6 +61,12 @@ $('#show').onclick = () => {
 };
 $('#dl').onclick = async () => {
   try {
+    if (['a', 'b'].some(s => G.sides[s] && G.sides[s].list && !G.sides[s].snapshot))
+      try {
+        GameSnapshot.fromLibrary(G, await Library.load()); // today's datasheets go with the file
+      } catch (e) {
+        /* library didn't load: download without a snapshot */
+      }
     await DL.save({ filename: fname(), data: JSON.stringify(G, null, 1) });
     $('#xmsg').innerHTML = '<p class="hint">Saved.</p>';
   } catch (e) {

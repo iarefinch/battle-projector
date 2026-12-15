@@ -1,4 +1,10 @@
-/* Datasheet card (js/datasheet-card.js): a unit's datasheet to read, on the Armies page and in lists. */
+/* Datasheet card (js/datasheet-card.js): a unit's datasheet to read, on the Armies page, in lists and replays. */
+.tablewrap {
+  overflow-x: auto;
+}
+.ds-card table {
+  margin-bottom: 8px;
+}
 .ds-card h4 {
   margin: 14px 0 4px;
   font-size: 17px;
@@ -140,25 +146,30 @@ button.tag:hover {
   border-radius: 0 10px 10px 0;
   padding: 6px 10px;
 }
-.ds-roll {
+.ds-table {
   border-collapse: collapse;
   margin: 6px 0 2px;
   font-size: 15px;
+  width: 100%;
 }
-.ds-roll th,
-.ds-roll td {
+.ds-table th,
+.ds-table td {
   border: 1px solid var(--line);
-  padding: 4px 10px;
+  padding: 5px 10px;
   text-align: left;
+  vertical-align: top;
 }
-.ds-roll td:first-child,
-.ds-roll th:first-child {
-  text-align: center;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.ds-roll th {
+.ds-table th {
   background: var(--bg);
+  font:
+    700 15px Barlow,
+    sans-serif;
+  color: var(--ink);
+  width: 1%; /* as narrow as its longest word: "Reprisal" */
+}
+.ds-table th.short {
+  white-space: nowrap; /* dice results: "2–5" stays on one line */
+  text-align: center;
 }
 
 /* What a unit gains from others (js/grants.js): marked tags and changed numbers. */

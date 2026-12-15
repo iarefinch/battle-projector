@@ -922,3 +922,13 @@ code {
   font-weight: 600;
   color: var(--ink);
 }
+
+/* A unit's datasheet in its card (js/unit-card.js; the card itself is css/datasheet-card.css). */
+.uc-ds {
+  margin: 6px 0;
+}
+.uc-ds > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 32px;
+}

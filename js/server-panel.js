@@ -34,6 +34,19 @@ const serverPanel = (() => {
     if ($('#srv-del')) $('#srv-del').onclick = remove;
   }
 
+  /**
+   * Save today's datasheets and rules with the game, for sides that have an army list and no snapshot
+   * yet (js/game-snapshot.js), so the replay keeps showing them after GW changes points or rules.
+   */
+  async function snapshot(game) {
+    if (!['a', 'b'].some(s => game.sides[s] && game.sides[s].list && !game.sides[s].snapshot)) return;
+    try {
+      GameSnapshot.fromLibrary(game, await Library.load());
+    } catch (e) {
+      /* the library didn't load: save without; tools/snapshot.js can add it later */
+    }
+  }
+
   async function save() {
     const msg = $('#srv-msg');
     const game = clone(G);
@@ -43,6 +56,7 @@ const serverPanel = (() => {
       return;
     }
     try {
+      await snapshot(game);
       await Api.games.save(game);
       await refreshGames();
       msg.textContent = `Saved “${game.meta.title}”. Everyone can open it from the replays library.`;

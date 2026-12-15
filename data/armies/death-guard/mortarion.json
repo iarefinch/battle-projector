@@ -98,7 +98,15 @@
   },
   {
    "name": "Lord of the Death Guard",
-   "summary": "Once per turn he can use one of: Diseased Influence (a nearby friendly unit makes a 5\" Normal move after an enemy moves near it), Boon of Death (in melee, slain models of a nearby friendly unit fight on a 2+ before being removed) or Inflamed Reprisal (a nearby friendly unit that was shot shoots back at the attacker, BS 1 worse)."
+   "summary": "Once per turn he can use one of: Diseased Influence (a nearby friendly unit makes a 5\" Normal move after an enemy moves near it), Boon of Death (in melee, slain models of a nearby friendly unit fight on a 2+ before being removed) or Inflamed Reprisal (a nearby friendly unit that was shot shoots back at the attacker, BS 1 worse).",
+   "table": {
+    "intro": "Once per turn he can use one of:",
+    "rows": [
+     { "key": "Diseased Influence", "effect": "A nearby friendly unit makes a 5\" Normal move after an enemy moves near it." },
+     { "key": "Boon of Death", "effect": "In melee, slain models of a nearby friendly unit fight on a 2+ before being removed." },
+     { "key": "Inflamed Reprisal", "effect": "A nearby friendly unit that was shot shoots back at the attacker, BS 1 worse." }
+    ]
+   }
   },
   {
    "name": "Supreme Commander",
@@ -125,7 +133,7 @@
   "points": [
    {
     "models": 1,
-    "points": 390
+    "points": 375
    }
   ]
  },

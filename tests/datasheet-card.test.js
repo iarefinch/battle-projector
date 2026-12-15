@@ -56,10 +56,11 @@ test('card: weapon rules gained show on the weapons and in Unit Abilities, starr
   assert.match(pm, /Crits on 5\+/);
 });
 
-test('card: dice rolls become a table and key numbers stand out', () => {
+test('card: choices and dice rolls become a table and key numbers stand out', () => {
   const html = Card.html(DG('typhus'), { catalogue });
-  assert.match(html, /<table class="ds-roll">/);
-  assert.match(html, /<td>2–5<\/td><td>The target suffers <b>D6<\/b> <b>mortal wounds<\/b>/);
+  assert.match(html, /<table class="ds-table">/);
+  assert.match(html, /<th scope="row" class="short">2–5<\/th><td>The target suffers <b>D6<\/b> <b>mortal wounds<\/b>/);
+  assert.match(Card.html(DG('mortarion'), { catalogue }), /<th scope="row">Boon of Death<\/th>/);
   assert.match(html, /<b>18&quot;<\/b>/);
 });
 
@@ -83,4 +84,26 @@ test('list order: supreme commander, warlord, characters, battleline, vehicles, 
   // Two groups with the same units get different keys.
   const twice = ListOrder.sort([g('Pox'), g('Pox')]).map(x => x.key);
   assert.deepEqual(twice, ['Pox', 'Pox#2']);
+});
+
+test('game snapshot: a game keeps the datasheets, detachment and rules it was played with', () => {
+  const GameSnapshot = require('../js/game-snapshot.js');
+  const game = json('games/2026-12-07-death-guard-vs-emperors-children.json');
+  const snap = game.sides.a.snapshot;
+  assert.ok(snap, 'the 7 Dec game has a Death Guard snapshot');
+  assert.equal(game.sides.b.snapshot, undefined, "no Emperor's Children datasheets yet");
+  // Every list entry finds its datasheet in the snapshot.
+  for (const u of game.sides.a.list.units) assert.ok(GameSnapshot.datasheet(snap, u.name), u.name);
+  assert.deepEqual(snap.army.detachments.map(d => d.name), ['Virulent Vectorium']);
+  assert.ok(snap.datasheets.every(d => !d.source), 'sources are not copied');
+  assert.ok(GameSnapshot.catalogue(snap).rules.some(r => r.id === 'lethal-hits'));
+
+  // Later changes to the library don't reach a taken snapshot, and add() keeps an existing one.
+  const typhus = DG('typhus');
+  const fresh = GameSnapshot.take({ list: game.sides.a.list, datasheets: [typhus], army: DG('army'), catalogue, date: '2026-12-15' });
+  typhus.composition.points[0].points = 999;
+  assert.equal(GameSnapshot.datasheet(fresh, 'Typhus').composition.points[0].points, 90);
+  const g2 = { sides: { a: { list: game.sides.a.list, snapshot: fresh } } };
+  assert.deepEqual(GameSnapshot.add(g2, { datasheetsFor: () => [typhus], armyFor: () => null, catalogue, date: 'x' }), []);
+  assert.equal(g2.sides.a.snapshot, fresh);
 });

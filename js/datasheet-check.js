@@ -86,10 +86,10 @@
       need(a.name, `${where}: name missing`);
       need(a.summary, `${where}: needs a short summary in your own words`);
       notes.push(...ruleNotes(a.rules, catalogue, where));
-      // A dice roll shown as a table: { intro?, dice, results: [{ on, effect }] }.
-      if (a.roll) {
-        need((a.roll.results || []).length, `${where}: roll needs results`);
-        (a.roll.results || []).forEach((x, k) => need(x.on && x.effect, `${where}: roll result ${k + 1} needs "on" and "effect"`));
+      // Choices or dice results shown as a table: { intro, rows: [{ key, effect }] }.
+      if (a.table) {
+        need((a.table.rows || []).length, `${where}: table needs rows`);
+        (a.table.rows || []).forEach((x, k) => need(x.key && x.effect, `${where}: table row ${k + 1} needs "key" and "effect"`));
       }
     });
     composition(ds, errors, notes);

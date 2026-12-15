@@ -10,7 +10,7 @@
  * Layout: points (not in lists) · keywords · stats · Unit Abilities (every rule and ability as a tag:
  * unit, shooting, melee; ✦ = gained in this list) · weapons (gained weapon rules marked) · abilities in
  * full (gained ones marked with their source, active ones highlighted, dice rolls as tables, key numbers
- * in bold) · unit make-up and wargear options (not in lists).
+ * in bold, choices and dice results as tables) · unit make-up and wargear options (not in lists).
  *
  * Every rule tag shows what it does on hover and on tap (js/rule-tip.js reads data-tip-*).
  * Needs js/rules.js, js/datasheet-model.js, js/grants.js; styles in css/datasheet-card.css.
@@ -172,12 +172,13 @@ const DatasheetCard = (() => {
       '<b>$1</b>',
     );
 
-  /** A dice roll's results as a small table: ability.roll = { dice: "D6", results: [{ on, effect }] }. */
-  const rollTable = r =>
-    r && (r.results || []).length
-      ? `<table class="ds-roll"><thead><tr><th>${esc(r.dice || 'Roll')}</th><th>Result</th></tr></thead><tbody>${r.results
-          .map(x => `<tr><td>${esc(x.on)}</td><td>${pop(x.effect)}</td></tr>`)
-          .join('')}</tbody></table>`
+  /**
+   * An ability's choices or dice results as a two-column table:
+   * ability.table = { intro, rows: [{ key, effect }] }, key = "2–5" for a roll or "Boon of Death" for an option.
+   */
+  const abilityTable = t =>
+    t && (t.rows || []).length
+      ? `<table class="ds-table"><tbody>${t.rows.map(x => `<tr><th scope="row"${String(x.key).length <= 6 ? ' class="short"' : ''}>${esc(x.key)}</th><td>${pop(x.effect)}</td></tr>`).join('')}</tbody></table>`
       : '';
 
   /** Abilities in full: own ones (highlighted when active in the list), then general ones gained from others. */
@@ -185,8 +186,8 @@ const DatasheetCard = (() => {
     const own = (ds.abilities || []).map(a => {
       const active = attached && gives(a);
       return `<li class="${active ? 'active' : ''}"><b>${esc(a.name)}</b>${active ? ' <span class="tag on">Active in this list</span>' : ''}<br>${pop(
-        a.roll && a.roll.intro ? a.roll.intro : a.summary,
-      )}${(a.rules || []).length ? ` ${a.rules.map(t => ruleTag(t, catalogue)).join('')}` : ''}${rollTable(a.roll)}</li>`;
+        a.table && a.table.intro ? a.table.intro : a.summary,
+      )}${(a.rules || []).length ? ` ${a.rules.map(t => ruleTag(t, catalogue)).join('')}` : ''}${abilityTable(a.table)}</li>`;
     });
     // From others: general abilities (notes) and unit rules; weapon rules show on the weapons instead.
     const gained = granted

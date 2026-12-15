@@ -80,9 +80,6 @@
 .unit-head h2 {
   margin: 0;
 }
-.tablewrap {
-  overflow-x: auto;
-}
 table.stats {
   border-collapse: collapse;
   min-width: 620px;

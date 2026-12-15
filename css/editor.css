@@ -105,18 +105,7 @@ input[type='number'] {
   padding: 4px 12px;
 }
 
-/* Tags */
-.tag {
-  display: inline-block;
-  font:
-    600 12px Barlow,
-    sans-serif;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--mute);
-  white-space: nowrap;
-}
+/* Tags (the basic .tag is in base.css) */
 .tag.yes {
   border-color: var(--ok);
   color: var(--ok);
