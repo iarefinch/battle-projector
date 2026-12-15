@@ -51,7 +51,10 @@ seen in the photos, `x` to the right and `y` down. Sides are always `"a"` and `"
 | `color` | hex string | Side colour in the viewer |
 | `secondaries` | string[] | Secondary missions drawn or chosen |
 | `list` | object | The army list played, as read from an export ([army list format](army-list-format.md)), with the points paid on the day |
-| `snapshot` | object | Optional: the rules as they were for this game, so a replay doesn't change when GW updates points or rules. `{ taken, datasheets: [datasheet…], army: { name, armyRules, detachments }, rules: [rule…] }`: copies of the datasheets the list uses, the army rules and chosen detachment (with its enhancements), and the weapon and unit rule summaries they mention. Added by `node tools/snapshot.js`, and when a game is saved or downloaded from the replay page or opened from the simulator ([js/game-snapshot.js](../js/game-snapshot.js)) |
+| `snapshot` | object | Optional: the rules as they were for this game, so a replay doesn't change when GW updates points or rules. `{ taken, note?, datasheets: [datasheet…], army: { name, armyRules, detachments }, rules: [rule…] }`: copies of the datasheets the list uses, the army rules and chosen detachment (with its enhancements), and the weapon and unit rule summaries they mention. Added by `node tools/snapshot.js`, and when a game is saved or downloaded from the replay page or opened from the simulator ([js/game-snapshot.js](../js/game-snapshot.js)) |
+
+A snapshot taken after a points or rules update can be corrected by hand to the values of the day, with a `note`
+saying so (the 7 Dec 2026 game was played before the 9 Dec balance update).
 
 Why snapshots: the board, moves and dice in `frames` are a record and never change, but anything shown from
 the datasheet library (stats, weapons, points, what an ability does) would otherwise be today's version. The

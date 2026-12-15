@@ -1055,7 +1055,7 @@
        "points": [
         {
          "models": 1,
-         "points": 170
+         "points": 185
         }
        ]
       },
@@ -2145,7 +2145,8 @@
       "use": "any",
       "changed": "11th edition: fails on 1–2."
      }
-    ]
+    ],
+    "note": "Points as played on 7 Dec 2026, before the 9 Dec balance update (Typhus 90, Mortarion 375, Daemon Prince of Nurgle 185)."
    }
   },
   "b": {
@@ -2677,12 +2678,7 @@
        "points": [
         {
          "models": 1,
-         "points": 190
-        },
-        {
-         "models": 1,
-         "points": 210,
-         "from": 2
+         "points": 205
         }
        ]
       },
@@ -3241,7 +3237,7 @@
        "points": [
         {
          "models": 10,
-         "points": 90
+         "points": 100
         }
        ]
       },
@@ -3371,11 +3367,7 @@
        "points": [
         {
          "models": 5,
-         "points": 90
-        },
-        {
-         "models": 10,
-         "points": 175
+         "points": 95
         }
        ]
       },
@@ -3585,12 +3577,7 @@
        "points": [
         {
          "models": 6,
-         "points": 150
-        },
-        {
-         "models": 6,
-         "points": 165,
-         "from": 3
+         "points": 160
         }
        ]
       },
@@ -4042,7 +4029,8 @@
       "sim": "not yet",
       "example": "Scouts 6\""
      }
-    ]
+    ],
+    "note": "Points are those of 7 Dec 2026, from the list as it was played."
    }
   }
  },

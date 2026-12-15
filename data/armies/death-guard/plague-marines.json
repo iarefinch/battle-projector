@@ -366,7 +366,7 @@
    "per": 5
   },
   {
-   "summary": "For every 5 models, up to two Plague Marines can swap their boltgun for bubotic weapons or a heavy plague weapon.",
+   "summary": "For every 5 models, up to two Plague Marines can swap their boltgun for bubotic weapons.",
    "profile": "Plague Marine",
    "replace": [
     "Boltgun"
@@ -374,7 +374,21 @@
    "choices": [
     [
      "Bubotic weapons"
-    ],
+    ]
+   ],
+   "bySize": {
+    "5": 2,
+    "7": 2,
+    "10": 4
+   }
+  },
+  {
+   "summary": "For every 5 models, up to two Plague Marines can swap their boltgun for a heavy plague weapon.",
+   "profile": "Plague Marine",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
     [
      "Heavy plague weapon"
     ]
