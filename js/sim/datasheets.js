@@ -114,12 +114,18 @@
   }
 
   const findProfile = (ds, name) => ds.profiles.find(p => loose(p.name) === loose(name)) || ds.profiles[0];
-  const findWeapon = (ds, name) => (ds.weapons || []).find(w => loose(w.name) === loose(name)) || null;
+  /** Weapon profiles for a gear name: the exact weapon, or all profiles of "Name – profile" weapons. */
+  const baseName = n => String(n || '').split(/\s+[–—-]\s+/)[0];
+  const findWeapons = (ds, name) => {
+    const exact = (ds.weapons || []).filter(w => loose(w.name) === loose(name));
+    return exact.length ? exact : (ds.weapons || []).filter(w => loose(baseName(w.name)) === loose(name));
+  };
   const isOtherWargear = (ds, name) => (ds.wargear || []).some(w => loose(w) === loose(name));
 
   /** A weapon ready for combat: numbers plus keyword flags read through the rules catalogue. */
   const prepWeapon = (w, catalogue) => ({
     name: w.name,
+    group: baseName(w.name), // profiles of one weapon share a group; a model uses one per attack
     type: w.type,
     range: w.range || 0,
     A: w.A,
@@ -155,8 +161,8 @@
         models.push({ name: prof.name, profile: { ...prof }, w: prof.W, weapons: [] });
       let offset = 0;
       for (const item of row.wargear || []) {
-        const w = findWeapon(ds, item.name);
-        if (!w) {
+        const ws = findWeapons(ds, item.name);
+        if (!ws.length) {
           if (!isOtherWargear(ds, item.name))
             warnings.push(`${entry.name}: "${item.name}" isn't in the datasheet; ignored.`);
           continue;
@@ -164,7 +170,7 @@
         // Weapons every model carries go to all of them; special weapons go to a few, spread out.
         for (let k = 0; k < item.count; k++) {
           const m = models[start + ((offset + k) % row.count)];
-          m.weapons.push(prepWeapon(w, catalogue));
+          ws.forEach(w => m.weapons.push(prepWeapon(w, catalogue)));
         }
         if (item.count < row.count) offset += item.count;
       }

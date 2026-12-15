@@ -1,0 +1,81 @@
+{
+ "id": "death-guard/poxwalkers",
+ "name": "Poxwalkers",
+ "keywords": [
+  "Infantry",
+  "Chaos",
+  "Nurgle",
+  "Poxwalkers"
+ ],
+ "profiles": [
+  {
+   "name": "Poxwalker",
+   "M": 5,
+   "T": 4,
+   "Sv": 7,
+   "W": 1,
+   "Ld": 8,
+   "OC": 1
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Improvised weapon",
+   "type": "melee",
+   "range": 0,
+   "A": 2,
+   "skill": 5,
+   "S": 3,
+   "AP": 0,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ],
+   "aliases": [
+    "Improvised weapons"
+   ]
+  }
+ ],
+ "rules": [
+  "Infiltrators",
+  "Feel No Pain 5+"
+ ],
+ "abilities": [
+  {
+   "name": "Curse of the Walking Pox",
+   "summary": "After this unit's attacks, for each enemy model it destroyed (not Monsters or Vehicles) you may return one destroyed Poxwalker. With Typhus leading, models killed by his Eater Plague count too."
+  }
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Poxwalker",
+    "min": 10,
+    "max": 20
+   }
+  ],
+  "points": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 140
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Poxwalker",
+   "gear": [
+    "Improvised weapon"
+   ]
+  }
+ ]
+}

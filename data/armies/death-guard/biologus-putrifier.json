@@ -1,0 +1,117 @@
+{
+ "id": "death-guard/biologus-putrifier",
+ "name": "Biologus Putrifier",
+ "keywords": [
+  "Infantry",
+  "Character",
+  "Grenades",
+  "Chaos",
+  "Nurgle",
+  "Biologus Putrifier"
+ ],
+ "profiles": [
+  {
+   "name": "Biologus Putrifier",
+   "M": 5,
+   "T": 6,
+   "Sv": 3,
+   "W": 4,
+   "Ld": 6,
+   "OC": 1
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Hyper blight grenades",
+   "type": "ranged",
+   "range": 12,
+   "A": "D6",
+   "skill": 3,
+   "S": 7,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Assault",
+    "Blast",
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Injector pistol",
+   "type": "ranged",
+   "range": 3,
+   "A": 1,
+   "skill": 3,
+   "S": 4,
+   "AP": -1,
+   "D": 3,
+   "keywords": [
+    "Anti-Infantry 2+",
+    "Pistol",
+    "Precision"
+   ]
+  },
+  {
+   "name": "Plague knives",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deadly Demise 1",
+  "Leader"
+ ],
+ "abilities": [
+  {
+   "name": "Foul Infusion",
+   "summary": "While he leads a unit, its weapons have [Lethal Hits] and score critical hits on unmodified 5+."
+  },
+  {
+   "name": "Extraction of Fresh Disease",
+   "summary": "The first time his unit destroys an enemy unit in melee, he gets +6 OC for the rest of the battle."
+  }
+ ],
+ "leader": {
+  "canLead": [
+   "Plague Marines"
+  ]
+ },
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Biologus Putrifier",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 60
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Biologus Putrifier",
+   "gear": [
+    "Hyper blight grenades",
+    "Injector pistol",
+    "Plague knives"
+   ]
+  }
+ ]
+}

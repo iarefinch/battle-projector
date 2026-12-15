@@ -1,0 +1,180 @@
+{
+ "id": "death-guard/deathshroud-terminators",
+ "name": "Deathshroud Terminators",
+ "keywords": [
+  "Infantry",
+  "Chaos",
+  "Nurgle",
+  "Terminator",
+  "Deathshroud Terminators"
+ ],
+ "profiles": [
+  {
+   "name": "Deathshroud Champion",
+   "M": 5,
+   "T": 7,
+   "Sv": 2,
+   "W": 4,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4,
+   "aliases": [
+    "Deathshroud Terminator Champion"
+   ]
+  },
+  {
+   "name": "Deathshroud Terminator",
+   "M": 5,
+   "T": 7,
+   "Sv": 2,
+   "W": 4,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Plaguespurt gauntlet",
+   "type": "ranged",
+   "range": 12,
+   "A": "D6",
+   "skill": null,
+   "S": 3,
+   "AP": 0,
+   "D": 1,
+   "keywords": [
+    "Anti-Infantry 4+",
+    "Ignores Cover",
+    "Pistol",
+    "Torrent"
+   ]
+  },
+  {
+   "name": "Manreaper – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 2,
+   "S": 8,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Manreaper – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 8,
+   "skill": 3,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deep Strike"
+ ],
+ "abilities": [
+  {
+   "name": "Silent Bodyguard",
+   "summary": "A Character leading this unit has Feel No Pain 4+."
+  },
+  {
+   "name": "Death Approaches",
+   "summary": "When it arrives by Deep Strike it can be set up more than 6\" from Afflicted enemy units (still more than 8\" from the rest)."
+  },
+  {
+   "name": "Icon of Despair (Aura)",
+   "summary": "Only with the icon: enemy units within 6\" of its bearer have their Leadership worsened by 1."
+  }
+ ],
+ "wargear": [
+  "Icon of Despair"
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "notes": "Wahapedia reads the Champion's options as one or the other; New Recruit allows both (your list has both). Check in the app.",
+ "composition": {
+  "models": [
+   {
+    "profile": "Deathshroud Champion",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Deathshroud Terminator",
+    "min": 2,
+    "max": 5
+   }
+  ],
+  "points": [
+   {
+    "models": 3,
+    "points": 150
+   },
+   {
+    "models": 6,
+    "points": 305
+   },
+   {
+    "models": 3,
+    "points": 160,
+    "from": 3
+   },
+   {
+    "models": 6,
+    "points": 315,
+    "from": 3
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Deathshroud Champion",
+   "gear": [
+    "Plaguespurt gauntlet",
+    "Manreaper"
+   ]
+  },
+  {
+   "profile": "Deathshroud Terminator",
+   "gear": [
+    "Plaguespurt gauntlet",
+    "Manreaper"
+   ]
+  }
+ ],
+ "options": [
+  {
+   "summary": "The Champion can carry a second plaguespurt gauntlet.",
+   "profile": "Deathshroud Champion",
+   "replace": [],
+   "choices": [
+    [
+     "Plaguespurt gauntlet"
+    ]
+   ],
+   "max": 1
+  },
+  {
+   "summary": "The Champion can carry an icon of despair.",
+   "profile": "Deathshroud Champion",
+   "replace": [],
+   "choices": [
+    [
+     "Icon of Despair"
+    ]
+   ],
+   "max": 1
+  }
+ ]
+}

@@ -5,7 +5,7 @@
  "aliases": [],
  "edition": "11th",
  "source": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "version": "Death Guard faction pack v1.4 (11th edition)",
   "sources": [
    "Wahapedia wh40k11ed Death Guard",
@@ -16,7 +16,7 @@
  "armyRules": [
   {
    "name": "Nurgle's Gift (Aura)",
-   "effect": "Enemy units within Contagion Range of your Death Guard models are Afflicted: -1 Toughness, plus the Plague you picked before the battle. Contagion Range comes from datasheets and can't go above 12\".",
+   "effect": "Enemy units within Contagion Range of your Death Guard models are Afflicted: -1 Toughness, plus the Plague you picked before the battle. Contagion Range is 3\" in battle round 1, 6\" in round 2 and 9\" from round 3 (max 12\" after modifiers).",
    "options": [
     {
      "name": "Skullsquirm Blight",

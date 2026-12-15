@@ -39,7 +39,10 @@
       return { [only]: u.modelCount || 1 };
     }
     const out = {};
-    u.models.forEach(m => (out[m.name] = (out[m.name] || 0) + m.count));
+    u.models.forEach(m => {
+      const name = ds && M.profile(ds, m.name) ? M.profile(ds, m.name).name : m.name;
+      out[name] = (out[name] || 0) + m.count;
+    });
     return out;
   }
 
@@ -50,29 +53,38 @@
     const gear = {};
     const rows = (u.models || []).length ? u.models : [{ name: u.name, count: 1, wargear: u.wargear || [] }];
     for (const m of rows) {
-      if (o.profile && !M.same(m.name, o.profile)) continue;
-      const base = M.loadout(ds, m.name);
+      const prof = M.profile(ds, m.name);
+      const type = prof ? prof.name : m.name;
+      if (o.profile && !M.same(type, o.profile)) continue;
+      const base = M.loadout(ds, type);
       for (const g of m.wargear || []) {
         if (base.some(b => M.same(b, g.name))) continue;
         gear[M.key(g.name)] = (gear[M.key(g.name)] || 0) + (g.count || 1);
       }
     }
-    return (o.choices || []).reduce((t, c) => t + (c.length ? gear[M.key(c[0])] || 0 : 0), 0);
+    // A choice can hold the same item twice ("two plaguespitters"): one take gives that many copies.
+    return (o.choices || []).reduce((t, c) => {
+      if (!c.length) return t;
+      const per = c.filter(x => M.same(x, c[0])).length;
+      return t + Math.floor((gear[M.key(c[0])] || 0) / per);
+    }, 0);
   }
 
   /** Issues with one unit against its datasheet. */
-  function checkUnit(u, ds, enhPoints = 0) {
+  function checkUnit(u, ds, enhPoints = 0, nth = 1) {
     const issues = [];
     const n = u.modelCount || 1;
     const sizes = M.sizes(ds);
-    const base = M.pointsFor(ds, n);
+    const base = M.pointsFor(ds, n, nth);
     const expected = base === null ? null : base + enhPoints; // the app counts enhancements in the unit
     if (!sizes.length) issues.push('No points typed in for this datasheet yet.');
     else if (expected === null)
       issues.push(`${n} model${n === 1 ? '' : 's'} isn't a listed size (${sizes.map(s => s.models).join(', ')}).`);
     else if (u.points !== undefined && u.points !== expected)
       issues.push(
-        `${u.points} pts in the list, the datasheet says ${expected} pts for ${n} model${n === 1 ? '' : 's'}${enhPoints ? ` with ${enhPoints} pts of enhancements` : ''}.`,
+        `${u.points} pts in the list, the datasheet says ${expected} pts for ${n} model${n === 1 ? '' : 's'}${
+          nth > 1 && M.laterPrices(ds).length ? ` as unit #${nth} of this kind` : ''
+        }${enhPoints ? ` with ${enhPoints} pts of enhancements` : ''}.`,
       );
 
     const counts = modelCounts(u, ds);
@@ -111,12 +123,15 @@
     const known = dets.filter(Boolean).flatMap(d => d.enhancements);
     const enhPoints = u =>
       (u.enhancements || []).reduce((t, e) => t + ((known.find(k => M.same(k.name, e)) || {}).points || 0), 0);
+    const seen = new Map(); // copies of each datasheet so far, for prices that rise from the Nth unit
     const units = (list.units || []).map(u => {
       const ds = findDatasheet(u.name, datasheets);
       const ep = enhPoints(u);
+      const nth = ds ? (seen.get(ds) || 0) + 1 : 1;
+      if (ds) seen.set(ds, nth);
       if (!ds)
         return { unit: u, ds: null, expected: null, enhancementPoints: ep, carried: carried(u), issues: ['No datasheet typed in yet.'] };
-      return { unit: u, ds, carried: carried(u), enhancementPoints: ep, ...checkUnit(u, ds, ep) };
+      return { unit: u, ds, nth, carried: carried(u), enhancementPoints: ep, ...checkUnit(u, ds, ep, nth) };
     });
 
     // Points: the list's own total, and the battle size.

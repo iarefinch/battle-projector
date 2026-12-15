@@ -1,0 +1,413 @@
+{
+ "id": "el-grande-americano-1505",
+ "name": "El Grande Americano (1,505)",
+ "points": 1505,
+ "faction": "Death Guard",
+ "detachments": [
+  {
+   "name": "Virulent Vectorium",
+   "points": 3
+  }
+ ],
+ "battleSize": {
+  "name": "Strike Force",
+  "points": 2000
+ },
+ "source": "builder",
+ "notes": "Current version (New Recruit export, 15 Dec 2026). Built here from the datasheets.",
+ "units": [
+  {
+   "name": "Typhus",
+   "points": 105,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "leader",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Lakrimae"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": []
+   }
+  },
+  {
+   "name": "Poxwalkers",
+   "points": 65,
+   "section": "ATTACHED UNITS",
+   "group": 1,
+   "attached": {
+    "role": "bodyguard",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 10,
+   "models": [
+    {
+     "count": 10,
+     "name": "Poxwalker",
+     "wargear": [
+      {
+       "count": 10,
+       "name": "Improvised weapon"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "build": {
+    "size": 10,
+    "options": []
+   }
+  },
+  {
+   "name": "Biologus Putrifier",
+   "points": 60,
+   "section": "ATTACHED UNITS",
+   "group": 2,
+   "attached": {
+    "role": "leader",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Hyper blight grenades"
+    },
+    {
+     "count": 1,
+     "name": "Injector pistol"
+    },
+    {
+     "count": 1,
+     "name": "Plague knives"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": []
+   }
+  },
+  {
+   "name": "Plague Marines",
+   "points": 125,
+   "section": "ATTACHED UNITS",
+   "group": 2,
+   "attached": {
+    "role": "bodyguard",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 7,
+   "models": [
+    {
+     "count": 1,
+     "name": "Plague Champion",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Plasma gun"
+      },
+      {
+       "count": 1,
+       "name": "Power fist"
+      }
+     ]
+    },
+    {
+     "count": 6,
+     "name": "Plague Marine",
+     "wargear": [
+      {
+       "count": 3,
+       "name": "Boltgun"
+      },
+      {
+       "count": 6,
+       "name": "Plague knives"
+      },
+      {
+       "count": 1,
+       "name": "Blight launcher"
+      },
+      {
+       "count": 1,
+       "name": "Plague spewer"
+      },
+      {
+       "count": 1,
+       "name": "Plasma gun"
+      },
+      {
+       "count": 1,
+       "name": "Icon of Despair"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "build": {
+    "size": 7,
+    "options": [
+     {
+      "counts": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "counts": [
+       0,
+       1
+      ]
+     },
+     {
+      "counts": [
+       1
+      ]
+     },
+     {
+      "counts": [
+       1
+      ]
+     },
+     {
+      "counts": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "counts": [
+       0,
+       0
+      ]
+     },
+     {
+      "counts": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lord of Contagion",
+   "points": 120,
+   "section": "ATTACHED UNITS",
+   "group": 3,
+   "attached": {
+    "role": "leader",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [
+    "Daemon Weapon of Nurgle"
+   ],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Manreaper"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": []
+   }
+  },
+  {
+   "name": "Deathshroud Terminators",
+   "points": 305,
+   "section": "ATTACHED UNITS",
+   "group": 3,
+   "attached": {
+    "role": "bodyguard",
+    "note": null
+   },
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 6,
+   "models": [
+    {
+     "count": 1,
+     "name": "Deathshroud Champion",
+     "wargear": [
+      {
+       "count": 2,
+       "name": "Plaguespurt gauntlet"
+      },
+      {
+       "count": 1,
+       "name": "Manreaper"
+      },
+      {
+       "count": 1,
+       "name": "Icon of Despair"
+      }
+     ]
+    },
+    {
+     "count": 5,
+     "name": "Deathshroud Terminator",
+     "wargear": [
+      {
+       "count": 5,
+       "name": "Plaguespurt gauntlet"
+      },
+      {
+       "count": 5,
+       "name": "Manreaper"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "build": {
+    "size": 6,
+    "options": [
+     {
+      "counts": [
+       1
+      ]
+     },
+     {
+      "counts": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mortarion",
+   "points": 390,
+   "section": "CHARACTERS",
+   "group": null,
+   "attached": null,
+   "warlord": true,
+   "enhancements": [],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Lantern"
+    },
+    {
+     "count": 1,
+     "name": "Rotwind"
+    },
+    {
+     "count": 1,
+     "name": "Silence"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": []
+   }
+  },
+  {
+   "name": "Daemon Prince of Nurgle",
+   "points": 170,
+   "section": "CHARACTERS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Infernal cannon"
+    },
+    {
+     "count": 1,
+     "name": "Hellforged weapons"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": []
+   }
+  },
+  {
+   "name": "Poxwalkers",
+   "points": 65,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 10,
+   "models": [
+    {
+     "count": 10,
+     "name": "Poxwalker",
+     "wargear": [
+      {
+       "count": 10,
+       "name": "Improvised weapon"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "build": {
+    "size": 10,
+    "options": []
+   }
+  },
+  {
+   "name": "Foetid Bloat-drone",
+   "points": 100,
+   "section": "OTHER DATASHEETS",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "modelCount": 1,
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Plague probe"
+    },
+    {
+     "count": 2,
+     "name": "Plaguespitter"
+    }
+   ],
+   "build": {
+    "size": 1,
+    "options": [
+     {
+      "counts": [
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

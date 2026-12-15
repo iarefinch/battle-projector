@@ -1,0 +1,114 @@
+{
+ "id": "death-guard/daemon-prince-of-nurgle",
+ "name": "Daemon Prince of Nurgle",
+ "keywords": [
+  "Monster",
+  "Character",
+  "Chaos",
+  "Nurgle",
+  "Daemon",
+  "Daemon Prince"
+ ],
+ "profiles": [
+  {
+   "name": "Daemon Prince of Nurgle",
+   "M": 8,
+   "T": 12,
+   "Sv": 2,
+   "W": 10,
+   "Ld": 6,
+   "OC": 3,
+   "inv": 4
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Infernal cannon",
+   "type": "ranged",
+   "range": 24,
+   "A": 3,
+   "skill": 2,
+   "S": 5,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Hellforged weapons – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 7,
+   "skill": 2,
+   "S": 8,
+   "AP": -2,
+   "D": 3,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Hellforged weapons – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 14,
+   "skill": 2,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deadly Demise D3"
+ ],
+ "abilities": [
+  {
+   "name": "Death Guard Defenders",
+   "summary": "Has Lone Operative while a friendly Death Guard Infantry unit is within 3\".",
+   "rules": [
+    "Lone Operative"
+   ]
+  },
+  {
+   "name": "Tactical Leader",
+   "summary": "Once per battle round (per army), a core stratagem used on this unit costs 1CP less."
+  },
+  {
+   "name": "Miasma of Pestilence (Aura)",
+   "summary": "Friendly Death Guard units within 6\" have the Benefit of Cover against ranged attacks."
+  }
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Daemon Prince of Nurgle",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 170
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Daemon Prince of Nurgle",
+   "gear": [
+    "Infernal cannon",
+    "Hellforged weapons"
+   ]
+  }
+ ]
+}

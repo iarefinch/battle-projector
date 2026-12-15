@@ -1,0 +1,126 @@
+{
+ "id": "death-guard/foetid-bloat-drone",
+ "name": "Foetid Bloat-drone",
+ "keywords": [
+  "Vehicle",
+  "Fly",
+  "Chaos",
+  "Nurgle",
+  "Daemon",
+  "Foetid Bloat-drone"
+ ],
+ "profiles": [
+  {
+   "name": "Foetid Bloat-drone",
+   "M": 10,
+   "T": 9,
+   "Sv": 3,
+   "W": 10,
+   "Ld": 6,
+   "OC": 3,
+   "inv": 5
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Plaguespitter",
+   "type": "ranged",
+   "range": 12,
+   "A": "D6",
+   "skill": null,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Anti-Infantry 2+",
+    "Ignores Cover",
+    "Torrent"
+   ]
+  },
+  {
+   "name": "Fleshmower",
+   "type": "melee",
+   "range": 0,
+   "A": 10,
+   "skill": 3,
+   "S": 7,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Plague probe",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deadly Demise D3"
+ ],
+ "abilities": [
+  {
+   "name": "Hovering Death",
+   "summary": "Can still shoot and declare a charge in a turn it Fell Back."
+  }
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Foetid Bloat-drone",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 100
+   },
+   {
+    "models": 1,
+    "points": 110,
+    "from": 3
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Foetid Bloat-drone",
+   "gear": [
+    "Fleshmower",
+    "Plague probe"
+   ]
+  }
+ ],
+ "options": [
+  {
+   "summary": "Can swap its fleshmower for two plaguespitters.",
+   "profile": "Foetid Bloat-drone",
+   "replace": [
+    "Fleshmower"
+   ],
+   "choices": [
+    [
+     "Plaguespitter",
+     "Plaguespitter"
+    ]
+   ],
+   "max": 1
+  }
+ ]
+}

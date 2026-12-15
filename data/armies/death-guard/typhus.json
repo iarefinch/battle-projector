@@ -1,0 +1,103 @@
+{
+ "id": "death-guard/typhus",
+ "name": "Typhus",
+ "keywords": [
+  "Infantry",
+  "Character",
+  "Psyker",
+  "Epic Hero",
+  "Chaos",
+  "Nurgle",
+  "Terminator",
+  "Typhus"
+ ],
+ "profiles": [
+  {
+   "name": "Typhus",
+   "M": 5,
+   "T": 7,
+   "Sv": 2,
+   "W": 6,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Lakrimae – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 2,
+   "S": 9,
+   "AP": -2,
+   "D": 3,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Lakrimae – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 12,
+   "skill": 2,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deep Strike",
+  "Leader"
+ ],
+ "abilities": [
+  {
+   "name": "The Destroyer Hive",
+   "summary": "While he leads a unit, melee attacks against that unit are -1 to hit."
+  },
+  {
+   "name": "Eater Plague (Psychic)",
+   "summary": "Your Shooting phase: pick a visible enemy unit within 18\" and roll a D6. 1: his own unit suffers D3 mortal wounds. 2–5: the target suffers D6 mortal wounds. 6: the target suffers D3+3."
+  }
+ ],
+ "leader": {
+  "canLead": [
+   "Blightlord Terminators",
+   "Deathshroud Terminators",
+   "Poxwalkers"
+  ]
+ },
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Typhus",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 105
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Typhus",
+   "gear": [
+    "Lakrimae"
+   ]
+  }
+ ]
+}

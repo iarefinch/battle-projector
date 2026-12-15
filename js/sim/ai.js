@@ -28,17 +28,24 @@
   const enemiesOf = (st, u) => st.units.filter(v => v.side !== u.side && active(v));
   const engaged = (st, u) => enemiesOf(st, u).some(v => SimGeo.gap(u, v) <= SimGeo.ENGAGEMENT);
 
+  /** Rough punch of a weapon profile, for picking between profiles (attacks × strength × damage). */
+  const punch = w => (typeof w.A === 'number' ? w.A : 3.5) * (w.S || 4) * (+w.D || 2) * (1 - (w.AP || 0) / 4);
+
   /** Weapons of living models grouped by name: [{ weapon, count }]. */
   function weaponGroups(u, type) {
     const g = new Map();
     for (const m of u.models) {
       if (m.w <= 0) continue;
-      const ws = m.weapons.filter(w => w.type === type);
+      const strongest = list => list.reduce((a, b) => (punch(a) >= punch(b) ? a : b));
+      // A weapon with several profiles (strike/sweep, standard/supercharge) fires one of them.
+      const byGroup = new Map();
+      for (const w of m.weapons.filter(x => x.type === type)) {
+        const k = w.group || w.name;
+        byGroup.set(k, byGroup.has(k) ? strongest([byGroup.get(k), w]) : w);
+      }
+      const ws = [...byGroup.values()];
       // In melee each model fights with one weapon: take its strongest; ranged weapons all fire.
-      const use =
-        type === 'melee' && ws.length > 1
-          ? [ws.reduce((a, b) => (a.S * (+a.D || 2) >= b.S * (+b.D || 2) ? a : b))]
-          : ws;
+      const use = type === 'melee' && ws.length > 1 ? [strongest(ws)] : ws;
       for (const w of use) {
         const e = g.get(w.name) || { weapon: w, count: 0 };
         e.count++;

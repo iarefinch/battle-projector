@@ -57,6 +57,17 @@ const ListBuilder = (() => {
 
     function totals() {
       ListBuild.regroup(w.units, leads, sheets);
+      // Some units cost more from their Nth copy: price each copy by its place in the list.
+      const seen = new Map();
+      w.units.forEach(u => {
+        const d = ds(u);
+        if (!d) return;
+        const nth = (seen.get(d) || 0) + 1;
+        seen.set(d, nth);
+        const base = M.pointsFor(d, u.modelCount || 1, nth);
+        const enh = (u.enhancements || []).reduce((t, e) => t + ((enhancement(e) || {}).points || 0), 0);
+        if (base !== null) u.points = base + enh;
+      });
       w.points = w.units.reduce((t, u) => t + (u.points || 0), 0);
     }
 

@@ -71,7 +71,10 @@
           errors.push(`${where}: ${k} "${w[k]}" should be a number or dice such as D6+1`);
         }
       }
-      need(w.skill >= 2 && w.skill <= 6, `${where}: BS/WS should be 2–6`);
+      // Torrent weapons hit automatically, so they may have no BS (written "N/A" on datasheets).
+      const torrent = (w.keywords || []).some(k => /^torrent$/i.test(String(k).trim()));
+      if (!(torrent && (w.skill === null || w.skill === undefined)))
+        need(w.skill >= 2 && w.skill <= 6, `${where}: BS/WS should be 2–6`);
       need(Number.isFinite(w.S), `${where}: S should be a number`);
       need(Number.isFinite(w.AP || 0) && (w.AP || 0) <= 0, `${where}: AP should be 0 or negative`);
       notes.push(...ruleNotes(w.keywords, catalogue, where, 'weapon'));
@@ -111,8 +114,14 @@
         if (r && posInt(p.models) && (p.models < r.min || p.models > r.max))
           errors.push(`${where}: the models allow ${r.min}–${r.max} in a unit`);
       });
-      const n = (c.points || []).map(p => p.models);
+      const n = (c.points || []).map(p => `${p.models}@${p.from || 1}`);
       if (new Set(n).size !== n.length) errors.push('composition: the same unit size is listed twice');
+      (c.points || []).forEach(p => {
+        if (p.from !== undefined && !(Number.isInteger(p.from) && p.from >= 2))
+          errors.push(`unit size ${p.models}: "from" should be 2 or more (the price from that copy of the unit)`);
+        if (p.from && !M.sizes(ds).some(s => s.models === p.models))
+          errors.push(`unit size ${p.models}: has a price from copy ${p.from} but no normal price`);
+      });
     }
     (ds.loadout || []).forEach((l, i) => {
       const where = `default wargear ${l.profile || i + 1}`;

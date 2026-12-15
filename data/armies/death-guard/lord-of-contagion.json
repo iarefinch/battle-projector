@@ -1,0 +1,101 @@
+{
+ "id": "death-guard/lord-of-contagion",
+ "name": "Lord of Contagion",
+ "keywords": [
+  "Infantry",
+  "Character",
+  "Grenades",
+  "Chaos",
+  "Nurgle",
+  "Terminator",
+  "Lord of Contagion"
+ ],
+ "profiles": [
+  {
+   "name": "Lord of Contagion",
+   "M": 5,
+   "T": 7,
+   "Sv": 2,
+   "W": 6,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Manreaper – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 2,
+   "S": 9,
+   "AP": -2,
+   "D": 3,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Manreaper – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 10,
+   "skill": 2,
+   "S": 6,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [
+  "Deep Strike",
+  "Leader"
+ ],
+ "abilities": [
+  {
+   "name": "Vector of Disease",
+   "summary": "While he leads a unit, the melee weapons of its models gain [Sustained Hits 1] and [Lance]. (Whether he gets them himself isn't spelled out: New Recruit gives them to him too.)"
+  },
+  {
+   "name": "Unholy Resilience",
+   "summary": "Once per battle per unit: when a model with this ability is destroyed, roll a D6 at the end of the phase; on 2+ it comes back near where it fell, not engaged, with 3 wounds."
+  }
+ ],
+ "leader": {
+  "canLead": [
+   "Blightlord Terminators",
+   "Deathshroud Terminators"
+  ]
+ },
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Lord of Contagion",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 110
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Lord of Contagion",
+   "gear": [
+    "Manreaper"
+   ]
+  }
+ ]
+}

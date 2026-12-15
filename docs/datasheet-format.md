@@ -99,6 +99,21 @@ Options whose limits depend on the unit size, with a pool of weapons that can ea
 Army lists are checked against these (js/list-check.js) and built from them (js/list-build.js). The rules
 behind them are in js/datasheet-model.js, which the page, the checks and the builder share.
 
+### Naming and special cases
+
+- **Weapons with several profiles** are written `"Name – profile"` (e.g. `"Manreaper – strike"`, `"Manreaper – sweep"`,
+  `"Plasma gun – supercharge"`). Loadouts, options and lists use the plain name (`"Manreaper"`); the simulator uses one
+  profile per attack (the stronger one, for now).
+- **Torrent weapons** may have `"skill": null` (datasheets print N/A: they never roll to hit).
+- **Other spellings**: `aliases` on a weapon or a model profile, e.g. `"Improvised weapon"` with
+  `"aliases": ["Improvised weapons"]` (New Recruit's name). List model names like `"Plague Marine w/ plasma gun"` match the
+  `"Plague Marine"` profile.
+- **Prices that rise with copies**: a `composition.points` entry with `"from": 3` is the price from the 3rd unit of that
+  datasheet in a list (Deathshroud: 150/305, then 160/315).
+- **Leader and enhancement effects stay off the bodyguard's datasheet.** Exports from list apps (e.g. New Recruit) show
+  them already applied: weapon keywords from a leader, an enhancement listed as an ability. Type each unit's own
+  datasheet (check against Wahapedia) and keep the effect where it comes from: the leader's ability or the enhancement.
+
 ## The rules catalogue (data/rules/rules.json)
 
 Each universal rule has an `id` (never changes), a `name`, a `pattern` saying how it's written on datasheets (`{n}` for

@@ -85,12 +85,23 @@
    "group": "Chaos",
    "aliases": [],
    "army": true,
-   "units": [],
+   "units": [
+    "biologus-putrifier.json",
+    "daemon-prince-of-nurgle.json",
+    "deathshroud-terminators.json",
+    "foetid-bloat-drone.json",
+    "lord-of-contagion.json",
+    "mortarion.json",
+    "plague-marines.json",
+    "poxwalkers.json",
+    "typhus.json"
+   ],
    "lists": [
+    "el-grande-americano-1505.json",
     "el-grande-americano.json"
    ],
    "detachments": 9,
-   "checked": "2026-12-13"
+   "checked": "2026-12-15"
   },
   "deathwatch": {
    "name": "Deathwatch",

@@ -20,9 +20,20 @@
   /** Model types and how many of each a unit can have: [{ profile, min, max }]. */
   const models = ds => (ds.composition && ds.composition.models) || [];
 
-  /** Unit sizes with their points, smallest first: [{ models, points }]. */
+  /**
+   * Unit sizes with their points, smallest first: [{ models, points }]. Some units cost more from
+   * their Nth copy in a list: entries with `from: N` are those prices, left out here (see pointsFor).
+   */
   const sizes = ds =>
-    ((ds.composition && ds.composition.points) || []).slice().sort((a, b) => a.models - b.models);
+    ((ds.composition && ds.composition.points) || [])
+      .filter(p => !p.from || p.from <= 1)
+      .sort((a, b) => a.models - b.models);
+
+  /** The higher prices for later copies: [{ models, points, from }], by `from` then size. */
+  const laterPrices = ds =>
+    ((ds.composition && ds.composition.points) || [])
+      .filter(p => p.from > 1)
+      .sort((a, b) => a.from - b.from || a.models - b.models);
 
   /** Smallest and largest model count the composition allows ({min, max}), or null without one. */
   function range(ds) {
@@ -31,20 +42,44 @@
     return { min: m.reduce((t, x) => t + x.min, 0), max: m.reduce((t, x) => t + x.max, 0) };
   }
 
-  /** Points for a unit of n models, or null if that size isn't listed. */
-  function pointsFor(ds, n) {
-    const s = sizes(ds).find(x => x.models === n);
+  /**
+   * Points for a unit of n models, as the nth copy of this datasheet in the list (default the first),
+   * or null if that size isn't listed.
+   */
+  function pointsFor(ds, n, nth = 1) {
+    const s = ((ds.composition && ds.composition.points) || [])
+      .filter(x => x.models === n && (x.from || 1) <= nth)
+      .sort((a, b) => (b.from || 1) - (a.from || 1))[0];
     return s ? s.points : null;
   }
 
-  /** Every gear name the datasheet knows: weapons and other wargear. */
-  const gearNames = ds => [...(ds.weapons || []).map(w => w.name), ...(ds.wargear || [])];
+  /**
+   * A weapon's gear name: weapons with several profiles are written "Manreaper – strike" /
+   * "Manreaper – sweep" and carried as one piece of gear, "Manreaper".
+   */
+  const base = name => String(name || '').split(/\s+[–—-]\s+/)[0].trim();
+
+  /** Every gear name the datasheet knows (each multi-profile weapon once) plus other wargear. */
+  const gearNames = ds => [...new Set((ds.weapons || []).map(w => base(w.name)))].concat(ds.wargear || []);
+
+  /** The weapon profiles a gear name stands for: the exact weapon, or every profile of it. */
+  const profilesOf = (ds, gear) => {
+    const exact = (ds.weapons || []).filter(w => same(w.name, gear) || (w.aliases || []).some(a => same(a, gear)));
+    return exact.length ? exact : (ds.weapons || []).filter(w => same(base(w.name), gear));
+  };
 
   /** Is this a known piece of gear for the datasheet? (case and punctuation ignored) */
-  const knowsGear = (ds, name) => gearNames(ds).some(g => same(g, name));
+  const knowsGear = (ds, name) => gearNames(ds).some(g => same(g, name)) || profilesOf(ds, name).length > 0;
 
-  /** The profile a model name refers to (exact, then by name), or null. */
-  const profile = (ds, name) => (ds.profiles || []).find(p => same(p.name, name)) || null;
+  /**
+   * The profile a model name refers to, or null. Matches the name, the profile's aliases, and list
+   * names with the kit added ("Plague Marine w/ plasma gun" → Plague Marine), as New Recruit writes them.
+   */
+  const profile = (ds, name) => {
+    const plain = String(name || '').split(/\s+w\/\s+/i)[0];
+    const hit = n => (ds.profiles || []).find(p => same(p.name, n) || (p.aliases || []).some(a => same(a, n)));
+    return hit(name) || hit(plain) || null;
+  };
 
   /** Default gear for a model type (loadout), [] if none recorded. */
   const loadout = (ds, profileName) =>
@@ -100,9 +135,12 @@
     same,
     models,
     sizes,
+    laterPrices,
     range,
     pointsFor,
+    base,
     gearNames,
+    profilesOf,
     knowsGear,
     profile,
     loadout,

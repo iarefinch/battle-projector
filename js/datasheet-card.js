@@ -31,9 +31,14 @@ const DatasheetCard = (() => {
   function pointsLine(ds) {
     const s = M().sizes(ds);
     if (!s.length) return '<span class="hint">Points not typed in yet</span>';
-    return s
-      .map(x => `<span class="pts">${x.models === 1 && s.length === 1 ? '' : `${x.models} models · `}<b>${x.points}</b> pts</span>`)
-      .join('');
+    const one = x => `${x.models === 1 && s.length === 1 ? '' : `${x.models} models · `}<b>${x.points}</b> pts`;
+    const later = M().laterPrices(ds);
+    return (
+      s.map(x => `<span class="pts">${one(x)}</span>`).join('') +
+      (later.length
+        ? `<span class="pts later">From unit #${later[0].from}: ${later.map(one).join(', ')}</span>`
+        : '')
+    );
   }
 
   function statsTable(ds) {
@@ -51,7 +56,9 @@ const DatasheetCard = (() => {
       (ds.weapons || [])
         .filter(w => w.type === type)
         .map(w => {
-          const n = carried ? Object.entries(carried).find(([g]) => M().same(g, w.name)) : null;
+          const n = carried
+            ? Object.entries(carried).find(([g]) => M().same(g, w.name) || M().same(g, M().base(w.name)))
+            : null;
           const cls = carried ? (n ? 'carried' : 'unused') : '';
           return `<tr class="${cls}"><td>${n && n[1] > 1 ? `<b>${n[1]}×</b> ` : ''}${esc(w.name)}${
             (w.keywords || []).length

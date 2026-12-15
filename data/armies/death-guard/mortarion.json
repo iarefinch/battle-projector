@@ -1,0 +1,142 @@
+{
+ "id": "death-guard/mortarion",
+ "name": "Mortarion",
+ "keywords": [
+  "Monster",
+  "Character",
+  "Psyker",
+  "Fly",
+  "Epic Hero",
+  "Grenades",
+  "Chaos",
+  "Nurgle",
+  "Daemon",
+  "Primarch",
+  "Mortarion"
+ ],
+ "profiles": [
+  {
+   "name": "Mortarion",
+   "M": 10,
+   "T": 12,
+   "Sv": 2,
+   "W": 16,
+   "Ld": 5,
+   "OC": 6,
+   "inv": 4
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Lantern",
+   "type": "ranged",
+   "range": 24,
+   "A": 1,
+   "skill": 2,
+   "S": 10,
+   "AP": -3,
+   "D": 3,
+   "keywords": [
+    "Pistol",
+    "Sustained Hits D3"
+   ]
+  },
+  {
+   "name": "Rotwind",
+   "type": "ranged",
+   "range": 24,
+   "A": "D6+3",
+   "skill": 2,
+   "S": 7,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Blast",
+    "Devastating Wounds",
+    "Lethal Hits",
+    "Psychic"
+   ]
+  },
+  {
+   "name": "Silence – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 2,
+   "S": 14,
+   "AP": -3,
+   "D": "D6+1",
+   "keywords": [
+    "Devastating Wounds",
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Silence – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 15,
+   "skill": 2,
+   "S": 8,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits",
+    "Sustained Hits 1"
+   ]
+  }
+ ],
+ "rules": [
+  "Deadly Demise D6",
+  "Deep Strike",
+  "Feel No Pain 5+"
+ ],
+ "abilities": [
+  {
+   "name": "Host of Plagues",
+   "summary": "End of your Movement phase: roll a D6 for each enemy unit within 6\" (+1 if Afflicted); on 3+ it suffers D3 mortal wounds."
+  },
+  {
+   "name": "Lord of the Death Guard",
+   "summary": "Once per turn he can use one of: Diseased Influence (a nearby friendly unit makes a 5\" Normal move after an enemy moves near it), Boon of Death (in melee, slain models of a nearby friendly unit fight on a 2+ before being removed) or Inflamed Reprisal (a nearby friendly unit that was shot shoots back at the attacker, BS 1 worse)."
+  },
+  {
+   "name": "Supreme Commander",
+   "summary": "If he's in your army he must be your Warlord."
+  },
+  {
+   "name": "Damaged (1–6 wounds left)",
+   "summary": "While on 1–6 wounds, his attacks are -1 to hit."
+  }
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Mortarion",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 390
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Mortarion",
+   "gear": [
+    "Lantern",
+    "Rotwind",
+    "Silence"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+{
+ "id": "death-guard/plague-marines",
+ "name": "Plague Marines",
+ "keywords": [
+  "Infantry",
+  "Battleline",
+  "Grenades",
+  "Chaos",
+  "Nurgle",
+  "Plague Marines"
+ ],
+ "profiles": [
+  {
+   "name": "Plague Champion",
+   "M": 5,
+   "T": 6,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  },
+  {
+   "name": "Plague Marine",
+   "M": 5,
+   "T": 6,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Blight launcher",
+   "type": "ranged",
+   "range": 24,
+   "A": "D3",
+   "skill": 3,
+   "S": 6,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Blast",
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Boltgun",
+   "type": "ranged",
+   "range": 24,
+   "A": 2,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Bolt pistol",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits",
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Meltagun",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 3,
+   "S": 9,
+   "AP": -4,
+   "D": "D6",
+   "keywords": [
+    "Melta 2"
+   ]
+  },
+  {
+   "name": "Plague belcher",
+   "type": "ranged",
+   "range": 12,
+   "A": "D6",
+   "skill": null,
+   "S": 4,
+   "AP": 0,
+   "D": 1,
+   "keywords": [
+    "Anti-Infantry 4+",
+    "Ignores Cover",
+    "Torrent"
+   ]
+  },
+  {
+   "name": "Plague spewer",
+   "type": "ranged",
+   "range": 12,
+   "A": "D6",
+   "skill": null,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Anti-Infantry 2+",
+    "Ignores Cover",
+    "Torrent"
+   ]
+  },
+  {
+   "name": "Plasma gun – standard",
+   "type": "ranged",
+   "range": 24,
+   "A": 1,
+   "skill": 3,
+   "S": 7,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Rapid Fire 1"
+   ]
+  },
+  {
+   "name": "Plasma gun – supercharge",
+   "type": "ranged",
+   "range": 24,
+   "A": 1,
+   "skill": 3,
+   "S": 8,
+   "AP": -3,
+   "D": 2,
+   "keywords": [
+    "Hazardous",
+    "Rapid Fire 1"
+   ]
+  },
+  {
+   "name": "Plasma pistol – standard",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 3,
+   "S": 7,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Plasma pistol – supercharge",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 3,
+   "S": 8,
+   "AP": -3,
+   "D": 2,
+   "keywords": [
+    "Hazardous",
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Bubotic weapons",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 5,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Heavy plague weapon",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 4,
+   "S": 8,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Plague knives",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  },
+  {
+   "name": "Power fist",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 8,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lethal Hits"
+   ]
+  }
+ ],
+ "rules": [],
+ "abilities": [
+  {
+   "name": "Infused with the Blessings of Nurgle",
+   "summary": "After this unit shoots, one enemy unit it hit is Afflicted until the start of your next turn."
+  },
+  {
+   "name": "Icon of Despair (Aura)",
+   "summary": "Only with the icon: enemy units within 6\" of its bearer have their Leadership worsened by 1."
+  }
+ ],
+ "wargear": [
+  "Icon of Despair"
+ ],
+ "faction": "Death Guard",
+ "source": {
+  "checked": "New Recruit export of El Grande Americano (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": "Death Guard faction pack v1.4"
+ },
+ "composition": {
+  "models": [
+   {
+    "profile": "Plague Champion",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Plague Marine",
+    "min": 4,
+    "max": 9
+   }
+  ],
+  "points": [
+   {
+    "models": 5,
+    "points": 100
+   },
+   {
+    "models": 7,
+    "points": 125
+   },
+   {
+    "models": 10,
+    "points": 190
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Plague Champion",
+   "gear": [
+    "Boltgun",
+    "Plague knives"
+   ]
+  },
+  {
+   "profile": "Plague Marine",
+   "gear": [
+    "Boltgun",
+    "Plague knives"
+   ]
+  }
+ ],
+ "options": [
+  {
+   "summary": "The Champion can swap its boltgun for a bolt pistol, plasma gun or plasma pistol.",
+   "profile": "Plague Champion",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
+    [
+     "Bolt pistol"
+    ],
+    [
+     "Plasma gun"
+    ],
+    [
+     "Plasma pistol"
+    ]
+   ],
+   "max": 1
+  },
+  {
+   "summary": "The Champion can swap its plague knives for bubotic weapons or a power fist.",
+   "profile": "Plague Champion",
+   "replace": [
+    "Plague knives"
+   ],
+   "choices": [
+    [
+     "Bubotic weapons"
+    ],
+    [
+     "Power fist"
+    ]
+   ],
+   "max": 1
+  },
+  {
+   "summary": "For every 5 models, one Plague Marine can swap its boltgun for a blight launcher.",
+   "profile": "Plague Marine",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
+    [
+     "Blight launcher"
+    ]
+   ],
+   "per": 5
+  },
+  {
+   "summary": "For every 5 models, one Plague Marine can swap its boltgun for a plague spewer.",
+   "profile": "Plague Marine",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
+    [
+     "Plague spewer"
+    ]
+   ],
+   "per": 5
+  },
+  {
+   "summary": "For every 5 models, one Plague Marine can swap its boltgun for a meltagun, plague belcher or plasma gun.",
+   "profile": "Plague Marine",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
+    [
+     "Meltagun"
+    ],
+    [
+     "Plague belcher"
+    ],
+    [
+     "Plasma gun"
+    ]
+   ],
+   "per": 5
+  },
+  {
+   "summary": "For every 5 models, up to two Plague Marines can swap their boltgun for bubotic weapons or a heavy plague weapon.",
+   "profile": "Plague Marine",
+   "replace": [
+    "Boltgun"
+   ],
+   "choices": [
+    [
+     "Bubotic weapons"
+    ],
+    [
+     "Heavy plague weapon"
+    ]
+   ],
+   "bySize": {
+    "5": 2,
+    "7": 2,
+    "10": 4
+   }
+  },
+  {
+   "summary": "One Plague Marine that keeps its boltgun can carry an icon of despair.",
+   "profile": "Plague Marine",
+   "replace": [],
+   "choices": [
+    [
+     "Icon of Despair"
+    ]
+   ],
+   "max": 1
+  }
+ ]
+}

@@ -38,16 +38,18 @@ const CompositionEditor = (() => {
           )
           .join('')}</tbody></table></div>
         <button class="btn small" id="addcm">+ Model type in the unit</button>
-        <div class="tablewrap"><table class="stats"><thead><tr><th>Unit size (models)</th><th>Points</th><th></th></tr></thead>
+        <div class="tablewrap"><table class="stats"><thead><tr><th>Unit size (models)</th><th>Points</th><th>From unit #</th><th></th></tr></thead>
         <tbody>${c.points
           .map(
             (p, i) => `<tr><td><input data-cp="${i}" data-k="models" value="${esc(p.models)}" inputmode="numeric" aria-label="Models"></td>
           <td><input data-cp="${i}" data-k="points" value="${esc(p.points)}" inputmode="numeric" aria-label="Points"></td>
+          <td><input data-cp="${i}" data-k="from" value="${esc(p.from ?? '')}" inputmode="numeric" placeholder="1st" aria-label="Price from this copy of the unit"></td>
           <td><button class="btn small" data-delcp="${i}" aria-label="Remove">×</button></td></tr>`,
           )
           .join('')}</tbody></table></div>
         <button class="btn small" id="addcp">+ Unit size</button>
-        <p class="hint">How many of each model a unit can have, and the points for each unit size the app offers.</p>
+        <p class="hint">How many of each model a unit can have, and the points for each unit size the app offers. If a unit
+        costs more from its 3rd copy in a list, add those sizes again with "From unit #" 3.</p>
 
         <h3>Default wargear</h3>
         <datalist id="gearnames">${gear()
@@ -101,7 +103,11 @@ const CompositionEditor = (() => {
       el.querySelectorAll('[data-cp]').forEach(
         inp =>
           (inp.oninput = () => {
-            comp().points[+inp.dataset.cp][inp.dataset.k] = int(inp.value);
+            const p = comp().points[+inp.dataset.cp],
+              k = inp.dataset.k,
+              v = int(inp.value);
+            if (k === 'from' && !(v > 1)) delete p.from;
+            else p[k] = v;
             changed();
           }),
       );

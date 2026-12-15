@@ -12,6 +12,18 @@
   {
    "date": "2026-12-15",
    "area": "foundations",
+   "title": "Death Guard datasheets",
+   "items": [
+    "Nine Death Guard datasheets typed in: Mortarion, Typhus, Lord of Contagion, Biologus Putrifier, Daemon Prince of Nurgle, Plague Marines (all options), Deathshroud Terminators, Poxwalkers, Foetid Bloat-drone",
+    "Each is the unit's own datasheet: weapon keywords given by leaders (Foul Infusion, Vector of Disease) and enhancements are kept where they come from",
+    "Your current El Grande Americano (1,505 pts) is saved and checks clean; the 7 Dec version shows the points that changed since",
+    "Datasheets can now price units that cost more from their 3rd copy, and weapons with two profiles (strike/sweep) count as one weapon",
+    "Contagion Range corrected: 3\" / 6\" / 9\" by battle round"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "foundations",
    "title": "Wargear limits by unit size, and your own hosting",
    "items": [
     "Wargear options can now have a different limit at each unit size (e.g. 1 / 2 / 3 at 5 / 7 / 10 models) and pools where each weapon can be taken only once",
