@@ -55,6 +55,17 @@ const SimResults = (() => {
     return `<table><thead><tr><th>Unit</th><th class="n">Points</th><th class="n">Survives</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  /** VP each side scored per game with each secondary card (Chapter Approved); nothing with simple scoring. */
+  function cards(stats, names) {
+    const sides = ['a', 'b'].filter(s => ((stats.cards || {})[s] || []).length);
+    if (!sides.length) return '';
+    const rows = sides
+      .flatMap(s => stats.cards[s].slice(0, 8).map(x => `<tr><td>${esc(names[s])}</td><td>${esc(x.name)}</td><td class="n">${fmt(x.perGame)}</td></tr>`))
+      .join('');
+    return `<h3 style="margin-top:18px">Secondary cards</h3>
+      <table><thead><tr><th>Side</th><th>Card</th><th class="n">VP per game</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
   /** Stratagems each side used, on average per game (js/sim/effects.js); nothing when neither side has any. */
   function strats(stats, names) {
     const sides = ['a', 'b'].filter(s => ((stats.strats || {})[s] || []).length);
@@ -101,10 +112,11 @@ const SimResults = (() => {
     el.innerHTML = `
       <h2>Results</h2>
       <p class="headline">${esc(lead)} of ${stats.n.toLocaleString('en-GB')} games</p>
+      ${ctx.mission ? `<p class="hint">${esc(ctx.mission)}</p>` : ''}
       <div class="cards">
         <div class="card"><div class="v">${fmt(stats.avgVP[0])} – ${fmt(stats.avgVP[1])}</div><div class="l">Average score</div></div>
         <div class="card"><div class="v">${fmt(stats.avgPrimary[0])} – ${fmt(stats.avgPrimary[1])}</div><div class="l">Average primary</div></div>
-        <div class="card"><div class="v">${fmt(stats.avgSecondary[0])} – ${fmt(stats.avgSecondary[1])}</div><div class="l">Average kill points</div></div>
+        <div class="card"><div class="v">${fmt(stats.avgSecondary[0])} – ${fmt(stats.avgSecondary[1])}</div><div class="l">Average ${ctx.mission && /^Chapter/.test(ctx.mission) ? 'secondary' : 'kill points'}</div></div>
         <div class="card"><div class="v">${stats.margin.median > 0 ? '+' : ''}${stats.margin.median}</div><div class="l">Median margin for ${esc(names.a)}</div></div>
       </div>
       <h3>Who wins</h3>
@@ -117,6 +129,7 @@ const SimResults = (() => {
       <div class="watch">${watch}</div>
       <h3 style="margin-top:18px">Unit survival</h3>
       ${survival(stats, ctx.units)}
+      ${cards(stats, names)}
       ${strats(stats, names)}
       <p class="hint">${stats.n.toLocaleString('en-GB')} games, seeds ${stats.seedStart}–${stats.seedStart + stats.n - 1}${ctx.seconds ? `, ${fmt(ctx.seconds)} s` : ''}.</p>`;
   }

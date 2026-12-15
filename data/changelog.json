@@ -23,6 +23,18 @@
   {
    "date": "2026-12-15",
    "area": "simulator",
+   "title": "Chapter Approved missions in the simulator",
+   "items": [
+    "Games are now played as Chapter Approved 2026-27 missions: pick each side's primary (all 25, grouped by Force Disposition) and Tactical or Fixed secondaries",
+    "All 18 secondary cards: Tactical draws, discards for CP, the once-per-battle swap and round 1 redraws; the AI picks Fixed cards that suit the enemy army",
+    "Real caps: 45 primary and 45 secondary, 15 of each per round, 20 per Fixed card, plus Battle Ready",
+    "Nine primaries need actions or operation markers the simulator doesn't play yet; they're marked \"partly\" and score the rest",
+    "Results show the mission and how many VP each secondary card brought in; simple scoring is still an option"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "simulator",
    "title": "Army rules, detachment rules and stratagems in the simulator",
    "items": [
     "Each turn now starts with a Command phase: both players gain 1 CP",

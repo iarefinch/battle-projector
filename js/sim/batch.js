@@ -25,6 +25,7 @@
     const unitIds = [...opts.armies.a, ...opts.armies.b].map(u => u.id);
     const survived = Object.fromEntries(unitIds.map(id => [id, 0]));
     const strats = { a: {}, b: {} }; // stratagem name -> times used, per side
+    const cards = { a: {}, b: {} }; // secondary card name -> VP scored with it, per side
 
     for (let i = 0; i < n; i++) {
       const seed = seedStart + i;
@@ -48,6 +49,9 @@
         secondary: r.secondary,
         rounds: r.rounds,
       });
+      if (r.mission)
+        for (const s of ['a', 'b'])
+          for (const [name, vp] of Object.entries(r.mission[s].cards)) cards[s][name] = (cards[s][name] || 0) + vp;
       (r.strats || [[], []]).forEach((list, k) => list.forEach(s => (strats['ab'[k]][s] = (strats['ab'[k]][s] || 0) + 1)));
       const lost = new Set([...r.lost.a, ...r.lost.b]);
       unitIds.forEach(id => {
@@ -113,6 +117,15 @@
       avgSecondary: avg('secondary'),
       margin: { median: median.vp[0] - median.vp[1], buckets },
       survival: Object.fromEntries(unitIds.map(id => [id, pct(survived[id], n)])),
+      // Average VP per game from each secondary card, per side, best first (Chapter Approved only).
+      cards: Object.fromEntries(
+        ['a', 'b'].map(s => [
+          s,
+          Object.entries(cards[s])
+            .sort((x, y) => y[1] - x[1])
+            .map(([name, vp]) => ({ name, perGame: Math.round((10 * vp) / n) / 10 })),
+        ]),
+      ),
       // Average uses per game of each stratagem, per side, most used first.
       strats: Object.fromEntries(
         ['a', 'b'].map(s => [

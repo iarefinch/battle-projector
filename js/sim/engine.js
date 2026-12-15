@@ -20,6 +20,7 @@
   const SimMission = node ? require('./mission.js') : root.SimMission;
   const SimAI = node ? require('./ai.js') : root.SimAI;
   const SimEffects = node ? require('./effects.js') : root.SimEffects;
+  const SimMissions = node ? require('./missions.js') : root.SimMissions;
 
   const VERSION = 1;
   const other = s => (s === 'a' ? 'b' : 'a');
@@ -119,14 +120,18 @@
     });
   }
 
-  /** Record a destroyed unit and score the secondary stand-in for the side that killed it. */
+  /**
+   * Record a destroyed unit. With a Chapter Approved mission the secondaries score at the end of the turn
+   * (js/sim/missions.js); with simple scoring the killer scores kill points now.
+   */
   function killed(st, v, by, events) {
     events.push({ k: 'kill', u: v.id, by: by.id });
+    st.lost[v.side].push(v.id);
+    if (st.ms) return SimMissions.onKill(st, v, by);
     const s = by.side,
       add = SimMission.secondary(st.secondary[s], st.cfg);
     st.secondary[s] += add;
     st.vp[s] += add;
-    st.lost[v.side].push(v.id);
   }
 
   // ---------- phases ----------
@@ -135,7 +140,12 @@
   function command(st, side) {
     const events = [];
     phaseStart(st);
+    if (st.ms) SimMissions.turnStart(st, side);
     SimEffects.commandPhase(st, side, events);
+    if (st.ms) {
+      st.obj = control(st);
+      SimMissions.command(st, side, events);
+    }
     frame(st, side, 'Command', events);
   }
 
@@ -312,6 +322,11 @@
 
   function endOfTurn(st, side) {
     st.obj = control(st);
+    if (st.ms) {
+      const events = [];
+      SimMissions.endOfTurn(st, side, events);
+      return frame(st, side, 'End of turn', events);
+    }
     const add = SimMission.primary(side, st.round, st.obj, st.primary[side], st.cfg);
     st.primary[side] += add;
     st.vp[side] += add;
@@ -339,6 +354,7 @@
       vp: { a: 0, b: 0 },
       primary: { a: 0, b: 0 },
       secondary: { a: 0, b: 0 },
+      battleReady: { a: 0, b: 0 },
       lost: { a: [], b: [] },
       cp: { a: 0, b: 0 },
       secured: { a: [], b: [] }, // objectives a detachment rule keeps with its side
@@ -348,6 +364,8 @@
       frames: [],
       round: 0,
     };
+    // A Chapter Approved mission (js/sim/missions.js); without one, simple scoring (cfg).
+    if (opts.mission && opts.mission.deck) SimMissions.setup(st, opts.mission);
     const first = opts.first === 'b' ? 'b' : 'a';
     deploy(st, opts.deployFirst || first);
     st.obj = SimMission.control(st.board, st.units, null, cfg);
@@ -380,6 +398,11 @@
       )
         break;
     }
+    if (st.ms) {
+      const events = [];
+      SimMissions.endOfBattle(st, events);
+      if (events.length) frame(st, '', 'End of battle', events);
+    }
     const winner = st.vp.a > st.vp.b ? 'a' : st.vp.b > st.vp.a ? 'b' : 'draw';
     const out = {
       winner,
@@ -391,6 +414,8 @@
       first,
       seed: opts.seed >>> 0,
       strats: [st.stratsUsed.a, st.stratsUsed.b], // stratagems each side used, in order
+      battleReady: [st.battleReady.a, st.battleReady.b],
+      mission: st.ms ? SimMissions.summary(st) : null, // primaries and VP per secondary card
     };
     if (st.record) {
       out.frames = st.frames;
@@ -421,7 +446,9 @@
         title: `Simulation: ${info.names.a} vs ${info.names.b}`,
         date,
         system: 'Warhammer 40,000 (simulated)',
-        mission: 'Simulated: generic primary and kill points',
+        mission: result.mission
+          ? `Chapter Approved: ${result.mission.a.primary} / ${result.mission.b.primary}`
+          : 'Simulated: generic primary and kill points',
         deployment: info.boardName || '',
         layout: info.boardName ? 'from a played game' : '',
         source: `Simulated by Battle Projector (simulator v${VERSION}), seed ${result.seed}, styles ${info.style?.a || 'balanced'} / ${info.style?.b || 'balanced'}. An approximation, not a prediction.`,

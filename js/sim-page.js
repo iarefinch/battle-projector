@@ -39,6 +39,7 @@
 
   async function init() {
     SimResults.tooltips();
+    await SimMissionPicker.init();
     try {
       const L = (st.L = await Library.load());
       st.lib = SimData.makeLibrary(L.index, L.files, L.rules);
@@ -239,6 +240,7 @@
     armies: st.armies,
     names: names(),
     cfg: cfg(),
+    mission: SimMissionPicker.opts(), // Chapter Approved (js/sim-mission.js), or null for simple scoring
     style: { a: $('#stylea').value, b: $('#styleb').value },
   });
 
@@ -274,6 +276,7 @@
         names: names(),
         units: [...st.armies.a, ...st.armies.b],
         seconds: (performance.now() - t0) / 1000,
+        mission: SimMissionPicker.label(),
       });
       el.classList.remove('hide');
       el.querySelectorAll('button[data-seed]').forEach(

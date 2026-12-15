@@ -6,6 +6,9 @@
  *                     [--first alternate|a|b|random] [--style-a balanced] [--style-b aggressive]
  *   node tools/sim.js --game games/<id>.json [--n 1000]       armies and board from a played game
  *   add --replay <seed> --out sim.json                         save one game as a replay file
+ *   add --primary-a <id> --primary-b <id>                      Chapter Approved primaries (data/missions/)
+ *       [--fixed-a] [--fixed-b] [--no-battle-ready]            Fixed secondaries (default Tactical)
+ *   add --simple                                               simple scoring instead (objectives and kill points)
  *
  * Lists are 40k app exports; stats come from data/armies/ (docs/datasheet-format.md).
  */
@@ -69,10 +72,26 @@ for (const s of ['a', 'b']) {
   armies[s] = built.units;
 }
 const names = { a: lists.a.faction, b: lists.b.faction };
+// Chapter Approved by default; ids are the primaries' ids in the deck file.
+const deck = JSON.parse(fs.readFileSync(require('path').join(__dirname, '..', 'data', 'missions', 'chapter-approved-2026-27.json'), 'utf8'));
+const mission = args.simple
+  ? null
+  : {
+      deck,
+      primary: { a: args['primary-a'] || deck.primaries[0].id, b: args['primary-b'] || deck.primaries[0].id },
+      secondary: { a: args['fixed-a'] ? 'fixed' : 'tactical', b: args['fixed-b'] ? 'fixed' : 'tactical' },
+      battleReady: !args['no-battle-ready'],
+    };
+for (const s of ['a', 'b'])
+  if (mission && !deck.primaries.some(p => p.id === mission.primary[s])) {
+    console.error(`No primary "${mission.primary[s]}". Ids: ${deck.primaries.map(p => p.id).join(', ')}`);
+    process.exit(2);
+  }
 const opts = {
   board,
   armies,
   names,
+  mission,
   style: { a: args['style-a'] || 'balanced', b: args['style-b'] || 'balanced' },
 };
 
@@ -95,7 +114,7 @@ if (args.replay) {
   console.log(`${s.n} games in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   console.log(`${names.a} wins ${s.wins.a}% · ${names.b} wins ${s.wins.b}% · draws ${s.wins.draw}%`);
   console.log(
-    `Average score ${s.avgVP[0]} – ${s.avgVP[1]} (primary ${s.avgPrimary.join('–')}, kills ${s.avgSecondary.join('–')})`,
+    `Average score ${s.avgVP[0]} – ${s.avgVP[1]} (primary ${s.avgPrimary.join('–')}, ${mission ? 'secondary' : 'kills'} ${s.avgSecondary.join('–')})`,
   );
   for (const f of ['a', 'b'])
     if (s.byFirst[f].n)

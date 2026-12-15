@@ -54,7 +54,21 @@
    <label>Side B plays <select id="styleb"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option></select></label>
    <label>Games <select id="n"><option>100</option><option>500</option><option selected>1000</option><option>5000</option></select></label>
   </div>
-  <details>
+  <h3>Mission</h3>
+  <div class="grid2">
+   <label>Scoring <select id="mission"><option value="ca">Chapter Approved 2026-27</option><option value="simple">Simple: objectives and kill points</option></select></label>
+  </div>
+  <div id="mission-ca">
+   <div class="grid2">
+    <label>Side A primary <select id="pria"></select></label>
+    <label>Side B primary <select id="prib"></select></label>
+    <label>Side A secondaries <select id="seca"><option value="tactical">Tactical</option><option value="fixed">Fixed (best two)</option></select></label>
+    <label>Side B secondaries <select id="secb"><option value="tactical">Tactical</option><option value="fixed">Fixed (best two)</option></select></label>
+   </div>
+   <label class="check"><input type="checkbox" id="battleReady" checked> Battle Ready (10 VP each)</label>
+   <p class="hint">Pick each side's primary from its Force Disposition card. "Partly" missions need actions or operation markers the simulator doesn't play yet; it scores the rest. Secondary cards it can't score are discarded for CP.</p>
+  </div>
+  <details id="mission-simple" class="hide">
    <summary>Scoring</summary>
    <div class="grid2">
     <label>VP per objective held <input type="number" id="perObjective" value="5" min="0" max="15"></label>
@@ -97,6 +111,7 @@
 <script src="js/import/handoff.js"></script>
 <script src="js/game-snapshot.js"></script>
 <script src="js/sim/effects.js"></script>
+<script src="js/sim-mission.js"></script>
 <script src="js/sim/datasheets.js"></script>
 <script src="js/sim/geometry.js"></script>
 <script src="js/sim/mission.js"></script>

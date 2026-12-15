@@ -1,0 +1,949 @@
+{
+ "about": "Chapter Approved 2026-27 mission deck (11th edition) for the simulator: each card in our own words with the scoring lines the simulator plays. Lines marked sim: false (actions, operation markers) aren't played. Not the official text: check the cards.",
+ "dispositions": [
+  "Take and Hold",
+  "Purge the Foe",
+  "Disruption",
+  "Priority Assets",
+  "Reconnaissance"
+ ],
+ "caps": {
+  "primary": 45,
+  "primaryPerRound": 15,
+  "secondary": 45,
+  "secondaryPerRound": 15,
+  "fixedCard": 20,
+  "battleReady": 10
+ },
+ "tactical": {
+  "draw": 2,
+  "discardForCp": 1,
+  "swapOncePerBattle": 1
+ },
+ "primaries": [
+  {
+   "id": "battlefield-dominance",
+   "name": "Battlefield Dominance",
+   "disposition": "Take and Hold",
+   "summary": "Early on, hold more objectives than your opponent; from round 2, score for every objective, with a bonus per objective outside your home while you hold your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "moreObjectives",
+     "vp": 2,
+     "rounds": [
+      1,
+      2
+     ]
+    },
+    {
+     "when": "command",
+     "test": "perObjective",
+     "vp": 3,
+     "r5": "turn",
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "homeBonusPerNonHome",
+     "vp": 2,
+     "r5": "turn",
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "immovable-object",
+   "name": "Immovable Object",
+   "disposition": "Take and Hold",
+   "summary": "Hold a central objective at the end of your turns, and score heavily for every objective outside your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "central",
+     "vp": 3
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 5,
+     "rounds": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "when": "turn",
+     "test": "perNonHome",
+     "vp": 5,
+     "rounds": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "determined-acquisition",
+   "name": "Determined Acquisition",
+   "disposition": "Take and Hold",
+   "summary": "Take objectives you didn't hold at the start of the turn, and score for objectives outside your home, more for those in enemy territory.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "gained",
+     "vp": 2
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 3,
+     "r5": "turn",
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "perNonHomeInEnemyTerritory",
+     "vp": 3,
+     "r5": "turn",
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "purge-and-secure",
+   "name": "Purge and Secure",
+   "disposition": "Take and Hold",
+   "summary": "Destroy enemies on or near objectives, take new objectives, and score for objectives outside your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "killedNearObjective",
+     "vp": 3
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "turn",
+     "test": "gained",
+     "vp": 3
+    }
+   ]
+  },
+  {
+   "id": "inescapable-dominion",
+   "name": "Inescapable Dominion",
+   "disposition": "Take and Hold",
+   "summary": "Hold three or more objectives, out-hold your opponent from round 2, and take their home by the end.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "atLeast",
+     "vp": 4,
+     "n": 3
+    },
+    {
+     "when": "command",
+     "test": "atLeast",
+     "vp": 5,
+     "n": 2,
+     "r5": "turn",
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "moreObjectives",
+     "vp": 4,
+     "r5": "turn",
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "enemyHome",
+     "vp": 5
+    }
+   ]
+  },
+  {
+   "id": "unstoppable-force",
+   "name": "Unstoppable Force",
+   "disposition": "Purge the Foe",
+   "summary": "Destroy enemy units every turn, hold objectives outside your home, take new ones and hold the centre at the end.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "killed",
+     "vp": 3
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "turn",
+     "test": "gained",
+     "vp": 3
+    },
+    {
+     "when": "battle",
+     "test": "central",
+     "vp": 5
+    }
+   ]
+  },
+  {
+   "id": "meatgrinder",
+   "name": "Meatgrinder",
+   "disposition": "Purge the Foe",
+   "summary": "Destroy enemy units, out-kill what you lost last turn, hold an objective outside your home and take the enemy home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "killed",
+     "vp": 3
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "turn",
+     "test": "moreKillsThanLosses",
+     "vp": 5,
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "enemyHome",
+     "vp": 5
+    }
+   ]
+  },
+  {
+   "id": "punishment",
+   "name": "Punishment",
+   "disposition": "Purge the Foe",
+   "summary": "Condemn enemy units on objectives or that hurt you last turn, then destroy them; hold objectives and take the enemy home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "condemnedKilled",
+     "vp": 5
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "moreObjectives",
+     "vp": 5,
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "enemyHome",
+     "vp": 8
+    }
+   ]
+  },
+  {
+   "id": "consecrate",
+   "name": "Consecrate",
+   "disposition": "Purge the Foe",
+   "summary": "Consecrate objectives with operation markers, hold objectives outside your home and out-hold your opponent.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Consecrated objectives (operation markers)"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "moreObjectives",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "Consecrating the enemy home by the end"
+    }
+   ]
+  },
+  {
+   "id": "destroyers-wrath",
+   "name": "Destroyer's Wrath",
+   "disposition": "Purge the Foe",
+   "summary": "Destroy enemy units, out-hold your opponent, and out-kill what you lost last turn.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "killed",
+     "vp": 3
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "moreObjectives",
+     "vp": 6,
+     "from": 2
+    },
+    {
+     "when": "turn",
+     "test": "moreKillsThanLosses",
+     "vp": 4
+    }
+   ]
+  },
+  {
+   "id": "death-trap",
+   "name": "Death Trap",
+   "disposition": "Disruption",
+   "summary": "Booby-trap terrain areas (an action with operation markers), catch enemies in them and hold an objective outside your home.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Booby-trapping terrain areas (action)"
+    },
+    {
+     "sim": false,
+     "text": "Destroying enemies that started in a trapped area"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "delaying-action",
+   "name": "Delaying Action",
+   "disposition": "Disruption",
+   "summary": "Destroy enemy units, hold an objective outside your home, and hold a central and an expansion objective together.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "perKill",
+     "vp": 2
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "turn",
+     "test": "centralAndExpansion",
+     "vp": 3
+    }
+   ]
+  },
+  {
+   "id": "outmanoeuvre",
+   "name": "Outmanoeuvre",
+   "disposition": "Disruption",
+   "summary": "Take the enemy home, and score more and more per objective outside your home as the battle goes on.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "enemyHome",
+     "vp": 10
+    },
+    {
+     "when": "turn",
+     "test": "perNonHome",
+     "vp": 4,
+     "rounds": [
+      1
+     ]
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 5,
+     "rounds": [
+      2,
+      3
+     ]
+    },
+    {
+     "when": "turn",
+     "test": "perNonHome",
+     "vp": 6,
+     "rounds": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke-and-mirrors",
+   "name": "Smoke and Mirrors",
+   "disposition": "Disruption",
+   "summary": "Decoy objectives with operation markers, more in enemy territory, and hold an objective outside your home.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Decoying objectives (action)"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "Four or more decoyed objectives by the end"
+    }
+   ]
+  },
+  {
+   "id": "locate-and-deny",
+   "name": "Locate and Deny",
+   "disposition": "Disruption",
+   "summary": "Hide operation markers in terrain and keep one safe, destroy enemies near objectives and hold an objective outside your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "killedNearObjective",
+     "vp": 4
+    },
+    {
+     "sim": false,
+     "text": "Keeping a single marker area to yourself"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "The single marker at the end"
+    }
+   ]
+  },
+  {
+   "id": "secure-asset",
+   "name": "Secure Asset",
+   "disposition": "Priority Assets",
+   "summary": "Secure the asset (an action), destroy enemies near the centre, hold an objective outside your home and hold three or more.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Securing the asset (action)"
+    },
+    {
+     "when": "turn",
+     "test": "killedNearObjective",
+     "vp": 2,
+     "central": true
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "atLeast",
+     "vp": 4,
+     "n": 3,
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "vital-link",
+   "name": "Vital Link",
+   "disposition": "Priority Assets",
+   "summary": "Hold a central objective (more with operation markers near it), hold objectives outside your home, and take the enemy home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "central",
+     "vp": 2
+    },
+    {
+     "sim": false,
+     "text": "Operation markers near the central objective"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "central",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "enemyHome",
+     "vp": 10
+    }
+   ]
+  },
+  {
+   "id": "extract-relic",
+   "name": "Extract Relic",
+   "disposition": "Priority Assets",
+   "summary": "Sweep for the relic with operation markers, destroy enemies near objectives and hold an objective outside your home.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Sensor sweeps (action)"
+    },
+    {
+     "when": "turn",
+     "test": "killedNearObjective",
+     "vp": 3
+    },
+    {
+     "sim": false,
+     "text": "Keeping a single marker"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "The single marker at the end"
+    }
+   ]
+  },
+  {
+   "id": "vanguard-operation",
+   "name": "Vanguard Operation",
+   "disposition": "Priority Assets",
+   "summary": "Carry out vanguard operations (an action), destroy enemies, hold objectives and take the enemy home.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Vanguard operations (action)"
+    },
+    {
+     "when": "turn",
+     "test": "killed",
+     "vp": 2
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "enemyHome",
+     "vp": 10
+    }
+   ]
+  },
+  {
+   "id": "sabotage",
+   "name": "Sabotage",
+   "disposition": "Priority Assets",
+   "summary": "Commit sabotage with your units (an action), more in enemy territory, and hold an objective outside your home.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Sabotage (action)"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "reconnaissance-sweep",
+   "name": "Reconnaissance Sweep",
+   "disposition": "Reconnaissance",
+   "summary": "Spread units across the table quarters, destroy enemy units and hold an objective outside your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "quarters",
+     "vp": 3,
+     "units": 3,
+     "quarters": 3,
+     "more": {
+      "units": 4,
+      "quarters": 4,
+      "vp": 6
+     }
+    },
+    {
+     "when": "turn",
+     "test": "perKill",
+     "vp": 1
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 3,
+     "from": 2
+    }
+   ]
+  },
+  {
+   "id": "triangulation",
+   "name": "Triangulation",
+   "disposition": "Reconnaissance",
+   "summary": "Triangulate objectives with operation markers and hold an objective outside your home.",
+   "score": [
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "Triangulated objectives (operation markers)"
+    },
+    {
+     "sim": false,
+     "text": "Four or more objectives by the end"
+    }
+   ]
+  },
+  {
+   "id": "surveil-the-foe",
+   "name": "Surveil the Foe",
+   "disposition": "Reconnaissance",
+   "summary": "Surveil enemy units with operation markers, hold objectives and out-hold your opponent.",
+   "score": [
+    {
+     "sim": false,
+     "text": "Surveillance (operation markers)"
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "command",
+     "test": "moreObjectives",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "Opponent left with no markers"
+    }
+   ]
+  },
+  {
+   "id": "gather-intel",
+   "name": "Gather Intel",
+   "disposition": "Reconnaissance",
+   "summary": "Hold the centre in round 1, extract intelligence (an action) and hold an objective outside your home.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "central",
+     "vp": 6,
+     "rounds": [
+      1
+     ]
+    },
+    {
+     "when": "command",
+     "test": "nonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "sim": false,
+     "text": "Extracting intelligence (action)"
+    },
+    {
+     "sim": false,
+     "text": "Operation markers at the end"
+    }
+   ]
+  },
+  {
+   "id": "search-and-scour",
+   "name": "Search and Scour",
+   "disposition": "Reconnaissance",
+   "summary": "Hold the centre, destroy enemies hiding in terrain, hold objectives outside your home and keep your territory clear.",
+   "score": [
+    {
+     "when": "turn",
+     "test": "central",
+     "vp": 3
+    },
+    {
+     "sim": false,
+     "text": "Destroying enemies that started in a terrain area"
+    },
+    {
+     "when": "command",
+     "test": "perNonHome",
+     "vp": 4,
+     "from": 2
+    },
+    {
+     "when": "battle",
+     "test": "noEnemyInTerritory",
+     "vp": 5
+    }
+   ]
+  }
+ ],
+ "secondaries": [
+  {
+   "id": "a-grievous-blow",
+   "name": "A Grievous Blow",
+   "summary": "Destroy enemy units that started the battle with 13 or more models.",
+   "sim": {
+    "test": "bigUnitKilled",
+    "at": "either",
+    "tactical": 5,
+    "max": 5,
+    "noTargetsSwap": true
+   },
+   "fixed": {
+    "per": 4,
+    "max": 5
+   }
+  },
+  {
+   "id": "bring-it-down",
+   "name": "Bring It Down",
+   "summary": "Destroy enemy models with 10 or more Wounds.",
+   "sim": {
+    "test": "bigModelKilled",
+    "at": "either",
+    "tactical": 5,
+    "max": 5,
+    "noTargetsSwap": true
+   },
+   "fixed": {
+    "per": 4,
+    "max": 5
+   }
+  },
+  {
+   "id": "assassination",
+   "name": "Assassination",
+   "summary": "Destroy enemy Character models.",
+   "sim": {
+    "test": "characterKilled",
+    "at": "either",
+    "tactical": 5
+   },
+   "fixed": {
+    "per": 3,
+    "bonusTough": 1
+   }
+  },
+  {
+   "id": "engage-on-all-fronts",
+   "name": "Engage on All Fronts",
+   "summary": "Have units wholly within three or four table quarters, away from the centre.",
+   "sim": {
+    "test": "quartersHeld",
+    "at": "your",
+    "tactical": 3,
+    "tactical4": 5
+   },
+   "fixed": {
+    "three": 2,
+    "four": 4
+   }
+  },
+  {
+   "id": "no-prisoners",
+   "name": "No Prisoners",
+   "summary": "Destroy enemy units: 2 VP each this turn.",
+   "sim": {
+    "test": "perKill",
+    "at": "either",
+    "per": 2,
+    "max": 5
+   }
+  },
+  {
+   "id": "overwhelming-force",
+   "name": "Overwhelming Force",
+   "summary": "Destroy enemy units that started the turn on or near an objective.",
+   "sim": {
+    "test": "perKillNearObjective",
+    "at": "either",
+    "per": 3,
+    "max": 5
+   }
+  },
+  {
+   "id": "secure-no-mans-land",
+   "name": "Secure No Man's Land",
+   "summary": "Hold two or more objectives in No Man's Land, other than your home.",
+   "sim": {
+    "test": "nmlObjectives",
+    "at": "your",
+    "n": 2,
+    "vp": 5
+   }
+  },
+  {
+   "id": "forward-position",
+   "name": "Forward Position",
+   "summary": "Hold the enemy home objective or an expansion objective.",
+   "sim": {
+    "test": "forward",
+    "at": "your",
+    "vp": 5,
+    "round1Redraw": true
+   }
+  },
+  {
+   "id": "defend-stronghold",
+   "name": "Defend Stronghold",
+   "summary": "From round 2, hold your home at the end of your opponent's turn, with a bonus if no enemies are in your deployment zone.",
+   "sim": {
+    "test": "stronghold",
+    "at": "opponent",
+    "vp": 3,
+    "bonus": 2,
+    "round1Reshuffle": true
+   }
+  },
+  {
+   "id": "centre-ground",
+   "name": "Centre Ground",
+   "summary": "Have a unit near the centre with enemies kept away.",
+   "sim": {
+    "test": "centre",
+    "at": "your",
+    "near": 3,
+    "far": 6,
+    "vp": 3,
+    "vpFar": 5
+   }
+  },
+  {
+   "id": "display-of-might",
+   "name": "Display of Might",
+   "summary": "Have more units wholly in No Man's Land than your opponent; worth more at the end of their turn.",
+   "sim": {
+    "test": "moreInNml",
+    "at": "either",
+    "your": 2,
+    "opponent": 5
+   }
+  },
+  {
+   "id": "behind-enemy-lines",
+   "name": "Behind Enemy Lines",
+   "summary": "Have units wholly in the enemy deployment zone.",
+   "sim": {
+    "test": "inEnemyZone",
+    "at": "your",
+    "per": 3,
+    "max": 5,
+    "round1Redraw": true
+   }
+  },
+  {
+   "id": "outflank",
+   "name": "Outflank",
+   "summary": "Have units near the battlefield edges, outside your territory; more for two on opposite edges.",
+   "sim": {
+    "test": "outflank",
+    "at": "your",
+    "edge": 6,
+    "vp": 3,
+    "vpBoth": 5
+   }
+  },
+  {
+   "id": "a-tempting-target",
+   "name": "A Tempting Target",
+   "summary": "Hold the No Man's Land objective your opponent picks for you.",
+   "sim": {
+    "test": "temptingTarget",
+    "at": "your",
+    "vp": 5
+   }
+  },
+  {
+   "id": "burden-of-trust",
+   "name": "Burden of Trust",
+   "summary": "Guard objectives with your units and still hold them at the end of your opponent's turn.",
+   "sim": {
+    "test": "guarded",
+    "at": "opponent",
+    "per": 2,
+    "max": 5
+   }
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "summary": "Keep a chosen unit outside your deployment zone, more outside your territory, at the end of your opponent's turn.",
+   "sim": {
+    "test": "beacon",
+    "at": "opponent",
+    "vp": 3,
+    "vpFar": 5
+   }
+  },
+  {
+   "id": "plunder",
+   "name": "Plunder",
+   "summary": "Plunder a terrain area outside your territory (an action in your Shooting phase).",
+   "sim": {
+    "test": null
+   }
+  },
+  {
+   "id": "cleanse",
+   "name": "Cleanse",
+   "summary": "Cleanse objectives outside your home (an action in your Shooting phase).",
+   "sim": {
+    "test": null
+   }
+  }
+ ]
+}

@@ -28,6 +28,8 @@ datasheets (data/armies/) ──────────────────
 | `js/sim/combat.js` | Attack sequence: hit, wound, save, damage, Feel No Pain; expected damage for the AI |
 | `js/sim/geometry.js` | Distances, line of sight, cover, movement |
 | `js/sim/mission.js` | Objective control and scoring settings |
+| `js/sim/areas.js` | Battlefield areas: home, central and expansion objectives, territories, No Man's Land, quarters |
+| `js/sim/missions.js` | Chapter Approved missions: primary scoring lines, Tactical and Fixed secondaries, caps, Battle Ready |
 | `js/sim/effects.js` | Army rules, detachment rules and stratagems: statuses (e.g. Afflicted), Command Points, secured objectives, stratagem use |
 | `js/sim/ai.js` | Decisions: who holds objectives, where to move, what to shoot, when to charge |
 | `js/sim/engine.js` | The game loop; records frames in the battle-replay format |
@@ -58,9 +60,35 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
 - **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
   last model removed.
 - **Charges**: 2D6 against the distance (must end within 1"); chargers fight first, then the sides alternate.
-- **Scoring** (adjustable on the page): primary VP for objectives held at the end of your own turn from round 2
+- **Scoring**: Chapter Approved missions (see Missions below), or simple scoring (adjustable on the page): primary VP for objectives held at the end of your own turn from round 2
   (5 per objective, up to 15 a turn and 50 a game) and kill points as a stand-in for secondaries
   (3 per unit destroyed, up to 30). Objectives stay with the last side to hold them until the other side contests.
+
+## Missions
+
+By default games are played as Chapter Approved 2026-27 missions ([js/sim/missions.js](../js/sim/missions.js)).
+Each side has its own primary mission (in the real game it's the one your Force Disposition card lists against the
+opponent's; the page lets you pick it directly) and Tactical or Fixed secondaries. Caps: 45 primary and 45
+secondary VP, at most 15 of each per round (end-of-battle VP ignores the round cap), 20 per Fixed card, plus
+10 VP each for a Battle Ready army. "Simple" scoring (objectives held and kill points) is still on the page.
+
+The cards are in [data/missions/chapter-approved-2026-27.json](../data/missions/chapter-approved-2026-27.json),
+each summed up in our own words with the scoring lines the simulator plays:
+
+| Primary line | Meaning |
+| --- | --- |
+| `when` | `command` (end of your Command phase; `r5: "turn"` moves it to the end of your turn in round 5), `turn` (end of your turn), `battle` (end of the battle) |
+| `rounds` / `from` | Which battle rounds it scores in |
+| `test` | `moreObjectives`, `perObjective`, `perNonHome`, `nonHome`, `homeBonusPerNonHome`, `perNonHomeInEnemyTerritory`, `atLeast` (`n`), `central`, `enemyHome`, `centralAndExpansion`, `gained`, `killed`, `perKill`, `killedNearObjective`, `moreKillsThanLosses`, `condemnedKilled`, `quarters`, `noEnemyInTerritory` |
+| `sim: false` | A line the simulator doesn't play (actions, operation markers); the page marks those missions "partly" |
+
+Secondary cards say when they score (`at`: `your`, `opponent` or `either` turn's end) and how (`test`). Tactical:
+two cards drawn at the start of each Command phase, cards achieved are discarded, unscorable ones (no targets,
+or actions such as Plunder and Cleanse) are discarded for 1 CP at the end of your turn, and once per battle one
+is swapped for 1 CP. Round 1 redraws Forward Position and Behind Enemy Lines and must redraw Defend Stronghold.
+Fixed: the AI takes the two cards the enemy army offers most VP for. Beacon, Burden of Trust and A Tempting
+Target are approximated (the AI picks the unit, the guarded objectives and the tempting objective). The AI
+doesn't yet move to score secondaries; it plays for objectives and kills as before.
 
 ## Army effects
 
@@ -94,9 +122,10 @@ results show how often each stratagem was used.
 ## What it doesn't model (yet)
 
 Stratagems and rules without a `sim` description (core stratagems included; so are Violent Crescendo, Dark
-Apparitions and Strategic Commander's extra CP); falling back; abilities that don't map to a universal rule; real mission and
-secondary cards; battle-shock; reserves, Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and
-consolidation; terrain slowing movement; Pistol, Hazardous, Precision, Lance and Extra Attacks; one model's choice
+Apparitions and Strategic Commander's extra CP); falling back; actions and operation markers; Twist cards; the AI
+moving on purpose to score secondaries; abilities that don't map to a universal rule; battle-shock; reserves,
+Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and consolidation; terrain slowing movement; Pistol,
+Hazardous, Precision, Lance and Extra Attacks; one model's choice
 between several ranged weapon profiles. The Rules page marks each rule's status. These come with
 the datasheet effects and the coach.
 
