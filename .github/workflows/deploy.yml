@@ -51,6 +51,9 @@ jobs:
       - name: Check the target folder is ours
         if: steps.on.outputs.go == 'true'
         run: |
+          # First: can GitHub log in at all? (Keeps a refused key from looking like a folder problem.)
+          ssh -i ~/.ssh/deploy -p "$PORT" -o BatchMode=yes "$USER@$HOST" true \
+            || { echo "::error::The server refused the deploy key. Check that battle-deploy.pub is in the server's ~/.ssh/authorized_keys (or the hosting panel's SSH keys) for DEPLOY_USER, and that DEPLOY_KEY holds the whole private key, BEGIN and END lines included."; exit 1; }
           ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" "mkdir -p '$DEST' && cd '$DEST' && { [ -e .battle-projector ] || [ -z \"\$(ls -A)\" ]; }" \
             || { echo "::error::$DEST is not empty and has no .battle-projector marker. Use a folder of its own."; exit 1; }
       - name: Copy the site
