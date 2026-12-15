@@ -16,6 +16,7 @@
   const ListGWApp = node ? require('../list-gwapp.js') : root.ListGWApp;
   const Rules = node ? require('../rules.js') : root.Rules;
   const Grants = node ? require('../grants.js') : root.Grants;
+  const Model = node ? require('../datasheet-model.js') : root.DatasheetModel;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -222,14 +223,16 @@
 
   /**
    * Turn an army list into simulator units for `side` ("a" | "b").
-   * Returns { units, missing: [names without a datasheet], warnings }.
+   * Returns { units, missing: [names that can't be played], unfinished: [those of them with a datasheet
+   * that still has blank numbers], warnings }.
    * `groups` (optional) overrides how entries are fielded: [[index, …], …] (from a game's unit links).
    */
   function buildArmy(lib, list, side, groups) {
     const warnings = [],
-      missing = [];
+      missing = [],
+      unfinished = [];
     const faction = findFaction(lib, list.faction);
-    if (!faction) return { units: [], missing: [`faction "${list.faction}"`], warnings };
+    if (!faction) return { units: [], missing: [`faction "${list.faction}"`], unfinished, warnings };
     const fielded = groups
       ? groups.map(ix => ({ units: ix.map(i => list.units[i]), indexes: ix }))
       : ListGWApp.fielded(list).map(f => ({
@@ -256,8 +259,10 @@
         : f.units.map(() => []);
       for (const [k, entry] of f.units.entries()) {
         const ds = sheets[k];
-        if (!ds) {
+        // A datasheet with blank numbers is as good as none: never simulate a guess.
+        if (!ds || Model.gaps(ds).length) {
           missing.push(entry.name);
+          if (ds) unfinished.push(entry.name);
           ok = false;
           continue;
         }
@@ -299,7 +304,7 @@
         startM: models.length,
       });
     }
-    return { units, missing: [...new Set(missing)], warnings };
+    return { units, missing: [...new Set(missing)], unfinished: [...new Set(unfinished)], warnings };
   }
 
   const api = { makeLibrary, findFaction, findDatasheet, buildArmy, weaponFlags, unitFlags, norm };

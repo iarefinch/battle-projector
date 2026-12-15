@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Turn a 40k app list export into army-list JSON (docs/army-list-format.md).
+ * Turn a list export (40k app or New Recruit) into army-list JSON (docs/army-list-format.md).
  *
  *   node tools/parse-list.js list.txt            JSON for every list in the file
  *   node tools/parse-list.js list.txt --summary  one line per unit instead
@@ -8,6 +8,7 @@
  */
 'use strict';
 const fs = require('fs');
+const ListReader = require('../js/import/list-reader.js');
 const P = require('../js/list-gwapp.js');
 
 const [file, ...flags] = process.argv.slice(2);
@@ -18,7 +19,7 @@ if (!file) {
 const text = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
 let lists;
 try {
-  lists = P.parseAll(text);
+  lists = ListReader.lists(text);
 } catch (e) {
   console.error(e.message);
   process.exit(1);

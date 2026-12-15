@@ -1,0 +1,1295 @@
+{
+ "name": "Wardens Forward",
+ "generatedBy": "https://newrecruit.eu",
+ "roster": {
+  "name": "Wardens Forward",
+  "xmlns": "http://www.battlescribe.net/schema/rosterSchema",
+  "costs": [
+   {
+    "name": "pts",
+    "typeId": "p",
+    "value": 410
+   }
+  ],
+  "forces": [
+   {
+    "name": "Army Roster",
+    "catalogueName": "Imperium - Test Legion",
+    "selections": [
+     {
+      "id": "Battle Size",
+      "name": "Battle Size",
+      "type": "upgrade",
+      "number": 1,
+      "from": "entry",
+      "selections": [
+       {
+        "id": "1. Incursion (1000 Point limit)",
+        "name": "1. Incursion (1000 Point limit)",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry"
+       }
+      ]
+     },
+     {
+      "id": "Detachment",
+      "name": "Detachment",
+      "type": "upgrade",
+      "number": 1,
+      "from": "entry",
+      "selections": [
+       {
+        "id": "Shield Wall",
+        "name": "Shield Wall",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry",
+        "rules": [
+         {
+          "name": "Shield Wall",
+          "description": "GW-RULES-TEXT must never be kept."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "Force Disposition",
+      "name": "Force Disposition",
+      "type": "upgrade",
+      "number": 1,
+      "from": "entry",
+      "selections": [
+       {
+        "id": "Take and Hold",
+        "name": "Take and Hold",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry"
+       }
+      ]
+     },
+     {
+      "id": "Legion Captain",
+      "name": "Legion Captain",
+      "type": "model",
+      "number": 1,
+      "from": "entry",
+      "costs": [
+       {
+        "name": "pts",
+        "typeId": "p",
+        "value": 80
+       }
+      ],
+      "categories": [
+       {
+        "name": "Character",
+        "primary": true
+       },
+       {
+        "name": "Infantry",
+        "primary": false
+       },
+       {
+        "name": "Faction: Test Legion",
+        "primary": false
+       },
+       {
+        "name": "Warlord",
+        "primary": false
+       }
+      ],
+      "profiles": [
+       {
+        "name": "Legion Captain",
+        "typeName": "Unit",
+        "characteristics": [
+         {
+          "name": "M",
+          "$text": "6\"",
+          "typeId": "x"
+         },
+         {
+          "name": "T",
+          "$text": "4",
+          "typeId": "x"
+         },
+         {
+          "name": "SV",
+          "$text": "3+",
+          "typeId": "x"
+         },
+         {
+          "name": "W",
+          "$text": "5",
+          "typeId": "x"
+         },
+         {
+          "name": "LD",
+          "$text": "6+",
+          "typeId": "x"
+         },
+         {
+          "name": "OC",
+          "$text": "1",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Invulnerable Save (4+*)",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "Only against ranged attacks.",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Leader",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "This model can be attached to the following units:\n■ Shield Wardens\n■ Siege Breakers",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Rally Point",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "GW-RULES-TEXT must never be kept.",
+          "typeId": "x"
+         }
+        ]
+       }
+      ],
+      "rules": [
+       {
+        "name": "Leader",
+        "description": "GW-RULES-TEXT must never be kept."
+       },
+       {
+        "name": "Feel No Pain 6+",
+        "description": "GW-RULES-TEXT must never be kept."
+       }
+      ],
+      "selections": [
+       {
+        "id": "Warlord",
+        "name": "Warlord",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry"
+       },
+       {
+        "id": "Relic maul",
+        "name": "Relic maul",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry",
+        "profiles": [
+         {
+          "name": "➤ Relic maul - strike",
+          "typeName": "Melee Weapons",
+          "characteristics": [
+           {
+            "name": "Range",
+            "$text": "Melee",
+            "typeId": "x"
+           },
+           {
+            "name": "A",
+            "$text": "4",
+            "typeId": "x"
+           },
+           {
+            "name": "WS",
+            "$text": "2+",
+            "typeId": "x"
+           },
+           {
+            "name": "S",
+            "$text": "8",
+            "typeId": "x"
+           },
+           {
+            "name": "AP",
+            "$text": "-2",
+            "typeId": "x"
+           },
+           {
+            "name": "D",
+            "$text": "3",
+            "typeId": "x"
+           },
+           {
+            "name": "Keywords",
+            "$text": "Devastating Wounds",
+            "typeId": "x"
+           }
+          ]
+         },
+         {
+          "name": "➤ Relic maul - sweep",
+          "typeName": "Melee Weapons",
+          "characteristics": [
+           {
+            "name": "Range",
+            "$text": "Melee",
+            "typeId": "x"
+           },
+           {
+            "name": "A",
+            "$text": "8",
+            "typeId": "x"
+           },
+           {
+            "name": "WS",
+            "$text": "2+",
+            "typeId": "x"
+           },
+           {
+            "name": "S",
+            "$text": "5",
+            "typeId": "x"
+           },
+           {
+            "name": "AP",
+            "$text": "-1",
+            "typeId": "x"
+           },
+           {
+            "name": "D",
+            "$text": "1",
+            "typeId": "x"
+           },
+           {
+            "name": "Keywords",
+            "$text": "Sustained Hits 1",
+            "typeId": "x"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Iron Halo",
+        "name": "Iron Halo",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry",
+        "group": "Enhancements",
+        "costs": [
+         {
+          "name": "pts",
+          "typeId": "p",
+          "value": 20
+         }
+        ],
+        "profiles": [
+         {
+          "name": "Iron Halo",
+          "typeName": "Abilities",
+          "characteristics": [
+           {
+            "name": "Description",
+            "$text": "GW-RULES-TEXT must never be kept.",
+            "typeId": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "Shield Wardens",
+      "name": "Shield Wardens",
+      "type": "unit",
+      "number": 1,
+      "from": "entry",
+      "costs": [
+       {
+        "name": "pts",
+        "typeId": "p",
+        "value": 100
+       }
+      ],
+      "categories": [
+       {
+        "name": "Battleline",
+        "primary": true
+       },
+       {
+        "name": "Infantry",
+        "primary": false
+       },
+       {
+        "name": "Faction: Test Legion",
+        "primary": false
+       }
+      ],
+      "rules": [
+       {
+        "name": "Deep Strike",
+        "description": "GW-RULES-TEXT must never be kept."
+       },
+       {
+        "name": "Legion Doctrine",
+        "description": "GW-RULES-TEXT must never be kept."
+       }
+      ],
+      "profiles": [
+       {
+        "name": "Shield Wardens",
+        "typeName": "Unit",
+        "characteristics": [
+         {
+          "name": "M",
+          "$text": "6\"",
+          "typeId": "x"
+         },
+         {
+          "name": "T",
+          "$text": "4",
+          "typeId": "x"
+         },
+         {
+          "name": "SV",
+          "$text": "3+",
+          "typeId": "x"
+         },
+         {
+          "name": "W",
+          "$text": "2",
+          "typeId": "x"
+         },
+         {
+          "name": "LD",
+          "$text": "6+",
+          "typeId": "x"
+         },
+         {
+          "name": "OC",
+          "$text": "2",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Invulnerable Save",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "This model has a 5+ invulnerable save.",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Hold the Line",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "GW-RULES-TEXT must never be kept.",
+          "typeId": "x"
+         }
+        ]
+       }
+      ],
+      "selections": [
+       {
+        "id": "Warden Sergeant",
+        "name": "Warden Sergeant",
+        "type": "model",
+        "number": 1,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Arc pistol",
+          "name": "Arc pistol",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "➤ Arc pistol - standard",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "7",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-2",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Pistol",
+              "typeId": "x"
+             }
+            ]
+           },
+           {
+            "name": "➤ Arc pistol - overload",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "8",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-3",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Hazardous, Pistol",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Warden w/ carbine",
+        "name": "Warden w/ carbine",
+        "type": "model",
+        "number": 3,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Carbine",
+          "name": "Carbine",
+          "type": "upgrade",
+          "number": 3,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Carbine",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "24\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "rapid fire 1",
+              "typeId": "x"
+             }
+            ]
+           }
+          ],
+          "rules": [
+           {
+            "name": "Rapid Fire 1",
+            "description": "GW-RULES-TEXT must never be kept."
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 3,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Warden w/ flame projector",
+        "name": "Warden w/ flame projector",
+        "type": "model",
+        "number": 1,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Flame projector",
+          "name": "Flame projector",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Flame projector",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "D6+1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "N/A",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "5",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-1",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Ignores Cover, torrent, anti-infantry 4+",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Wargear",
+        "name": "Wargear",
+        "type": "upgrade",
+        "number": 1,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Legion banner",
+          "name": "Legion banner",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Legion banner (Aura)",
+            "typeName": "Abilities",
+            "characteristics": [
+             {
+              "name": "Description",
+              "$text": "GW-RULES-TEXT must never be kept.",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "Shield Wardens",
+      "name": "Shield Wardens",
+      "type": "unit",
+      "number": 1,
+      "from": "entry",
+      "costs": [
+       {
+        "name": "pts",
+        "typeId": "p",
+        "value": 210
+       }
+      ],
+      "categories": [
+       {
+        "name": "Battleline",
+        "primary": true
+       },
+       {
+        "name": "Infantry",
+        "primary": false
+       },
+       {
+        "name": "Faction: Test Legion",
+        "primary": false
+       }
+      ],
+      "rules": [
+       {
+        "name": "Deep Strike",
+        "description": "GW-RULES-TEXT must never be kept."
+       },
+       {
+        "name": "Legion Doctrine",
+        "description": "GW-RULES-TEXT must never be kept."
+       }
+      ],
+      "profiles": [
+       {
+        "name": "Shield Wardens",
+        "typeName": "Unit",
+        "characteristics": [
+         {
+          "name": "M",
+          "$text": "6\"",
+          "typeId": "x"
+         },
+         {
+          "name": "T",
+          "$text": "4",
+          "typeId": "x"
+         },
+         {
+          "name": "SV",
+          "$text": "3+",
+          "typeId": "x"
+         },
+         {
+          "name": "W",
+          "$text": "2",
+          "typeId": "x"
+         },
+         {
+          "name": "LD",
+          "$text": "6+",
+          "typeId": "x"
+         },
+         {
+          "name": "OC",
+          "$text": "2",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Invulnerable Save",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "This model has a 5+ invulnerable save.",
+          "typeId": "x"
+         }
+        ]
+       },
+       {
+        "name": "Hold the Line",
+        "typeName": "Abilities",
+        "characteristics": [
+         {
+          "name": "Description",
+          "$text": "GW-RULES-TEXT must never be kept.",
+          "typeId": "x"
+         }
+        ]
+       }
+      ],
+      "selections": [
+       {
+        "id": "Warden Sergeant",
+        "name": "Warden Sergeant",
+        "type": "model",
+        "number": 1,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Arc pistol",
+          "name": "Arc pistol",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "➤ Arc pistol - standard",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "7",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-2",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Pistol",
+              "typeId": "x"
+             }
+            ]
+           },
+           {
+            "name": "➤ Arc pistol - overload",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "8",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-3",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Hazardous, Pistol",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Warden w/ carbine",
+        "name": "Warden w/ carbine",
+        "type": "model",
+        "number": 8,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Carbine",
+          "name": "Carbine",
+          "type": "upgrade",
+          "number": 8,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Carbine",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "24\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "rapid fire 1",
+              "typeId": "x"
+             }
+            ]
+           }
+          ],
+          "rules": [
+           {
+            "name": "Rapid Fire 1",
+            "description": "GW-RULES-TEXT must never be kept."
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 8,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "Warden w/ flame projector",
+        "name": "Warden w/ flame projector",
+        "type": "model",
+        "number": 1,
+        "from": "entry",
+        "selections": [
+         {
+          "id": "Flame projector",
+          "name": "Flame projector",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Flame projector",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "12\"",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "D6+1",
+              "typeId": "x"
+             },
+             {
+              "name": "BS",
+              "$text": "N/A",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "5",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "-1",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "Ignores Cover, torrent, anti-infantry 4+",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "Combat blade",
+          "name": "Combat blade",
+          "type": "upgrade",
+          "number": 1,
+          "from": "entry",
+          "profiles": [
+           {
+            "name": "Combat blade",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+             {
+              "name": "Range",
+              "$text": "Melee",
+              "typeId": "x"
+             },
+             {
+              "name": "A",
+              "$text": "2",
+              "typeId": "x"
+             },
+             {
+              "name": "WS",
+              "$text": "3+",
+              "typeId": "x"
+             },
+             {
+              "name": "S",
+              "$text": "4",
+              "typeId": "x"
+             },
+             {
+              "name": "AP",
+              "$text": "0",
+              "typeId": "x"
+             },
+             {
+              "name": "D",
+              "$text": "1",
+              "typeId": "x"
+             },
+             {
+              "name": "Keywords",
+              "$text": "-",
+              "typeId": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

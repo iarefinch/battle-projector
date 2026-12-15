@@ -4,10 +4,11 @@
  * wargear options, enhancements, warlord, leaders, battle size. Every unit opens its datasheet with
  * the wargear it carries highlighted (js/datasheet-card.js).
  *
- * In editor mode (js/edit-mode.js) lists can be imported from a 40k app export, built from the
+ * In editor mode (js/edit-mode.js) lists can be imported from the 40k app or New Recruit (js/import/), built from the
  * datasheets (js/list-builder.js), edited, downloaded and deleted.
  *
- *   ArmyLists.show(ctx)   ctx: { L, slug, fac, save(path, json), remove(path, inRepo), reload() }
+ *   ArmyLists.show(ctx)   ctx: { L, slug, fac, save(path, json), remove(path, inRepo), reload(),
+ *                           addSheets(list) }
  * URL: armies.html?army=<id>&view=lists[&list=<list id>]
  */
 const ArmyLists = (() => {
@@ -72,7 +73,7 @@ const ArmyLists = (() => {
     const ls = lists();
     host().innerHTML = `<div class="row edit-only">
         <button class="btn pri" id="l-build">Build a new list</button>
-        <button class="btn" id="l-import">Import from the 40k app</button></div>
+        <button class="btn" id="l-import">Import a list</button></div>
       ${
         ls.length
           ? `<div class="cards">${ls
@@ -179,6 +180,7 @@ const ArmyLists = (() => {
       <p class="hint">Tap a unit for its datasheet; the wargear it carries is highlighted. ✦ = gains abilities from another unit or an enhancement.${
         missing(r) ? ` ${missing(r)} unit${missing(r) === 1 ? ' has' : 's have'} no datasheet typed in yet.` : ''
       }</p>
+      ${missing(r) ? '<div class="row"><button class="btn pri" id="l-sheets">Add the missing datasheets</button></div>' : ''}
       <div class="row edit-only">
         <button class="btn" id="l-edit">Edit list</button>
         <button class="btn" id="l-dl">Download</button>
@@ -191,6 +193,7 @@ const ArmyLists = (() => {
       render();
     };
     arrange(list);
+    if ($('#l-sheets')) $('#l-sheets').onclick = () => st.ctx.addSheets(list);
     $('#l-edit').onclick = () => build(list);
     $('#l-dl').onclick = () => {
       const a = document.createElement('a');
@@ -290,8 +293,8 @@ const ArmyLists = (() => {
 
   function renderImport() {
     st.mode = 'import';
-    host().innerHTML = `<div class="panel"><h3>Import a list from the 40k app</h3>
-      <p class="hint">In the app: your list → Share → copy as text. Paste it here; several lists at once are fine.</p>
+    host().innerHTML = `<div class="panel"><h3>Import a list</h3>
+      <p class="hint">From the 40k app (your list → Share → copy as text) or New Recruit (JSON or text). Several 40k app lists at once are fine.</p>
       <textarea id="l-paste" rows="10" placeholder="Paste the export here"></textarea>
       <div class="row"><button class="btn pri" id="l-read">Read</button><button class="btn" id="l-cancel">Cancel</button></div>
       <div id="l-preview"></div></div>`;
@@ -300,7 +303,13 @@ const ArmyLists = (() => {
       render();
     };
     $('#l-read').onclick = () => {
-      const read = ListGWApp.parseAll($('#l-paste').value);
+      let read;
+      try {
+        read = ListReader.lists($('#l-paste').value);
+      } catch (e) {
+        $('#l-preview').innerHTML = `<p class="msg err">${esc(e.message)}</p>`;
+        return;
+      }
       const army = st.ctx.fac().meta;
       const mine = l => [army.name, ...(army.aliases || [])].some(n => DatasheetModel.same(n, l.faction));
       $('#l-preview').innerHTML = read.length

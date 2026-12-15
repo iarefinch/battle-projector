@@ -130,7 +130,54 @@
   /** A gear choice as text: ["Plasma gun", "Power fist"] → "Plasma gun + Power fist". */
   const choiceText = c => (c || []).join(' + ');
 
+  const blank = v => v === undefined || v === null || v === '';
+  const STATS = ['M', 'T', 'Sv', 'W', 'Ld', 'OC'];
+  const isTorrent = w => (w.keywords || []).some(k => /^torrent$/i.test(String(k).trim()));
+
+  /**
+   * The numbers a datasheet still needs before it can be used in a game, in words:
+   * ["Infractor: T", "Duelling sabre: A", …]. Empty when every stat line and weapon is complete.
+   */
+  function gaps(ds) {
+    const out = [];
+    (ds.profiles || []).forEach(p =>
+      STATS.forEach(k => {
+        if (blank(p[k])) out.push(`${p.name || 'model'}: ${k}`);
+      }),
+    );
+    (ds.weapons || []).forEach(w => {
+      const miss = label => out.push(`${w.name || 'weapon'}: ${label}`);
+      if (blank(w.type)) miss('ranged or melee');
+      if (w.type === 'ranged' && blank(w.range)) miss('range');
+      if (blank(w.A)) miss('A');
+      if (blank(w.skill) && !isTorrent(w)) miss('BS/WS');
+      for (const k of ['S', 'AP', 'D']) if (blank(w[k])) miss(k);
+    });
+    return out;
+  }
+
+  /**
+   * Mark what's unfinished before saving: `draft: true` while numbers are missing, and `todo: true`
+   * on abilities with no summary in our own words yet. Both marks go once the blanks are filled.
+   */
+  function withStatus(ds) {
+    const out = { ...ds };
+    if (gaps(out).length) out.draft = true;
+    else delete out.draft;
+    if (out.abilities)
+      out.abilities = out.abilities.map(a => {
+        const { todo, ...rest } = a;
+        return rest.name && !String(rest.summary || '').trim() ? { ...rest, summary: '', todo: true } : rest;
+      });
+    return out;
+  }
+
   const api = {
+    STATS,
+    blank,
+    gaps,
+    withStatus,
+    isTorrent,
     key,
     same,
     models,

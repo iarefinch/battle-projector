@@ -74,6 +74,12 @@ localStorage (`replay.html?sim=1`, read by `js/games.js`).
 | `js/list-order.js` | Default unit order in a list (Supreme Commander, Warlord, characters, …) and saved orders (also Node) |
 | `js/army-lists.js`, `js/list-builder.js` | Armies → Lists: view, import, build |
 | `js/unit-editor-composition.js` | Datasheet form: unit sizes and points, default wargear, options |
+| `js/import/list-reader.js` | Works out a pasted list's format and returns its army lists and datasheets (also Node) |
+| `js/import/roster-json.js`, `roster-text.js`, `stat-text.js` | One reader per format: New Recruit JSON, New Recruit text, pasted stat tables (also Node) |
+| `js/import/sheet-parts.js`, `list-parts.js` | What the readers share: printed values to numbers, names, rules; list and unit shapes (also Node) |
+| `js/import/sheet-draft.js` | Outline datasheets from a list; filling gaps without overwriting (also Node) |
+| `js/import/handoff.js` | Carries a list from the simulator or Lists tab to the import panel |
+| `js/datasheet-import.js` | The "Add datasheets from a list" panel (Armies → Units) |
 | `js/rule-cards.js` | HTML cards for stratagems, enhancements, detachments, terms (Rules and Armies pages) |
 | `js/commentator/` | Booth commentary and match report ([commentator.md](commentator.md)) |
 | `js/game-index.js` | The replays library's list: games/index.json + games saved on the server |

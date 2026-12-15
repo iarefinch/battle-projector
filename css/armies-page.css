@@ -303,3 +303,50 @@ table.stats td:not(:first-child):not(:last-child) input {
 .lrow.dragging {
   opacity: 0.5;
 }
+
+/* Add datasheets from a list (js/datasheet-import.js). */
+.imp-formats {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+.imp-file {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+.imp-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.imp-file:focus-within {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+.imp-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+.imp-pick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.imp-pick input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 2px 0 0;
+}
+.imp-row summary {
+  cursor: pointer;
+  min-height: 32px;
+}

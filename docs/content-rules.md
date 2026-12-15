@@ -23,6 +23,10 @@ and to keep the project safe to publish.
 - Don't import, scrape or copy datasets that contain GW's rules text (for example old BattleScribe/BSData files,
   which were taken down by a DMCA notice in November 2026), and don't extract data from GW's apps or websites
   by automated means.
+- **Reading a player's own army list** (40k app or New Recruit export, pasted on the Armies page) is fine for names and
+  numbers only. The readers in `js/import/` drop all rules text: abilities arrive as a name with an empty summary, to be
+  written in our own words. `tests/import.test.js` checks that no description gets through. Exports themselves are never
+  committed when they contain rules text.
 - Each faction file records where its numbers were checked and against which app data version.
 
 ## Pictures and branding

@@ -4,6 +4,9 @@
  *
  *   DatasheetCheck.datasheet(ds, catalogue) → { errors: [...], notes: [...] }
  *
+ * A datasheet marked `draft` may leave numbers blank: they're one note, not errors (it can be saved, but
+ * the simulator won't use it until they're filled in).
+ *
  * Errors stop a datasheet from working; notes point out rules the catalogue doesn't know or the
  * simulator doesn't apply yet. Global `DatasheetCheck` in the browser. No DOM.
  */
@@ -16,7 +19,7 @@
   const M = node ? require('./datasheet-model.js') : root.DatasheetModel;
   const Grants = node ? require('./grants.js') : root.Grants;
 
-  const STATS = ['M', 'T', 'Sv', 'W', 'Ld', 'OC'];
+  const STATS = M.STATS;
   const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   /** Notes for a list of rule texts: unknown to the catalogue, or known but not simulated. */
@@ -46,6 +49,13 @@
     };
     need(ds && typeof ds === 'object', 'not a datasheet');
     if (!ds || typeof ds !== 'object') return { errors, notes };
+    // Blank numbers are fine while the datasheet is marked as a draft.
+    const open = v => ds.draft && M.blank(v);
+    const left = ds.draft ? M.gaps(ds) : [];
+    if (left.length)
+      notes.push(
+        `unfinished: ${left.length} number${left.length === 1 ? '' : 's'} still to fill in (${left.slice(0, 6).join(', ')}${left.length > 6 ? '…' : ''})`,
+      );
     const [fac, unit] = String(ds.id || '').split('/');
     need(
       SLUG.test(fac || '') && SLUG.test(unit || ''),
@@ -56,16 +66,17 @@
     (ds.profiles || []).forEach((p, i) => {
       const where = `profile ${p.name || i + 1}`;
       need(p.name, `${where}: name missing`);
-      STATS.forEach(k => need(Number.isFinite(p[k]), `${where}: ${k} should be a number`));
+      STATS.forEach(k => need(open(p[k]) || Number.isFinite(p[k]), `${where}: ${k} should be a number`));
       if (p.inv !== undefined && p.inv !== null)
         need(p.inv >= 2 && p.inv <= 6, `${where}: invulnerable save should be 2–6`);
     });
     (ds.weapons || []).forEach((w, i) => {
       const where = `weapon ${w.name || i + 1}`;
       need(w.name, `${where}: name missing`);
-      need(w.type === 'ranged' || w.type === 'melee', `${where}: type should be ranged or melee`);
-      if (w.type === 'ranged') need(w.range > 0, `${where}: ranged weapons need a range`);
+      need(open(w.type) || w.type === 'ranged' || w.type === 'melee', `${where}: type should be ranged or melee`);
+      if (w.type === 'ranged') need(open(w.range) || w.range > 0, `${where}: ranged weapons need a range`);
       for (const k of ['A', 'D']) {
+        if (open(w[k])) continue;
         try {
           SimRng.parse(w[k]);
         } catch (e) {
@@ -73,10 +84,9 @@
         }
       }
       // Torrent weapons hit automatically, so they may have no BS (written "N/A" on datasheets).
-      const torrent = (w.keywords || []).some(k => /^torrent$/i.test(String(k).trim()));
-      if (!(torrent && (w.skill === null || w.skill === undefined)))
+      if (!open(w.skill) && !(M.isTorrent(w) && M.blank(w.skill)))
         need(w.skill >= 2 && w.skill <= 6, `${where}: BS/WS should be 2–6`);
-      need(Number.isFinite(w.S), `${where}: S should be a number`);
+      need(open(w.S) || Number.isFinite(w.S), `${where}: S should be a number`);
       need(Number.isFinite(w.AP || 0) && (w.AP || 0) <= 0, `${where}: AP should be 0 or negative`);
       notes.push(...ruleNotes(w.keywords, catalogue, where, 'weapon'));
     });
@@ -84,7 +94,8 @@
     (ds.abilities || []).forEach((a, i) => {
       const where = `ability ${a.name || i + 1}`;
       need(a.name, `${where}: name missing`);
-      need(a.summary, `${where}: needs a short summary in your own words`);
+      if (a.todo && !a.summary) notes.push(`${where}: still to write up in your own words`);
+      else need(a.summary, `${where}: needs a short summary in your own words`);
       notes.push(...ruleNotes(a.rules, catalogue, where));
       // Choices or dice results shown as a table: { intro, rows: [{ key, effect }] }.
       if (a.table) {

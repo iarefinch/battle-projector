@@ -21,7 +21,7 @@
  <header>
   <h1>Armies</h1>
   <p class="sub">Every army in one place: its army rules, detachments (with their enhancements and stratagems), its
-  units' datasheets and saved army lists. All typed in by hand in our own words. Weapon and unit rules such as Lethal Hits come from the
+  units' datasheets and saved army lists. Rules are always in our own words. Weapon and unit rules such as Lethal Hits come from the
   <a href="rules.html">Rules</a> page.</p>
  </header>
  <div class="changes-bar"></div>
@@ -42,7 +42,11 @@
  <section id="view-detachments" class="hide"></section>
  <section id="view-lists" class="hide"></section>
  <section id="view-units" class="hide">
-  <div class="row edit-only"><button class="btn pri" id="newunit">+ New unit</button></div>
+  <div class="row edit-only">
+   <button class="btn pri" id="importunits">Add datasheets from a list</button>
+   <button class="btn" id="newunit">+ Blank datasheet</button>
+  </div>
+  <div class="row view-only"><button class="btn" id="editunits">Add or edit datasheets</button></div>
   <div class="layout">
    <aside class="panel units">
     <input type="search" id="q" placeholder="Search units" aria-label="Search units">
@@ -78,6 +82,15 @@
 <script src="js/rule-cards.js"></script>
 <script src="js/list-gwapp.js"></script>
 <script src="js/list-check.js"></script>
+<script src="js/import/sheet-parts.js"></script>
+<script src="js/import/list-parts.js"></script>
+<script src="js/import/roster-json.js"></script>
+<script src="js/import/roster-text.js"></script>
+<script src="js/import/stat-text.js"></script>
+<script src="js/import/sheet-draft.js"></script>
+<script src="js/import/list-reader.js"></script>
+<script src="js/import/handoff.js"></script>
+<script src="js/datasheet-import.js"></script>
 <script src="js/list-order.js"></script>
 <script src="js/list-build.js"></script>
 <script src="js/list-builder.js"></script>

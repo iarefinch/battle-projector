@@ -7,7 +7,10 @@ Every importer produces this same shape, so nothing downstream cares where the l
 | Source | Reader | Status |
 | --- | --- | --- |
 | Warhammer 40,000 app (Share → copy text) | [`js/list-gwapp.js`](../js/list-gwapp.js) | Done |
-| New Recruit: GW layout, JSON, WTC | | Planned |
+| New Recruit, JSON | [`js/import/roster-json.js`](../js/import/roster-json.js) | Done |
+| New Recruit, text (WTC full and compact) | [`js/import/roster-text.js`](../js/import/roster-text.js) | Done |
+
+[`js/import/list-reader.js`](../js/import/list-reader.js) works out which one a text is. Every page and `tools/parse-list.js` use it.
 
 ## Reading a 40k app export
 

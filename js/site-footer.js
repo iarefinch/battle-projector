@@ -13,7 +13,7 @@
     It is not affiliated with, endorsed, sponsored or approved by Games Workshop, and it is free and non-commercial.</p>
     <p>Warhammer 40,000, its factions, units, characters and all associated names and marks are trademarks of
     Games Workshop Limited, used here without permission. No challenge to their status is intended.</p>
-    <p>Rules and unit data on this site are typed in by hand by players. Rules are always paraphrased, never copied,
+    <p>Unit data on this site is typed in by players or read from their own army lists. Rules are always paraphrased, never copied,
     and no Games Workshop artwork or official rules text is used. They may contain mistakes or be out of date:
     always check the official Warhammer 40,000 app or your codex. <a href="${RULES}" target="_blank" rel="noopener">Content rules</a>.</p>
     <p class="fine">© ${YEAR} Battle Projector contributors · Game photos and reports belong to the players who made them.</p>`;

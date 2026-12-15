@@ -201,3 +201,10 @@ input[type='number'] {
   margin: 4px 0 0;
   padding-left: 18px;
 }
+
+/* Numbers a datasheet still needs (js/unit-editor.js): highlighted until something is typed in. */
+input.need:placeholder-shown,
+select.blank {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 18%, var(--card));
+}

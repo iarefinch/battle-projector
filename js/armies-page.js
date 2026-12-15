@@ -2,6 +2,7 @@
  * Armies page (armies.html): choose an army, browse its units and edit a datasheet with
  * js/unit-editor.js. The army's rules and detachments tabs are js/army-view.js. Saves go through js/store.js: to the save service for everyone when logged in,
  * otherwise into this browser until exported.
+ * Datasheets can also be read from army lists (js/datasheet-import.js).
  * Also adds new armies and units, and edits an army's name and other names (army.json).
  */
 (function () {
@@ -10,16 +11,9 @@
   const $ = s => document.querySelector(s);
   const esc = s =>
     String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const slug = s =>
-    String(s)
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/['’]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+  const slug = SheetParts.slug;
 
-  const st = { L: null, faction: '', file: '', work: null, q: '' };
+  const st = { L: null, faction: '', file: '', work: null, q: '', importing: false };
   const fac = () => st.L.factions[st.faction];
 
   /** Tag saying where a unit's latest version lives, or '' when it's the repo's. */
@@ -45,12 +39,17 @@
   }
   const path = file => Library.pathOf(st.faction, file);
 
+  /** The armies in the picker: the listed ones plus the one in the link. */
+  const pickable = () => {
+    const asked = new URLSearchParams(location.search).get('army');
+    return Object.keys(st.L.factions)
+      .filter(s => st.L.factions[s].meta && (listed(s) || s === asked || s === st.faction))
+      .sort();
+  };
+
   async function reload(keep = true) {
     st.L = await Library.load();
-    const asked = new URLSearchParams(location.search).get('army');
-    const slugs = Object.keys(st.L.factions)
-      .filter(s => st.L.factions[s].meta && (listed(s) || s === asked))
-      .sort();
+    const slugs = pickable();
     if (!keep || !st.L.factions[st.faction])
       st.faction =
         new URLSearchParams(location.search).get('army') ||
@@ -61,6 +60,7 @@
     renderPicker(slugs);
     renderFaction();
     renderList();
+    if (st.importing && EditMode.on) return; // keep an open import
     if (st.file && fac() && fac().units[st.file]) open(st.file);
     else renderEmpty();
   }
@@ -69,11 +69,13 @@
 
   /**
    * Which armies the picker shows: those with their rules written up, plus armies added in this
-   * browser or on the server. Armies still to write and the fictional test armies are hidden (a link
-   * with ?army=<id> still opens them).
+   * browser or on the server, or with datasheets. Armies still to write and the fictional test armies
+   * are hidden (a link with ?army=<id> still opens them), except in editor mode, which lists every army.
    */
   function listed(s) {
-    const m = st.L.factions[s].meta;
+    const f = st.L.factions[s],
+      m = f.meta;
+    if (EditMode.on || (Object.keys(f.units).length && !m.fictional)) return true;
     return (m.armyRules || []).length > 0 || !!st.L.state(Library.pathOf(s, Library.META));
   }
 
@@ -127,6 +129,7 @@
       save: (p, json) => attempt(() => Store.save(p, json)),
       remove: (p, inRepo) => attempt(() => Store.remove(p, inRepo)),
       reload: () => reload(),
+      addSheets: list => ImportHandoff.go(st.faction, { list }),
     });
     $('#facform').innerHTML = `<div class="fields">
       <label class="f">Name (as in 40k app exports)<input id="fa-name" value="${esc(m.name)}"></label>
@@ -153,6 +156,7 @@
   $('#faction').onchange = () => {
     st.faction = $('#faction').value;
     st.file = '';
+    st.importing = false;
     const u = new URL(location.href);
     u.searchParams.set('army', st.faction);
     history.replaceState(null, '', u);
@@ -161,21 +165,34 @@
     renderEmpty();
   };
 
+  /** An army.json with nothing written up yet. */
+  const blankArmy = (id, name, group = '') => ({
+    id,
+    name,
+    group,
+    aliases: [],
+    source: { checked: new Date().toISOString().slice(0, 10), sources: [], note: 'Army rules and detachments not written up yet.' },
+    armyRules: [],
+    detachments: [],
+  });
+
+  /** Save a file of an army, writing its army.json first if it has none (every army folder needs one). */
+  async function saveIn(army, file, json) {
+    const f = st.L.factions[army],
+      meta = Library.pathOf(army, Library.META);
+    if (!f.fromRepo.has(Library.META) && !st.L.state(meta)) await Store.save(meta, blankArmy(army, f.meta.name, f.meta.group));
+    await Store.save(Library.pathOf(army, file), json);
+  }
+
   $('#newfaction').onclick = () => {
     const name = prompt('Army name, exactly as in 40k app exports (e.g. Death Guard):');
     if (!name || !name.trim()) return;
     const s = slug(name);
-    if (st.L.factions[s] && st.L.factions[s].meta) return alert(`${name} already exists.`);
-    const meta = {
-      id: s,
-      name: name.trim(),
-      group: '',
-      aliases: [],
-      source: { checked: '', sources: [] },
-      armyRules: [],
-      detachments: [],
-    };
-    attempt(() => Store.save(Library.pathOf(s, Library.META), meta)).then(ok => {
+    if (st.L.factions[s] && st.L.factions[s].meta) {
+      $('#faction').value = s; // it's in the picker already: go there
+      return $('#faction').onchange();
+    }
+    attempt(() => Store.save(Library.pathOf(s, Library.META), blankArmy(s, name.trim()))).then(ok => {
       if (!ok) return;
       st.faction = s;
       st.file = '';
@@ -209,12 +226,13 @@
         .map(file => {
           const ds = f.units[file],
             p = path(file);
-          const tag = tagFor(file);
+          const left = DatasheetModel.gaps(ds).length;
+          const tag = tagFor(file) + (left ? ' <span class="tag partial">Unfinished</span>' : '');
           return `<li><button data-file="${esc(file)}" aria-current="${file === st.file}">
         <span>${esc(ds.name)} ${tag}</span>
-        <span class="sub">${esc(unitSummary(ds))}</span></button></li>`;
+        <span class="sub">${esc(unitSummary(ds))}${left ? ` · ${left} to fill in` : ''}</span></button></li>`;
         })
-        .join('') || '<li class="hint">No units yet.</li>';
+        .join('') || `<li class="hint">${q ? 'No unit by that name.' : 'No datasheets yet.'}</li>`;
     $('#unitlist')
       .querySelectorAll('[data-file]')
       .forEach(b => (b.onclick = () => open(b.dataset.file, true)));
@@ -236,28 +254,92 @@
       aliases: [],
       faction: fac().meta.name,
       keywords: [],
-      profiles: [{ name: name.trim(), M: 6, T: 4, Sv: 3, W: 2, Ld: 6, OC: 1 }],
+      profiles: [{ name: name.trim() }],
       rules: [],
       weapons: [],
       abilities: [],
       source: { checked: '', data: '' },
     };
-    attempt(() => Store.save(path(file), ds)).then(ok => {
+    attempt(() => saveIn(st.faction, file, DatasheetModel.withStatus(ds))).then(ok => {
       if (!ok) return;
+      st.importing = false;
       st.file = file;
       reload();
     });
   };
 
+  // ---------- add datasheets from a list (js/datasheet-import.js) ----------
+
+  function openImport(start) {
+    if (!fac()) return alert('Add an army first.');
+    st.importing = true;
+    st.file = '';
+    renderList();
+    const close = () => {
+      st.importing = false;
+      renderEmpty();
+    };
+    DatasheetImport.open($('#main'), {
+      L: st.L,
+      slug: st.faction,
+      start,
+      cancel: close,
+      save: (army, { sheets, list }) =>
+        attempt(async () => {
+          for (const [file, ds] of Object.entries(sheets)) await saveIn(army, file, ds);
+          if (!list) return;
+          const { warnings, ...keep } = list;
+          const base = slug(list.name) || 'list',
+            have = st.L.factions[army].lists;
+          let id = base;
+          for (let n = 2; have[`${Library.LISTS}${id}.json`]; n++) id = `${base}-${n}`;
+          await saveIn(army, `${Library.LISTS}${id}.json`, { id, ...keep });
+        }),
+      done: async ({ slug: army, files, unfinished }) => {
+        st.importing = false;
+        st.faction = army;
+        st.file = unfinished[0] || files[0] || '';
+        await reload();
+        $('#main').insertAdjacentHTML(
+          'afterbegin',
+          `<p class="msg ok" role="status">${savedText()}: ${files.length} datasheet${files.length === 1 ? '' : 's'}.${
+            unfinished.length
+              ? ` ${unfinished.length} still need${unfinished.length === 1 ? 's' : ''} numbers: the blanks are highlighted, and you can save halfway.`
+              : ' All of them are ready for the simulator.'
+          }</p>`,
+        );
+        $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    });
+    $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('#importunits').onclick = () => openImport();
+  $('#editunits').onclick = () => EditMode.set(true);
+
   // ---------- editor ----------
 
   function renderEmpty() {
-    $('#main').innerHTML =
-      `<p class="hint">${fac() ? 'Pick a unit, or add a new one.' : 'Add an army to start.'}</p>`;
+    const f = fac();
+    if (!f) {
+      $('#main').innerHTML = '<p class="hint">Add an army to start.</p>';
+      return;
+    }
+    if (Object.keys(f.units).length) {
+      $('#main').innerHTML = '<p class="hint">Pick a unit to see its datasheet.</p>';
+      return;
+    }
+    $('#main').innerHTML = `<h2>No datasheets for ${esc(f.meta.name)} yet</h2>
+      <p>The simulator needs a datasheet for every unit in a list. The quickest way is to read them from an army list.</p>
+      <div class="row"><button class="btn pri" id="empty-import">Add datasheets from a list</button></div>`;
+    $('#empty-import').onclick = () => {
+      EditMode.set(true);
+      openImport();
+    };
   }
 
   /** Open a unit: its datasheet to read, or the form in editor mode (js/edit-mode.js). */
   function open(file, scroll) {
+    st.importing = false;
     st.file = file;
     const f = fac(),
       ds = f.units[file],
@@ -265,8 +347,10 @@
       inRepo = f.fromRepo.has(file);
     if (!EditMode.on) {
       $('#main').innerHTML = `<div class="unit-head"><h2>${esc(ds.name)}</h2>
-        <span>${f.meta.fictional ? '<span class="tag fictional">Fictional</span>' : ''}</span></div>
+        <span>${f.meta.fictional ? '<span class="tag fictional">Fictional</span>' : ''}
+        <button class="btn small" id="editone">Edit</button></span></div>
         ${DatasheetCard.html(ds, { catalogue: st.L.rules })}`;
+      $('#editone').onclick = () => EditMode.set(true);
       renderList();
       if (scroll && innerWidth < 860) $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
@@ -288,7 +372,7 @@
     UnitEditor.render($('#form'), ds, {
       catalogue: st.L.rules,
       onChange: next => {
-        st.work = next;
+        st.work = DatasheetModel.withStatus(next); // blanks mark it unfinished instead of blocking the save
         check();
         $('#saved').textContent = 'Not saved yet';
       },
@@ -348,7 +432,7 @@
       $('#saved').textContent = 'No changes';
       return;
     }
-    attempt(() => Store.save(p, st.work)).then(ok => {
+    attempt(() => saveIn(st.faction, st.file, st.work)).then(ok => {
       if (ok)
         reload().then(() => {
           $('#saved').textContent = savedText();
@@ -366,13 +450,28 @@
 
   // Editor mode on or off: reopen the unit as a form or as a card.
   window.addEventListener('edit-mode', () => {
+    if (!st.L) return;
+    if (!EditMode.on) st.importing = false;
+    renderPicker(pickable());
     if (st.file && fac() && fac().units[st.file]) open(st.file);
+    else if (!st.importing) renderEmpty();
   });
 
   // Logging in or out changes where saves go and which shared edits are shown.
   window.addEventListener('account-changed', () => reload());
 
-  reload(false).catch(e => {
+  /** Arriving from the simulator or a list with datasheets to add (?add=1). */
+  function startImport() {
+    const u = new URL(location.href);
+    if (!u.searchParams.has('add')) return;
+    u.searchParams.delete('add');
+    u.searchParams.delete('edit');
+    history.replaceState(null, '', u);
+    EditMode.set(true);
+    openImport(ImportHandoff.take());
+  }
+
+  reload(false).then(startImport).catch(e => {
     $('#main').innerHTML = `<p class="msg err">Couldn't load the library: ${esc(e.message)}</p>`;
   });
 })();

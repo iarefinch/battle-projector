@@ -1,0 +1,24 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Imperium - Test Legion
++ DETACHMENT: Shield Wall
++ TOTAL ARMY POINTS: 200pts
++
++ WARLORD: Char1: Legion Captain
++ ENHANCEMENT: Iron Halo (on Char1: Legion Captain)
++ NUMBER OF UNITS: 2
++ SECONDARY: - BRING IT DOWN: (0x2)
+- ASSASSINATE: 1 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+CHARACTER
+Char1: 1x Legion Captain (100 pts)
+1 with Warlord, Relic maul
+Enhancement: Iron Halo (+20 pts)
+
+BATTLELINE
+5x Shield Wardens (100 pts)
+• 1x Warden Sergeant
+1 with Arc pistol, Combat blade
+• 4x Warden
+3 with Carbine, Combat blade
+1 with Flame projector, Combat blade

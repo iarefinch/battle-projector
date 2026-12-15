@@ -2,7 +2,7 @@
  * Simulator page (sim.html): choose two armies and a battlefield, run a batch in a Web Worker
  * (js/sim/worker.js), show the results (js/sim-results.js) and open any game in the Projector.
  *
- * Armies come from the saved army lists (Armies → Lists), pasted 40k app exports, the fictional
+ * Armies come from the saved army lists (Armies → Lists), pasted exports (40k app or New Recruit, js/import/), the fictional
  * sample lists, or a played game (its lists, board and the way units were fielded). Stats come from
  * the datasheet library.
  */
@@ -117,7 +117,7 @@
         return;
       }
       try {
-        st.lists[s] = ListGWApp.parse(text);
+        st.lists[s] = ListReader.lists(text)[0];
       } catch (e) {
         box.innerHTML = `<span class="bad">${esc(e.message)}</span>`;
         return;
@@ -134,11 +134,26 @@
     const built = SimData.buildArmy(st.lib, list, s, groups && groups.length ? groups : null);
     const fac = SimData.findFaction(st.lib, list.faction);
     if (built.missing.length) {
-      const what = fac
-        ? `No datasheets yet for: ${built.missing.join(', ')}.`
-        : `No datasheets yet for ${list.faction}.`;
+      const none = built.missing.filter(n => !built.unfinished.includes(n));
+      const what = !fac
+        ? `No datasheets yet for ${list.faction}.`
+        : [
+            none.length ? `No datasheets yet for: ${none.join(', ')}.` : '',
+            built.unfinished.length ? `Numbers still missing for: ${built.unfinished.join(', ')}.` : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
       box.innerHTML = `<span class="bad">${esc(list.name)} · ${esc(list.faction)}: ${esc(what)}</span>
-        <div class="hint">Stats are typed in by hand into the datasheet library; until then this army can't be simulated.</div>`;
+        <div class="hint">The simulator needs every unit's stats.</div>
+        ${fac ? `<div class="row"><button class="btn" data-sheets>${none.length ? 'Add the missing datasheets' : 'Fill in the missing numbers'}</button></div>` : ''}`;
+      const go = box.querySelector('[data-sheets]');
+      if (go)
+        go.onclick = () => {
+          // A pasted New Recruit export holds the stats as well: pass on the text, not just the list.
+          const typed = !saved && !st.fromGame && $(`#l${s}`).value.trim();
+          if (none.length || typed) ImportHandoff.go(fac.slug, typed ? { text: typed } : { list });
+          else location.href = `armies.html?army=${encodeURIComponent(fac.slug)}&view=units&edit=1`;
+        };
       return;
     }
     st.armies[s] = built.units;

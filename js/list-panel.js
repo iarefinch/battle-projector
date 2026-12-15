@@ -1,8 +1,8 @@
 /**
- * Army lists panel (Import / export tab): paste one or more 40k app exports, check what was read,
+ * Army lists panel (Import / export tab): paste one or more lists (40k app or New Recruit), check what was read,
  * and attach a list to side A or B of the open game (stored in sides.<a|b>.list). Attaching also links
  * the side's units to list entries (units[].list) where the match is unambiguous.
- * Parsing is done by js/list-gwapp.js and matching by js/list-link.js; this file only handles the panel.
+ * Parsing is done by js/import/list-reader.js and matching by js/list-link.js; this file only handles the panel.
  */
 const listPanel = (() => {
   let parsed = []; // lists read from the last paste
@@ -100,10 +100,7 @@ const listPanel = (() => {
     const text = $('#lpaste').value;
     $('#lmsg').innerHTML = '';
     try {
-      parsed = ListGWApp.parseAll(text);
-      if (!ListGWApp.looksLike(text))
-        $('#lmsg').innerHTML =
-          '<p class="hint">This doesn’t look like a 40k app export; check what was read below.</p>';
+      parsed = ListReader.lists(text);
     } catch (e) {
       parsed = [];
       $('#lmsg').innerHTML = `<p class="hint">${esc(e.message)}</p>`;

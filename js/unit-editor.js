@@ -41,6 +41,9 @@ const UnitEditor = (() => {
     return /^-?\d+$/.test(t) ? Number(t) : t;
   };
 
+  /** Marks a number the datasheet needs: css/editor.css highlights it while it's empty. */
+  const need = yes => (yes ? 'class="need" placeholder="?"' : '');
+
   function render(el, original, { catalogue, onChange }) {
     const ds = JSON.parse(JSON.stringify(original));
     ds.profiles = ds.profiles || [];
@@ -67,7 +70,7 @@ const UnitEditor = (() => {
             .map(
               (p, i) => `<tr>
             <td><input data-p="${i}" data-k="name" value="${esc(p.name)}" aria-label="Model name"></td>
-            ${STATS.map(([k, l]) => `<td><input data-p="${i}" data-k="${k}" value="${esc(p[k] ?? '')}" inputmode="numeric" aria-label="${l}"></td>`).join('')}
+            ${STATS.map(([k, l]) => `<td><input ${need(k !== 'inv')} data-p="${i}" data-k="${k}" value="${esc(p[k] ?? '')}" inputmode="numeric" aria-label="${l}"></td>`).join('')}
             <td><button class="btn small" data-delp="${i}" aria-label="Remove ${esc(p.name)}">×</button></td></tr>`,
             )
             .join('')}</tbody>
@@ -87,13 +90,15 @@ const UnitEditor = (() => {
             (w, i) => `<div class="weapon">
           <div class="fields">
             <label class="f wide2">Weapon<input data-w="${i}" data-k="name" value="${esc(w.name)}"></label>
-            <label class="f">Type<select data-w="${i}" data-k="type">
+            <label class="f">Type<select ${w.type ? '' : 'class="blank"'} data-w="${i}" data-k="type">
+              ${w.type ? '' : '<option value="" selected>?</option>'}
               <option value="ranged" ${w.type === 'ranged' ? 'selected' : ''}>Ranged</option>
-              <option value="melee" ${w.type === 'melee' ? 'selected' : ''}>Melee</option></select></label>
+              <option value="melee" ${w.type === 'melee' ? 'selected' : ''}>Melee</option>
+              <option value="wargear">Not a weapon</option></select></label>
             ${WSTATS.map(([k, l]) =>
               k === 'range' && w.type === 'melee'
                 ? ''
-                : `<label class="f">${l}<input data-w="${i}" data-k="${k}" value="${esc(w[k] ?? '')}"></label>`,
+                : `<label class="f">${l}<input ${need(k !== 'skill' || !DatasheetModel.isTorrent(w))} data-w="${i}" data-k="${k}" value="${esc(w[k] ?? '')}"></label>`,
             ).join('')}
           </div>
           <div class="wrules" data-wr="${i}"></div>
@@ -117,7 +122,7 @@ const UnitEditor = (() => {
           )
           .join('')}</div>
         <button class="btn small" id="adda">+ Ability</button>
-        <p class="hint">If an ability works like a universal rule (e.g. it gives Feel No Pain 5+), add that rule so the simulator can use it.</p>
+        <p class="hint">Leave the text empty to come back to it later. If an ability works like a universal rule (e.g. it gives Feel No Pain 5+), add that rule so the simulator can use it.</p>
 
         <h3>Source</h3>
         <div class="fields">
@@ -164,7 +169,7 @@ const UnitEditor = (() => {
           }),
       );
       el.querySelector('#addp').onclick = () => {
-        const last = ds.profiles[ds.profiles.length - 1] || { M: 6, T: 4, Sv: 3, W: 2, Ld: 6, OC: 1 };
+        const last = ds.profiles[ds.profiles.length - 1] || {}; // same numbers as the model above
         ds.profiles.push({ ...last, name: '' });
         draw();
         changed();
@@ -187,7 +192,12 @@ const UnitEditor = (() => {
           const w = ds.weapons[+inp.dataset.w],
             k = inp.dataset.k;
           if (k === 'name') w.name = inp.value;
-          else if (k === 'type') {
+          else if (k === 'type' && inp.value === 'wargear') {
+            // An icon or instrument that came in with the weapons: move it to "Other wargear".
+            ds.weapons.splice(+inp.dataset.w, 1);
+            if (w.name) ds.wargear = [...new Set([...(ds.wargear || []), w.name])];
+            draw();
+          } else if (k === 'type') {
             w.type = inp.value;
             if (w.type === 'melee') w.range = 0;
             draw();
@@ -225,12 +235,6 @@ const UnitEditor = (() => {
         ds.weapons.push({
           name: '',
           type: 'ranged',
-          range: 24,
-          A: 1,
-          skill: 3,
-          S: 4,
-          AP: 0,
-          D: 1,
           keywords: [],
         });
         draw();
@@ -241,11 +245,6 @@ const UnitEditor = (() => {
           name: '',
           type: 'melee',
           range: 0,
-          A: 1,
-          skill: 3,
-          S: 4,
-          AP: 0,
-          D: 1,
           keywords: [],
         });
         draw();

@@ -74,6 +74,8 @@ The rules part (army rules, detachments, enhancements, stratagems) is described 
 | `composition` | What the unit is made of and what it costs: `models` `[{ profile, min, max }]` (one per model type) and `points` `[{ models, points }]` (one per unit size the app offers) |
 | `loadout` | Each model type's default wargear: `[{ profile, gear: ["Carbine", "Combat blade"] }]` |
 | `options` | Wargear swaps: `[{ summary, profile?, replace: [...], choices: [[...], ...], per?, max? }]`. `summary` is **in our own words**; `profile` = which models (none = any); `replace` = gear given up (none = an extra); `choices` = alternatives, each a list of gear; `per` N = one per N models in the unit; `max` N = at most N; `bySize` `{ "5": 1, "7": 2, "10": 3 }` = the limit at each unit size (wins over the others; an unlisted size uses the nearest smaller one); `unique: true` = each choice at most once (pools of different weapons); none = every model |
+| `draft` | `true` while numbers are still blank (set and cleared when saving). It can be saved and shown, but the simulator treats the unit as having no datasheet |
+| `abilities[].todo` | `true` on an ability known by name only, its `summary` still to be written in our own words |
 | `source` | Where the numbers were checked, and the app data version |
 
 Example of the unit-building part (the fictional Shield Wardens):
@@ -98,6 +100,22 @@ Options whose limits depend on the unit size, with a pool of weapons that can ea
 
 Army lists are checked against these (js/list-check.js) and built from them (js/list-build.js). The rules
 behind them are in js/datasheet-model.js, which the page, the checks and the builder share.
+
+### Filling datasheets from a list
+
+Armies → Units → **Add datasheets from a list** (editor mode) reads a pasted list or a file, shows what it would add and
+saves what you tick. The simulator and Armies → Lists link there when a list has units without a datasheet.
+
+| Source | Filled in |
+| --- | --- |
+| New Recruit, JSON | Stat lines, weapons, rules, ability names, who a leader can join, the sizes and points in the list |
+| New Recruit printout (text of the PDF or page), or any stat tables | Stat lines, weapons, rules and ability names |
+| 40k app, New Recruit text (WTC layouts) | Names, models, gear, sizes and points; stats stay blank |
+
+- What a list doesn't say stays blank. Nothing is guessed.
+- An existing datasheet only has its gaps filled. Where the list disagrees with a number, yours is kept and the difference shown.
+- Not in any export: default wargear, wargear options, sizes the list doesn't use. Add those in the form.
+- New Recruit may already have applied a leader's or enhancement's effects; the panel says which units to check.
 
 ### Naming and special cases
 

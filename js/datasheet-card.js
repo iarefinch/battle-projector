@@ -21,7 +21,9 @@ const DatasheetCard = (() => {
   const esc = s =>
     String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const plus = v => (v === undefined || v === null || v === '' ? '–' : `${v}+`);
-  const ap = v => (v ? String(v) : '0');
+  const ap = v => (v === undefined || v === null ? '–' : v ? String(v) : '0');
+  /** A number, or a dash while it's still to be typed in (unfinished datasheets). */
+  const num = (v, unit = '') => (v === undefined || v === null || v === '' ? '–' : `${esc(v)}${unit}`);
   const M = () => DatasheetModel;
   const G = () => (typeof Grants !== 'undefined' ? Grants : null);
   const low = s => String(s || '').toLowerCase();
@@ -77,9 +79,9 @@ const DatasheetCard = (() => {
       <tbody>${show
         .map(
           p =>
-            `<tr><td>${esc(p.name)}</td><td>${esc(p.M)}"</td><td>${esc(p.T)}</td><td>${plus(p.Sv)}</td><td>${esc(p.W)}</td><td>${plus(
+            `<tr><td>${esc(p.name)}</td><td>${num(p.M, '"')}</td><td>${num(p.T)}</td><td>${plus(p.Sv)}</td><td>${num(p.W)}</td><td>${plus(
               p.Ld,
-            )}</td><td>${esc(p.OC)}</td>${inv ? `<td>${p.inv ? plus(p.inv) : '–'}</td>` : ''}</tr>`,
+            )}</td><td>${num(p.OC)}</td>${inv ? `<td>${p.inv ? plus(p.inv) : '–'}</td>` : ''}</tr>`,
         )
         .join('')}</tbody></table></div>`;
   }
@@ -111,29 +113,30 @@ const DatasheetCard = (() => {
   function weaponsTable(ds, catalogue, carried, granted) {
     const rows = type =>
       (ds.weapons || [])
-        .filter(w => w.type === type)
+        .filter(w => (w.type || '') === type)
         .map(w => {
           const n = carried ? Object.entries(carried).find(([g]) => M().same(g, w.name) || M().same(g, M().base(w.name))) : null;
           const cls = carried ? (n ? 'carried' : 'unused') : '';
           const gs = G() ? G().forWeapon(granted, w) : [];
           const tags = [...(w.keywords || []).map(k => ruleTag(k, catalogue)), ...gainedOnWeapon(w, granted).map(x => gainedTag(x, catalogue))];
-          const cell = (k, v) => modded(v, k, gs) || esc(v);
+          const cell = (k, v) => modded(v, k, gs) || num(v);
           return `<tr class="${cls}"><td>${n && n[1] > 1 ? `<b>${n[1]}×</b> ` : ''}${esc(w.name)}${
             tags.length ? `<div class="wk">${tags.join('')}</div>` : ''
-          }</td><td>${type === 'melee' ? 'Melee' : `${esc(w.range)}"`}</td><td>${cell('A', w.A)}</td><td>${plus(w.skill)}</td><td>${cell(
+          }</td><td>${type === 'melee' ? 'Melee' : num(w.range, '"')}</td><td>${cell('A', w.A)}</td><td>${plus(w.skill)}</td><td>${cell(
             'S',
             w.S,
           )}</td><td>${modded(w.AP, 'AP', gs) || ap(w.AP)}</td><td>${cell('D', w.D)}</td></tr>`;
         })
         .join('');
     const r = rows('ranged'),
-      m = rows('melee');
-    if (!r && !m) return '';
+      m = rows('melee'),
+      open = rows(''); // unfinished datasheets: not yet marked ranged or melee
+    if (!r && !m && !open) return '';
     const head = label =>
       `<tr class="wt"><th>${label}</th><th>Range</th><th>A</th><th>${label === 'Ranged' ? 'BS' : 'WS'}</th><th>S</th><th>AP</th><th>D</th></tr>`;
     return `<div class="tablewrap"><table class="ds-weapons">${r ? `<thead>${head('Ranged')}</thead><tbody>${r}</tbody>` : ''}${
       m ? `<thead>${head('Melee')}</thead><tbody>${m}</tbody>` : ''
-    }</table></div>`;
+    }${open ? `<thead>${head('Ranged or melee?')}</thead><tbody>${open}</tbody>` : ''}</table></div>`;
   }
 
   /**
@@ -144,7 +147,7 @@ const DatasheetCard = (() => {
     const others = granted.filter(g => !ownGrant(ds, g));
     const unit = [
       ...(ds.rules || []).map(t => ruleTag(t, catalogue)),
-      ...(ds.abilities || []).map(a => tag(a.name, { what: a.summary, kind: attached && gives(a) ? 'abil active' : 'abil' })),
+      ...(ds.abilities || []).map(a => tag(a.name, { what: a.summary || 'Not written up yet.', kind: attached && gives(a) ? 'abil active' : 'abil' })),
       ...others.flatMap(g => (g.unitRules || []).map(t => ruleTag(t, catalogue, sourceOf(g)))),
       ...others.filter(g => g.note).map(g => tag(g.from.name, { what: cap(g.note), from: giver(g), kind: 'abil' })),
     ];
@@ -186,7 +189,7 @@ const DatasheetCard = (() => {
     const own = (ds.abilities || []).map(a => {
       const active = attached && gives(a);
       return `<li class="${active ? 'active' : ''}"><b>${esc(a.name)}</b>${active ? ' <span class="tag on">Active in this list</span>' : ''}<br>${pop(
-        a.table && a.table.intro ? a.table.intro : a.summary,
+        a.table && a.table.intro ? a.table.intro : a.summary || 'Not written up yet.',
       )}${(a.rules || []).length ? ` ${a.rules.map(t => ruleTag(t, catalogue)).join('')}` : ''}${abilityTable(a.table)}</li>`;
     });
     // From others: general abilities (notes) and unit rules; weapon rules show on the weapons instead.
@@ -225,7 +228,9 @@ const DatasheetCard = (() => {
   }
 
   function html(ds, { catalogue, carried, granted = [], attached = false, list = false } = {}) {
+    const left = M().gaps(ds).length;
     return `<div class="ds-card">
+      ${left ? `<p class="ds-unfinished">Unfinished: ${left} number${left === 1 ? '' : 's'} still to fill in. The simulator can't use it yet.</p>` : ''}
       ${list ? '' : `<div class="ds-points">${pointsLine(ds)}</div>`}
       ${(ds.keywords || []).length ? `<p class="ds-kw">${ds.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join('')}</p>` : ''}
       ${statsTable(ds)}

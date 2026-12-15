@@ -209,3 +209,11 @@ button.tag:hover {
   color: light-dark(#1d4a33, #a9e0c2);
   font-weight: 600;
 }
+
+/* Datasheets with numbers still to fill in. */
+.ds-unfinished {
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
