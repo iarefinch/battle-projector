@@ -144,3 +144,17 @@ test('missions: whole games score within the caps and stay reproducible', () => 
   const simple = SimEngine.play({ board: BOARD, armies: { a, b }, seed: 1, first: 'a' });
   assert.equal(simple.mission, null);
 });
+
+test('deployment: a crowded zone still places every unit (seed 188 of the 7 Dec armies once failed)', () => {
+  const lib = loadLibraryFs();
+  const g = read('games/2026-12-07-death-guard-vs-emperors-children.json');
+  const armies = {};
+  for (const s of ['a', 'b']) {
+    const linked = g.units.filter(u => u.side === s && Array.isArray(u.list)).map(u => u.list);
+    armies[s] = SimData.buildArmy(lib, g.sides[s].list, s, linked.length ? linked : undefined).units;
+  }
+  const mission = { deck: DECK, primary: { a: 'unstoppable-force', b: 'meatgrinder' } };
+  const r = SimEngine.play({ board: g.board, armies, seed: 188, first: 'b', mission, record: true });
+  assert.ok(r.rounds >= 1, 'the game is played through');
+  assert.ok(r.units.every(u => u.pos && Number.isFinite(u.pos.x)), 'every unit has a spot');
+});

@@ -78,7 +78,7 @@
     for (const u of order) {
       const zone = (st.board.zones && st.board.zones[u.side]) || halves[u.side];
       let best = null,
-        bestScore = -1;
+        bestScore = -Infinity; // a crowded zone may only offer overlapping spots: still take the best
       for (let k = 0; k < 24; k++) {
         // a few tries; keep the spot furthest from friends
         const p = SimGeo.randomIn(zone, st.rng, st.board, u.r);
