@@ -15,6 +15,8 @@ function loadLibraryFs(dir = path.join(DATA, 'armies')) {
   for (const [slug, fac] of Object.entries(index.factions || {})) {
     for (const f of fac.units || [])
       files[`${slug}/${f}`] = JSON.parse(fs.readFileSync(path.join(dir, slug, f), 'utf8'));
+    const army = path.join(dir, slug, 'army.json');
+    if (fs.existsSync(army)) files[`${slug}/army.json`] = JSON.parse(fs.readFileSync(army, 'utf8'));
   }
   const rules = JSON.parse(fs.readFileSync(path.join(DATA, 'rules', 'rules.json'), 'utf8'));
   return SimData.makeLibrary(index, files, rules);

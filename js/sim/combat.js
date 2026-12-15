@@ -66,6 +66,9 @@
     return per * Math.floor(alive(target).length / 5);
   }
 
+  /** A model's Feel No Pain (its own, or one it gained); units built without per-model values use the unit's. */
+  const fnpOf = (u, m) => (m && m.fnp !== undefined ? m.fnp : u.fnp) || null;
+
   const hasKeyword = (u, kw) => [...u.kw].some(k => k.toLowerCase() === kw.toLowerCase());
 
   /**
@@ -74,14 +77,14 @@
    * Returns { lost: wounds removed, slain: models killed }.
    */
   function applyDamage(target, dmg, carry, rng) {
-    const saved = () => target.fnp && rng.d6() >= target.fnp; // Feel No Pain, per point of damage
+    const saved = m => fnpOf(target, m) && rng.d6() >= fnpOf(target, m); // Feel No Pain, per point of damage
     let lost = 0,
       slain = 0;
     if (!carry) {
       const m = target.models.find(x => x.w > 0);
       if (!m) return { lost, slain };
       let d = 0;
-      for (let i = 0; i < dmg; i++) if (!saved()) d++;
+      for (let i = 0; i < dmg; i++) if (!saved(m)) d++;
       d = Math.min(d, m.w); // excess damage on one model is lost
       m.w -= d;
       lost = d;
@@ -92,7 +95,7 @@
       // mortal wounds spill into the next model
       const m = target.models.find(x => x.w > 0);
       if (!m) break;
-      if (saved()) continue;
+      if (saved(m)) continue;
       m.w--;
       lost++;
       if (m.w <= 0) slain++;
@@ -204,7 +207,7 @@
       SimRng.mean(weapon.D) + (f.melta && halfRange ? SimRng.mean(f.melta) : 0),
       m.profile.W,
     );
-    const fnp = target.fnp ? (target.fnp - 1) / 6 : 1;
+    const fnp = fnpOf(target, m) ? (fnpOf(target, m) - 1) / 6 : 1;
     return wounds * pFail * dmg * fnp;
   }
 

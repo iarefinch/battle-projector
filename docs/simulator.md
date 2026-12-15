@@ -48,7 +48,11 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
   ranged attacks (11th edition; it no longer changes the save), Heavy +1 if the shooter stayed still.
   Weapon keywords: see [datasheet format](datasheet-format.md#weapon-keywords-the-simulator-understands).
 - **Unit rules** (from the datasheet and from abilities): Feel No Pain, Stealth (always counts as in cover against ranged attacks),
-  Lone Operative (only shot from within 12" when on its own), Fights First.
+  Lone Operative (only shot from within 12" when on its own), Fights First. Feel No Pain belongs to each model, so a
+  leader's own doesn't protect his bodyguard.
+- **What units gain** ([js/grants.js](../js/grants.js)): from leaders and bodyguards while attached, and from the
+  enhancements of the list's detachment (army.json): weapon keywords, changed weapon numbers, critical hits on 5+,
+  and unit rules such as Feel No Pain. Effects written only as a `note` aren't simulated.
 - **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
   last model removed.
 - **Charges**: 2D6 against the distance (must end within 1"); chargers fight first, then the sides alternate.

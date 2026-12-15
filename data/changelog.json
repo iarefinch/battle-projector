@@ -11,6 +11,16 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "area": "simulator",
+   "title": "Enhancements and gained abilities in the simulator",
+   "items": [
+    "The simulator now applies enhancements from the list's detachment (e.g. Daemon Weapon of Nurgle, Furnace of Plagues, Revolting Regeneration)",
+    "Unit rules a unit gains from another work too: the Lord of Contagion gets Feel No Pain 4+ from his Deathshroud",
+    "Feel No Pain now belongs to each model, so a leader's own no longer protects his whole unit"
+   ]
+  },
+  {
+   "date": "2026-12-15",
    "area": "foundations",
    "title": "Death Guard checked against the December update",
    "items": [
