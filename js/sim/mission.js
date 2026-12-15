@@ -20,6 +20,7 @@
     primaryMax: 50, // cap per game
     perKill: 3, // secondary stand-in: VP per enemy unit destroyed
     secondaryMax: 30,
+    cpPerCommand: 1, // Command Points both players gain in each Command phase
   };
 
   /** Battlefield used when none is chosen: no terrain, 18" deployment strips, five objectives. */
@@ -51,14 +52,21 @@
     solid: [],
   };
 
-  /** Total Objective Control of a unit's living models. */
-  const oc = u => u.models.reduce((n, m) => n + (m.w > 0 ? m.profile.OC || 0 : 0), 0);
+  /** Total Objective Control of a unit's living models (a rule's -1 OC leaves each model at least 1). */
+  const oc = u => {
+    const mod = (u.mods && u.mods.OC) || 0;
+    return u.models.reduce((n, m) => {
+      if (m.w <= 0 || !m.profile.OC) return n;
+      return n + (mod ? Math.max(1, m.profile.OC + mod) : m.profile.OC);
+    }, 0);
+  };
 
   /**
    * Control of each objective: "a", "b" or "" (nobody, or a tie). A side keeps an objective it
    * already held while the other side doesn't out-number it (sticky control is common in missions).
+   * `secured` ({ a: [index…], b: […] }, e.g. from a detachment rule) also stays with its side on a tie.
    */
-  function control(board, units, previous, cfg = DEFAULTS) {
+  function control(board, units, previous, cfg = DEFAULTS, secured = null) {
     return (board.objectives || []).map((o, i) => {
       const sum = { a: 0, b: 0 };
       for (const u of units) {
@@ -67,7 +75,9 @@
       }
       if (sum.a > sum.b) return 'a';
       if (sum.b > sum.a) return 'b';
-      return sum.a === 0 && previous ? previous[i] || '' : '';
+      const was = previous ? previous[i] || '' : '';
+      if (was && secured && (secured[was] || []).includes(i)) return was;
+      return sum.a === 0 ? was : '';
     });
   }
 

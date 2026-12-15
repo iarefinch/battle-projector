@@ -55,6 +55,18 @@ const SimResults = (() => {
     return `<table><thead><tr><th>Unit</th><th class="n">Points</th><th class="n">Survives</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  /** Stratagems each side used, on average per game (js/sim/effects.js); nothing when neither side has any. */
+  function strats(stats, names) {
+    const sides = ['a', 'b'].filter(s => ((stats.strats || {})[s] || []).length);
+    if (!sides.length) return '';
+    const rows = sides
+      .flatMap(s => stats.strats[s].map(x => `<tr><td>${esc(names[s])}</td><td>${esc(x.name)}</td><td class="n">${fmt(x.perGame)}</td></tr>`))
+      .join('');
+    return `<h3 style="margin-top:18px">Stratagems used</h3>
+      <table><thead><tr><th>Side</th><th>Stratagem</th><th class="n">Per game</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="hint">Used by simple rules when they pay off. Only stratagems written up for the simulator are used.</p>`;
+  }
+
   /**
    * Render into `el`. ctx: { names: {a, b}, units: [all sim units], seconds }.
    * Watch buttons carry data-seed / data-first for the page to handle.
@@ -105,6 +117,7 @@ const SimResults = (() => {
       <div class="watch">${watch}</div>
       <h3 style="margin-top:18px">Unit survival</h3>
       ${survival(stats, ctx.units)}
+      ${strats(stats, names)}
       <p class="hint">${stats.n.toLocaleString('en-GB')} games, seeds ${stats.seedStart}–${stats.seedStart + stats.n - 1}${ctx.seconds ? `, ${fmt(ctx.seconds)} s` : ''}.</p>`;
   }
 

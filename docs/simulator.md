@@ -28,12 +28,14 @@ datasheets (data/armies/) ──────────────────
 | `js/sim/combat.js` | Attack sequence: hit, wound, save, damage, Feel No Pain; expected damage for the AI |
 | `js/sim/geometry.js` | Distances, line of sight, cover, movement |
 | `js/sim/mission.js` | Objective control and scoring settings |
+| `js/sim/effects.js` | Army rules, detachment rules and stratagems: statuses (e.g. Afflicted), Command Points, secured objectives, stratagem use |
 | `js/sim/ai.js` | Decisions: who holds objectives, where to move, what to shoot, when to charge |
 | `js/sim/engine.js` | The game loop; records frames in the battle-replay format |
 | `js/sim/batch.js` | Many games → win rates, averages, margins, unit survival, seeds worth watching |
 | `js/sim/worker.js` | Runs batches in a Web Worker so the page stays responsive |
 
-All of them run unchanged in the browser, the worker and Node, and are covered by `tests/sim.test.js`.
+All of them run unchanged in the browser, the worker and Node, and are covered by `tests/sim.test.js` and
+`tests/sim-effects.test.js`.
 
 ## What it models
 
@@ -60,9 +62,31 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
   (5 per objective, up to 15 a turn and 50 a game) and kill points as a stand-in for secondaries
   (3 per unit destroyed, up to 30). Objectives stay with the last side to hold them until the other side contests.
 
+## Army effects
+
+Army rules, detachment rules and stratagems are written up in each army.json in our own words. The parts the
+simulator applies carry a `sim` description beside the text ([js/sim/effects.js](../js/sim/effects.js)):
+
+| Where | `sim` | Example |
+| --- | --- | --- |
+| Army rule | `status`, `range` (`byRound`, `max`), `effects` on enemies with the status | Nurgle's Gift: enemies within 3"/6"/9" are Afflicted, -1 Toughness |
+| Army rule option | `effects` added to the status; the list's `choices` picks one, else the first | Rattlejoint Ague: `{ "Sv": 1 }` |
+| Detachment rule | `secureObjective`, `status` | Worldblight: secures a held objective; enemies on it are Afflicted |
+| Stratagem | `use` (`defend`, `attack`, `command`), `effects`, optional `phase`, `keyword`, `vsStatus` | Disgustingly Resilient: `{ "use": "defend", "effects": { "damage": -1 } }` |
+
+Status effects: `T`, `Sv` (worse by n), `M`, `OC` (to a minimum of 1 per model), `hitMelee` and `hitRanged` (to the
+unit's own attacks), `givesCover` (its ranged targets count as in cover). Stratagem effects: `damage` (to attacks
+on the unit, never below 1), `rerollHits`, `rerollWounds`, `statusRange` (inches until your next Command phase).
+
+Each turn starts with a Command phase: both players gain 1 CP (`cpPerCommand`), then the active side secures an
+objective and uses command stratagems. Stratagems are used by simple rules: each once per phase, one per unit
+per phase, CP paid. A defensive one goes on a unit worth 100+ points facing an attack that could take 30% of its
+wounds; Plaguesurge when the extra range reaches another enemy unit; attack re-rolls whenever they apply. The
+results show how often each stratagem was used.
+
 ## What it doesn't model (yet)
 
-Detachment rules, stratagems and CP use; abilities that don't map to a universal rule; real mission and
+Stratagems and rules without a `sim` description (core stratagems included); abilities that don't map to a universal rule; real mission and
 secondary cards; battle-shock; reserves, Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and
 consolidation; terrain slowing movement; Pistol, Hazardous, Precision, Lance and Extra Attacks; one model's choice
 between several ranged weapon profiles. The Rules page marks each rule's status. These come with

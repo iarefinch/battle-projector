@@ -12,6 +12,18 @@
   {
    "date": "2026-12-15",
    "area": "simulator",
+   "title": "Army rules, detachment rules and stratagems in the simulator",
+   "items": [
+    "Each turn now starts with a Command phase: both players gain 1 CP",
+    "Death Guard's Nurgle's Gift works: enemies within Contagion Range (3\", 6\", then 9\") are Afflicted, -1 Toughness plus the chosen Plague",
+    "Virulent Vectorium's Worldblight secures an objective the Death Guard hold, and enemies on it are Afflicted",
+    "The simulator uses Disgustingly Resilient, Plaguesurge and Creeping Blight when they pay off; the results show how often",
+    "Rules are written up for the simulator in army.json beside their text, so other armies can follow"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "simulator",
    "title": "Enhancements and gained abilities in the simulator",
    "items": [
     "The simulator now applies enhancements from the list's detachment (e.g. Daemon Weapon of Nurgle, Furnace of Plagues, Revolting Regeneration)",

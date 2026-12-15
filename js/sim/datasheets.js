@@ -16,6 +16,7 @@
   const ListGWApp = node ? require('../list-gwapp.js') : root.ListGWApp;
   const Rules = node ? require('../rules.js') : root.Rules;
   const Grants = node ? require('../grants.js') : root.Grants;
+  const SimEffects = node ? require('./effects.js') : root.SimEffects;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -243,6 +244,9 @@
     const detachments = ((faction.army && faction.army.detachments) || []).filter(d =>
       (list.detachments || []).some(x => norm(x.name) === norm(d.name)),
     );
+    // Army rules, detachment rule and stratagems the simulator applies (js/sim/effects.js); every unit
+    // carries the same object, so it survives being copied to the worker.
+    const armyFx = SimEffects ? SimEffects.fromArmy(faction.army, list) : null;
     const taken = new Set(),
       units = [];
     for (const f of fielded) {
@@ -303,6 +307,7 @@
         fightsFirst: flagsSeen.length > 0 && flagsSeen.every(x => x.fightsFirst),
         loneOperative: flagsSeen.length === 1 && flagsSeen[0].loneOperative,
         models,
+        armyFx,
         r: footprint(models),
         startW: models.reduce((n, m) => n + m.w, 0),
         startM: models.length,

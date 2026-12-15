@@ -24,6 +24,7 @@
     const games = [];
     const unitIds = [...opts.armies.a, ...opts.armies.b].map(u => u.id);
     const survived = Object.fromEntries(unitIds.map(id => [id, 0]));
+    const strats = { a: {}, b: {} }; // stratagem name -> times used, per side
 
     for (let i = 0; i < n; i++) {
       const seed = seedStart + i;
@@ -47,6 +48,7 @@
         secondary: r.secondary,
         rounds: r.rounds,
       });
+      (r.strats || [[], []]).forEach((list, k) => list.forEach(s => (strats['ab'[k]][s] = (strats['ab'[k]][s] || 0) + 1)));
       const lost = new Set([...r.lost.a, ...r.lost.b]);
       unitIds.forEach(id => {
         if (!lost.has(id)) survived[id]++;
@@ -111,6 +113,15 @@
       avgSecondary: avg('secondary'),
       margin: { median: median.vp[0] - median.vp[1], buckets },
       survival: Object.fromEntries(unitIds.map(id => [id, pct(survived[id], n)])),
+      // Average uses per game of each stratagem, per side, most used first.
+      strats: Object.fromEntries(
+        ['a', 'b'].map(s => [
+          s,
+          Object.entries(strats[s])
+            .sort((x, y) => y[1] - x[1])
+            .map(([name, times]) => ({ name, perGame: Math.round((100 * times) / n) / 100 })),
+        ]),
+      ),
       watch,
       firstOf,
     };

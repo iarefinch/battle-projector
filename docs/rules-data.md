@@ -32,7 +32,8 @@ Every effect follows the same shorthand so they read alike:
   `effect`, optional `limits`. Effect first says what changes, e.g. "Attacks against it: -1 Damage."
 - **Enhancements:** `name`, `points`, `effect`, optional `restriction` (who can take it).
 - **Detachments:** `id` (slug of the name), `name`, `dp` (detachment points), `rule {name, effect}`,
-  `enhancements`, `stratagems`, optional `note`.
+  `enhancements`, `stratagems`, optional `note`. Army rules, their options, detachment rules and stratagems can
+  carry a `sim` description for the simulator ([simulator](simulator.md#army-effects)); the text is still what people read.
 - **Army rules:** `name`, `effect`, optional `options` (e.g. the Plagues, the Ka'tah stances).
 - Numbers and dice stay exact (`+1 to hit`, `D3 MW`, `6"`); abbreviations: MW mortal wounds, CP, DP, A, S, AP, D.
   Weapon abilities in square brackets: `[Sustained Hits 1]`.
