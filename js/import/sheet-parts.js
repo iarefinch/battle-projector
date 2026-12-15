@@ -38,8 +38,14 @@
       .replace(/\s*[([]x?\d+[)\]]/g, '') // counts some printouts add: "Boltgun (x3)", "Leader[1]"
       .replace(/\s+[-–—]\s+/g, ' – ');
 
+  /** A name without the copies a printout adds: "Noise Marines (x5)" → "Noise Marines". */
+  const uncounted = s => name(s).replace(/\s*\(x\d+\)$/i, '');
+
+  /** Is it the same name, give or take a plural? "Noise Marine" and "Noise Marines". */
+  const alike = (a, b) => M.same(String(a).replace(/s\b/gi, ''), String(b).replace(/s\b/gi, ''));
+
   /** A model row's name without the kit some apps add: "Plague Marine w/ plasma gun" → "Plague Marine". */
-  const modelName = s => name(s).split(/\s+w\/\s*/i)[0];
+  const modelName = s => uncounted(s).split(/\s+w\/\s*/i)[0];
 
   /** `5"`, `3+`, `20+"`, `-` (cannot move) → a number, or undefined when there's none to read. */
   function number(v, dash) {
@@ -141,6 +147,8 @@
   const api = {
     slug,
     name,
+    uncounted,
+    alike,
     weaponName,
     modelName,
     number,

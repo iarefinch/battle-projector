@@ -1,0 +1,99 @@
+{
+ "id": "emperors-children/lord-kakophonist",
+ "name": "Lord Kakophonist",
+ "keywords": [
+  "Chaos",
+  "Character",
+  "Grenades",
+  "Infantry",
+  "Lord Kakophonist",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Lord Kakophonist",
+   "M": 6,
+   "T": 6,
+   "Sv": 2,
+   "W": 6,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "rules": [
+  "Leader"
+ ],
+ "weapons": [
+  {
+   "name": "Screamer pistol",
+   "type": "ranged",
+   "range": 12,
+   "A": 3,
+   "skill": 2,
+   "S": 5,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Ignores Cover",
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Close combat weapon",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 2,
+   "S": 5,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Obsessive Annunciation",
+   "summary": "While he leads a unit, its ranged weapons gain [Sustained Hits 1].",
+   "grants": [
+    {
+     "to": "unit",
+     "weapons": "ranged",
+     "rules": [
+      "Sustained Hits 1"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Doom Siren",
+   "summary": "After his unit shoots, pick one enemy Infantry unit it hit and roll three D6: every 4+ is a mortal wound. If it takes any, it also takes a Battle-shock test."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Lord Kakophonist",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 70
+   }
+  ]
+ },
+ "leader": {
+  "canLead": [
+   "Chaos Terminators",
+   "Noise Marines"
+  ]
+ },
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

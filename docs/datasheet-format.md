@@ -108,6 +108,7 @@ saves what you tick. The simulator and Armies → Lists link there when a list h
 
 | Source | Filled in |
 | --- | --- |
+| New Recruit, web page (.html with unit cards) | Stat lines, weapons, rules, ability names, the sizes and points in the list. Not who a leader can join |
 | New Recruit, JSON | Stat lines, weapons, rules, ability names, who a leader can join, the sizes and points in the list |
 | New Recruit printout (text of the PDF or page), or any stat tables | Stat lines, weapons, rules and ability names |
 | 40k app, New Recruit text (WTC layouts) | Names, models, gear, sizes and points; stats stay blank |

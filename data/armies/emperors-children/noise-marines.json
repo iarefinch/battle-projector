@@ -1,0 +1,119 @@
+{
+ "id": "emperors-children/noise-marines",
+ "name": "Noise Marines",
+ "keywords": [
+  "Chaos",
+  "Infantry",
+  "Noise Marines",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Disharmonist",
+   "M": 6,
+   "T": 5,
+   "Sv": 3,
+   "W": 3,
+   "Ld": 6,
+   "OC": 1
+  },
+  {
+   "name": "Noise Marine",
+   "M": 6,
+   "T": 5,
+   "Sv": 3,
+   "W": 3,
+   "Ld": 6,
+   "OC": 1
+  }
+ ],
+ "rules": [],
+ "weapons": [
+  {
+   "name": "Close combat weapon",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 5,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  },
+  {
+   "name": "Sonic blaster",
+   "type": "ranged",
+   "range": 18,
+   "A": 3,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 2,
+   "keywords": [
+    "Ignores Cover"
+   ]
+  },
+  {
+   "name": "Blastmaster – varied frequency",
+   "type": "ranged",
+   "range": 18,
+   "A": 6,
+   "skill": 3,
+   "S": 6,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Ignores Cover"
+   ]
+  },
+  {
+   "name": "Blastmaster – single frequency",
+   "type": "ranged",
+   "range": 18,
+   "A": 3,
+   "skill": 3,
+   "S": 10,
+   "AP": -2,
+   "D": 3,
+   "keywords": [
+    "Ignores Cover"
+   ]
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Terrifying Crescendo",
+   "summary": "After it shoots, pick one enemy unit it hit: that unit is -1 on Battle-shock and Leadership tests until your next Shooting phase."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Disharmonist",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Noise Marine",
+    "min": 5,
+    "max": 5
+   }
+  ],
+  "points": [
+   {
+    "models": 6,
+    "points": 150
+   },
+   {
+    "models": 6,
+    "points": 165,
+    "from": 3
+   }
+  ]
+ },
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

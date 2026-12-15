@@ -91,7 +91,7 @@ test('game snapshot: a game keeps the datasheets, detachment and rules it was pl
   const game = json('games/2026-12-07-death-guard-vs-emperors-children.json');
   const snap = game.sides.a.snapshot;
   assert.ok(snap, 'the 7 Dec game has a Death Guard snapshot');
-  assert.equal(game.sides.b.snapshot, undefined, "no Emperor's Children datasheets yet");
+  assert.equal(game.sides.b.snapshot.datasheets.length, 10, "and one for Emperor's Children");
   // Every list entry finds its datasheet in the snapshot.
   for (const u of game.sides.a.list.units) assert.ok(GameSnapshot.datasheet(snap, u.name), u.name);
   assert.deepEqual(snap.army.detachments.map(d => d.name), ['Virulent Vectorium']);

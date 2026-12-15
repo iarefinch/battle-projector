@@ -2589,6 +2589,1460 @@
      "version": "v2.8.1",
      "data": "v995"
     }
+   },
+   "snapshot": {
+    "taken": "2026-12-15",
+    "datasheets": [
+     {
+      "id": "emperors-children/daemon-prince-of-slaanesh-with-wings",
+      "name": "Daemon Prince of Slaanesh with Wings",
+      "keywords": [
+       "Chaos",
+       "Character",
+       "Daemon",
+       "Daemon Prince with Wings",
+       "Fly",
+       "Monster",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Daemon Prince of Slaanesh with Wings",
+        "M": 14,
+        "T": 9,
+        "Sv": 2,
+        "W": 10,
+        "Ld": 6,
+        "OC": 3,
+        "inv": 4
+       }
+      ],
+      "rules": [
+       "Deadly Demise D3",
+       "Deep Strike"
+      ],
+      "weapons": [
+       {
+        "name": "Hellforged weapons – strike",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 2,
+        "S": 8,
+        "AP": -2,
+        "D": 3,
+        "keywords": []
+       },
+       {
+        "name": "Hellforged weapons – sweep",
+        "type": "melee",
+        "range": 0,
+        "A": 14,
+        "skill": 2,
+        "S": 6,
+        "AP": 0,
+        "D": 1,
+        "keywords": []
+       },
+       {
+        "name": "Infernal cannon",
+        "type": "ranged",
+        "range": 24,
+        "A": 3,
+        "skill": 2,
+        "S": 5,
+        "AP": -1,
+        "D": 2,
+        "keywords": []
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Daemonic Destruction",
+        "summary": "When he ends a charge, pick one enemy unit he is engaged with and roll a D6 for each wound he has left: every 4+ is a mortal wound, up to 6."
+       },
+       {
+        "name": "Stimulated by Pain",
+        "summary": "Attacks allocated to him do 1 less Damage."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Daemon Prince of Slaanesh with Wings",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "points": [
+        {
+         "models": 1,
+         "points": 190
+        },
+        {
+         "models": 1,
+         "points": 210,
+         "from": 2
+        }
+       ]
+      },
+      "loadout": [
+       {
+        "profile": "Daemon Prince of Slaanesh with Wings",
+        "gear": [
+         "Hellforged weapons",
+         "Infernal cannon"
+        ]
+       }
+      ],
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/keeper-of-secrets",
+      "name": "Keeper of Secrets",
+      "keywords": [
+       "Chaos",
+       "Character",
+       "Daemon",
+       "Keeper of Secrets",
+       "Monster",
+       "Psyker",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Keeper of Secrets",
+        "M": 14,
+        "T": 10,
+        "Sv": 5,
+        "W": 18,
+        "Ld": 6,
+        "OC": 5,
+        "inv": 4
+       }
+      ],
+      "rules": [
+       "Deadly Demise D6",
+       "Deep Strike"
+      ],
+      "weapons": [
+       {
+        "name": "Phantasmagoria – witchfire",
+        "type": "ranged",
+        "range": 18,
+        "A": 6,
+        "skill": 2,
+        "S": 6,
+        "AP": -2,
+        "D": 1,
+        "keywords": [
+         "Devastating Wounds",
+         "Psychic"
+        ]
+       },
+       {
+        "name": "Phantasmagoria – focused witchfire",
+        "type": "ranged",
+        "range": 18,
+        "A": 9,
+        "skill": 2,
+        "S": 6,
+        "AP": -2,
+        "D": 1,
+        "keywords": [
+         "Devastating Wounds",
+         "Hazardous",
+         "Psychic"
+        ]
+       },
+       {
+        "name": "Snapping claws",
+        "type": "melee",
+        "range": 0,
+        "A": 4,
+        "skill": 2,
+        "S": 6,
+        "AP": -2,
+        "D": 3,
+        "keywords": [
+         "Devastating Wounds",
+         "Extra Attacks"
+        ]
+       },
+       {
+        "name": "Witstealer sword",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 2,
+        "S": 8,
+        "AP": -2,
+        "D": 3,
+        "keywords": []
+       },
+       {
+        "name": "Living whip",
+        "type": "ranged",
+        "range": 12,
+        "A": 6,
+        "skill": 2,
+        "S": 6,
+        "AP": -1,
+        "D": 2,
+        "keywords": [
+         "Assault"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Daemon Lord of Slaanesh (Aura)",
+        "summary": "Friendly Legions of Excess units within 6\": the AP of their melee weapons is 1 better."
+       },
+       {
+        "name": "Mesmerising Form",
+        "summary": "Attacks against it are -1 to hit."
+       },
+       {
+        "name": "Damaged: 1-6 wounds remaining",
+        "summary": "With 1–6 wounds left, its own attacks are -1 to hit."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Keeper of Secrets",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "points": [
+        {
+         "models": 1,
+         "points": 265
+        },
+        {
+         "models": 1,
+         "points": 280,
+         "from": 3
+        }
+       ]
+      },
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/lord-exultant",
+      "name": "Lord Exultant",
+      "keywords": [
+       "Chaos",
+       "Character",
+       "Grenades",
+       "Infantry",
+       "Lord Exultant",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Lord Exultant",
+        "M": 7,
+        "T": 5,
+        "Sv": 3,
+        "W": 5,
+        "Ld": 6,
+        "OC": 1,
+        "inv": 4
+       }
+      ],
+      "rules": [
+       "Leader"
+      ],
+      "weapons": [
+       {
+        "name": "Bolt pistol",
+        "type": "ranged",
+        "range": 12,
+        "A": 1,
+        "skill": 2,
+        "S": 5,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Pistol"
+        ]
+       },
+       {
+        "name": "Close combat weapon",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 2,
+        "S": 5,
+        "AP": 0,
+        "D": 1,
+        "keywords": []
+       },
+       {
+        "name": "Phoenix power spear",
+        "type": "melee",
+        "range": 0,
+        "A": 5,
+        "skill": 2,
+        "S": 7,
+        "AP": -2,
+        "D": 2,
+        "keywords": [
+         "Lance"
+        ]
+       },
+       {
+        "name": "Rapture lash",
+        "type": "melee",
+        "range": 0,
+        "A": 4,
+        "skill": 2,
+        "S": 4,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Extra Attacks"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Perfectionists",
+        "summary": "While he leads a unit, the weapons of every model in it gain [Lethal Hits].",
+        "grants": [
+         {
+          "to": "unit",
+          "weapons": "all",
+          "rules": [
+           "Lethal Hits"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Euphoric Strikes",
+        "summary": "Once per battle, as the Fight phase starts: until it ends, his melee weapons have +3 Attacks and 1 better AP."
+       },
+       {
+        "name": "Lord of the Host",
+        "summary": "If he starts the battle leading an Emperor's Children Battleline unit, he gains Infiltrators and Scouts 6\"."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Lord Exultant",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "points": [
+        {
+         "models": 1,
+         "points": 95
+        },
+        {
+         "models": 1,
+         "points": 105,
+         "from": 3
+        }
+       ]
+      },
+      "leader": {
+       "canLead": [
+        "Infractors",
+        "Tormentors"
+       ]
+      },
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/lord-kakophonist",
+      "name": "Lord Kakophonist",
+      "keywords": [
+       "Chaos",
+       "Character",
+       "Grenades",
+       "Infantry",
+       "Lord Kakophonist",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Lord Kakophonist",
+        "M": 6,
+        "T": 6,
+        "Sv": 2,
+        "W": 6,
+        "Ld": 6,
+        "OC": 1,
+        "inv": 4
+       }
+      ],
+      "rules": [
+       "Leader"
+      ],
+      "weapons": [
+       {
+        "name": "Screamer pistol",
+        "type": "ranged",
+        "range": 12,
+        "A": 3,
+        "skill": 2,
+        "S": 5,
+        "AP": -1,
+        "D": 2,
+        "keywords": [
+         "Ignores Cover",
+         "Pistol"
+        ]
+       },
+       {
+        "name": "Close combat weapon",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 2,
+        "S": 5,
+        "AP": 0,
+        "D": 1,
+        "keywords": []
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Obsessive Annunciation",
+        "summary": "While he leads a unit, its ranged weapons gain [Sustained Hits 1].",
+        "grants": [
+         {
+          "to": "unit",
+          "weapons": "ranged",
+          "rules": [
+           "Sustained Hits 1"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Doom Siren",
+        "summary": "After his unit shoots, pick one enemy Infantry unit it hit and roll three D6: every 4+ is a mortal wound. If it takes any, it also takes a Battle-shock test."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Lord Kakophonist",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "points": [
+        {
+         "models": 1,
+         "points": 70
+        }
+       ]
+      },
+      "leader": {
+       "canLead": [
+        "Chaos Terminators",
+        "Noise Marines"
+       ]
+      },
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/lucius-the-eternal",
+      "name": "Lucius the Eternal",
+      "keywords": [
+       "Chaos",
+       "Character",
+       "Epic Hero",
+       "Infantry",
+       "Lucius the Eternal",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Lucius the Eternal",
+        "M": 8,
+        "T": 6,
+        "Sv": 2,
+        "W": 6,
+        "Ld": 6,
+        "OC": 1,
+        "inv": 4
+       }
+      ],
+      "rules": [
+       "Leader",
+       "Feel No Pain 5+",
+       "Lone Operative"
+      ],
+      "weapons": [
+       {
+        "name": "Blade of the Laer",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 2,
+        "S": 8,
+        "AP": -3,
+        "D": 3,
+        "keywords": [
+         "Precision"
+        ]
+       },
+       {
+        "name": "Lash of Torment",
+        "type": "melee",
+        "range": 0,
+        "A": 10,
+        "skill": 2,
+        "S": 4,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Sustained Hits 1"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Duellist's Hubris",
+        "summary": "While he isn't leading a unit, he has Fights First in the Fight phase.",
+        "rules": [
+         "Fights First"
+        ]
+       },
+       {
+        "name": "A Challenge Worthy of Skill",
+        "summary": "He can re-roll hit and wound rolls against Characters, Monsters and Walkers."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Lucius the Eternal",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "points": [
+        {
+         "models": 1,
+         "points": 130
+        }
+       ]
+      },
+      "leader": {
+       "canLead": [
+        "Flawless Blades"
+       ]
+      },
+      "loadout": [
+       {
+        "profile": "Lucius the Eternal",
+        "gear": [
+         "Blade of the Laer",
+         "Lash of Torment"
+        ]
+       }
+      ],
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/daemonettes",
+      "name": "Daemonettes",
+      "keywords": [
+       "Battleline",
+       "Chaos",
+       "Daemon",
+       "Daemonettes",
+       "Infantry",
+       "Slaanesh",
+       "Summoned"
+      ],
+      "profiles": [
+       {
+        "name": "Alluress",
+        "M": 9,
+        "T": 3,
+        "Sv": 7,
+        "W": 1,
+        "Ld": 7,
+        "OC": 1,
+        "inv": 5
+       },
+       {
+        "name": "Daemonette",
+        "M": 9,
+        "T": 3,
+        "Sv": 7,
+        "W": 1,
+        "Ld": 7,
+        "OC": 1,
+        "inv": 5
+       }
+      ],
+      "rules": [
+       "Deep Strike",
+       "Fights First"
+      ],
+      "weapons": [
+       {
+        "name": "Slashing claws",
+        "type": "melee",
+        "range": 0,
+        "A": 3,
+        "skill": 3,
+        "S": 4,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Devastating Wounds"
+        ]
+       }
+      ],
+      "wargear": [
+       "Daemonic Icon",
+       "Instrument of Chaos"
+      ],
+      "abilities": [
+       {
+        "name": "Horrifying Beauty",
+        "summary": "As the Fight phase starts, each enemy unit engaged with a unit that has this ability takes a Battle-shock test (-1 if it is below half strength)."
+       },
+       {
+        "name": "Daemonic Icon",
+        "summary": "With the icon, the whole unit has Leadership 6+."
+       },
+       {
+        "name": "Instrument of Chaos",
+        "summary": "With the instrument, +1 to the unit's charge rolls."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Alluress",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "profile": "Daemonette",
+         "min": 9,
+         "max": 9
+        }
+       ],
+       "points": [
+        {
+         "models": 10,
+         "points": 90
+        }
+       ]
+      },
+      "loadout": [
+       {
+        "profile": "Alluress",
+        "gear": [
+         "Slashing claws"
+        ]
+       },
+       {
+        "profile": "Daemonette",
+        "gear": [
+         "Slashing claws"
+        ]
+       }
+      ],
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/infractors",
+      "name": "Infractors",
+      "keywords": [
+       "Battleline",
+       "Chaos",
+       "Grenades",
+       "Infantry",
+       "Infractors",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Obsessionist",
+        "M": 7,
+        "T": 5,
+        "Sv": 3,
+        "W": 2,
+        "Ld": 6,
+        "OC": 2
+       },
+       {
+        "name": "Infractor",
+        "M": 7,
+        "T": 5,
+        "Sv": 3,
+        "W": 2,
+        "Ld": 6,
+        "OC": 2
+       }
+      ],
+      "rules": [
+       "Scouts 6\""
+      ],
+      "weapons": [
+       {
+        "name": "Power sword",
+        "type": "melee",
+        "range": 0,
+        "A": 4,
+        "skill": 3,
+        "S": 5,
+        "AP": -2,
+        "D": 1,
+        "keywords": [
+         "Precision"
+        ]
+       },
+       {
+        "name": "Bolt pistol",
+        "type": "ranged",
+        "range": 12,
+        "A": 1,
+        "skill": 3,
+        "S": 5,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Pistol"
+        ]
+       },
+       {
+        "name": "Duelling sabre",
+        "type": "melee",
+        "range": 0,
+        "A": 4,
+        "skill": 3,
+        "S": 5,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Precision"
+        ]
+       },
+       {
+        "name": "Rapture lash",
+        "type": "melee",
+        "range": 0,
+        "A": 6,
+        "skill": 3,
+        "S": 4,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Precision"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Excessive Assault",
+        "summary": "Melee attacks re-roll wound rolls of 1, or can re-roll any wound roll against a unit in range of an objective."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Obsessionist",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "profile": "Infractor",
+         "min": 4,
+         "max": 9
+        }
+       ],
+       "points": [
+        {
+         "models": 5,
+         "points": 90
+        },
+        {
+         "models": 10,
+         "points": 175
+        }
+       ]
+      },
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/fiends",
+      "name": "Fiends",
+      "keywords": [
+       "Beast",
+       "Chaos",
+       "Daemon",
+       "Fiends",
+       "Slaanesh",
+       "Summoned"
+      ],
+      "profiles": [
+       {
+        "name": "Blissbringer",
+        "M": 12,
+        "T": 5,
+        "Sv": 7,
+        "W": 4,
+        "Ld": 7,
+        "OC": 2,
+        "inv": 5
+       },
+       {
+        "name": "Fiend",
+        "M": 12,
+        "T": 5,
+        "Sv": 7,
+        "W": 4,
+        "Ld": 7,
+        "OC": 2,
+        "inv": 5,
+        "aliases": [
+         "Fiends"
+        ]
+       }
+      ],
+      "rules": [
+       "Deep Strike"
+      ],
+      "weapons": [
+       {
+        "name": "Barbed tail and dissecting claws",
+        "type": "melee",
+        "range": 0,
+        "A": 5,
+        "skill": 3,
+        "S": 5,
+        "AP": -2,
+        "D": 2,
+        "keywords": [
+         "Devastating Wounds"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Soporific Musk",
+        "summary": "Enemy units other than Monsters and Vehicles that Fall Back while engaged with this unit take a Desperate Escape test for every model, at -1 if they are Battle-shocked."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Blissbringer",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "profile": "Fiend",
+         "min": 2,
+         "max": 5
+        }
+       ],
+       "points": [
+        {
+         "models": 3,
+         "points": 90
+        },
+        {
+         "models": 6,
+         "points": 180
+        }
+       ]
+      },
+      "loadout": [
+       {
+        "profile": "Blissbringer",
+        "gear": [
+         "Barbed tail and dissecting claws"
+        ]
+       },
+       {
+        "profile": "Fiend",
+        "gear": [
+         "Barbed tail and dissecting claws"
+        ]
+       }
+      ],
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/noise-marines",
+      "name": "Noise Marines",
+      "keywords": [
+       "Chaos",
+       "Infantry",
+       "Noise Marines",
+       "Slaanesh"
+      ],
+      "profiles": [
+       {
+        "name": "Disharmonist",
+        "M": 6,
+        "T": 5,
+        "Sv": 3,
+        "W": 3,
+        "Ld": 6,
+        "OC": 1
+       },
+       {
+        "name": "Noise Marine",
+        "M": 6,
+        "T": 5,
+        "Sv": 3,
+        "W": 3,
+        "Ld": 6,
+        "OC": 1
+       }
+      ],
+      "rules": [],
+      "weapons": [
+       {
+        "name": "Close combat weapon",
+        "type": "melee",
+        "range": 0,
+        "A": 3,
+        "skill": 3,
+        "S": 5,
+        "AP": 0,
+        "D": 1,
+        "keywords": []
+       },
+       {
+        "name": "Sonic blaster",
+        "type": "ranged",
+        "range": 18,
+        "A": 3,
+        "skill": 3,
+        "S": 5,
+        "AP": -1,
+        "D": 2,
+        "keywords": [
+         "Ignores Cover"
+        ]
+       },
+       {
+        "name": "Blastmaster – varied frequency",
+        "type": "ranged",
+        "range": 18,
+        "A": 6,
+        "skill": 3,
+        "S": 6,
+        "AP": -2,
+        "D": 1,
+        "keywords": [
+         "Ignores Cover"
+        ]
+       },
+       {
+        "name": "Blastmaster – single frequency",
+        "type": "ranged",
+        "range": 18,
+        "A": 3,
+        "skill": 3,
+        "S": 10,
+        "AP": -2,
+        "D": 3,
+        "keywords": [
+         "Ignores Cover"
+        ]
+       }
+      ],
+      "abilities": [
+       {
+        "name": "Terrifying Crescendo",
+        "summary": "After it shoots, pick one enemy unit it hit: that unit is -1 on Battle-shock and Leadership tests until your next Shooting phase."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Disharmonist",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "profile": "Noise Marine",
+         "min": 5,
+         "max": 5
+        }
+       ],
+       "points": [
+        {
+         "models": 6,
+         "points": 150
+        },
+        {
+         "models": 6,
+         "points": 165,
+         "from": 3
+        }
+       ]
+      },
+      "faction": "Emperor's Children"
+     },
+     {
+      "id": "emperors-children/seekers",
+      "name": "Seekers",
+      "keywords": [
+       "Chaos",
+       "Daemon",
+       "Mounted",
+       "Seekers",
+       "Slaanesh",
+       "Summoned"
+      ],
+      "profiles": [
+       {
+        "name": "Heartseeker",
+        "M": 14,
+        "T": 4,
+        "Sv": 7,
+        "W": 2,
+        "Ld": 7,
+        "OC": 1,
+        "inv": 5
+       },
+       {
+        "name": "Seeker",
+        "M": 14,
+        "T": 4,
+        "Sv": 7,
+        "W": 2,
+        "Ld": 7,
+        "OC": 1,
+        "inv": 5
+       }
+      ],
+      "rules": [
+       "Deep Strike",
+       "Scouts 9\""
+      ],
+      "weapons": [
+       {
+        "name": "Lashing tongues",
+        "type": "melee",
+        "range": 0,
+        "A": 2,
+        "skill": 4,
+        "S": 4,
+        "AP": 0,
+        "D": 1,
+        "keywords": [
+         "Extra Attacks",
+         "Lethal Hits"
+        ],
+        "aliases": [
+         "Lashing tongue"
+        ]
+       },
+       {
+        "name": "Slashing claws",
+        "type": "melee",
+        "range": 0,
+        "A": 3,
+        "skill": 3,
+        "S": 4,
+        "AP": -1,
+        "D": 1,
+        "keywords": [
+         "Devastating Wounds"
+        ]
+       }
+      ],
+      "wargear": [
+       "Daemonic Icon",
+       "Instrument of Chaos"
+      ],
+      "abilities": [
+       {
+        "name": "Unholy Speed",
+        "summary": "Can re-roll its Advance and charge rolls."
+       },
+       {
+        "name": "Daemonic Icon",
+        "summary": "With the icon, the whole unit has Leadership 6+."
+       },
+       {
+        "name": "Instrument of Chaos",
+        "summary": "With the instrument, +1 to the unit's charge rolls."
+       }
+      ],
+      "composition": {
+       "models": [
+        {
+         "profile": "Heartseeker",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "profile": "Seeker",
+         "min": 4,
+         "max": 9
+        }
+       ],
+       "points": [
+        {
+         "models": 5,
+         "points": 85
+        },
+        {
+         "models": 10,
+         "points": 155
+        }
+       ]
+      },
+      "loadout": [
+       {
+        "profile": "Heartseeker",
+        "gear": [
+         "Lashing tongues",
+         "Slashing claws"
+        ]
+       },
+       {
+        "profile": "Seeker",
+        "gear": [
+         "Lashing tongues",
+         "Slashing claws"
+        ]
+       }
+      ],
+      "faction": "Emperor's Children"
+     }
+    ],
+    "army": {
+     "name": "Emperor's Children",
+     "armyRules": [
+      {
+       "name": "Thrill Seekers",
+       "effect": "Your units can shoot and declare charges after Advancing or Falling Back. If they do, they can't pick units they were engaged with at the start of the turn, or units another of your units already charged or attacked this phase."
+      },
+      {
+       "name": "Pact of Excess",
+       "effect": "Legions of Excess (Slaanesh daemons) can't be your army's faction unless a rule says so."
+      },
+      {
+       "name": "Strategic Commander",
+       "effect": "At the start of each battle round, if this model is your Warlord, gain 1CP."
+      }
+     ],
+     "detachments": [
+      {
+       "id": "carnival-of-excess",
+       "name": "Carnival of Excess",
+       "dp": 3,
+       "rule": {
+        "name": "Daemonic Empowerment",
+        "effect": "Your units within 6\" of a friendly Legions of Excess unit (and vice versa) are Empowered: [Sustained Hits 1], and unmodified hits of 5+ are crits. Legions of Excess allowance: Incursion 500, Strike Force 1000, Onslaught 1500 points; none can be Warlord."
+       },
+       "enhancements": [
+        {
+         "name": "Empyric Suffusion",
+         "points": 15,
+         "effect": "Bearer's unit can use Heroic Intervention; that use costs 1CP more.",
+         "check": true
+        },
+        {
+         "name": "Dark Blessings",
+         "points": 10,
+         "effect": "Once per battle: a 3+ invulnerable save.",
+         "restriction": "Infantry"
+        },
+        {
+         "name": "Possessed Blade",
+         "points": 35,
+         "effect": "+1 A; once per fight, +1 D, [Devastating Wounds] and [Hazardous]."
+        },
+        {
+         "name": "Warp Walker",
+         "points": 35,
+         "effect": "Advances +6\" without rolling and moves through enemies.",
+         "restriction": "Keeper of Secrets or Emperor's Children"
+        }
+       ],
+       "stratagems": [
+        {
+         "name": "Sustained by Agony",
+         "cp": 1,
+         "type": "Battle Tactic",
+         "phase": "Fight",
+         "turn": "either",
+         "when": "Fight phase",
+         "target": "Your Legions of Excess unit",
+         "effect": "Regain 3 wounds (Daemonettes return D3+3 models)."
+        },
+        {
+         "name": "Ecstatic Slaughter",
+         "cp": 1,
+         "type": "Strategic Ploy",
+         "phase": "Fight",
+         "turn": "either",
+         "when": "Fight phase",
+         "target": "Your Emperor's Children unit",
+         "effect": "It may declare a charge.",
+         "check": true
+        },
+        {
+         "name": "Violent Crescendo",
+         "cp": 2,
+         "type": "Strategic Ploy",
+         "phase": "Fight",
+         "turn": "either",
+         "when": "Fight phase",
+         "target": "Your Slaanesh Beasts, Infantry or Mounted unit",
+         "effect": "Pile in and consolidate up to 6\"."
+        },
+        {
+         "name": "Sycophantic Surge",
+         "cp": 1,
+         "type": "Battle Tactic",
+         "phase": "Charge",
+         "turn": "yours",
+         "when": "Your Charge phase",
+         "target": "Your Legions of Excess unit",
+         "effect": "It can charge after Advancing or Falling Back."
+        },
+        {
+         "name": "Uncanny Reactions",
+         "cp": 1,
+         "type": "Battle Tactic",
+         "phase": "Shooting",
+         "turn": "opponent's",
+         "when": "Opponent's Shooting phase",
+         "target": "Your Slaanesh unit",
+         "effect": "Attacks against it: -1 to hit."
+        },
+        {
+         "name": "Dark Apparitions",
+         "cp": 2,
+         "type": "Strategic Ploy",
+         "phase": "Fight",
+         "turn": "opponent's",
+         "when": "End of opponent's Fight phase",
+         "target": "Your Daemonettes (and a nearby Emperor's Children unit)",
+         "effect": "They go into reserves and can arrive more than 6\" from enemies (8\" for the Emperor's Children unit)."
+        }
+       ]
+      }
+     ]
+    },
+    "rules": [
+     {
+      "id": "deadly-demise",
+      "name": "Deadly Demise",
+      "pattern": "Deadly Demise {n}",
+      "appliesTo": "unit",
+      "param": "number",
+      "summary": "When destroyed, roll a D6: on a 6 every unit within 6\" suffers mortal wounds (the value).",
+      "shorthand": "On death, 6: X MW within 6\"",
+      "sim": "not yet",
+      "example": "Deadly Demise D3"
+     },
+     {
+      "id": "deep-strike",
+      "name": "Deep Strike",
+      "pattern": "Deep Strike",
+      "appliesTo": "unit",
+      "param": null,
+      "summary": "Can start in reserve and arrive more than 8\" from all enemy units.",
+      "shorthand": "Arrive >8\" from enemies",
+      "sim": "not yet",
+      "changed": "11th edition: 8\" (was 9\")."
+     },
+     {
+      "id": "devastating-wounds",
+      "name": "Devastating Wounds",
+      "pattern": "Devastating Wounds",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "A critical wound skips the save: it inflicts mortal wounds equal to the weapon's Damage.",
+      "shorthand": "Crit wound → MW = D",
+      "sim": "yes",
+      "use": "any"
+     },
+     {
+      "id": "psychic",
+      "name": "Psychic",
+      "pattern": "Psychic",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "A psychic attack: hit modifiers don't apply to it, and rules that react to psychic attacks (like anti-psychic Feel No Pain) do.",
+      "shorthand": "Psychic attack",
+      "sim": "not yet",
+      "use": "any",
+      "changed": "11th edition: psychic attacks ignore hit modifiers."
+     },
+     {
+      "id": "hazardous",
+      "name": "Hazardous",
+      "pattern": "Hazardous",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "After the unit attacks, roll a D6 per Hazardous weapon used: on 1–2 the bearer's unit takes 1 mortal wound (3 if Monster or Vehicle).",
+      "shorthand": "1–2: 1 MW (3 big)",
+      "sim": "not yet",
+      "use": "any",
+      "changed": "11th edition: fails on 1–2."
+     },
+     {
+      "id": "extra-attacks",
+      "name": "Extra Attacks",
+      "pattern": "Extra Attacks",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "Used in addition to the model's other melee weapon, not instead of it.",
+      "shorthand": "Bonus weapon",
+      "sim": "not yet",
+      "use": "melee"
+     },
+     {
+      "id": "assault",
+      "name": "Assault",
+      "pattern": "Assault",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "Can still shoot after the unit Advanced (Assault shooting).",
+      "shorthand": "Shoot after Advancing",
+      "sim": "yes",
+      "use": "ranged"
+     },
+     {
+      "id": "pistol",
+      "name": "Pistol",
+      "pattern": "Pistol",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "Older name for Close-Quarters: can shoot while engaged, only at units it's engaged with.",
+      "shorthand": "Old name: Close-Quarters",
+      "sim": "not yet",
+      "use": "ranged",
+      "changed": "10th edition name, kept so older datasheets still read."
+     },
+     {
+      "id": "lance",
+      "name": "Lance",
+      "pattern": "Lance",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "+1 to wound if the bearer charged this turn.",
+      "shorthand": "+1 wound on charge",
+      "sim": "not yet",
+      "use": "melee"
+     },
+     {
+      "id": "leader",
+      "name": "Leader",
+      "pattern": "Leader",
+      "appliesTo": "unit",
+      "param": null,
+      "summary": "Can join a bodyguard unit listed on its datasheet; the bodyguard's Toughness is used and the leader is hit last.",
+      "shorthand": "Joins a bodyguard",
+      "sim": "yes"
+     },
+     {
+      "id": "lethal-hits",
+      "name": "Lethal Hits",
+      "pattern": "Lethal Hits",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "A critical hit wounds automatically.",
+      "shorthand": "Crit hit → auto-wound",
+      "sim": "yes",
+      "use": "any"
+     },
+     {
+      "id": "ignores-cover",
+      "name": "Ignores Cover",
+      "pattern": "Ignores Cover",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "The target gets no Benefit of Cover.",
+      "shorthand": "No cover",
+      "sim": "yes",
+      "use": "ranged"
+     },
+     {
+      "id": "sustained-hits",
+      "name": "Sustained Hits",
+      "pattern": "Sustained Hits {n}",
+      "appliesTo": "weapon",
+      "param": "number",
+      "summary": "A critical hit scores extra hits (the value).",
+      "shorthand": "Crit hit → +X hits",
+      "sim": "yes",
+      "use": "any",
+      "example": "Sustained Hits 1"
+     },
+     {
+      "id": "precision",
+      "name": "Precision",
+      "pattern": "Precision",
+      "appliesTo": "weapon",
+      "param": null,
+      "summary": "Can allocate attacks to a Character in the target unit.",
+      "shorthand": "Snipe Characters",
+      "sim": "not yet",
+      "use": "any"
+     },
+     {
+      "id": "feel-no-pain",
+      "name": "Feel No Pain",
+      "pattern": "Feel No Pain {n}+",
+      "appliesTo": "unit",
+      "param": "roll",
+      "summary": "Each time a model would lose a wound, roll a D6: on the value or more it's ignored. Works against mortal wounds too.",
+      "shorthand": "Ignore wound on X+",
+      "sim": "yes",
+      "example": "Feel No Pain 5+"
+     },
+     {
+      "id": "lone-operative",
+      "name": "Lone Operative",
+      "pattern": "Lone Operative",
+      "appliesTo": "unit",
+      "param": null,
+      "summary": "Can only be shot from within 12\" unless it's part of an attached unit.",
+      "shorthand": "Shoot only within 12\"",
+      "sim": "yes"
+     },
+     {
+      "id": "fights-first",
+      "name": "Fights First",
+      "pattern": "Fights First",
+      "appliesTo": "unit",
+      "param": null,
+      "summary": "Fights before units without it in the Fight phase.",
+      "shorthand": "Fights before others",
+      "sim": "yes"
+     },
+     {
+      "id": "scouts",
+      "name": "Scouts",
+      "pattern": "Scouts {n}\"",
+      "appliesTo": "unit",
+      "param": "number",
+      "summary": "Before the first turn, can move up to the value, ending more than 8\" from enemies.",
+      "shorthand": "Pre-game move X\"",
+      "sim": "not yet",
+      "example": "Scouts 6\""
+     }
+    ]
    }
   }
  },

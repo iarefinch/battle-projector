@@ -7,6 +7,7 @@ Every importer produces this same shape, so nothing downstream cares where the l
 | Source | Reader | Status |
 | --- | --- | --- |
 | Warhammer 40,000 app (Share → copy text) | [`js/list-gwapp.js`](../js/list-gwapp.js) | Done |
+| New Recruit, web page (.html) | [`js/import/roster-html.js`](../js/import/roster-html.js) | Done |
 | New Recruit, JSON | [`js/import/roster-json.js`](../js/import/roster-json.js) | Done |
 | New Recruit, text (WTC full and compact) | [`js/import/roster-text.js`](../js/import/roster-text.js) | Done |
 

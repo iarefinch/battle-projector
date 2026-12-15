@@ -1,0 +1,133 @@
+{
+ "id": "emperors-children/lord-exultant",
+ "name": "Lord Exultant",
+ "keywords": [
+  "Chaos",
+  "Character",
+  "Grenades",
+  "Infantry",
+  "Lord Exultant",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Lord Exultant",
+   "M": 7,
+   "T": 5,
+   "Sv": 3,
+   "W": 5,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "rules": [
+  "Leader"
+ ],
+ "weapons": [
+  {
+   "name": "Bolt pistol",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 2,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Close combat weapon",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 2,
+   "S": 5,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  },
+  {
+   "name": "Phoenix power spear",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 2,
+   "S": 7,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Lance"
+   ]
+  },
+  {
+   "name": "Rapture lash",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 2,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Extra Attacks"
+   ]
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Perfectionists",
+   "summary": "While he leads a unit, the weapons of every model in it gain [Lethal Hits].",
+   "grants": [
+    {
+     "to": "unit",
+     "weapons": "all",
+     "rules": [
+      "Lethal Hits"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Euphoric Strikes",
+   "summary": "Once per battle, as the Fight phase starts: until it ends, his melee weapons have +3 Attacks and 1 better AP."
+  },
+  {
+   "name": "Lord of the Host",
+   "summary": "If he starts the battle leading an Emperor's Children Battleline unit, he gains Infiltrators and Scouts 6\"."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Lord Exultant",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 95
+   },
+   {
+    "models": 1,
+    "points": 105,
+    "from": 3
+   }
+  ]
+ },
+ "leader": {
+  "canLead": [
+   "Infractors",
+   "Tormentors"
+  ]
+ },
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

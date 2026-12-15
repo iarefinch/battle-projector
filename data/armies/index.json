@@ -121,8 +121,20 @@
    "group": "Chaos",
    "aliases": [],
    "army": true,
-   "units": [],
+   "units": [
+    "daemon-prince-of-slaanesh-with-wings.json",
+    "daemonettes.json",
+    "fiends.json",
+    "infractors.json",
+    "keeper-of-secrets.json",
+    "lord-exultant.json",
+    "lord-kakophonist.json",
+    "lucius-the-eternal.json",
+    "noise-marines.json",
+    "seekers.json"
+   ],
    "lists": [
+    "love-starnesh-dec-2026.json",
     "love-starnesh.json"
    ],
    "detachments": 10,

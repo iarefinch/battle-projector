@@ -1,0 +1,124 @@
+{
+ "id": "emperors-children/infractors",
+ "name": "Infractors",
+ "keywords": [
+  "Battleline",
+  "Chaos",
+  "Grenades",
+  "Infantry",
+  "Infractors",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Obsessionist",
+   "M": 7,
+   "T": 5,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  },
+  {
+   "name": "Infractor",
+   "M": 7,
+   "T": 5,
+   "Sv": 3,
+   "W": 2,
+   "Ld": 6,
+   "OC": 2
+  }
+ ],
+ "rules": [
+  "Scouts 6\""
+ ],
+ "weapons": [
+  {
+   "name": "Power sword",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 5,
+   "AP": -2,
+   "D": 1,
+   "keywords": [
+    "Precision"
+   ]
+  },
+  {
+   "name": "Bolt pistol",
+   "type": "ranged",
+   "range": 12,
+   "A": 1,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Pistol"
+   ]
+  },
+  {
+   "name": "Duelling sabre",
+   "type": "melee",
+   "range": 0,
+   "A": 4,
+   "skill": 3,
+   "S": 5,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Precision"
+   ]
+  },
+  {
+   "name": "Rapture lash",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 3,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Precision"
+   ]
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Excessive Assault",
+   "summary": "Melee attacks re-roll wound rolls of 1, or can re-roll any wound roll against a unit in range of an objective."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Obsessionist",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Infractor",
+    "min": 4,
+    "max": 9
+   }
+  ],
+  "points": [
+   {
+    "models": 5,
+    "points": 90
+   },
+   {
+    "models": 10,
+    "points": 175
+   }
+  ]
+ },
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

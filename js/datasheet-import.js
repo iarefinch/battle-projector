@@ -52,7 +52,7 @@ const DatasheetImport = (() => {
         differs,
         errors,
         gaps: M.gaps(out).length,
-        notes: result.notes[sheet.name] || [],
+        notes: (result.notes[sheet.name] || []).filter(n => !(out.leader && /^Who it can lead/.test(n))),
         // Additions to a datasheet that's already complete are opt-in.
         on: !errors.length && (status === 'new' || (status === 'fill' && M.gaps(mine).length > 0)),
       };
@@ -85,14 +85,14 @@ const DatasheetImport = (() => {
     el.innerHTML = `<h2>Add datasheets from a list</h2>
       <p>Paste an army list, or choose its file. How much gets filled in depends on where it comes from:</p>
       <ul class="imp-formats">
-        <li><b>New Recruit, exported as JSON</b>: everything with a number. Stat lines, weapons, sizes and points.</li>
-        <li><b>New Recruit printout</b> (text copied from the PDF or page): stat lines and weapons.</li>
+        <li><b>New Recruit, saved as a web page (.html) or JSON</b>: everything with a number. Stat lines, weapons, sizes and points.</li>
+        <li><b>New Recruit PDF</b> (its text, copied): stat lines and weapons.</li>
         <li><b>40k app</b>, or New Recruit's plain text: units, models, weapon names and points. You type in the stats.</li>
       </ul>
       <textarea id="imp-text" rows="8" placeholder="Paste a list here" aria-label="Army list"></textarea>
       <div class="row">
         <button class="btn pri" id="imp-read">Read</button>
-        <label class="btn imp-file">Choose a file<input type="file" id="imp-file" accept=".json,.txt,application/json,text/plain"></label>
+        <label class="btn imp-file">Choose a file<input type="file" id="imp-file" accept=".html,.htm,.json,.txt,text/html,application/json,text/plain"></label>
         ${
           lists.length
             ? `<select id="imp-saved" aria-label="Use a saved list"><option value="">Use a saved list…</option>${lists
@@ -135,7 +135,7 @@ const DatasheetImport = (() => {
         ${
           result.stats
             ? ''
-            : `<p class="msg note">This kind of list has no stats in it. You'll get a datasheet for each unit with its models, weapons and points, and the blanks marked. For the stats too, export the same list from New Recruit as JSON.</p>`
+            : `<p class="msg note">This kind of list has no stats in it. You'll get a datasheet for each unit with its models, weapons and points, and the blanks marked. For the stats too, export the same list from New Recruit as a web page or JSON.</p>`
         }
         ${rows.map((r, i) => rowHtml(r, i, L.rules)).join('')}
         ${canSaveList ? `<label class="imp-pick"><input type="checkbox" id="imp-list" checked><span>Also save the list <b>${esc(list.name)}</b> under ${esc(name)} → Lists</span></label>` : ''}
@@ -173,7 +173,14 @@ const DatasheetImport = (() => {
       if (!start) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    const readText = text => show(army => ListReader.read(text, { catalogue: L.rules, army }));
+    const readText = (text, name) => show(army => ListReader.read(text, { catalogue: L.rules, army, name }));
+    /** "Love_Starnesh_-_1455pts.html" → "Love Starnesh": a web page doesn't hold the list's name. */
+    const listName = file =>
+      file
+        .replace(/\.[a-z]+$/i, '')
+        .replace(/[_\s]+/g, ' ')
+        .replace(/\s*-?\s*[\d'’,.]+\s*(pts|points)$/i, '')
+        .trim();
     const readList = list => show(army => ListReader.fromList(list, { army }));
     $('#imp-read').onclick = () => readText($('#imp-text').value);
     $('#imp-cancel').onclick = cancel;
@@ -184,10 +191,10 @@ const DatasheetImport = (() => {
       if (/\.(pdf|rosz?|zip)$/i.test(f.name))
         return fail(
           new Error(
-            `${f.name} can't be read directly. Export the list as JSON, or copy its text and paste it here.`,
+            `${f.name} can't be read directly. Export the list as a web page (.html) or JSON, or copy its text and paste it here.`,
           ),
         );
-      readText(await f.text());
+      readText(await f.text(), listName(f.name));
     };
     if ($('#imp-saved'))
       $('#imp-saved').onchange = e => {

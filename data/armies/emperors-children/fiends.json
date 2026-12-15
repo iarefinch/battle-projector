@@ -1,0 +1,104 @@
+{
+ "id": "emperors-children/fiends",
+ "name": "Fiends",
+ "keywords": [
+  "Beast",
+  "Chaos",
+  "Daemon",
+  "Fiends",
+  "Slaanesh",
+  "Summoned"
+ ],
+ "profiles": [
+  {
+   "name": "Blissbringer",
+   "M": 12,
+   "T": 5,
+   "Sv": 7,
+   "W": 4,
+   "Ld": 7,
+   "OC": 2,
+   "inv": 5
+  },
+  {
+   "name": "Fiend",
+   "M": 12,
+   "T": 5,
+   "Sv": 7,
+   "W": 4,
+   "Ld": 7,
+   "OC": 2,
+   "inv": 5,
+   "aliases": [
+    "Fiends"
+   ]
+  }
+ ],
+ "rules": [
+  "Deep Strike"
+ ],
+ "weapons": [
+  {
+   "name": "Barbed tail and dissecting claws",
+   "type": "melee",
+   "range": 0,
+   "A": 5,
+   "skill": 3,
+   "S": 5,
+   "AP": -2,
+   "D": 2,
+   "keywords": [
+    "Devastating Wounds"
+   ]
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Soporific Musk",
+   "summary": "Enemy units other than Monsters and Vehicles that Fall Back while engaged with this unit take a Desperate Escape test for every model, at -1 if they are Battle-shocked."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Blissbringer",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Fiend",
+    "min": 2,
+    "max": 5
+   }
+  ],
+  "points": [
+   {
+    "models": 3,
+    "points": 90
+   },
+   {
+    "models": 6,
+    "points": 180
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Blissbringer",
+   "gear": [
+    "Barbed tail and dissecting claws"
+   ]
+  },
+  {
+   "profile": "Fiend",
+   "gear": [
+    "Barbed tail and dissecting claws"
+   ]
+  }
+ ],
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

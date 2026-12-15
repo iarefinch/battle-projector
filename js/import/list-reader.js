@@ -1,15 +1,17 @@
 /**
  * One way in for every kind of list a player can paste: works out the format and hands it to its reader.
  *
- *   ListReader.read(text, { catalogue, army }) →
+ *   ListReader.read(text, { catalogue, army, name }) →   (name: for formats that don't hold the list's name)
  *     { format, stats, lists: [army list], sheets: [datasheet], notes: { unit name: [text] }, faction }
  *       stats   true when the text has stat lines and weapon profiles, not just names
  *       sheets  one datasheet per kind of unit (stats where the text has them, outlines for the rest)
  *   ListReader.fromList(list, { army })   the same for a list that's already been read or saved
- *   ListReader.lists(text)                just the army lists; throws when there are none
+ *   ListReader.lists(text, { armies, name })   just the army lists; throws when there are none. `armies` (every
+ *                                         army.json) lets a web page's enhancements and detachment be recognised
  *
  * | Format                              | Reader                  | Stats |
  * | New Recruit, JSON                   | js/import/roster-json.js | yes  |
+ * | New Recruit, web page (.html)       | js/import/roster-html.js | yes  |
  * | New Recruit printout, stat tables   | js/import/stat-text.js   | yes  |
  * | New Recruit, text (WTC layouts)     | js/import/roster-text.js | no   |
  * | Warhammer 40,000 app                | js/list-gwapp.js         | no   |
@@ -22,6 +24,7 @@
   const node = typeof module === 'object' && module.exports;
   const P = node ? require('./sheet-parts.js') : root.SheetParts;
   const RosterJson = node ? require('./roster-json.js') : root.RosterJson;
+  const RosterHtml = node ? require('./roster-html.js') : root.RosterHtml;
   const RosterText = node ? require('./roster-text.js') : root.RosterText;
   const StatText = node ? require('./stat-text.js') : root.StatText;
   const SheetDraft = node ? require('./sheet-draft.js') : root.SheetDraft;
@@ -65,6 +68,20 @@
   function read(text, opts = {}) {
     const t = String(text || '').trim();
     if (!t) throw new Error('Nothing to read: paste a list first.');
+    if (RosterHtml.looksLike(t)) {
+      const r = RosterHtml.read(t, opts);
+      const sheets = SheetDraft.combine(r.sheets);
+      appliedNotes([r.list], sheets, r.notes);
+      return {
+        format: 'New Recruit (web page)',
+        stats: true,
+        lists: [r.list],
+        sheets,
+        notes: r.notes,
+        faction: r.list.faction,
+      };
+    }
+    if (/^</.test(t)) throw new Error("That's a web page, but not a New Recruit list with unit cards.");
     if (/^[{[]/.test(t)) {
       if (!RosterJson.looksLike(t))
         throw new Error(
@@ -123,8 +140,12 @@
   }
 
   /** Just the army lists, for places that don't need datasheets (Lists tab, simulator, replays). */
-  function lists(text) {
-    const r = read(text);
+  function lists(text, { armies = [], name } = {}) {
+    let r = read(text, { name });
+    const army = armies.find(
+      a => a && [a.name, ...(a.aliases || [])].some(n => r.faction && M.same(n, r.faction)),
+    );
+    if (army) r = read(text, { army, name });
     if (!r.lists.length) throw new Error('That text has stat tables but no army list.');
     return r.lists;
   }

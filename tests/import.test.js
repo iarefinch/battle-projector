@@ -188,6 +188,11 @@ test('stat tables: rows with spaces, tabs or one cell per line', () => {
   assert.deepEqual(sheet(r, 'Legion Captain').keywords, ['Character', 'Infantry']);
 });
 
+test('stat tables: card titles in capitals name the unit', () => {
+  const r = ListReader.read('100 pts WARDENS OF THE GATE\nWarden Sergeant 6" 4 3+ 3 6+ 2 32mm\nWarden (x4) 6" 4 3+ 2 6+ 2 5+ 32mm\nCarbine (x4) 24" 2 3+ 4 0 1', { catalogue });
+  assert.deepEqual(r.sheets.map(s => [s.name, s.profiles.map(p => [p.name, p.inv])]), [['Wardens of the Gate', [['Warden Sergeant', undefined], ['Warden', 5]]]]);
+});
+
 test('40k app export: outlines with everything the list says, nothing guessed', () => {
   const r = read('gwapp-emperors-children.txt', ec);
   assert.equal(r.sheets.length, 10);
@@ -286,4 +291,49 @@ test('reader: clear errors for things it cannot read', () => {
   assert.throws(() => ListReader.read('{"roster": {'), /not a New Recruit roster/);
   assert.throws(() => ListReader.read('hello'), /first line should be/);
   assert.throws(() => ListReader.lists('Carbine 24" 2 3+ 4 0 1'), /no army list/);
+});
+
+test('New Recruit web page: list and datasheets, enhancement and detachment recognised', () => {
+  const army = {
+    name: 'Test Legion',
+    armyRules: [],
+    detachments: [{ name: 'Shield Wall', rule: { name: 'Shield Doctrine' }, enhancements: [{ name: 'Iron Halo', points: 20 }] }],
+  };
+  const r = ListReader.read(text('tests/fixtures/newrecruit-page.html'), { catalogue, army, name: 'From a page' });
+  const [l] = r.lists;
+  assert.deepEqual([l.name, l.faction, l.points, l.warnings], ['From a page', 'Test Legion', 300, []]);
+  assert.deepEqual(l.detachments.map(d => d.name), ['Shield Wall']);
+  assert.deepEqual(l.units.map(u => [u.name, u.points, u.modelCount]), [
+    ['Legion Captain', 100, 1],
+    ['Shield Wardens', 100, 5], // one card with "x2" is two units
+    ['Shield Wardens', 100, 5],
+  ]);
+  assert.deepEqual([l.units[0].warlord, l.units[0].enhancements], [true, ['Iron Halo']]);
+  assert.deepEqual(l.units[0].wargear, [{ count: 1, name: 'Relic maul' }]);
+  const [sgt, warden] = l.units[1].models;
+  assert.deepEqual(sgt.wargear, [{ count: 2, name: 'Arc pistol' }, { count: 1, name: 'Combat blade' }]); // bundle in brackets
+  assert.equal(warden.count, 4);
+  const cap = sheet(r, 'Legion Captain'),
+    w = sheet(r, 'Shield Wardens');
+  assert.deepEqual(cap.composition.points, [{ models: 1, points: 80 }]);
+  assert.deepEqual(cap.abilities.map(a => a.name), ['Rally Point']);
+  assert.equal(cap.profiles[0].inv, 4);
+  assert.deepEqual(w.profiles.map(p => [p.name, p.W]), [['Warden Sergeant', 3], ['Warden', 2]]);
+  assert.deepEqual([weapon(w, 'Flame projector').skill, weapon(w, 'Carbine').type], [null, 'ranged']);
+  assert.deepEqual(r.sheets.flatMap(M.gaps), []);
+  assert.match(r.notes['Legion Captain'].join(), /Who it can lead/);
+  assert.match(r.notes['Shield Wardens'].join(), /Legion banner: check its numbers/);
+  assert.doesNotMatch(JSON.stringify(r), /GW-RULES-TEXT|Sustained Hits|not kept/);
+  assert.throws(() => ListReader.read('<html><body>hi</body></html>'), /not a New Recruit list/);
+});
+
+test('both Love Starnesh lists build from the Emperor’s Children datasheets', () => {
+  const dir = path.join(root, 'data/armies/emperors-children');
+  const units = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'army.json');
+  const files = Object.fromEntries(units.map(f => [`emperors-children/${f}`, json(`data/armies/emperors-children/${f}`)]));
+  const lib = SimData.makeLibrary({ factions: { 'emperors-children': { name: ec.name, units } } }, files, catalogue);
+  for (const f of ['love-starnesh', 'love-starnesh-dec-2026']) {
+    const built = SimData.buildArmy(lib, json(`data/armies/emperors-children/lists/${f}.json`), 'a');
+    assert.deepEqual([built.missing, built.warnings, built.units.length], [[], [], 12]);
+  }
 });

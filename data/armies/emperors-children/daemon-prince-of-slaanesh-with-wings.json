@@ -1,0 +1,108 @@
+{
+ "id": "emperors-children/daemon-prince-of-slaanesh-with-wings",
+ "name": "Daemon Prince of Slaanesh with Wings",
+ "keywords": [
+  "Chaos",
+  "Character",
+  "Daemon",
+  "Daemon Prince with Wings",
+  "Fly",
+  "Monster",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Daemon Prince of Slaanesh with Wings",
+   "M": 14,
+   "T": 9,
+   "Sv": 2,
+   "W": 10,
+   "Ld": 6,
+   "OC": 3,
+   "inv": 4
+  }
+ ],
+ "rules": [
+  "Deadly Demise D3",
+  "Deep Strike"
+ ],
+ "weapons": [
+  {
+   "name": "Hellforged weapons – strike",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 2,
+   "S": 8,
+   "AP": -2,
+   "D": 3,
+   "keywords": []
+  },
+  {
+   "name": "Hellforged weapons – sweep",
+   "type": "melee",
+   "range": 0,
+   "A": 14,
+   "skill": 2,
+   "S": 6,
+   "AP": 0,
+   "D": 1,
+   "keywords": []
+  },
+  {
+   "name": "Infernal cannon",
+   "type": "ranged",
+   "range": 24,
+   "A": 3,
+   "skill": 2,
+   "S": 5,
+   "AP": -1,
+   "D": 2,
+   "keywords": []
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Daemonic Destruction",
+   "summary": "When he ends a charge, pick one enemy unit he is engaged with and roll a D6 for each wound he has left: every 4+ is a mortal wound, up to 6."
+  },
+  {
+   "name": "Stimulated by Pain",
+   "summary": "Attacks allocated to him do 1 less Damage."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Daemon Prince of Slaanesh with Wings",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 190
+   },
+   {
+    "models": 1,
+    "points": 210,
+    "from": 2
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Daemon Prince of Slaanesh with Wings",
+   "gear": [
+    "Hellforged weapons",
+    "Infernal cannon"
+   ]
+  }
+ ],
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

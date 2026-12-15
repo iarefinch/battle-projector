@@ -294,7 +294,7 @@ const ArmyLists = (() => {
   function renderImport() {
     st.mode = 'import';
     host().innerHTML = `<div class="panel"><h3>Import a list</h3>
-      <p class="hint">From the 40k app (your list → Share → copy as text) or New Recruit (JSON or text). Several 40k app lists at once are fine.</p>
+      <p class="hint">From the 40k app (your list → Share → copy as text) or New Recruit (JSON, web page source or text). Several 40k app lists at once are fine.</p>
       <textarea id="l-paste" rows="10" placeholder="Paste the export here"></textarea>
       <div class="row"><button class="btn pri" id="l-read">Read</button><button class="btn" id="l-cancel">Cancel</button></div>
       <div id="l-preview"></div></div>`;
@@ -305,7 +305,7 @@ const ArmyLists = (() => {
     $('#l-read').onclick = () => {
       let read;
       try {
-        read = ListReader.lists($('#l-paste').value);
+        read = ListReader.lists($('#l-paste').value, { armies: Object.values(st.ctx.L.factions).map(f => f.meta) });
       } catch (e) {
         $('#l-preview').innerHTML = `<p class="msg err">${esc(e.message)}</p>`;
         return;

@@ -1,0 +1,424 @@
+{
+ "id": "love-starnesh-dec-2026",
+ "source": "new-recruit",
+ "name": "Love Starnesh (Dec 2026 points)",
+ "points": 1455,
+ "faction": "Emperor's Children",
+ "detachments": [
+  {
+   "name": "Carnival of Excess",
+   "points": 3
+  }
+ ],
+ "forceDisposition": "Priority Assets",
+ "battleSize": {
+  "name": "Strike Force",
+  "points": 2000
+ },
+ "units": [
+  {
+   "name": "Lucius the Eternal",
+   "points": 130,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": true,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Blade of the Laer"
+    },
+    {
+     "count": 1,
+     "name": "Lash of Torment"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Daemon Prince of Slaanesh with Wings",
+   "points": 205,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [
+    "Empyric Suffusion"
+   ],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Hellforged weapons"
+    },
+    {
+     "count": 1,
+     "name": "Infernal cannon"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Keeper of Secrets",
+   "points": 265,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Phantasmagoria"
+    },
+    {
+     "count": 1,
+     "name": "Snapping claws"
+    },
+    {
+     "count": 1,
+     "name": "Witstealer sword"
+    },
+    {
+     "count": 1,
+     "name": "Living whip"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Lord Exultant",
+   "points": 95,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Bolt pistol"
+    },
+    {
+     "count": 1,
+     "name": "Close combat weapon"
+    },
+    {
+     "count": 1,
+     "name": "Phoenix power spear"
+    },
+    {
+     "count": 1,
+     "name": "Rapture lash"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Lord Exultant",
+   "points": 95,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 1,
+     "name": "Bolt pistol"
+    },
+    {
+     "count": 1,
+     "name": "Close combat weapon"
+    },
+    {
+     "count": 1,
+     "name": "Phoenix power spear"
+    },
+    {
+     "count": 1,
+     "name": "Rapture lash"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Lord Kakophonist",
+   "points": 70,
+   "section": "CHARACTER",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [],
+   "wargear": [
+    {
+     "count": 2,
+     "name": "Screamer pistol"
+    },
+    {
+     "count": 1,
+     "name": "Close combat weapon"
+    }
+   ],
+   "modelCount": 1
+  },
+  {
+   "name": "Daemonettes",
+   "points": 90,
+   "section": "BATTLELINE",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Alluress",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Slashing claws"
+      }
+     ]
+    },
+    {
+     "count": 9,
+     "name": "Daemonette",
+     "wargear": [
+      {
+       "count": 9,
+       "name": "Slashing claws"
+      },
+      {
+       "count": 1,
+       "name": "Daemonic Icon"
+      },
+      {
+       "count": 1,
+       "name": "Instrument of Chaos"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 10
+  },
+  {
+   "name": "Infractors",
+   "points": 90,
+   "section": "BATTLELINE",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Obsessionist",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Power sword"
+      },
+      {
+       "count": 1,
+       "name": "Bolt pistol"
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "name": "Infractor",
+     "wargear": [
+      {
+       "count": 4,
+       "name": "Bolt pistol"
+      },
+      {
+       "count": 4,
+       "name": "Duelling sabre"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 5
+  },
+  {
+   "name": "Infractors",
+   "points": 90,
+   "section": "BATTLELINE",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Obsessionist",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Rapture lash"
+      },
+      {
+       "count": 1,
+       "name": "Bolt pistol"
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "name": "Infractor",
+     "wargear": [
+      {
+       "count": 4,
+       "name": "Bolt pistol"
+      },
+      {
+       "count": 4,
+       "name": "Duelling sabre"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 5
+  },
+  {
+   "name": "Noise Marines",
+   "points": 150,
+   "section": "",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Disharmonist",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Close combat weapon"
+      },
+      {
+       "count": 1,
+       "name": "Sonic blaster"
+      }
+     ]
+    },
+    {
+     "count": 5,
+     "name": "Noise Marine",
+     "wargear": [
+      {
+       "count": 2,
+       "name": "Blastmaster"
+      },
+      {
+       "count": 5,
+       "name": "Close combat weapon"
+      },
+      {
+       "count": 3,
+       "name": "Sonic blaster"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 6
+  },
+  {
+   "name": "Seekers",
+   "points": 85,
+   "section": "",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Heartseeker",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Lashing tongues"
+      },
+      {
+       "count": 1,
+       "name": "Slashing claws"
+      }
+     ]
+    },
+    {
+     "count": 4,
+     "name": "Seeker",
+     "wargear": [
+      {
+       "count": 4,
+       "name": "Lashing tongues"
+      },
+      {
+       "count": 4,
+       "name": "Slashing claws"
+      },
+      {
+       "count": 1,
+       "name": "Daemonic Icon"
+      },
+      {
+       "count": 1,
+       "name": "Instrument of Chaos"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 5
+  },
+  {
+   "name": "Fiends",
+   "points": 90,
+   "section": "",
+   "group": null,
+   "attached": null,
+   "warlord": false,
+   "enhancements": [],
+   "models": [
+    {
+     "count": 1,
+     "name": "Blissbringer",
+     "wargear": [
+      {
+       "count": 1,
+       "name": "Barbed tail and dissecting claws"
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "name": "Fiends",
+     "wargear": [
+      {
+       "count": 2,
+       "name": "Barbed tail and dissecting claws"
+      }
+     ]
+    }
+   ],
+   "wargear": [],
+   "modelCount": 3
+  }
+ ],
+ "app": null,
+ "notes": "The 7 Dec list with the points of 15 Dec 2026."
+}

@@ -25,7 +25,7 @@
   const SKILL = '\\d\\+|N\\/A|-';
   const MOVE = '\\d+\\+?"|-';
   const RE_STATS = new RegExp(
-    `^(.+?)\\s+(${MOVE})\\s+(\\d+)\\s+(\\d\\+)\\s+(\\d+)\\s+(\\d\\+)\\s+(\\d+|-)(?:\\s+(\\d)\\+\\+?\\*?)?$`,
+    `^(.+?)\\s+(${MOVE})\\s+(\\d+)\\s+(\\d\\+)\\s+(\\d+)\\s+(\\d\\+)\\s+(\\d+|-)(?:\\s+(\\d)\\+\\+?\\*?)?(?:\\s+[\\dx.]+ ?mm)?$`, // …, invulnerable save, base size
   );
   const RE_WEAPON = new RegExp(
     `^(.+?)\\s+(\\d+"|Melee|N\\/A)\\s+(${DICE})\\s+(${SKILL})\\s+(\\d+)\\s+(-?\\d+)\\s+(${DICE})(?:\\s+(.*))?$`,
@@ -33,6 +33,7 @@
   );
   const RE_COSTED =
     /^(?:Char\d+:\s*)?(?:[•*-]\s*)?(?:\d+x\s+)?(.+?)\s*[([]\s*([\d,.'’]+)\s*(?:pts|points)\.?\s*[)\]]/i;
+  const RE_CARD = /^[\d,.'’]+ ?pts ([A-Z][A-Z '’&-]+?)(?: x\d+)?$/; // a unit card's title: "150 pts NOISE MARINES"
   const RE_ROSTER = /\((?:Chaos|Imperium|Xenos|Aeldari|Unaligned)\s+-\s+(.+?)\)/i;
   // One table row pasted as one cell per line: the cells after the name.
   const CELLS = {
@@ -69,6 +70,12 @@
     }
     return out;
   }
+
+  /** "LUCIUS THE ETERNAL" → "Lucius the Eternal": card titles are printed in capitals. */
+  const titleCase = s =>
+    P.name(s)
+      .toLowerCase()
+      .replace(/(^|[\s-])(?!(?:of|the|with|and|in)\b)([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
   const looksLike = text => tidy(text).some(l => RE_STATS.test(l) || RE_WEAPON.test(l));
 
@@ -136,8 +143,10 @@
       const save = line.match(/(\d)\+\*? invulnerable save|invulnerable save:?\s*\(?(\d)\+/i);
       const names = line.match(/^(abilities|rules|core|keywords|categories)\s*:\s*(.+)$/i);
       const cost = line.match(RE_COSTED);
+      const card = line.match(RE_CARD);
       const roster = line.match(RE_ROSTER);
       if (roster && !faction) faction = P.name(roster[1]);
+      else if (card) start(titleCase(card[1]), true);
       else if (names && cur) {
         if (/^(keywords|categories)$/i.test(names[1]))
           names[2]

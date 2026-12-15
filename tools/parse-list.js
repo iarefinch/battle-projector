@@ -8,8 +8,17 @@
  */
 'use strict';
 const fs = require('fs');
+const path = require('path');
 const ListReader = require('../js/import/list-reader.js');
 const P = require('../js/list-gwapp.js');
+
+// Every written-up army, so enhancements and detachments are recognised.
+const DIR = path.join(__dirname, '..', 'data', 'armies');
+const armies = fs
+  .readdirSync(DIR)
+  .map(d => path.join(DIR, d, 'army.json'))
+  .filter(f => fs.existsSync(f))
+  .map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
 
 const [file, ...flags] = process.argv.slice(2);
 if (!file) {
@@ -19,7 +28,7 @@ if (!file) {
 const text = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
 let lists;
 try {
-  lists = ListReader.lists(text);
+  lists = ListReader.lists(text, { armies });
 } catch (e) {
   console.error(e.message);
   process.exit(1);

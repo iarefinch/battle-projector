@@ -1,0 +1,104 @@
+{
+ "id": "emperors-children/lucius-the-eternal",
+ "name": "Lucius the Eternal",
+ "keywords": [
+  "Chaos",
+  "Character",
+  "Epic Hero",
+  "Infantry",
+  "Lucius the Eternal",
+  "Slaanesh"
+ ],
+ "profiles": [
+  {
+   "name": "Lucius the Eternal",
+   "M": 8,
+   "T": 6,
+   "Sv": 2,
+   "W": 6,
+   "Ld": 6,
+   "OC": 1,
+   "inv": 4
+  }
+ ],
+ "rules": [
+  "Leader",
+  "Feel No Pain 5+",
+  "Lone Operative"
+ ],
+ "weapons": [
+  {
+   "name": "Blade of the Laer",
+   "type": "melee",
+   "range": 0,
+   "A": 6,
+   "skill": 2,
+   "S": 8,
+   "AP": -3,
+   "D": 3,
+   "keywords": [
+    "Precision"
+   ]
+  },
+  {
+   "name": "Lash of Torment",
+   "type": "melee",
+   "range": 0,
+   "A": 10,
+   "skill": 2,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Sustained Hits 1"
+   ]
+  }
+ ],
+ "abilities": [
+  {
+   "name": "Duellist's Hubris",
+   "summary": "While he isn't leading a unit, he has Fights First in the Fight phase.",
+   "rules": [
+    "Fights First"
+   ]
+  },
+  {
+   "name": "A Challenge Worthy of Skill",
+   "summary": "He can re-roll hit and wound rolls against Characters, Monsters and Walkers."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Lucius the Eternal",
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "points": [
+   {
+    "models": 1,
+    "points": 130
+   }
+  ]
+ },
+ "leader": {
+  "canLead": [
+   "Flawless Blades"
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Lucius the Eternal",
+   "gear": [
+    "Blade of the Laer",
+    "Lash of Torment"
+   ]
+  }
+ ],
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

@@ -96,11 +96,15 @@ const listPanel = (() => {
       `<p class="hint">Attached “${esc(l.name)}” to ${esc(sideName(side))} and linked ${units.length - unmatched.length} of ${units.length} units.${esc(missing)} Export the game to keep it.</p>`;
   }
 
-  function read() {
+  async function read() {
     const text = $('#lpaste').value;
     $('#lmsg').innerHTML = '';
     try {
-      parsed = ListReader.lists(text);
+      const factions = await Library.load().then(
+        L => L.factions,
+        () => ({}),
+      ); // enhancements are told apart from gear by name
+      parsed = ListReader.lists(text, { armies: Object.values(factions).map(f => f.meta) });
     } catch (e) {
       parsed = [];
       $('#lmsg').innerHTML = `<p class="hint">${esc(e.message)}</p>`;

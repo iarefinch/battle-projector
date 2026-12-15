@@ -117,7 +117,7 @@
         return;
       }
       try {
-        st.lists[s] = ListReader.lists(text)[0];
+        st.lists[s] = ListReader.lists(text, { armies: Object.values(st.L.factions).map(f => f.meta) })[0];
       } catch (e) {
         box.innerHTML = `<span class="bad">${esc(e.message)}</span>`;
         return;

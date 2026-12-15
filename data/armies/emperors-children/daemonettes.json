@@ -1,0 +1,111 @@
+{
+ "id": "emperors-children/daemonettes",
+ "name": "Daemonettes",
+ "keywords": [
+  "Battleline",
+  "Chaos",
+  "Daemon",
+  "Daemonettes",
+  "Infantry",
+  "Slaanesh",
+  "Summoned"
+ ],
+ "profiles": [
+  {
+   "name": "Alluress",
+   "M": 9,
+   "T": 3,
+   "Sv": 7,
+   "W": 1,
+   "Ld": 7,
+   "OC": 1,
+   "inv": 5
+  },
+  {
+   "name": "Daemonette",
+   "M": 9,
+   "T": 3,
+   "Sv": 7,
+   "W": 1,
+   "Ld": 7,
+   "OC": 1,
+   "inv": 5
+  }
+ ],
+ "rules": [
+  "Deep Strike",
+  "Fights First"
+ ],
+ "weapons": [
+  {
+   "name": "Slashing claws",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Devastating Wounds"
+   ]
+  }
+ ],
+ "wargear": [
+  "Daemonic Icon",
+  "Instrument of Chaos"
+ ],
+ "abilities": [
+  {
+   "name": "Horrifying Beauty",
+   "summary": "As the Fight phase starts, each enemy unit engaged with a unit that has this ability takes a Battle-shock test (-1 if it is below half strength)."
+  },
+  {
+   "name": "Daemonic Icon",
+   "summary": "With the icon, the whole unit has Leadership 6+."
+  },
+  {
+   "name": "Instrument of Chaos",
+   "summary": "With the instrument, +1 to the unit's charge rolls."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Alluress",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Daemonette",
+    "min": 9,
+    "max": 9
+   }
+  ],
+  "points": [
+   {
+    "models": 10,
+    "points": 90
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Alluress",
+   "gear": [
+    "Slashing claws"
+   ]
+  },
+  {
+   "profile": "Daemonette",
+   "gear": [
+    "Slashing claws"
+   ]
+  }
+ ],
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

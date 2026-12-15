@@ -12,10 +12,20 @@
   {
    "date": "2026-12-15",
    "area": "foundations",
+   "title": "Emperor's Children datasheets",
+   "items": [
+    "Ten Emperor's Children datasheets: Lucius the Eternal, Daemon Prince of Slaanesh with Wings, Keeper of Secrets, Lord Exultant, Lord Kakophonist, Daemonettes, Infractors, Noise Marines, Seekers, Fiends. Wargear options not in the list are still to add",
+    "Love Starnesh can now be simulated. The 7 Dec version is kept as it was played, next to the same list at today's points (1,455)",
+    "The 7 Dec game shows Emperor's Children datasheets when you tap a unit"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "area": "foundations",
    "title": "Add datasheets from a list",
    "items": [
     "Armies → Units now has visible buttons to add and edit datasheets; they used to show only in editor mode",
-    "Paste or open a list and its units become datasheets: a New Recruit JSON export fills in the stats, weapons, sizes and points; a 40k app export sets up each unit with its models, weapons and points, and marks the blanks",
+    "Paste or open a list and its units become datasheets: a New Recruit web page (.html) or JSON export fills in the stats, weapons, sizes and points; a 40k app export sets up each unit with its models, weapons and points, and marks the blanks",
     "Datasheets can be saved unfinished. The simulator doesn't use one until its numbers are filled in",
     "Importing again only fills gaps: numbers already typed in are kept, and differences are pointed out",
     "The simulator and saved lists have a button that goes straight to the missing datasheets",

@@ -1,0 +1,133 @@
+{
+ "id": "emperors-children/seekers",
+ "name": "Seekers",
+ "keywords": [
+  "Chaos",
+  "Daemon",
+  "Mounted",
+  "Seekers",
+  "Slaanesh",
+  "Summoned"
+ ],
+ "profiles": [
+  {
+   "name": "Heartseeker",
+   "M": 14,
+   "T": 4,
+   "Sv": 7,
+   "W": 2,
+   "Ld": 7,
+   "OC": 1,
+   "inv": 5
+  },
+  {
+   "name": "Seeker",
+   "M": 14,
+   "T": 4,
+   "Sv": 7,
+   "W": 2,
+   "Ld": 7,
+   "OC": 1,
+   "inv": 5
+  }
+ ],
+ "rules": [
+  "Deep Strike",
+  "Scouts 9\""
+ ],
+ "weapons": [
+  {
+   "name": "Lashing tongues",
+   "type": "melee",
+   "range": 0,
+   "A": 2,
+   "skill": 4,
+   "S": 4,
+   "AP": 0,
+   "D": 1,
+   "keywords": [
+    "Extra Attacks",
+    "Lethal Hits"
+   ],
+   "aliases": [
+    "Lashing tongue"
+   ]
+  },
+  {
+   "name": "Slashing claws",
+   "type": "melee",
+   "range": 0,
+   "A": 3,
+   "skill": 3,
+   "S": 4,
+   "AP": -1,
+   "D": 1,
+   "keywords": [
+    "Devastating Wounds"
+   ]
+  }
+ ],
+ "wargear": [
+  "Daemonic Icon",
+  "Instrument of Chaos"
+ ],
+ "abilities": [
+  {
+   "name": "Unholy Speed",
+   "summary": "Can re-roll its Advance and charge rolls."
+  },
+  {
+   "name": "Daemonic Icon",
+   "summary": "With the icon, the whole unit has Leadership 6+."
+  },
+  {
+   "name": "Instrument of Chaos",
+   "summary": "With the instrument, +1 to the unit's charge rolls."
+  }
+ ],
+ "composition": {
+  "models": [
+   {
+    "profile": "Heartseeker",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "profile": "Seeker",
+    "min": 4,
+    "max": 9
+   }
+  ],
+  "points": [
+   {
+    "models": 5,
+    "points": 85
+   },
+   {
+    "models": 10,
+    "points": 155
+   }
+  ]
+ },
+ "loadout": [
+  {
+   "profile": "Heartseeker",
+   "gear": [
+    "Lashing tongues",
+    "Slashing claws"
+   ]
+  },
+  {
+   "profile": "Seeker",
+   "gear": [
+    "Lashing tongues",
+    "Slashing claws"
+   ]
+  }
+ ],
+ "faction": "Emperor's Children",
+ "source": {
+  "checked": "New Recruit export of Love Starnesh (2026-12-15), cross-checked with Wahapedia 11th edition",
+  "data": ""
+ }
+}

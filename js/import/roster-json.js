@@ -123,6 +123,10 @@
     const loose = []; // gear that isn't under a model
     let enhancementPoints = 0;
 
+    const factions = arr(top.categories)
+      .map(c => P.name(c.name))
+      .filter(c => /^faction:/i.test(c))
+      .map(c => c.replace(/^faction:\s*/i, ''));
     for (const c of arr(top.categories)) {
       const k = P.name(c.name);
       if (
@@ -135,9 +139,12 @@
 
     const addRule = text => {
       const r = P.rule(text, catalogue);
+      // Weapon rules named without their value ("Sustained Hits"), and allied factions' own names.
+      const known =
+        (catalogue.rules || []).some(x => M.same(x.name, r.text)) || factions.some(f => M.same(f, r.text));
       if (r.kind === 'unit') {
         if (!sheet.rules.includes(r.text)) sheet.rules.push(r.text);
-      } else if (r.kind === null && !skipRules.some(x => M.same(x, r.text)))
+      } else if (r.kind === null && !known && !skipRules.some(x => M.same(x, r.text)))
         notes.push(`Rule not kept (not in the rules catalogue): ${r.text}`);
     };
     const addWeapon = w => {
@@ -162,7 +169,7 @@
     const statsFor = (name, nodes) => {
       for (const n of nodes) {
         const found = arr(n.profiles).filter(isStats);
-        if (found.length) return found.find(p => M.same(P.modelName(p.name), name)) || found[0];
+        if (found.length) return found.find(p => P.alike(P.modelName(p.name), name)) || found[0];
       }
       return null;
     };
@@ -265,6 +272,16 @@
       const n = count(top);
       if (n > 1) entry.models.push({ count: n, name: label, wargear: entry.wargear.splice(0) });
     }
+    // Weapons the export shows but no model carries: on the datasheet, not in the list.
+    arr(top.sheetOnly).forEach(p =>
+      addWeapon(P.weapon(p.name, /melee/i.test(typeOf(p)), values(p), catalogue)),
+    );
+    if (sheet.wargear.length)
+      notes.push(
+        `Carries ${sheet.wargear.join(', ')}: check its numbers (e.g. Leadership) don't already include it`,
+      );
+    if (sheet.rules.includes('Leader') && !sheet.leader)
+      notes.push("Who it can lead isn't in this export: add it under Basics");
     if (!sheet.wargear.length) delete sheet.wargear;
 
     const size = entry.models.reduce((n, m) => n + m.count, 0) || 1;
@@ -280,11 +297,16 @@
     return { entry, sheet, notes: [...new Set(notes)], nested };
   }
 
-  function read(text, { catalogue = { rules: [] }, army = null } = {}) {
-    const { data, roster } = parse(text) || {};
-    if (!roster) throw new Error("That JSON isn't a New Recruit roster.");
+  function read(text, opts) {
+    const found = parse(text);
+    if (!found) throw new Error("That JSON isn't a New Recruit roster.");
+    return readRoster({ ...found.roster, name: found.data.name || found.roster.name }, opts);
+  }
+
+  /** Read a roster object (also used by js/import/roster-html.js, which builds one from a page). */
+  function readRoster(roster, { catalogue = { rules: [] }, army = null } = {}) {
     const list = L.list('new-recruit');
-    list.name = P.name(data.name || roster.name) || 'New Recruit list';
+    list.name = P.name(roster.name) || 'New Recruit list';
     list.points = ownPoints(roster) || null;
     const skipRules = ((army && army.armyRules) || []).map(r => r.name.replace(/\s*\(aura\)$/i, ''));
     const sheets = [];
@@ -319,7 +341,7 @@
     return { list: L.finish(list), sheets, notes };
   }
 
-  const api = { looksLike, read };
+  const api = { looksLike, read, readRoster };
   if (node) module.exports = api;
   else root.RosterJson = api;
 })(this);
