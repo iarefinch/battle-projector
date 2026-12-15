@@ -106,6 +106,9 @@ are advice: a list that breaks one is still shown. In editor mode lists can be i
 the datasheets ([js/list-build.js](../js/list-build.js), [js/list-builder.js](../js/list-builder.js)), edited,
 downloaded and deleted. `node tools/armies.js --notes` shows the same checks.
 
+Optional `choices` records picks made for army rules, e.g. `{ "Nurgle's Gift (Aura)": "Rattlejoint Ague" }`;
+the simulator uses the first option when there is none.
+
 Units are shown Supreme Commander first, then the Warlord, characters leading a unit, characters on their own,
 Battleline, transports, vehicles and monsters, then the rest ([js/list-order.js](../js/list-order.js)). "Rearrange
 units" lets a player move them (↑/↓ or dragging); that order is kept per list in their browser, and "Default order"

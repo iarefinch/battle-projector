@@ -113,6 +113,7 @@ const Library = (() => {
       unitFiles.forEach(file => {
         files[`${slug}/${file}`] = f.units[file];
       });
+      files[`${slug}/${META}`] = f.meta; // army rules, detachments, enhancements (the simulator applies them)
     }
 
     const state = path => {

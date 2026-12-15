@@ -19,12 +19,23 @@
   const SimCombat = node ? require('./combat.js') : root.SimCombat;
   const SimMission = node ? require('./mission.js') : root.SimMission;
   const SimAI = node ? require('./ai.js') : root.SimAI;
+  const SimEffects = node ? require('./effects.js') : root.SimEffects;
 
   const VERSION = 1;
   const other = s => (s === 'a' ? 'b' : 'a');
   const round1 = n => Math.round(n * 10) / 10;
   const woundsLeft = u => u.models.reduce((n, m) => n + Math.max(0, m.w), 0);
   const modelsLeft = u => u.models.filter(m => m.w > 0).length;
+
+  /** Objective control now, with objectives a detachment rule secured. */
+  const control = st => SimMission.control(st.board, st.units, st.obj, st.cfg, st.secured);
+
+  /** Start of a phase: statuses (e.g. Afflicted) from where units stand now; stratagems free again. */
+  function phaseStart(st) {
+    SimEffects.newPhase(st);
+    st.phaseFx = {};
+    SimEffects.refresh(st);
+  }
 
   /** Deep copy of a unit with fresh per-game state. */
   function freshUnit(u) {
@@ -33,7 +44,9 @@
       kw: new Set(u.kw),
       models: u.models.map(m => ({ ...m, profile: { ...m.profile }, weapons: m.weapons })),
     };
-    c.move = Math.min(...c.models.map(m => m.profile.M));
+    c.move = c.baseMove = Math.min(...c.models.map(m => m.profile.M));
+    c.status = {};
+    c.mods = { T: 0, Sv: 0, M: 0, OC: 0, hitMelee: 0, hitRanged: 0, givesCover: false };
     c.pos = { x: 0, y: 0 };
     c.reserve = false;
     c.moved = c.advanced = c.charged = c.fought = false;
@@ -118,8 +131,17 @@
 
   // ---------- phases ----------
 
+  /** Command phase: Command Points, secured objectives and command stratagems (js/sim/effects.js). */
+  function command(st, side) {
+    const events = [];
+    phaseStart(st);
+    SimEffects.commandPhase(st, side, events);
+    frame(st, side, 'Command', events);
+  }
+
   function movement(st, side) {
     const events = [];
+    phaseStart(st);
     const orders = SimAI.planMovement(st, side);
     for (const u of st.units) {
       const o = orders[u.id];
@@ -158,12 +180,13 @@
         });
       }
     }
-    st.obj = SimMission.control(st.board, st.units, st.obj, st.cfg);
+    st.obj = control(st);
     frame(st, side, 'Movement', events);
   }
 
   function shooting(st, side) {
     const events = [];
+    phaseStart(st);
     for (const u of st.units.filter(x => x.side === side && SimAI.active(x))) {
       if (SimAI.engaged(st, u)) continue; // units in combat don't shoot (Pistols aside, not modelled)
       let groups = SimAI.weaponGroups(u, 'ranged');
@@ -186,6 +209,7 @@
           distance,
           stationary: !u.moved,
           cover: SimGeo.hasCover(st.board, u, target),
+          mods: SimEffects.attackMods(st, u, target, 'shooting', groups, events),
         });
         dealt += res.lost;
         if (SimCombat.isDead(target)) {
@@ -198,12 +222,13 @@
       if (target && dealt) events.push({ k: 'shoot', u: u.id, t: target.id, dmg: dealt });
       else if (target && !dealt) events.push({ k: 'shoot', u: u.id, t: target.id, dmg: 0 });
     }
-    st.obj = SimMission.control(st.board, st.units, st.obj, st.cfg);
+    st.obj = control(st);
     frame(st, side, 'Shooting', events);
   }
 
   function charge(st, side) {
     const events = [];
+    phaseStart(st);
     for (const u of st.units.filter(x => x.side === side && SimAI.active(x))) {
       const v = SimAI.chargeTarget(st, u);
       if (!v) continue;
@@ -225,7 +250,7 @@
         to: [round1(u.pos.x), round1(u.pos.y)],
       });
     }
-    st.obj = SimMission.control(st.board, st.units, st.obj, st.cfg);
+    st.obj = control(st);
     frame(st, side, 'Charge', events);
   }
 
@@ -237,9 +262,11 @@
       SimAI.power(st, u, a, 'melee') >= SimAI.power(st, u, b, 'melee') ? a : b,
     );
     let dealt = 0;
-    for (const g of SimAI.weaponGroups(u, 'melee')) {
+    const groups = SimAI.weaponGroups(u, 'melee');
+    const mods = SimEffects.attackMods(st, u, target, 'fight', groups, events);
+    for (const g of groups) {
       if (SimCombat.isDead(target)) break;
-      dealt += SimCombat.attack(g.weapon, g.count, target, { rng: st.rng, distance: 0 }).lost;
+      dealt += SimCombat.attack(g.weapon, g.count, target, { rng: st.rng, distance: 0, mods }).lost;
     }
     events.push({ k: 'fight', u: u.id, t: target.id, dmg: dealt });
     if (SimCombat.isDead(target)) killed(st, target, u, events);
@@ -248,6 +275,7 @@
 
   function fight(st, side) {
     const events = [];
+    phaseStart(st);
     const engagedNow = s =>
       st.units.filter(x => x.side === s && SimAI.active(x) && !x.fought && SimAI.engaged(st, x));
     // Fights First step: units that charged and units with Fights First, the active player's first, then the
@@ -262,12 +290,12 @@
       if (next) fightWith(st, next, events);
       turn = other(turn);
     }
-    st.obj = SimMission.control(st.board, st.units, st.obj, st.cfg);
+    st.obj = control(st);
     if (events.length || st.record) frame(st, side, 'Fight', events);
   }
 
   function endOfTurn(st, side) {
-    st.obj = SimMission.control(st.board, st.units, st.obj, st.cfg);
+    st.obj = control(st);
     const add = SimMission.primary(side, st.round, st.obj, st.primary[side], st.cfg);
     st.primary[side] += add;
     st.vp[side] += add;
@@ -296,6 +324,10 @@
       primary: { a: 0, b: 0 },
       secondary: { a: 0, b: 0 },
       lost: { a: [], b: [] },
+      cp: { a: 0, b: 0 },
+      secured: { a: [], b: [] }, // objectives a detachment rule keeps with its side
+      rangeBonus: { a: 0, b: 0 }, // inches added to a side's status range (e.g. Plaguesurge)
+      stratsUsed: { a: [], b: [] },
       obj: [],
       frames: [],
       round: 0,
@@ -303,6 +335,7 @@
     const first = opts.first === 'b' ? 'b' : 'a';
     deploy(st, opts.deployFirst || first);
     st.obj = SimMission.control(st.board, st.units, null, cfg);
+    phaseStart(st);
     frame(st, '', 'Deployment', []);
 
     let rounds = 0;
@@ -313,6 +346,7 @@
           if (u.side === side) u.moved = u.advanced = u.charged = false;
           u.fought = false;
         });
+        command(st, side);
         movement(st, side);
         shooting(st, side);
         charge(st, side);
@@ -340,6 +374,7 @@
       rounds,
       first,
       seed: opts.seed >>> 0,
+      strats: [st.stratsUsed.a, st.stratsUsed.b], // stratagems each side used, in order
     };
     if (st.record) {
       out.frames = st.frames;

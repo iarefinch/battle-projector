@@ -17,6 +17,7 @@
   const Rules = node ? require('../rules.js') : root.Rules;
   const Grants = node ? require('../grants.js') : root.Grants;
   const Model = node ? require('../datasheet-model.js') : root.DatasheetModel;
+  const SimEffects = node ? require('./effects.js') : root.SimEffects;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -64,12 +65,13 @@
   }
 
   /**
-   * Unit rules → unit flags: from the datasheet's `rules` and from rules its abilities grant.
+   * Unit rules → unit flags: from the datasheet's `rules`, rules its abilities give it, and unit rules
+   * gained from others (`gained`: leaders, bodyguards, enhancements; js/grants.js).
    * Returns { fnp, stealth, loneOperative, fightsFirst, other: [texts not applied] }.
    */
-  function unitFlags(ds, catalogue) {
+  function unitFlags(ds, catalogue, gained = []) {
     const out = { fnp: null, stealth: false, loneOperative: false, fightsFirst: false, other: [] };
-    const texts = [...(ds.rules || []), ...(ds.abilities || []).flatMap(a => a.rules || [])];
+    const texts = [...(ds.rules || []), ...(ds.abilities || []).flatMap(a => a.rules || []), ...gained];
     for (const raw of texts) {
       const r = Rules.parse(raw, catalogue);
       if (r.id === 'feel-no-pain') out.fnp = Math.min(out.fnp || 7, r.value);
@@ -83,7 +85,8 @@
 
   /**
    * Build the library object from index.json, the datasheet files and the rules catalogue.
-   * `files` maps "faction-slug/file.json" → parsed JSON; `rules` is data/rules/rules.json.
+   * `files` maps "faction-slug/file.json" → parsed JSON (each army's army.json too, for its rules,
+   * detachments and enhancements); `rules` is data/rules/rules.json.
    * Loading is done by js/library.js in the browser and tools/lib/fs-library.js in Node.
    */
   function makeLibrary(index, files, rules) {
@@ -95,6 +98,7 @@
         name: fac.name,
         aliases: fac.aliases || [],
         fictional: !!fac.fictional,
+        army: files[`${slug}/army.json`] || null,
         units,
       };
     }
@@ -239,6 +243,13 @@
           units: f.units,
           indexes: f.units.map(u => list.units.indexOf(u)),
         }));
+    // The list's detachments as written up in army.json: their enhancements can change units.
+    const detachments = ((faction.army && faction.army.detachments) || []).filter(d =>
+      (list.detachments || []).some(x => norm(x.name) === norm(d.name)),
+    );
+    // Army rules, detachment rule and stratagems the simulator applies (js/sim/effects.js); every unit
+    // carries the same object, so it survives being copied to the worker.
+    const armyFx = SimEffects ? SimEffects.fromArmy(faction.army, list) : null;
     const taken = new Set(),
       units = [];
     for (const f of fielded) {
@@ -250,11 +261,11 @@
         ok = true;
       const flagsSeen = []; // unit-rule flags of each datasheet fielded together
       const sheets = f.units.map(entry => findDatasheet(faction, entry.name));
-      // What each part gives the others while attached (abilities' grants; enhancements need army.json).
+      // What each part gains while attached, and from its enhancements (js/grants.js).
       const gained = Grants
         ? Grants.forGroup(
             f.units.map((u, k) => ({ unit: u, ds: sheets[k] })),
-            { army: lib.armies && lib.armies[faction.id] },
+            { army: faction.army, detachments },
           )
         : f.units.map(() => []);
       for (const [k, entry] of f.units.entries()) {
@@ -270,12 +281,14 @@
         const leader =
           !!(entry.attached && entry.attached.role === 'leader') ||
           (f.units.length > 1 && (ds.keywords || []).includes('Character'));
+        // Unit rules this part gains (Feel No Pain from a bodyguard or an enhancement) apply to its own models.
+        const uf = unitFlags(ds, lib.rules, gained[k].flatMap(g => g.unitRules || []));
         ms.forEach(m => {
           m.leader = leader;
+          m.fnp = uf.fnp; // Feel No Pain belongs to the model: a leader's needn't protect the bodyguard
         });
         models.push(...ms);
         (ds.keywords || []).forEach(k => kw.add(k));
-        const uf = unitFlags(ds, lib.rules);
         if (uf.fnp) fnp = Math.min(fnp || 7, uf.fnp);
         flagsSeen.push(uf);
         names.push(ds.name);
@@ -299,6 +312,7 @@
         fightsFirst: flagsSeen.length > 0 && flagsSeen.every(x => x.fightsFirst),
         loneOperative: flagsSeen.length === 1 && flagsSeen[0].loneOperative,
         models,
+        armyFx,
         r: footprint(models),
         startW: models.reduce((n, m) => n + m.w, 0),
         startM: models.length,

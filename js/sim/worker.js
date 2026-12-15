@@ -7,7 +7,7 @@
  * Errors come back as { type: 'error', message }.
  */
 /* global importScripts, SimEngine, SimBatch */
-importScripts('rng.js', 'geometry.js', 'combat.js', 'mission.js', 'ai.js', 'engine.js', 'batch.js');
+importScripts('rng.js', 'geometry.js', 'combat.js', 'mission.js', 'effects.js', 'ai.js', 'engine.js', 'batch.js');
 
 self.onmessage = e => {
   const { type, opts, info } = e.data;

@@ -20,17 +20,48 @@
    "options": [
     {
      "name": "Skullsquirm Blight",
-     "effect": "Afflicted units: their ranged targets count as having cover, and their melee attacks are -1 to hit."
+     "effect": "Afflicted units: their ranged targets count as having cover, and their melee attacks are -1 to hit.",
+     "sim": {
+      "effects": {
+       "givesCover": true,
+       "hitMelee": -1
+      }
+     }
     },
     {
      "name": "Rattlejoint Ague",
-     "effect": "Afflicted units: Save worsened by 1."
+     "effect": "Afflicted units: Save worsened by 1.",
+     "sim": {
+      "effects": {
+       "Sv": 1
+      }
+     }
     },
     {
      "name": "Scabrous Soulrot",
-     "effect": "Afflicted units: -1 Move, Leadership worsened by 1, -1 OC (to a minimum of 1)."
+     "effect": "Afflicted units: -1 Move, Leadership worsened by 1, -1 OC (to a minimum of 1).",
+     "sim": {
+      "effects": {
+       "M": -1,
+       "OC": -1
+      }
+     }
     }
-   ]
+   ],
+   "sim": {
+    "status": "afflicted",
+    "range": {
+     "byRound": [
+      3,
+      6,
+      9
+     ],
+     "max": 12
+    },
+    "effects": {
+     "T": -1
+    }
+   }
   },
   {
    "name": "Pact of Decay",
@@ -48,7 +79,11 @@
    "dp": 3,
    "rule": {
     "name": "Worldblight",
-    "effect": "End of your Command phase: one objective your Death Guard control becomes secured (stays yours). While you control it, enemies in its range are Afflicted."
+    "effect": "End of your Command phase: one objective your Death Guard control becomes secured (stays yours). While you control it, enemies in its range are Afflicted.",
+    "sim": {
+     "secureObjective": true,
+     "status": "afflicted"
+    }
    },
    "enhancements": [
     {
@@ -129,7 +164,13 @@
      "turn": "opponent's",
      "when": "After the enemy picks targets",
      "target": "Your unit",
-     "effect": "Attacks allocated to it: -1 Damage."
+     "effect": "Attacks allocated to it: -1 Damage.",
+     "sim": {
+      "use": "defend",
+      "effects": {
+       "damage": -1
+      }
+     }
     },
     {
      "name": "Plaguesurge",
@@ -139,7 +180,13 @@
      "turn": "yours",
      "when": "Your Command phase",
      "target": "Your Warlord",
-     "effect": "+3\" Contagion Range until your next Command phase."
+     "effect": "+3\" Contagion Range until your next Command phase.",
+     "sim": {
+      "use": "command",
+      "effects": {
+       "statusRange": 3
+      }
+     }
     },
     {
      "name": "Leechspore Eruption",
@@ -170,7 +217,17 @@
      "turn": "yours",
      "when": "Your Shooting phase",
      "target": "Your Death Guard Infantry unit that hasn't shot",
-     "effect": "Re-roll hit and wound rolls against Afflicted units."
+     "effect": "Re-roll hit and wound rolls against Afflicted units.",
+     "sim": {
+      "use": "attack",
+      "phase": "shooting",
+      "keyword": "Infantry",
+      "vsStatus": "afflicted",
+      "effects": {
+       "rerollHits": true,
+       "rerollWounds": true
+      }
+     }
     }
    ]
   },

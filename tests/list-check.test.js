@@ -184,3 +184,16 @@ test('grants: the simulator uses granted keywords and critical hits', () => {
   const reaper = ds.models.flatMap(m => m.weapons).find(w => /^Manreaper/.test(w.name));
   assert.ok(reaper.flags.sustained && reaper.flags.lance !== undefined ? true : reaper.flags.sustained, 'Vector of Disease gives Sustained Hits');
 });
+
+test('simulator: enhancements and gained unit rules apply to the models that gain them', () => {
+  const { loadLibraryFs } = require('../tools/lib/fs-library.js');
+  const SimData = require('../js/sim/datasheets.js');
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'armies', 'death-guard', 'lists', 'el-grande-americano.json'), 'utf8'));
+  const unit = SimData.buildArmy(loadLibraryFs(), list, 'a').units.find(u => /Contagion/.test(u.name));
+  const lord = unit.models.find(m => m.name === 'Lord of Contagion');
+  const guard = unit.models.find(m => m.name !== 'Lord of Contagion');
+  assert.equal(lord.fnp, 4, 'Silent Bodyguard gives the Lord Feel No Pain 4+');
+  assert.equal(guard.fnp, null, "the Lord's Feel No Pain doesn't cover his bodyguard");
+  assert.ok(lord.weapons.every(w => w.flags.critHit === 5), 'Daemon Weapon of Nurgle: melee crits on 5+');
+  assert.ok(guard.weapons.every(w => !w.flags.critHit), 'the enhancement is his alone');
+});
