@@ -1,15 +1,31 @@
 /**
  * 3D view: lazy-loads three.js and renders the board, units and effects.
+ * three.js r128 comes from the site itself (vendor/three.min.js, put there by the deploy) and, where
+ * that's missing (GitHub Pages, opened from disk), from cdnjs.
  */
-function loadThree() {
+const THREE_SOURCES = ['vendor/three.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
+function loadScript(src) {
   return new Promise((res, rej) => {
-    if (window.THREE) return res();
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.src = src;
     s.onload = res;
-    s.onerror = rej;
+    s.onerror = () => {
+      s.remove();
+      rej(new Error(`couldn't load ${src}`));
+    };
     document.head.appendChild(s);
   });
+}
+async function loadThree() {
+  for (const src of THREE_SOURCES) {
+    if (window.THREE) return;
+    try {
+      await loadScript(src);
+    } catch (e) {
+      console.warn('3D view:', e.message);
+    }
+  }
+  if (!window.THREE) throw new Error('three.js could not be loaded from the site or the CDN');
 }
 /** Turn the 3D view on or off; loads three.js from cdnjs the first time. */
 async function set3d(on) {
@@ -29,6 +45,7 @@ async function set3d(on) {
       build3d();
       m.classList.add('hide');
     } catch (e) {
+      console.error('3D view:', e); // the reason, for the browser console
       m.textContent = 'The 3D view could not load here. The 2D view still works.';
       view3d = false;
       $('#map').classList.remove('hide');

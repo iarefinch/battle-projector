@@ -67,6 +67,15 @@ jobs:
             || { echo "::error::DEPLOY_PATH can't be created or opened on the server. Log in as DEPLOY_USER, cd into the site's folder and put exactly what pwd prints into DEPLOY_PATH."; exit 1; }
           ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" "cd '$DEST' && { [ -e .battle-projector ] || [ -z \"\$(ls -A)\" ]; }" \
             || { echo "::error::DEPLOY_PATH is not empty and has no .battle-projector marker. Use a folder of its own."; exit 1; }
+      - name: Bring libraries onto the site
+        if: steps.on.outputs.go == 'true'
+        # The 3D view's three.js, served from our own domain so it doesn't depend on a CDN being
+        # reachable from every browser (js/view3d.js falls back to the CDN where this file is missing).
+        run: |
+          mkdir -p vendor
+          curl -fsSL --retry 3 https://registry.npmjs.org/three/-/three-0.128.0.tgz | tar -xzO package/build/three.min.js > vendor/three.min.js
+          test -s vendor/three.min.js
+          ls -la vendor
       - name: Copy the site
         if: steps.on.outputs.go == 'true'
         run: |

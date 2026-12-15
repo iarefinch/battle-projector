@@ -2,3 +2,4 @@
 storage/
 api/config.local.php
 .battle-projector
+vendor/
