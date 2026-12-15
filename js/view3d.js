@@ -46,7 +46,9 @@ async function set3d(on) {
       m.classList.add('hide');
     } catch (e) {
       console.error('3D view:', e); // the reason, for the browser console
-      m.textContent = 'The 3D view could not load here. The 2D view still works.';
+      m.textContent = /webgl/i.test(String(e && e.message))
+        ? 'This browser has 3D graphics (WebGL) turned off, so the 3D view can’t start. Check get.webgl.org, or turn on hardware acceleration. The 2D view still works.'
+        : 'The 3D view could not load here. The 2D view still works.';
       view3d = false;
       $('#map').classList.remove('hide');
       $('#three').classList.add('hide');
