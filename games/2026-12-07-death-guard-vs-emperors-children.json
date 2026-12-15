@@ -1055,7 +1055,7 @@
        "points": [
         {
          "models": 1,
-         "points": 170
+         "points": 185
         }
        ]
       },
@@ -2145,7 +2145,8 @@
       "use": "any",
       "changed": "11th edition: fails on 1–2."
      }
-    ]
+    ],
+    "note": "Points as played on 7 Dec 2026, before the 9 Dec balance update (Typhus 90, Mortarion 375, Daemon Prince of Nurgle 185)."
    }
   },
   "b": {

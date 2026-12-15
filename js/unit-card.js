@@ -104,7 +104,7 @@ function drawUnitCard() {
   };
   const about = snap
     ? sheets && sheets.some(x => x.ds)
-      ? `Datasheets and points as they were for this game (saved ${esc(snap.taken)}).`
+      ? `Datasheets and points as they were for this game (saved ${esc(snap.taken)}).${snap.note ? ` ${esc(snap.note)}` : ''}`
       : ''
     : `No datasheets were saved with this game.`;
   box.innerHTML = `<div class="uc-head"><span class="chip" style="background:${col(u.side)}">${esc(u.label)}</span>

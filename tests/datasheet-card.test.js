@@ -97,12 +97,15 @@ test('game snapshot: a game keeps the datasheets, detachment and rules it was pl
   assert.deepEqual(snap.army.detachments.map(d => d.name), ['Virulent Vectorium']);
   assert.ok(snap.datasheets.every(d => !d.source), 'sources are not copied');
   assert.ok(GameSnapshot.catalogue(snap).rules.some(r => r.id === 'lethal-hits'));
+  // Played before the 9 Dec 2026 update: the game keeps its own points while the library moves on.
+  assert.equal(GameSnapshot.datasheet(snap, 'Typhus').composition.points[0].points, 90);
+  assert.equal(DG('typhus').composition.points[0].points, 105);
 
   // Later changes to the library don't reach a taken snapshot, and add() keeps an existing one.
   const typhus = DG('typhus');
   const fresh = GameSnapshot.take({ list: game.sides.a.list, datasheets: [typhus], army: DG('army'), catalogue, date: '2026-12-15' });
   typhus.composition.points[0].points = 999;
-  assert.equal(GameSnapshot.datasheet(fresh, 'Typhus').composition.points[0].points, 90);
+  assert.equal(GameSnapshot.datasheet(fresh, 'Typhus').composition.points[0].points, 105);
   const g2 = { sides: { a: { list: game.sides.a.list, snapshot: fresh } } };
   assert.deepEqual(GameSnapshot.add(g2, { datasheetsFor: () => [typhus], armyFor: () => null, catalogue, date: 'x' }), []);
   assert.equal(g2.sides.a.snapshot, fresh);

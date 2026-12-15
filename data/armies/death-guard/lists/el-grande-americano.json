@@ -1,7 +1,7 @@
 {
  "id": "el-grande-americano",
  "name": "El Grande Americano",
- "points": 1475,
+ "points": 1505,
  "faction": "Death Guard",
  "detachments": [
   {
@@ -15,11 +15,11 @@
   "points": 2000
  },
  "source": "builder",
- "notes": "Your Death Guard list. The 7 Dec 2026 game against Emperor's Children keeps the list as it was played.",
+ "notes": "Your Death Guard list, on the points from the 9 Dec 2026 balance update. The 7 Dec 2026 game against Emperor's Children keeps the list and points as they were played.",
  "units": [
   {
    "name": "Typhus",
-   "points": 90,
+   "points": 105,
    "section": "ATTACHED UNITS",
    "group": 1,
    "attached": {
@@ -197,7 +197,11 @@
      },
      {
       "counts": [
-       0,
+       0
+      ]
+     },
+     {
+      "counts": [
        0
       ]
      },
@@ -300,7 +304,7 @@
   },
   {
    "name": "Mortarion",
-   "points": 375,
+   "points": 390,
    "section": "CHARACTERS",
    "group": null,
    "attached": null,
