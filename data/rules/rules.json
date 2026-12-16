@@ -45,7 +45,7 @@
    "param": null,
    "summary": "Can shoot while engaged, but only at units it's engaged with.",
    "shorthand": "Shoot in melee range",
-   "sim": "not yet",
+   "sim": "yes",
    "use": "ranged",
    "changed": "New in 11th edition; replaces Pistol."
   },
@@ -57,7 +57,7 @@
    "param": null,
    "summary": "Older name for Close-Quarters: can shoot while engaged, only at units it's engaged with.",
    "shorthand": "Old name: Close-Quarters",
-   "sim": "not yet",
+   "sim": "yes",
    "use": "ranged",
    "changed": "10th edition name, kept so older datasheets still read."
   },
@@ -220,7 +220,7 @@
    "param": null,
    "summary": "After the unit attacks, roll a D6 per Hazardous weapon used: on 1–2 the bearer's unit takes 1 mortal wound (3 if Monster or Vehicle).",
    "shorthand": "1–2: 1 MW (3 big)",
-   "sim": "not yet",
+   "sim": "yes",
    "use": "any",
    "changed": "11th edition: fails on 1–2."
   },
@@ -232,7 +232,7 @@
    "param": null,
    "summary": "+1 to wound if the bearer charged this turn.",
    "shorthand": "+1 wound on charge",
-   "sim": "not yet",
+   "sim": "yes",
    "use": "melee"
   },
   {
@@ -243,7 +243,7 @@
    "param": null,
    "summary": "Used in addition to the model's other melee weapon, not instead of it.",
    "shorthand": "Bonus weapon",
-   "sim": "not yet",
+   "sim": "yes",
    "use": "melee"
   },
   {
@@ -319,7 +319,7 @@
    "param": "number",
    "summary": "When destroyed, roll a D6: on a 6 every unit within 6\" suffers mortal wounds (the value).",
    "shorthand": "On death, 6: X MW within 6\"",
-   "sim": "not yet",
+   "sim": "yes",
    "example": "Deadly Demise D3"
   },
   {
@@ -341,7 +341,7 @@
    "param": "number",
    "summary": "Before the first turn, can move up to the value, ending more than 8\" from enemies.",
    "shorthand": "Pre-game move X\"",
-   "sim": "not yet",
+   "sim": "yes",
    "example": "Scouts 6\""
   },
   {
@@ -352,7 +352,7 @@
    "param": null,
    "summary": "Can deploy anywhere more than 8\" from enemy units and their deployment zone.",
    "shorthand": "Deploy >8\" from enemy",
-   "sim": "not yet",
+   "sim": "yes",
    "changed": "11th edition: 8\" (was 9\")."
   },
   {

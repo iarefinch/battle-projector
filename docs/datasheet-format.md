@@ -162,6 +162,11 @@ abilities (`note`, `unitRules`) are listed under Abilities with who they came fr
 ([js/rule-tip.js](../js/rule-tip.js)). The simulator applies `rules`, `mods` and `crit` from abilities (not yet
 enhancements or `unitRules`). The logic is in [js/grants.js](../js/grants.js).
 
+### `sim`: what else an ability does in the simulator
+
+An ability can also carry a `sim` description, e.g. `{ "defence": { "hitMelee": -1 } }`. The kinds are listed in
+[simulator.md](simulator.md#abilities). Without `grants` or `sim` an ability is shown but not played.
+
 ## The rules catalogue (data/rules/rules.json)
 
 Each universal rule has an `id` (never changes), a `name`, a `pattern` saying how it's written on datasheets (`{n}` for
@@ -171,7 +176,8 @@ simulator applies it (`yes`, `partial`, `not yet`). Rules added on the Rules pag
 the simulator applies a rule once its code knows the rule's id.
 
 Applied by the simulator today: Assault, Heavy, Rapid Fire, Torrent, Twin-linked, Lethal Hits, Sustained Hits,
-Devastating Wounds, Anti-, Melta, Ignores Cover, Feel No Pain, Stealth, Lone Operative, Fights First, Leader; Blast
+Devastating Wounds, Anti-, Melta, Ignores Cover, Lance, Extra Attacks, Hazardous, Pistol, Close-quarters, Feel No Pain,
+Stealth, Lone Operative, Fights First, Leader, Deadly Demise, Scouts, Infiltrators; Blast
 and Indirect Fire in part. The Rules page shows the current state.
 
 ## Fictional test factions

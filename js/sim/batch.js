@@ -2,6 +2,8 @@
  * Run many simulated games and summarise them.
  *
  *   SimBatch.run({ ...SimEngine.play options, n, firstMode, seedStart }, onProgress) → stats
+ *   SimBatch.play(opts, from, to, onProgress) → game records, SimBatch.summarise(opts, records) → stats: the same in
+ *   two steps, so the page can share a batch between workers (js/sim/pool.js)
  *
  * firstMode: "a" | "b" (that side always goes first), "alternate" (half each, the default) or
  * "random". The summary also names a few seeds worth watching: a typical game and each side's
@@ -17,28 +19,23 @@
   const blank = () => ({ n: 0, a: 0, b: 0, draw: 0 });
   const pct = (k, of) => (of ? Math.round((1000 * k) / of) / 10 : 0);
 
-  function run(opts, onProgress) {
-    const n = Math.max(1, opts.n | 0 || 100);
-    const seedStart = opts.seedStart >>> 0 || 1;
-    const mode = opts.firstMode || 'alternate';
-    const games = [];
-    const unitIds = [...opts.armies.a, ...opts.armies.b].map(u => u.id);
-    const survived = Object.fromEntries(unitIds.map(id => [id, 0]));
-    const strats = { a: {}, b: {} }; // stratagem name -> times used, per side
-    const cards = { a: {}, b: {} }; // secondary card name -> VP scored with it, per side
+  /** Who goes first in game `i` of a batch. */
+  function firstIn(mode, i, seed) {
+    if (mode === 'a' || mode === 'b') return mode;
+    if (mode === 'random') return (seed * 2654435761) >>> 31 ? 'a' : 'b';
+    return i % 2 ? 'b' : 'a';
+  }
 
-    for (let i = 0; i < n; i++) {
+  /**
+   * Play games `from` (included) to `to` (excluded) of a batch: one short record each, in order. Parts of a batch can
+   * be played anywhere (js/sim/pool.js) and joined: game i is the same whoever plays it.
+   */
+  function play(opts, from, to, onProgress) {
+    const seedStart = opts.seedStart >>> 0 || 1;
+    const games = [];
+    for (let i = from; i < to; i++) {
       const seed = seedStart + i;
-      const first =
-        mode === 'a' || mode === 'b'
-          ? mode
-          : mode === 'random'
-            ? (seed * 2654435761) >>> 31
-              ? 'a'
-              : 'b'
-            : i % 2
-              ? 'b'
-              : 'a';
+      const first = firstIn(opts.firstMode || 'alternate', i, seed);
       const r = SimEngine.play({ ...opts, first, seed, record: false });
       games.push({
         seed,
@@ -47,17 +44,34 @@
         vp: r.vp,
         primary: r.primary,
         secondary: r.secondary,
-        rounds: r.rounds,
+        lost: [...r.lost.a, ...r.lost.b],
+        strats: r.strats || [[], []],
+        cards: r.mission ? { a: r.mission.a.cards, b: r.mission.b.cards } : null,
       });
-      if (r.mission)
+      const done = i + 1 - from;
+      if (onProgress && (done % 25 === 0 || i === to - 1)) onProgress(done, to - from);
+    }
+    return games;
+  }
+
+  /** Statistics of a whole batch from its game records. */
+  function summarise(opts, games) {
+    const n = games.length;
+    const seedStart = opts.seedStart >>> 0 || 1;
+    const mode = opts.firstMode || 'alternate';
+    const unitIds = [...opts.armies.a, ...opts.armies.b].map(u => u.id);
+    const survived = Object.fromEntries(unitIds.map(id => [id, 0]));
+    const strats = { a: {}, b: {} }; // stratagem name -> times used, per side
+    const cards = { a: {}, b: {} }; // secondary card name -> VP scored with it, per side
+    for (const g of games) {
+      if (g.cards)
         for (const s of ['a', 'b'])
-          for (const [name, vp] of Object.entries(r.mission[s].cards)) cards[s][name] = (cards[s][name] || 0) + vp;
-      (r.strats || [[], []]).forEach((list, k) => list.forEach(s => (strats['ab'[k]][s] = (strats['ab'[k]][s] || 0) + 1)));
-      const lost = new Set([...r.lost.a, ...r.lost.b]);
+          for (const [name, vp] of Object.entries(g.cards[s])) cards[s][name] = (cards[s][name] || 0) + vp;
+      g.strats.forEach((list, k) => list.forEach(x => (strats['ab'[k]][x] = (strats['ab'[k]][x] || 0) + 1)));
+      const lost = new Set(g.lost);
       unitIds.forEach(id => {
         if (!lost.has(id)) survived[id]++;
       });
-      if (onProgress && (i % 25 === 24 || i === n - 1)) onProgress(i + 1, n);
     }
 
     const wins = blank(),
@@ -140,7 +154,11 @@
     };
   }
 
-  const api = { run };
+  function run(opts, onProgress) {
+    return summarise(opts, play(opts, 0, Math.max(1, opts.n | 0 || 100), onProgress));
+  }
+
+  const api = { run, play, summarise };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimBatch = api;
 })(this);

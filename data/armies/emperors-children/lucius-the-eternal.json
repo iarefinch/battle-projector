@@ -65,7 +65,18 @@
   },
   {
    "name": "A Challenge Worthy of Skill",
-   "summary": "He can re-roll hit and wound rolls against Characters, Monsters and Walkers."
+   "summary": "He can re-roll hit and wound rolls against Characters, Monsters and Walkers.",
+   "sim": {
+    "weapons": {
+     "flags": {
+      "rerollVs": [
+       "Character",
+       "Monster",
+       "Walker"
+      ]
+     }
+    }
+   }
   }
  ],
  "composition": {

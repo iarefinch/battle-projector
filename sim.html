@@ -18,7 +18,7 @@
  <header>
   <h1>Simulator</h1>
   <p class="sub">Play two armies against each other hundreds of times and see how it tends to go. An approximation for
-  comparing options, not a prediction: see <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/simulator.md" target="_blank" rel="noopener">what it models</a>.</p>
+  comparing options, not a prediction.<span class="admin-only"> See <a href="https://github.com/iarefinch/battle-projector/blob/main/docs/simulator.md" target="_blank" rel="noopener">what it models</a>.</span></p>
  </header>
 
  <section class="panel" id="setup">
@@ -50,10 +50,13 @@
    <label>First turn <select id="first">
     <option value="alternate">Half each</option><option value="a">Side A</option><option value="b">Side B</option><option value="random">Random</option>
    </select></label>
-   <label>Side A plays <select id="stylea"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option></select></label>
-   <label>Side B plays <select id="styleb"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option></select></label>
+   <label>Side A plays <select id="stylea"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option><option value="cautious">Cautious</option></select></label>
+   <label>Side B plays <select id="styleb"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="objectives">For objectives</option><option value="cautious">Cautious</option></select></label>
+   <label>Side A is run by <select id="braina"><option value="planner">Planner</option><option value="simple">Simple AI</option></select></label>
+   <label>Side B is run by <select id="brainb"><option value="planner">Planner</option><option value="simple">Simple AI</option></select></label>
    <label>Games <select id="n"><option>100</option><option>500</option><option selected>1000</option><option>5000</option></select></label>
   </div>
+  <p class="hint">The planner weighs the whole army's options in victory points: joint charges, objectives and what the enemy could hit. The simple AI decides unit by unit; it's faster and easier to beat.</p>
   <h3>Mission</h3>
   <div class="grid2">
    <label>Scoring <select id="mission"><option value="ca">Chapter Approved 2026-27</option><option value="simple">Simple: objectives and kill points</option></select></label>
@@ -116,6 +119,8 @@
 <script src="js/sim/datasheets.js"></script>
 <script src="js/sim/geometry.js"></script>
 <script src="js/sim/mission.js"></script>
+<script src="js/sim/batch.js"></script>
+<script src="js/sim/pool.js"></script>
 <script src="js/game-index.js"></script>
 <script src="js/sim-results.js"></script>
 <script src="js/sim-page.js"></script>

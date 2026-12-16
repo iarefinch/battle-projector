@@ -65,11 +65,23 @@
  "abilities": [
   {
    "name": "Daemonic Destruction",
-   "summary": "When he ends a charge, pick one enemy unit he is engaged with and roll a D6 for each wound he has left: every 4+ is a mortal wound, up to 6."
+   "summary": "When he ends a charge, pick one enemy unit he is engaged with and roll a D6 for each wound he has left: every 4+ is a mortal wound, up to 6.",
+   "sim": {
+    "mortals": {
+     "when": "charged",
+     "perWound": 4,
+     "max": 6
+    }
+   }
   },
   {
    "name": "Stimulated by Pain",
-   "summary": "Attacks allocated to him do 1 less Damage."
+   "summary": "Attacks allocated to him do 1 less Damage.",
+   "sim": {
+    "defence": {
+     "damage": -1
+    }
+   }
   }
  ],
  "composition": {

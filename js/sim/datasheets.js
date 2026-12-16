@@ -48,6 +48,10 @@
     assault: 'assault',
     'indirect-fire': 'indirect',
     'ignores-cover': 'ignoresCover',
+    'close-quarters': 'pistol',
+    lance: 'lance',
+    'extra-attacks': 'extra',
+    hazardous: 'hazardous',
   };
 
   /**
@@ -68,10 +72,10 @@
   /**
    * Unit rules → unit flags: from the datasheet's `rules`, rules its abilities give it, and unit rules
    * gained from others (`gained`: leaders, bodyguards, enhancements; js/grants.js).
-   * Returns { fnp, stealth, loneOperative, fightsFirst, other: [texts not applied] }.
+   * Returns { fnp, stealth, loneOperative, fightsFirst, scouts, infiltrators, demise, other: [texts not applied] }.
    */
   function unitFlags(ds, catalogue, gained = []) {
-    const out = { fnp: null, stealth: false, loneOperative: false, fightsFirst: false, other: [] };
+    const out = { fnp: null, stealth: false, loneOperative: false, fightsFirst: false, scouts: 0, infiltrators: false, demise: null, other: [] };
     const texts = [...(ds.rules || []), ...(ds.abilities || []).flatMap(a => a.rules || []), ...gained];
     for (const raw of texts) {
       const r = Rules.parse(raw, catalogue);
@@ -79,6 +83,9 @@
       else if (r.id === 'stealth') out.stealth = true;
       else if (r.id === 'lone-operative') out.loneOperative = true;
       else if (r.id === 'fights-first') out.fightsFirst = true;
+      else if (r.id === 'scouts') out.scouts = Math.max(out.scouts, parseInt(r.value, 10) || 0);
+      else if (r.id === 'infiltrators') out.infiltrators = true;
+      else if (r.id === 'deadly-demise') out.demise = r.value;
       else if (r.id !== 'leader') out.other.push(raw);
     }
     return out;
@@ -243,6 +250,8 @@
         fnp = null,
         ok = true;
       const flagsSeen = []; // unit-rule flags of each datasheet fielded together
+      const abilities = []; // abilities the simulator plays (js/sim/abilities.js)
+      const attached = f.units.length > 1;
       const sheets = f.units.map(entry => findDatasheet(faction, entry.name));
       // What each part gains while attached, and from its enhancements (js/grants.js).
       const gained = Grants
@@ -265,7 +274,28 @@
           !!(entry.attached && entry.attached.role === 'leader') ||
           (f.units.length > 1 && (ds.keywords || []).includes('Character'));
         // Unit rules this part gains (Feel No Pain from a bodyguard or an enhancement) apply to its own models.
-        const uf = unitFlags(ds, lib.rules, gained[k].flatMap(g => g.unitRules || []));
+        // Abilities with a `sim` description, when their conditions hold (leading, carrying the wargear).
+        const kit = [...(entry.wargear || []), ...entry.models.flatMap(m => m.wargear || [])];
+        const playing = (ds.abilities || []).filter(
+          a =>
+            a.sim &&
+            !(a.sim.whileLeading && !attached) &&
+            !(a.sim.leads && !sheets.some((s, i) => i !== k && s && (s.keywords || []).some(x => norm(x) === norm(a.sim.leads)))) &&
+            !(a.sim.wargear && !kit.some(g => loose(g.name) === loose(a.sim.wargear))),
+        );
+        playing.forEach(a => abilities.push({ name: a.name, part: k, sim: a.sim }));
+        // Abilities that change this part's own weapons become weapon flags.
+        for (const { weapons } of playing.map(a => a.sim).filter(x => x.weapons))
+          ms.forEach(m => {
+            m.weapons = m.weapons.map(w =>
+              !weapons.type || weapons.type === w.type ? { ...w, flags: { ...w.flags, ...weapons.flags } } : w,
+            );
+          });
+        ms.forEach(m => (m.part = k));
+        const uf = unitFlags(ds, lib.rules, [
+          ...gained[k].flatMap(g => g.unitRules || []),
+          ...playing.flatMap(a => a.sim.unitRules || []),
+        ]);
         ms.forEach(m => {
           m.leader = leader;
           m.fnp = uf.fnp; // Feel No Pain belongs to the model: a leader's needn't protect the bodyguard
@@ -295,6 +325,12 @@
         stealth: flagsSeen.length > 0 && flagsSeen.every(x => x.stealth),
         fightsFirst: flagsSeen.length > 0 && flagsSeen.every(x => x.fightsFirst),
         loneOperative: flagsSeen.length === 1 && flagsSeen[0].loneOperative,
+        // Scouts and Infiltrators need every part of the unit to have them.
+        scouts: Math.min(...flagsSeen.map(x => x.scouts)),
+        infiltrators: flagsSeen.every(x => x.infiltrators),
+        demise: flagsSeen.map(x => x.demise).find(Boolean) || null,
+        fly: [...kw].some(x => norm(x) === 'fly'),
+        abilities,
         models,
         armyFx,
         r: footprint(models),

@@ -242,50 +242,45 @@
     cfg: cfg(),
     mission: SimMissionPicker.opts(), // Chapter Approved (js/sim-mission.js), or null for simple scoring
     style: { a: $('#stylea').value, b: $('#styleb').value },
+    brain: { a: $('#braina').value, b: $('#brainb').value }, // planner, or the simple AI (js/sim/engine.js)
   });
 
   function worker() {
     return new Worker('js/sim/worker.js');
   }
 
-  $('#run').onclick = () => {
-    const w = worker(),
-      n = +$('#n').value,
+  $('#run').onclick = async () => {
+    const n = +$('#n').value,
       t0 = performance.now();
     $('#run').disabled = true;
     $('#prog').classList.remove('hide');
     $('#prog').value = 0;
     $('#rmsg').textContent = `Playing ${n.toLocaleString('en-GB')} games…`;
-    w.onmessage = e => {
-      const m = e.data;
-      if (m.type === 'progress') {
-        $('#prog').value = m.done / m.n;
-        return;
-      }
-      w.terminate();
-      $('#run').disabled = false;
-      $('#prog').classList.add('hide');
-      if (m.type === 'error') {
-        $('#rmsg').textContent = `Simulation failed: ${m.message}`;
-        return;
-      }
-      st.lastStats = m.stats;
+    try {
+      const opts = { ...playOpts(), n, firstMode: $('#first').value, seedStart: 1 };
+      const stats = await SimPool.run(opts, (done, of) => ($('#prog').value = done / of));
       $('#rmsg').textContent = '';
-      const el = $('#results');
-      SimResults.render(el, m.stats, {
-        names: names(),
-        units: [...st.armies.a, ...st.armies.b],
-        seconds: (performance.now() - t0) / 1000,
-        mission: SimMissionPicker.label(),
-      });
-      el.classList.remove('hide');
-      el.querySelectorAll('button[data-seed]').forEach(
-        b => (b.onclick = () => watch(+b.dataset.seed, b.dataset.first)),
-      );
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    w.postMessage({ type: 'batch', opts: { ...playOpts(), n, firstMode: $('#first').value, seedStart: 1 } });
+      showResults(stats, (performance.now() - t0) / 1000);
+    } catch (err) {
+      $('#rmsg').textContent = `Simulation failed: ${err.message}`;
+    }
+    $('#run').disabled = false;
+    $('#prog').classList.add('hide');
   };
+
+  function showResults(stats, seconds) {
+    st.lastStats = stats;
+    const el = $('#results');
+    SimResults.render(el, stats, {
+      names: names(),
+      units: [...st.armies.a, ...st.armies.b],
+      seconds,
+      mission: SimMissionPicker.label(),
+    });
+    el.classList.remove('hide');
+    el.querySelectorAll('button[data-seed]').forEach(b => (b.onclick = () => watch(+b.dataset.seed, b.dataset.first)));
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   /** Save today's datasheets and rules with a simulated game, like a played one (js/game-snapshot.js). */
   const snapshot = game => GameSnapshot.fromLibrary(game, st.L);
@@ -322,6 +317,7 @@
         colors: st.colors,
         boardName: st.boardName,
         style: playOpts().style,
+        brain: playOpts().brain,
       },
     });
   }

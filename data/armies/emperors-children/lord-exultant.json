@@ -93,11 +93,24 @@
   },
   {
    "name": "Euphoric Strikes",
-   "summary": "Once per battle, as the Fight phase starts: until it ends, his melee weapons have +3 Attacks and 1 better AP."
+   "summary": "Once per battle, as the Fight phase starts: until it ends, his melee weapons have +3 Attacks and 1 better AP.",
+   "sim": {
+    "burst": {
+     "A": 3,
+     "AP": -1
+    }
+   }
   },
   {
    "name": "Lord of the Host",
-   "summary": "If he starts the battle leading an Emperor's Children Battleline unit, he gains Infiltrators and Scouts 6\"."
+   "summary": "If he starts the battle leading an Emperor's Children Battleline unit, he gains Infiltrators and Scouts 6\".",
+   "sim": {
+    "leads": "Battleline",
+    "unitRules": [
+     "Scouts 6\"",
+     "Infiltrators"
+    ]
+   }
   }
  ],
  "composition": {

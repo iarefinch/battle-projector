@@ -68,7 +68,15 @@
   },
   {
    "name": "Doom Siren",
-   "summary": "After his unit shoots, pick one enemy Infantry unit it hit and roll three D6: every 4+ is a mortal wound. If it takes any, it also takes a Battle-shock test."
+   "summary": "After his unit shoots, pick one enemy Infantry unit it hit and roll three D6: every 4+ is a mortal wound. If it takes any, it also takes a Battle-shock test.",
+   "sim": {
+    "mortals": {
+     "when": "shot",
+     "keyword": "Infantry",
+     "dice": 3,
+     "on": 4
+    }
+   }
   }
  ],
  "composition": {

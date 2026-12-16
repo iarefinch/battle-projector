@@ -14,6 +14,8 @@
  *   SimMissions.command(st, side, events)    draw Tactical cards, score Command-phase primary lines
  *   SimMissions.endOfTurn(st, side, events)  score the turn for both sides; discard unplayable cards for CP
  *   SimMissions.endOfBattle(st, events)      end-of-battle lines and Battle Ready
+ *   SimMissions.estimate(st, side)           VP the side would score from where units stand now (for the AI)
+ *   SimMissions.killWorth(st, side, unit)    VP destroying that enemy unit would add this turn (for the AI)
  *   SimMissions.summary(st)                  { a: { primary, cards: { name: vp } }, b: … } for results
  *
  * Shared by browser, worker and Node (global `SimMissions`).
@@ -27,8 +29,7 @@
 
   const other = s => (s === 'a' ? 'b' : 'a');
   const alive = u => !u.reserve && u.models.some(m => m.w > 0);
-  const kwOf = u => [...(u.kw || [])].map(k => String(k).toLowerCase());
-  const isCharacter = (u, m) => m.leader || (kwOf(u).includes('character') && u.models.length === 1);
+  const isCharacter = (u, m) => m.leader || (u.models.length === 1 && [...(u.kw || [])].some(k => /^character$/i.test(k)));
 
   // ---------- setup ----------
 
@@ -142,15 +143,24 @@
 
   // ---------- areas ----------
 
-  /** Is the unit wholly within the area (its footprint, sampled at its edge)? */
-  const wholly = (u, test) =>
-    [
-      [0, 0],
-      [u.r, 0],
-      [-u.r, 0],
-      [0, u.r],
-      [0, -u.r],
-    ].every(([dx, dy]) => test({ x: u.pos.x + dx, y: u.pos.y + dy }));
+  /**
+   * Is the unit wholly within the area (its footprint, sampled at its edge)? Answers are kept per position, since
+   * the AI asks about the same spots many times: `key` names the area.
+   */
+  const asked = new WeakMap();
+  function wholly(u, key, test) {
+    let known = asked.get(u.pos);
+    if (!known) asked.set(u.pos, (known = new Map()));
+    const k = `${key}/${u.r}`;
+    let yes = known.get(k);
+    if (yes === undefined) {
+      const { x, y } = u.pos,
+        r = u.r;
+      yes = test({ x, y }) && test({ x: x + r, y }) && test({ x: x - r, y }) && test({ x, y: y + r }) && test({ x, y: y - r });
+      known.set(k, yes);
+    }
+    return yes;
+  }
 
   function quartersHeld(st, side) {
     const A = SimAreas.of(st.board);
@@ -158,7 +168,7 @@
     for (const u of st.units.filter(x => x.side === side && alive(x))) {
       if (SimGeo.dist(u.pos, A.centre) - u.r < 6) continue;
       const k = A.quarter(u.pos);
-      if (wholly(u, p => A.quarter(p) === k)) q.add(k);
+      if (wholly(u, `q${k}`, p => A.quarter(p) === k)) q.add(k);
     }
     return q.size;
   }
@@ -216,7 +226,7 @@
         return q >= l.quarters ? l.vp : 0;
       }
       case 'noEnemyInTerritory':
-        return st.units.some(u => u.side !== side && alive(u) && wholly(u, p => A.territory(p) === side)) ? 0 : l.vp;
+        return st.units.some(u => u.side !== side && alive(u) && wholly(u, `t${side}`, p => A.territory(p) === side)) ? 0 : l.vp;
       default:
         return 0;
     }
@@ -292,11 +302,11 @@
         return foes.every(d => d > s.near) ? s.vp : 0;
       }
       case 'moreInNml': {
-        const count = x => st.units.filter(u => u.side === x && alive(u) && wholly(u, p => A.noMansLand(p))).length;
+        const count = x => st.units.filter(u => u.side === x && alive(u) && wholly(u, 'nml', p => A.noMansLand(p))).length;
         return count(side) > count(foe) ? (atEnd === 'your' ? s.your : s.opponent) : 0;
       }
       case 'inEnemyZone':
-        return cap(units.filter(u => wholly(u, p => A.inZone(foe, p))).length * s.per, s.max);
+        return cap(units.filter(u => wholly(u, `z${foe}`, p => A.inZone(foe, p))).length * s.per, s.max);
       case 'outflank': {
         const near = units
           .map(u => {
@@ -438,11 +448,66 @@
       }
   }
 
+  const KILL_TESTS = /^(killed|perKill|killedNearObjective|moreKillsThanLosses|condemnedKilled)$/;
+
+  /**
+   * What `side` would score if the game stood still: its next primary lines and the secondaries it holds.
+   * Nothing is recorded. `st.obj` must match the units' positions.
+   */
+  function estimate(st, side) {
+    const ms = st.ms,
+      caps = ms.caps,
+      next = Math.min(5, Math.max(2, st.round + 1));
+    let prim = 0;
+    for (const l of ms.prim[side].score) {
+      if (l.sim === false || KILL_TESTS.test(l.test)) continue;
+      const at = l.when === 'turn' ? Math.max(st.round, l.from || 1) : next;
+      if ((l.rounds && !l.rounds.includes(at) && !l.rounds.includes(next)) || (l.from && next < l.from)) continue;
+      prim += primaryTest(st, side, l);
+    }
+    let sec = 0;
+    for (const inst of ms.mode[side] === 'fixed' ? ms.fixed[side] : ms.active[side]) {
+      const at = (inst.card.sim || {}).at;
+      sec += secondaryVp(st, side, inst, at === 'opponent' ? 'opponent' : 'your', ms.mode[side] === 'fixed');
+    }
+    return (
+      Math.min(prim, caps.primaryPerRound, caps.primary - st.primary[side]) +
+      Math.min(sec, caps.secondaryPerRound, caps.secondary - st.secondary[side])
+    );
+  }
+
+  /** VP for destroying enemy unit `v` now: kill lines of the primary and the secondaries held. */
+  function killWorth(st, side, v) {
+    const ms = st.ms,
+      t = ms.turn;
+    if (!t) return 0;
+    const near = t.near.has(v.id),
+      done = t.killed[side].length > 0;
+    let vp = 0;
+    if (ms.caps.primary > st.primary[side])
+      for (const l of ms.prim[side].score) {
+        if (l.sim === false || (l.rounds && !l.rounds.includes(st.round)) || (l.from && st.round < l.from)) continue;
+        if (l.test === 'perKill' || (l.test === 'killed' && !done)) vp += l.vp;
+        else if (l.test === 'killedNearObjective' && near && !done) vp += l.vp;
+        else if (l.test === 'condemnedKilled' && t.condemned.has(v.id)) vp += l.vp;
+      }
+    if (ms.caps.secondary > st.secondary[side])
+      for (const { card } of ms.mode[side] === 'fixed' ? ms.fixed[side] : ms.active[side]) {
+        const s = card.sim || {},
+          f = ms.mode[side] === 'fixed' ? card.fixed || {} : null;
+        if (s.test === 'perKill' || (s.test === 'perKillNearObjective' && near)) vp += s.per;
+        else if (s.test === 'bigUnitKilled' && v.models.length >= 13) vp += f ? f.per : s.tactical;
+        else if (s.test === 'bigModelKilled' && v.models.some(m => m.w > 0 && m.profile.W >= 10)) vp += f ? f.per : s.tactical;
+        else if (s.test === 'characterKilled' && v.models.some(m => m.w > 0 && isCharacter(v, m))) vp += f ? f.per : s.tactical;
+      }
+    return vp;
+  }
+
   function summary(st) {
     return Object.fromEntries(['a', 'b'].map(s => [s, { primary: st.ms.prim[s].name, mode: st.ms.mode[s], cards: st.ms.cardVp[s] }]));
   }
 
-  const api = { setup, turnStart, onKill, command, endOfTurn, endOfBattle, summary, primaryTest, quartersHeld };
+  const api = { setup, turnStart, onKill, command, endOfTurn, endOfBattle, estimate, killWorth, summary, primaryTest, quartersHeld };
   if (node) module.exports = api;
   else root.SimMissions = api;
 })(this);

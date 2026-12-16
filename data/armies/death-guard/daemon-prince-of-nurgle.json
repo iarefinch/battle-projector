@@ -72,7 +72,13 @@
    "summary": "Has Lone Operative while a friendly Death Guard Infantry unit is within 3\".",
    "rules": [
     "Lone Operative"
-   ]
+   ],
+   "sim": {
+    "loneNear": {
+     "keyword": "Infantry",
+     "range": 3
+    }
+   }
   },
   {
    "name": "Tactical Leader",
@@ -80,7 +86,13 @@
   },
   {
    "name": "Miasma of Pestilence (Aura)",
-   "summary": "Friendly Death Guard units within 6\" have the Benefit of Cover against ranged attacks."
+   "summary": "Friendly Death Guard units within 6\" have the Benefit of Cover against ranged attacks.",
+   "sim": {
+    "aura": {
+     "range": 6,
+     "cover": true
+    }
+   }
   }
  ],
  "faction": "Death Guard",

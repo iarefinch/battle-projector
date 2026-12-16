@@ -4,6 +4,7 @@
  *
  *   node tools/sim.js --a list-a.txt --b list-b.txt [--board games/<id>.json] [--n 1000]
  *                     [--first alternate|a|b|random] [--style-a balanced] [--style-b aggressive]
+ *                     [--brain-a planner] [--brain-b simple]    styles: balanced, aggressive, objectives, cautious
  *   node tools/sim.js --game games/<id>.json [--n 1000]       armies and board from a played game
  *   add --replay <seed> --out sim.json                         save one game as a replay file
  *   add --primary-a <id> --primary-b <id>                      Chapter Approved primaries (data/missions/)
@@ -93,12 +94,13 @@ const opts = {
   names,
   mission,
   style: { a: args['style-a'] || 'balanced', b: args['style-b'] || 'balanced' },
+  brain: { a: args['brain-a'] || 'planner', b: args['brain-b'] || 'planner' },
 };
 
 if (args.replay) {
   const seed = +args.replay;
   const r = SimEngine.play({ ...opts, seed, first: args.first === 'b' ? 'b' : 'a', record: true });
-  const game = SimEngine.toReplay(r, { board, lists, names, colors, style: opts.style });
+  const game = SimEngine.toReplay(r, { board, lists, names, colors, style: opts.style, brain: opts.brain });
   fs.writeFileSync(args.out || `sim-${seed}.json`, JSON.stringify(game, null, 1) + '\n');
   console.log(
     `Seed ${seed}: ${names.a} ${r.vp[0]} – ${r.vp[1]} ${names.b}, saved to ${args.out || `sim-${seed}.json`}`,

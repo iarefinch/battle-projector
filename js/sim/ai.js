@@ -1,5 +1,6 @@
 /**
- * Decision making for simulated players: movement, shooting targets and charges.
+ * The simple opponent: decides unit by unit. Kept as the yardstick for js/sim/planner.js (`brain: 'simple'`), and
+ * home of what both share: weapon groups, expected damage, engagement.
  *
  * Deliberately simple and readable heuristics, the same for both sides:
  *  - a few cheap units are sent to hold objectives (how many depends on the style);
@@ -45,8 +46,9 @@
         byGroup.set(k, byGroup.has(k) ? strongest([byGroup.get(k), w]) : w);
       }
       const ws = [...byGroup.values()];
-      // In melee each model fights with one weapon: take its strongest; ranged weapons all fire.
-      const use = type === 'melee' && ws.length > 1 ? [strongest(ws)] : ws;
+      // In melee each model fights with its strongest weapon plus any [Extra Attacks]; ranged weapons all fire.
+      const main = ws.filter(w => !w.flags.extra);
+      const use = type === 'melee' && main.length > 1 ? [strongest(main), ...ws.filter(w => w.flags.extra)] : ws;
       for (const w of use) {
         const e = g.get(w.name) || { weapon: w, count: 0 };
         e.count++;
@@ -121,11 +123,13 @@
    */
   function chargeTarget(st, u, allow) {
     if ((u.advanced && !u.actsAfterAdvance && !allow) || engaged(st, u)) return null;
+    const foesOf = enemiesOf(st, u);
     const style = STYLES[st.style[u.side]] || STYLES.balanced;
     let best = null,
       bestV = 0;
     for (const v of enemiesOf(st, u)) {
       const d = SimGeo.gap(u, v);
+      if (!u.fly && !SimGeo.pathClear(u.pos, v.pos, foesOf.filter(x => x !== v))) continue;
       if (d > 12 || (allow ? !allow(v) : !SimEffects.mayPick(st, u, v))) continue;
       const odds = p2d6(Math.ceil(d - 1));
       const melee = power(st, u, v, 'melee');
@@ -208,6 +212,8 @@
     planMovement,
     shootingTarget,
     chargeTarget,
+    maxRange,
+    isMelee,
     weaponGroups,
     power,
     p2d6,

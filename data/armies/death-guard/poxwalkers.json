@@ -44,7 +44,16 @@
  "abilities": [
   {
    "name": "Curse of the Walking Pox",
-   "summary": "After this unit's attacks, for each enemy model it destroyed (not Monsters or Vehicles) you may return one destroyed Poxwalker. With Typhus leading, models killed by his Eater Plague count too."
+   "summary": "After this unit's attacks, for each enemy model it destroyed (not Monsters or Vehicles) you may return one destroyed Poxwalker. With Typhus leading, models killed by his Eater Plague count too.",
+   "sim": {
+    "returnsPerKill": {
+     "model": "Poxwalker",
+     "not": [
+      "Monster",
+      "Vehicle"
+     ]
+    }
+   }
   }
  ],
  "faction": "Death Guard",

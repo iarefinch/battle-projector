@@ -95,7 +95,17 @@
  "abilities": [
   {
    "name": "Host of Plagues",
-   "summary": "End of your Movement phase: roll a D6 for each enemy unit within 6\" (+1 if Afflicted); on 3+ it suffers D3 mortal wounds."
+   "summary": "End of your Movement phase: roll a D6 for each enemy unit within 6\" (+1 if Afflicted); on 3+ it suffers D3 mortal wounds.",
+   "sim": {
+    "mortals": {
+     "when": "moved",
+     "range": 6,
+     "each": true,
+     "on": 3,
+     "bonusVs": "afflicted",
+     "damage": "D3"
+    }
+   }
   },
   {
    "name": "Lord of the Death Guard",
@@ -103,9 +113,18 @@
    "table": {
     "intro": "Once per turn he can use one of:",
     "rows": [
-     { "key": "Diseased Influence", "effect": "A nearby friendly unit makes a 5\" Normal move after an enemy moves near it." },
-     { "key": "Boon of Death", "effect": "In melee, slain models of a nearby friendly unit fight on a 2+ before being removed." },
-     { "key": "Inflamed Reprisal", "effect": "A nearby friendly unit that was shot shoots back at the attacker, BS 1 worse." }
+     {
+      "key": "Diseased Influence",
+      "effect": "A nearby friendly unit makes a 5\" Normal move after an enemy moves near it."
+     },
+     {
+      "key": "Boon of Death",
+      "effect": "In melee, slain models of a nearby friendly unit fight on a 2+ before being removed."
+     },
+     {
+      "key": "Inflamed Reprisal",
+      "effect": "A nearby friendly unit that was shot shoots back at the attacker, BS 1 worse."
+     }
     ]
    }
   },
@@ -115,7 +134,13 @@
   },
   {
    "name": "Damaged (1–6 wounds left)",
-   "summary": "While on 1–6 wounds, his attacks are -1 to hit."
+   "summary": "While on 1–6 wounds, his attacks are -1 to hit.",
+   "sim": {
+    "damaged": {
+     "upTo": 6,
+     "hit": -1
+    }
+   }
   }
  ],
  "faction": "Death Guard",

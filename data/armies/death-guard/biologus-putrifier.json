@@ -87,7 +87,10 @@
   },
   {
    "name": "Extraction of Fresh Disease",
-   "summary": "The first time his unit destroys an enemy unit in melee, he gets +6 OC for the rest of the battle."
+   "summary": "The first time his unit destroys an enemy unit in melee, he gets +6 OC for the rest of the battle.",
+   "sim": {
+    "ocAfterKill": 6
+   }
   }
  ],
  "leader": {

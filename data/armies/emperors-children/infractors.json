@@ -90,7 +90,16 @@
  "abilities": [
   {
    "name": "Excessive Assault",
-   "summary": "Melee attacks re-roll wound rolls of 1, or can re-roll any wound roll against a unit in range of an objective."
+   "summary": "Melee attacks re-roll wound rolls of 1, or can re-roll any wound roll against a unit in range of an objective.",
+   "sim": {
+    "weapons": {
+     "type": "melee",
+     "flags": {
+      "rerollWounds1": true,
+      "rerollWoundsObjective": true
+     }
+    }
+   }
   }
  ],
  "composition": {

@@ -21,6 +21,7 @@
  *   SimEffects.fromArmy(army, list) -> the side's effects (attached to each of its units by SimData.buildArmy)
  *   SimEffects.refresh(st)          -> recompute every unit's statuses and modifiers (call at each phase)
  *   SimEffects.commandPhase(st, side, events) -> Command Points, secured objectives, command stratagems
+ *   SimEffects.baseMods(st, attacker, target, phase) -> the modifiers without any stratagem (what the AI estimates with)
  *   SimEffects.attackMods(st, attacker, target, phase, events) -> { hit, rerollHits, rerollWounds, T, Sv, damage, cover }
  *   SimEffects.newPhase(st)         -> forget which stratagems were used, and which targets were picked, this phase
  *   SimEffects.pick(st, unit, target) / mayPick(st, unit, target) -> the limit on units acting after an Advance
@@ -40,6 +41,7 @@
   const SimGeo = { dist: (p, q) => geo().dist(p, q) };
   const SimCombat = { expected: (...a) => combat().expected(...a) };
   const rng = () => (node ? require('./rng.js') : root.SimRng);
+  const abilities = () => (node ? require('./abilities.js') : root.SimAbilities);
 
   const norm = s =>
     String(s || '')
@@ -107,7 +109,7 @@
   function refresh(st) {
     for (const u of st.units) {
       u.status = {};
-      u.mods = { T: 0, Sv: 0, M: 0, OC: 0, hitMelee: 0, hitRanged: 0, givesCover: false, sustained: 0 };
+      u.mods = { T: 0, Sv: 0, M: 0, OC: 0, hitMelee: 0, hitRanged: 0, givesCover: false, sustained: 0, ...abilities().NONE };
     }
     for (const side of ['a', 'b']) {
       const fx = fxOf(st, side);
@@ -130,10 +132,12 @@
               i =>
                 st.obj[i] === side && SimGeo.dist(v.pos, st.board.objectives[i]) - v.r <= st.cfg.controlRange,
             );
-          if (near || onSecured) inflict(v, s);
+          const marked = (v.marks || []).some(m => m.status === s.name && m.by === side);
+          if (near || onSecured || marked) inflict(v, s);
         }
       }
     }
+    abilities().refresh(st);
     for (const u of st.units) u.move = Math.max(0, u.baseMove + u.mods.M);
   }
   function inflict(v, s) {
@@ -221,23 +225,33 @@
     }
   }
 
+  /** Modifiers for an attack from army rules and abilities alone: no stratagems, nothing spent. */
+  function baseMods(st, attacker, target, phase) {
+    const ranged = phase === 'shooting',
+      a = attacker.mods,
+      t = target.mods;
+    return {
+      hit: (ranged ? a.hitRanged : a.hitMelee) + ((ranged ? t.defHitRanged : t.defHitMelee) || 0),
+      cover: ranged && !!(a.givesCover || t.inCover),
+      T: t.T,
+      Sv: t.Sv,
+      AP: ranged ? 0 : a.apMelee || 0,
+      damage: t.defDamage || 0,
+      rerollHits: false,
+      rerollWounds: false,
+      sustained: a.sustained || 0,
+      charged: !ranged && !!attacker.charged,
+      onObjective: (st.board.objectives || []).some(o => SimGeo.dist(target.pos, o) - target.r <= st.cfg.controlRange),
+    };
+  }
+
   /**
    * Modifiers for `attacker` attacking `target` in `phase` ('shooting' | 'fight'), using stratagems when
    * they pay off: the defender's first (e.g. -1 Damage), then the attacker's (e.g. re-rolls).
    * A stratagem used on a unit lasts for the rest of the phase (st.phaseFx).
    */
   function attackMods(st, attacker, target, phase, weapons, events, cover = false) {
-    const ranged = phase === 'shooting';
-    const out = {
-      hit: ranged ? attacker.mods.hitRanged : attacker.mods.hitMelee,
-      cover: ranged && attacker.mods.givesCover,
-      T: target.mods.T,
-      Sv: target.mods.Sv,
-      damage: 0,
-      rerollHits: false,
-      rerollWounds: false,
-      sustained: attacker.mods.sustained || 0,
-    };
+    const out = baseMods(st, attacker, target, phase);
     const phaseFx = (st.phaseFx = st.phaseFx || {});
     // Defender: worth it when this attack could take a big bite out of a valuable unit.
     const def = target.side;
@@ -354,6 +368,7 @@
     fromArmy,
     refresh,
     commandPhase,
+    baseMods,
     attackMods,
     newPhase,
     statusRange,

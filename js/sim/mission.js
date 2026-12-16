@@ -58,7 +58,7 @@
     return u.models.reduce((n, m) => {
       if (m.w <= 0 || !m.profile.OC) return n;
       return n + (mod ? Math.max(1, m.profile.OC + mod) : m.profile.OC);
-    }, 0);
+    }, (u.mods && u.mods.extraOC) || 0);
   };
 
   /**

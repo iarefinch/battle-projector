@@ -13,7 +13,7 @@
   /** Engagement Range in inches (11th edition: 2", was 1"). */
   const ENGAGEMENT = 2;
 
-  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const dist = (a, b) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); // much faster than hypot
   /** Edge-to-edge distance between two units (0 when touching or overlapping). */
   const gap = (u, v) => Math.max(0, dist(u.pos, v.pos) - u.r - v.r);
 
@@ -38,13 +38,66 @@
     return d1 > 0 !== d2 > 0 && d3 > 0 !== d4 > 0;
   }
 
-  /** Does segment a–b pass through polygon P (crossing an edge, or lying inside it)? */
+  /** Does segment a–b pass through polygon P (crossing an edge, or lying inside it)? Plain numbers: this runs a lot. */
   function segmentHits(a, b, P) {
-    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
-      if (crosses(a, b, { x: P[i][0], y: P[i][1] }, { x: P[j][0], y: P[j][1] })) return true;
+    const ax = a.x,
+      ay = a.y,
+      dx = b.x - ax,
+      dy = b.y - ay,
+      n = P.length;
+    let px = P[n - 1][0],
+      py = P[n - 1][1],
+      ps = dx * (py - ay) - dy * (px - ax); // which side of the line the previous corner is on
+    for (let i = 0; i < n; i++) {
+      const qx = P[i][0],
+        qy = P[i][1],
+        qs = dx * (qy - ay) - dy * (qx - ax);
+      if (ps > 0 !== qs > 0) {
+        const ex = qx - px,
+          ey = qy - py;
+        if (ex * (ay - py) - ey * (ax - px) > 0 !== ex * (b.y - py) - ey * (b.x - px) > 0) return true;
+      }
+      px = qx;
+      py = qy;
+      ps = qs;
     }
-    return inside({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, P);
+    return inside({ x: ax + dx / 2, y: ay + dy / 2 }, P);
   }
+
+  /** A polygon's bounding box, worked out once. Most lines miss most walls, so this saves nearly all the work. */
+  const boxes = new WeakMap();
+  function box(P) {
+    let b = boxes.get(P);
+    if (!b) {
+      const xs = P.map(p => p[0]),
+        ys = P.map(p => p[1]);
+      boxes.set(P, (b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]));
+    }
+    return b;
+  }
+  const nearLine = (a, b, P) => {
+    const q = box(P);
+    return !(
+      (a.x < q[0] && b.x < q[0]) ||
+      (a.x > q[2] && b.x > q[2]) ||
+      (a.y < q[1] && b.y < q[1]) ||
+      (a.y > q[3] && b.y > q[3])
+    );
+  };
+
+  /** Distance from point p to the segment a–b. */
+  function toSegment(p, a, b) {
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L)) : 0;
+    const ex = p.x - a.x - t * dx,
+      ey = p.y - a.y - t * dy;
+    return Math.sqrt(ex * ex + ey * ey);
+  }
+
+  /** Is the straight path a–b free of these units? They block it where it would cross their footprint. */
+  const pathClear = (a, b, units) => !units.some(v => dist(v.pos, a) > v.r && toSegment(v.pos, a, b) < v.r * 0.8);
 
   /**
    * Can unit u see unit v? Checks three lines (centre to centre and both edges); visible if any
@@ -61,7 +114,7 @@
     for (const s of [0, 0.8, -0.8]) {
       const a = { x: u.pos.x + nx * u.r * s, y: u.pos.y + ny * u.r * s };
       const b = { x: v.pos.x + nx * v.r * s, y: v.pos.y + ny * v.r * s };
-      if (!blockers.some(P => segmentHits(a, b, P))) return true;
+      if (!blockers.some(P => nearLine(a, b, P) && segmentHits(a, b, P))) return true;
     }
     return false;
   }
@@ -69,6 +122,7 @@
   /** Does v get cover against u? Standing in any terrain, or seen across a wall or light ruin. */
   function hasCover(board, u, v) {
     for (const t of board.terrain || []) {
+      if (!nearLine(u.pos, v.pos, t.poly)) continue;
       if (inside(v.pos, t.poly)) return true;
       if (
         (t.kind === 'wall' || t.kind === 'light') &&
@@ -115,7 +169,7 @@
     return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
 
-  const api = { ENGAGEMENT, dist, gap, inside, crosses, segmentHits, canSee, hasCover, clamp, toward, randomIn };
+  const api = { ENGAGEMENT, dist, gap, inside, crosses, segmentHits, canSee, hasCover, toSegment, pathClear, clamp, toward, randomIn };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimGeo = api;
 })(this);

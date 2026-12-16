@@ -71,6 +71,23 @@
     return f.sustained ? { ...f, critHit: Math.min(f.critHit || 6, 5) } : { ...f, sustained: n };
   }
 
+  /**
+   * Which dice an attack re-rolls: 'all', 'ones' or ''. From stratagems (mods), Twin-linked, and abilities
+   * written on the weapon: rerollVs (hits and wounds against these keywords), rerollWounds1, rerollWoundsObjective.
+   */
+  function rerolls(f, mods, target) {
+    const vs = !!f.rerollVs && f.rerollVs.some(k => hasKeyword(target, k));
+    return {
+      hits: mods.rerollHits || vs ? 'all' : '',
+      wounds:
+        mods.rerollWounds || f.twin || vs || (f.rerollWoundsObjective && mods.onObjective)
+          ? 'all'
+          : f.rerollWounds1
+            ? 'ones'
+            : '',
+    };
+  }
+
   /** Extra attacks from [Blast] / [Blast X]: X (default 1) per five models in the target. */
   function blastBonus(f, target) {
     if (!f.blast) return 0;
@@ -81,7 +98,13 @@
   /** A model's Feel No Pain (its own, or one it gained); units built without per-model values use the unit's. */
   const fnpOf = (u, m) => (m && m.fnp !== undefined ? m.fnp : u.fnp) || null;
 
-  const hasKeyword = (u, kw) => [...u.kw].some(k => k.toLowerCase() === kw.toLowerCase());
+  /** Does a unit have a keyword, whatever its capitals? (Lower-case sets are kept: this runs for every attack.) */
+  const lower = new WeakMap();
+  function hasKeyword(u, kw) {
+    let set = lower.get(u.kw);
+    if (!set) lower.set(u.kw, (set = new Set([...u.kw].map(k => k.toLowerCase()))));
+    return set.has(kw.toLowerCase());
+  }
 
   /**
    * Apply damage to the target, model by model in casualty order, with Feel No Pain.
@@ -118,7 +141,8 @@
   /**
    * Resolve `count` models' attacks with one weapon against `target`.
    * ctx: { distance (edge to edge, inches), stationary, cover, plunging, rng, mods }
-   * mods (js/sim/effects.js): { hit, cover, T, Sv, damage, rerollHits, rerollWounds, sustained }
+   * mods (js/sim/effects.js): { hit, cover, T, Sv, AP, damage, rerollHits, rerollWounds, sustained,
+   *   charged (the attacker charged this turn: Lance), onObjective (the target is in range of an objective) }
    * Returns { attacks, hits, wounds, lost, slain }.
    */
   function attack(weapon, count, target, ctx) {
@@ -140,6 +164,7 @@
     let hits = 0,
       autoWounds = 0;
     const hitMod = hitModifier(weapon, target, ctx);
+    const again = rerolls(f, mods, target);
     for (let i = 0; i < out.attacks; i++) {
       if (f.torrent) {
         hits++;
@@ -147,7 +172,7 @@
       }
       let r = rng.d6();
       const hit = x => x >= (f.critHit || 6) || (x !== 1 && x + hitMod >= weapon.skill);
-      if (mods.rerollHits && !hit(r)) r = rng.d6();
+      if (again.hits && !hit(r)) r = rng.d6();
       const crit = r >= (f.critHit || 6);
       if (hit(r)) {
         if (crit && f.lethal) autoWounds++;
@@ -161,13 +186,15 @@
     const T = toughness(target, mods.T || 0),
       need = woundTarget(weapon.S, T);
     const antiOn = f.anti.filter(a => hasKeyword(target, a.keyword)).reduce((n, a) => Math.min(n, a.on), 6);
+    const lance = f.lance && mods.charged ? 1 : 0; // +1 to wound
     let wounds = autoWounds,
       mortal = 0;
     for (let i = 0; i < hits; i++) {
       let r = rng.d6();
-      if ((f.twin || mods.rerollWounds) && r < need && r < antiOn) r = rng.d6(); // re-roll a failed wound
+      const failed = r === 1 || (r + lance < need && r < antiOn);
+      if (failed && (again.wounds === 'all' || (again.wounds === 'ones' && r === 1))) r = rng.d6();
       const crit = r >= antiOn;
-      if (crit || (r !== 1 && r >= need)) {
+      if (crit || (r !== 1 && r + lance >= need)) {
         if (crit && f.devastating)
           mortal += SimRng.roll(weapon.D, rng) + (f.melta && halfRange ? SimRng.roll(f.melta, rng) : 0);
         else wounds++;
@@ -178,7 +205,7 @@
     // Saves and damage, one wound at a time against the model taking it.
     for (let i = 0; i < wounds && !isDead(target); i++) {
       const m = target.models.find(x => x.w > 0);
-      const sv = saveTarget(m, weapon.AP, mods.Sv || 0);
+      const sv = saveTarget(m, weapon.AP + (mods.AP || 0), mods.Sv || 0);
       const r = rng.d6();
       if (r !== 1 && r >= sv) continue;
       const roll = SimRng.roll(weapon.D, rng) + (f.melta && halfRange ? SimRng.roll(f.melta, rng) : 0);
@@ -197,28 +224,32 @@
 
   /**
    * Expected wounds removed by `count` models firing `weapon` at `target` (no dice; used by the AI).
-   * Approximates keywords; good enough to rank targets and decide charges.
+   * ctx.mods counts as in attack(). Approximates keywords; good enough to rank targets and decide charges.
    */
   function expected(weapon, count, target, ctx = {}) {
     if (isDead(target)) return 0;
-    const f = weapon.flags,
+    const mods = ctx.mods || {},
+      f = withSustained(weapon.flags, mods.sustained),
       halfRange = weapon.type === 'ranged' && (ctx.distance || 0) <= weapon.range / 2;
+    const again = rerolls(f, mods, target);
     let a = SimRng.mean(weapon.A) + blastBonus(f, target) + (f.rapid && halfRange ? SimRng.mean(f.rapid) : 0);
     a *= count;
     const mod = hitModifier(weapon, target, ctx);
-    const pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;
+    let pHit = f.torrent ? 1 : Math.max(1, 7 - Math.min(6, Math.max(2, weapon.skill - mod))) / 6;
+    if (again.hits && !f.torrent) pHit = 1 - (1 - pHit) ** 2;
     const pCrit = f.torrent ? 0 : (7 - (f.critHit || 6)) / 6;
     let hits = a * pHit + (f.sustained ? a * pCrit * SimRng.mean(f.sustained) : 0);
-    const need = woundTarget(weapon.S, toughness(target));
+    const need = Math.max(2, woundTarget(weapon.S, toughness(target, mods.T || 0)) - (f.lance && mods.charged ? 1 : 0));
     let pWound = (7 - need) / 6;
-    if (f.twin) pWound = 1 - (1 - pWound) ** 2;
+    if (again.wounds === 'all') pWound = 1 - (1 - pWound) ** 2;
+    else if (again.wounds) pWound *= 7 / 6;
     const lethal = f.lethal ? a * pCrit : 0;
     const wounds = (hits - lethal) * pWound + lethal;
     const m = alive(target)[0];
-    const sv = saveTarget(m, weapon.AP);
+    const sv = saveTarget(m, weapon.AP + (mods.AP || 0), mods.Sv || 0);
     const pFail = Math.min(1, (sv - 1) / 6);
     const dmg = Math.min(
-      SimRng.mean(weapon.D) + (f.melta && halfRange ? SimRng.mean(f.melta) : 0),
+      Math.max(1, SimRng.mean(weapon.D) + (f.melta && halfRange ? SimRng.mean(f.melta) : 0) + (mods.damage || 0)),
       m.profile.W,
     );
     const fnp = fnpOf(target, m) ? (fnpOf(target, m) - 1) / 6 : 1;
@@ -236,6 +267,7 @@
     hitModifier,
     blastBonus,
     applyDamage,
+    hasKeyword,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SimCombat = api;

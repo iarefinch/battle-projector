@@ -76,7 +76,15 @@
  "abilities": [
   {
    "name": "Unholy Speed",
-   "summary": "Can re-roll its Advance and charge rolls."
+   "summary": "Can re-roll its Advance and charge rolls.",
+   "sim": {
+    "charge": {
+     "reroll": true
+    },
+    "advance": {
+     "reroll": true
+    }
+   }
   },
   {
    "name": "Daemonic Icon",
@@ -84,7 +92,13 @@
   },
   {
    "name": "Instrument of Chaos",
-   "summary": "With the instrument, +1 to the unit's charge rolls."
+   "summary": "With the instrument, +1 to the unit's charge rolls.",
+   "sim": {
+    "wargear": "Instrument of Chaos",
+    "charge": {
+     "bonus": 1
+    }
+   }
   }
  ],
  "composition": {

@@ -9,6 +9,7 @@ Use it on the [Simulator page](https://iarefinch.github.io/battle-projector/sim.
 node tools/sim.js --a data/samples/test-legion.txt --b data/samples/test-horde.txt --n 1000
 node tools/sim.js --game games/<id>.json --n 1000             armies, fielding and board from a played game
 node tools/sim.js --a … --b … --replay 58 --out sim.json      save one game as a replay
+node tools/sim.js … --style-a cautious --brain-b simple       how each side plays, and who runs it
 ```
 
 ## How it works
@@ -31,19 +32,24 @@ datasheets (data/armies/) ──────────────────
 | `js/sim/areas.js` | Battlefield areas: home, central and expansion objectives, territories, No Man's Land, quarters |
 | `js/sim/missions.js` | Chapter Approved missions: primary scoring lines, Tactical and Fixed secondaries, caps, Battle Ready |
 | `js/sim/effects.js` | Army rules, detachment rules and stratagems: statuses (e.g. Afflicted), Command Points, secured objectives, stratagem use |
-| `js/sim/ai.js` | Decisions: who holds objectives, where to move, what to shoot, when to charge |
+| `js/sim/abilities.js` | Datasheet abilities with a `sim` description |
+| `js/sim/evaluate.js` | What a position, a charge or a risk is worth, in victory points |
+| `js/sim/planner.js` | The planner: army-level decisions, play styles |
+| `js/sim/ai.js` | The simple AI: unit by unit; also the estimates both use |
 | `js/sim/engine.js` | The game loop; records frames in the battle-replay format |
 | `js/sim/batch.js` | Many games → win rates, averages, margins, unit survival, seeds worth watching |
-| `js/sim/worker.js` | Runs batches in a Web Worker so the page stays responsive |
+| `js/sim/worker.js` | Plays games in a Web Worker so the page stays responsive |
+| `js/sim/pool.js` | Shares a batch between several workers (page only) |
 
-All of them run unchanged in the browser, the worker and Node, and are covered by `tests/sim.test.js` and
-`tests/sim-effects.test.js`.
+All but the last two run unchanged in the browser, the worker and Node, and are covered by `tests/sim*.test.js`.
 
 ## What it models
 
-- **Deployment**: units alternate into their deployment zones (from the chosen battlefield), spread out.
+- **Deployment**: units alternate into their deployment zones (from the chosen battlefield). Infiltrators may stand
+  further up, and units with Scouts move before round 1.
 - **Movement**: up to the slowest model's Move; Advance adds D6 (then no shooting except Assault weapons, no charge).
-  Units never end a move within engagement range (2", 11th edition) of an enemy.
+  Units never end a move within engagement range (2", 11th edition) of an enemy and can't walk through enemy units
+  (those that Fly can). A unit in combat may fall back; then it can't shoot or charge unless a rule says so.
 - **Shooting**: each unit fires all its ranged weapons at the most valuable visible target in range, re-targeting
   when a target dies. Line of sight is blocked by the battlefield's solid walls; standing in terrain or being seen
   across a wall gives cover.
@@ -59,7 +65,8 @@ All of them run unchanged in the browser, the worker and Node, and are covered b
   and unit rules such as Feel No Pain. Effects written only as a `note` aren't simulated.
 - **Characters**: a leader joins their bodyguard; wound rolls use the bodyguard's Toughness and the leader is the
   last model removed.
-- **Charges**: 2D6 against the distance (must end within 1"); chargers fight first, then the sides alternate.
+- **Charges**: 2D6 against the distance (must end in engagement range); chargers fight first, then the sides alternate.
+- **Other rules**: Lance, Extra Attacks, Hazardous, Pistol and Close-quarters weapons in combat, Deadly Demise.
 - **Scoring**: Chapter Approved missions (see Missions below), or simple scoring (adjustable on the page): primary VP for objectives held at the end of your own turn from round 2
   (5 per objective, up to 15 a turn and 50 a game) and kill points as a stand-in for secondaries
   (3 per unit destroyed, up to 30). Objectives stay with the last side to hold them until the other side contests.
@@ -87,8 +94,8 @@ two cards drawn at the start of each Command phase, cards achieved are discarded
 or actions such as Plunder and Cleanse) are discarded for 1 CP at the end of your turn, and once per battle one
 is swapped for 1 CP. Round 1 redraws Forward Position and Behind Enemy Lines and must redraw Defend Stronghold.
 Fixed: the AI takes the two cards the enemy army offers most VP for. Beacon, Burden of Trust and A Tempting
-Target are approximated (the AI picks the unit, the guarded objectives and the tempting objective). The AI
-doesn't yet move to score secondaries; it plays for objectives and kills as before.
+Target are approximated (the AI picks the unit, the guarded objectives and the tempting objective). The planner
+counts what its cards would score when it picks positions and kills; the simple AI doesn't.
 
 ## Army effects
 
@@ -119,25 +126,92 @@ wounds; -1 to hit only when cover or Stealth doesn't give it already; healing wh
 a charge after a kill only for a unit that can still fight; Plaguesurge when the extra range reaches another enemy unit; attack re-rolls whenever they apply. The
 results show how often each stratagem was used.
 
+## Abilities
+
+The part of a datasheet ability the simulator plays is a `sim` description beside its text
+([js/sim/abilities.js](../js/sim/abilities.js)). What an ability *gives* other models' weapons is written as `grants`
+instead ([datasheet format](datasheet-format.md)).
+
+| `sim` | Meaning | Example |
+| --- | --- | --- |
+| `aura` | Friends within `range` (with `keyword`): `cover`, `apMelee` | Miasma of Pestilence |
+| `defence` | To attacks against the unit: `hitMelee`, `hitRanged`, `damage` | Mesmerising Form |
+| `damaged` | `hit` to its own attacks at `upTo` wounds or fewer | Damaged (1–6 wounds left) |
+| `loneNear` | Lone Operative while a friend with `keyword` is within `range` | Death Guard Defenders |
+| `actAfterFallBack` | Shoots and charges after falling back | Hovering Death |
+| `charge`, `advance` | `bonus` and `reroll` (advance: `reroll` only) | Unholy Speed |
+| `mortals` | Mortal wounds `when` it has `moved`, when it `shoot`s, on the unit it `shot` or `charged` | Host of Plagues, Doom Siren |
+| `burst` | Once per battle: `A` and `AP` on the bearer's melee weapons | Euphoric Strikes |
+| `returns` | Once per battle the model comes back on a roll of `on`+ with `wounds` | Unholy Resilience |
+| `returnsPerKill` | A lost model returns per enemy model destroyed, except by `not` | Curse of the Walking Pox |
+| `ocAfterKill` | Objective Control gained after a melee kill | Extraction of Fresh Disease |
+| `marksHit` | A status on the unit it shot | Infused with the Blessings of Nurgle |
+| `weapons` | `flags` on the model's own weapons (re-rolls and the like) | A Challenge Worthy of Skill |
+| `unitRules` | Unit rules gained | Lord of the Host |
+
+Conditions: `whileLeading`, `leads` (a keyword of the unit led), `wargear` (only with that wargear).
+
 ## What it doesn't model (yet)
 
-Stratagems and rules without a `sim` description (core stratagems included; so are Violent Crescendo, Dark
-Apparitions and Strategic Commander's extra CP); falling back; actions and operation markers; Twist cards; the AI
-moving on purpose to score secondaries; abilities that don't map to a universal rule; battle-shock; reserves,
-Deep Strike, Scouts and Infiltrators; Deadly Demise; pile-in and consolidation; terrain slowing movement; Pistol,
-Hazardous, Precision, Lance and Extra Attacks; one model's choice
-between several ranged weapon profiles. The Rules page marks each rule's status. These come with
-the datasheet effects and the coach.
+Abilities, stratagems and enhancements without a `sim` description or `grants` (core stratagems included; so are Violent Crescendo, Dark
+Apparitions and Strategic Commander's extra CP). Of the two armies with datasheets: Mortarion's Lord of the Death
+Guard, Soporific Musk, Horrifying Beauty, Duellist's Hubris and everything about battle-shock. Also actions and
+operation markers; Twist cards; reserves and Deep Strike; pile-in and consolidation; terrain slowing movement;
+Precision; one model's choice between several ranged weapon profiles. The Rules page marks each rule's status.
 
-## The opponent
+## Who plays the armies
 
-Both sides use the same simple, readable rules, in three styles:
+Each side is run by the **planner** (the default) or the **simple AI**.
 
-| Style | Holds objectives with | Charges when the odds are at least |
+### The planner
+
+It looks at the whole army and measures everything in victory points ([js/sim/planner.js](../js/sim/planner.js),
+[js/sim/evaluate.js](../js/sim/evaluate.js)):
+
+1. **Strikes.** For each enemy unit: which of ours could charge it together, and is it worth it? Worth it means the
+   value of the damage (a kill counts for more than the same damage spread about, plus mission points for the kill),
+   minus what it strikes back with, minus the danger of standing there afterwards. Two units can be worth sending
+   where neither would go alone.
+2. **Jobs for the rest.** Each unit compares spots (objectives, firing positions, stepping back, staying put) by the
+   mission points the army would then score, the enemy's, its shooting, the danger there, and what the spot sets up for
+   later turns. An objective that's already safely held is worth little to a second unit. It goes over the army twice, so
+   early choices can adapt to later ones.
+3. **Charges** are worked out again from where units ended up, one at a time, the riskiest first.
+4. **Fights**: the unit that gains most from striking now goes first.
+
+Danger assumes each enemy attacks the target it likes best, so a unit next to a juicier one is at less risk. The
+planner also deploys out of sight and uses Infiltrators and Scouts. Each turn's plan is in the replay: switch on
+"Report" in the commentary ("Mortarion and the Daemon Prince strike the Noise Marines").
+
+A play style is a set of weights on those values (`STYLES` in planner.js): **Balanced**, **Aggressive** (kills and later
+strikes count more, danger hardly at all), **For objectives** and **Cautious** (danger counts four times as much).
+
+It doesn't look ahead: it judges the position after its own turn, not the opponent's answer move by move.
+
+### The simple AI
+
+The original opponent, unit by unit: the cheapest scoring units hold objectives (3, or 1 when aggressive and 5 for
+objectives), the rest go for targets, and it charges when the odds are good enough. It's about six times faster and serves
+as the yardstick.
+
+### Measuring an AI
+
+`node tools/ai-ladder.js` plays a new AI against an old one over 10 matchups, each with the armies both ways round and
+each side going first half the time, so 50% means equally good. Change a weight only if it wins here:
+
+```
+node tools/ai-ladder.js --n 100                                           planner against simple
+node tools/ai-ladder.js --old planner --weights '{"danger":0.5}'          a changed weight against the planner as it is
+```
+
+December 2026, share of games won (draws count half):
+
+| | against the simple AI | against the Balanced planner |
 | --- | --- | --- |
-| Balanced | 3 cheapest scoring units | 35% (melee units), 60% (others) |
-| Aggressive | 1 | 25% / 50% |
-| For objectives | 5 | 50% / 75% |
+| Balanced | 79.5% ± 1.8 | |
+| Aggressive | 78.8% ± 2.3 | 50.0% ± 2.8 |
+| For objectives | 76.5% ± 2.4 | 48.7% ± 2.8 |
+| Cautious | 67.5% ± 2.6 | 38.3% ± 2.7 |
 
 ## Reading the results
 
@@ -145,4 +219,6 @@ Both sides use the same simple, readable rules, in three styles:
   the split by who went first shows how much going first matters.
 - The margin histogram shows how close games are; a typical game (the median) and each side's best win can be
   opened in the replay viewer, phase by phase, by seed.
+- Going first is worth a lot in the simulator: about 65% of games between two copies of the Death Guard list (61% with the simple
+  AI), more for some pairings. There are no reserves to hide in, so compare the split by who went first, not just the total.
 - Results are only as good as the datasheets, the rules covered above and the opponent's decisions.

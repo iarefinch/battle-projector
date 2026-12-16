@@ -308,3 +308,8 @@ label.check input {
   width: auto;
   margin: 0;
 }
+
+/* Saved list names can be long: never wider than the column. */
+.savedlist {
+  max-width: 100%;
+}

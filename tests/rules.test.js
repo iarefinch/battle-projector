@@ -96,7 +96,7 @@ test('datasheet check: clean sheet, broken numbers, unknown and unsimulated rule
   assert.match(e, /"lots"/);
   assert.match(e, /BS\/WS/);
   assert.match(e, /AP/);
-  const n = Check.datasheet(unit({ rules: ['Deadly Demise D3', 'Glorious Thing'] }), CAT).notes.join(' | ');
+  const n = Check.datasheet(unit({ rules: ['Deep Strike', 'Glorious Thing'] }), CAT).notes.join(' | ');
   assert.match(n, /doesn't apply it yet/);
   assert.match(n, /isn't in the rules catalogue/);
   assert.match(Check.datasheet(unit({ abilities: [{ name: 'X' }] }), CAT).errors.join(), /own words/);

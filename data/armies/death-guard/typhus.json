@@ -65,7 +65,13 @@
      "to": "unit",
      "note": "melee attacks against this unit are -1 to hit"
     }
-   ]
+   ],
+   "sim": {
+    "whileLeading": true,
+    "defence": {
+     "hitMelee": -1
+    }
+   }
   },
   {
    "name": "Eater Plague (Psychic)",
@@ -73,10 +79,39 @@
    "table": {
     "intro": "Your Shooting phase: pick a visible enemy unit within 18\" and roll a D6.",
     "rows": [
-     { "key": "1", "effect": "His own unit suffers D3 mortal wounds." },
-     { "key": "2–5", "effect": "The target suffers D6 mortal wounds." },
-     { "key": "6", "effect": "The target suffers D3+3 mortal wounds." }
+     {
+      "key": "1",
+      "effect": "His own unit suffers D3 mortal wounds."
+     },
+     {
+      "key": "2–5",
+      "effect": "The target suffers D6 mortal wounds."
+     },
+     {
+      "key": "6",
+      "effect": "The target suffers D3+3 mortal wounds."
+     }
     ]
+   },
+   "sim": {
+    "mortals": {
+     "when": "shoot",
+     "range": 18,
+     "table": [
+      {
+       "to": 1,
+       "self": "D3"
+      },
+      {
+       "to": 5,
+       "damage": "D6"
+      },
+      {
+       "to": 6,
+       "damage": "D3+3"
+      }
+     ]
+    }
    }
   }
  ],

@@ -11,6 +11,27 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "site",
+   "title": "Changelog, roadmap and code for the admin only",
+   "items": [
+    "The Changelog, Roadmap, Game format and Code links, and the other links to the code, only show when the admin is logged in",
+    "The site no longer serves the changelog to anyone else"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "area": "simulator",
+   "title": "A planner runs the armies in the simulator",
+   "items": [
+    "The planner weighs the whole army's options in victory points: which units should charge together, who takes which objective, and what the enemy could hit back with. It wins about 80% of games against the old AI",
+    "Four play styles: Balanced, Aggressive, For objectives and the new Cautious. The old AI is still there as \"Simple AI\"",
+    "Most Death Guard and Emperor's Children datasheet abilities now count, such as Host of Plagues, Mesmerising Form and Doom Siren",
+    "Also new: falling back, Scouts, Infiltrators, Deadly Demise, Hazardous, Lance, Extra Attacks and Pistols in combat. Enemy units block the way",
+    "Simulations use several processor cores, and a simulated replay gives each side's plan for the turn (switch on Report in the commentary)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
    "area": "capture",
    "title": "Record a game at the table",
    "items": [

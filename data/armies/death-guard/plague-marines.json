@@ -226,7 +226,10 @@
  "abilities": [
   {
    "name": "Infused with the Blessings of Nurgle",
-   "summary": "After this unit shoots, one enemy unit it hit is Afflicted until the start of your next turn."
+   "summary": "After this unit shoots, one enemy unit it hit is Afflicted until the start of your next turn.",
+   "sim": {
+    "marksHit": "afflicted"
+   }
   },
   {
    "name": "Icon of Despair (Aura)",

@@ -71,7 +71,10 @@
  "abilities": [
   {
    "name": "Hovering Death",
-   "summary": "Can still shoot and declare a charge in a turn it Fell Back."
+   "summary": "Can still shoot and declare a charge in a turn it Fell Back.",
+   "sim": {
+    "actAfterFallBack": true
+   }
   }
  ],
  "faction": "Death Guard",
