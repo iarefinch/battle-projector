@@ -111,3 +111,17 @@ test('game snapshot: a game keeps the datasheets, detachment and rules it was pl
   assert.deepEqual(GameSnapshot.add(g2, { datasheetsFor: () => [typhus], armyFor: () => null, catalogue, date: 'x' }), []);
   assert.equal(g2.sides.a.snapshot, fresh);
 });
+
+test('unit labels: from datasheets, Epic Hero leaders, bodyguards, repeats lettered', () => {
+  const UnitLabels = require('../js/unit-labels.js');
+  assert.equal(UnitLabels.base([{ ds: DG('mortarion') }]), 'MOR');
+  assert.equal(UnitLabels.base([{ ds: DG('typhus') }, { ds: DG('poxwalkers') }]), 'TYP', 'Epic Hero leader');
+  assert.equal(UnitLabels.base([{ ds: DG('lord-of-contagion') }, { ds: DG('deathshroud-terminators') }]), 'DS', 'bodyguard');
+  assert.equal(UnitLabels.base([{ ds: DG('plague-marines') }, { ds: DG('biologus-putrifier') }]), 'PM', 'leader listed second');
+  assert.deepEqual(UnitLabels.assign(['INF', 'PX', 'INF', 'MOR']), ['INF-A', 'PX', 'INF-B', 'MOR']);
+  assert.equal(UnitLabels.abbr(null, 'Foetid Bloat-drone'), 'FBD');
+  // Every real datasheet sets a valid label.
+  for (const army of ['death-guard', 'emperors-children'])
+    for (const f of fs.readdirSync(path.join(root, 'data', 'armies', army)).filter(f => f.endsWith('.json') && f !== 'army.json'))
+      assert.ok(UnitLabels.valid(json(`data/armies/${army}/${f}`).abbr), `${army}/${f}`);
+});

@@ -1,6 +1,7 @@
 {
  "id": "test-horde/horde-warboss",
  "name": "Horde Warboss",
+ "abbr": "WB",
  "keywords": [
   "Infantry",
   "Character"

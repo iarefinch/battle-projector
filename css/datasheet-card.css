@@ -217,3 +217,11 @@ button.tag:hover {
   padding: 6px 10px;
   font-size: 14px;
 }
+
+/* The unit's label on the board (js/unit-labels.js). */
+.tag.ds-abbr {
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
+  letter-spacing: 0.04em;
+}

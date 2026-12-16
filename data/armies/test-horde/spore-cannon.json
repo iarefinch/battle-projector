@@ -1,6 +1,7 @@
 {
  "id": "test-horde/spore-cannon",
  "name": "Spore Cannon",
+ "abbr": "SPC",
  "keywords": [
   "Monster"
  ],

@@ -1,6 +1,7 @@
 {
  "id": "test-legion/legion-captain",
  "name": "Legion Captain",
+ "abbr": "LC",
  "keywords": [
   "Infantry",
   "Character"

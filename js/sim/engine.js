@@ -21,12 +21,23 @@
   const SimAI = node ? require('./ai.js') : root.SimAI;
   const SimEffects = node ? require('./effects.js') : root.SimEffects;
   const SimMissions = node ? require('./missions.js') : root.SimMissions;
+  const UnitLabels = node ? require('../unit-labels.js') : root.UnitLabels;
 
   const VERSION = 1;
   const other = s => (s === 'a' ? 'b' : 'a');
   const round1 = n => Math.round(n * 10) / 10;
   const woundsLeft = u => u.models.reduce((n, m) => n + Math.max(0, m.w), 0);
   const modelsLeft = u => u.models.filter(m => m.w > 0).length;
+
+  /** Labels unique across both armies: repeats become INF-A, INF-B (js/unit-labels.js). */
+  function withLabels(units) {
+    const base = units.map(u => u.labelBase || u.label);
+    UnitLabels.assign(base).forEach((l, i) => {
+      units[i].labelBase = base[i];
+      units[i].label = l;
+    });
+    return units;
+  }
 
   /** Objective control now, with objectives a detachment rule secured. */
   const control = st => SimMission.control(st.board, st.units, st.obj, st.cfg, st.secured);
@@ -350,7 +361,7 @@
       rng: SimRng.create(opts.seed >>> 0),
       style: { a: 'balanced', b: 'balanced', ...(opts.style || {}) },
       names: { a: opts.names?.a || 'Side A', b: opts.names?.b || 'Side B' },
-      units: [...opts.armies.a, ...opts.armies.b].map(freshUnit),
+      units: withLabels([...opts.armies.a, ...opts.armies.b].map(freshUnit)),
       vp: { a: 0, b: 0 },
       primary: { a: 0, b: 0 },
       secondary: { a: 0, b: 0 },

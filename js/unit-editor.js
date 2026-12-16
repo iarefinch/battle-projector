@@ -57,6 +57,9 @@ const UnitEditor = (() => {
         <h3>Basics</h3>
         <div class="fields">
           <label class="f">Name (as in the 40k app)<input data-f="name" value="${esc(ds.name)}"></label>
+          <label class="f">Label (2–4 capitals, e.g. MOR)<input data-f="abbr" value="${esc(ds.abbr || '')}" maxlength="4" placeholder="${esc(
+            typeof UnitLabels !== 'undefined' ? UnitLabels.abbr({ name: ds.name }) : '',
+          )}"></label>
           <label class="f">Other names<input data-f="aliases" value="${esc((ds.aliases || []).join(', '))}" placeholder="comma separated"></label>
           <label class="f wide">Keywords<input data-f="keywords" value="${esc((ds.keywords || []).join(', '))}" placeholder="Infantry, Battleline, Character…"></label>
           <label class="f">Can lead<input data-f="canLead" value="${esc(((ds.leader || {}).canLead || []).join(', '))}" placeholder="units this character joins"></label>
@@ -137,7 +140,12 @@ const UnitEditor = (() => {
             const k = inp.dataset.f,
               v = inp.value;
             if (k === 'name') ds.name = v;
-            else if (k === 'canLead') {
+            else if (k === 'abbr') {
+              // The token label in every replay and simulation (js/unit-labels.js).
+              const a = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
+              if (a) ds.abbr = a;
+              else delete ds.abbr;
+            } else if (k === 'canLead') {
               const l = list(v);
               if (l.length) ds.leader = { canLead: l };
               else delete ds.leader;

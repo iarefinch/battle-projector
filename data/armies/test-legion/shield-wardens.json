@@ -1,6 +1,7 @@
 {
  "id": "test-legion/shield-wardens",
  "name": "Shield Wardens",
+ "abbr": "SW",
  "keywords": [
   "Infantry",
   "Battleline"

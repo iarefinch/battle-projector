@@ -452,7 +452,8 @@
          "Manreaper"
         ]
        }
-      ]
+      ],
+      "abbr": "LOC"
      },
      {
       "id": "death-guard/deathshroud-terminators",
@@ -635,7 +636,8 @@
         ],
         "max": 1
        }
-      ]
+      ],
+      "abbr": "DS"
      },
      {
       "id": "death-guard/typhus",
@@ -757,7 +759,8 @@
          "Lakrimae"
         ]
        }
-      ]
+      ],
+      "abbr": "TYP"
      },
      {
       "id": "death-guard/poxwalkers",
@@ -834,7 +837,8 @@
          "Improvised weapon"
         ]
        }
-      ]
+      ],
+      "abbr": "PX"
      },
      {
       "id": "death-guard/biologus-putrifier",
@@ -957,7 +961,8 @@
          "Plague knives"
         ]
        }
-      ]
+      ],
+      "abbr": "BIO"
      },
      {
       "id": "death-guard/daemon-prince-of-nurgle",
@@ -1067,7 +1072,8 @@
          "Hellforged weapons"
         ]
        }
-      ]
+      ],
+      "abbr": "DP"
      },
      {
       "id": "death-guard/mortarion",
@@ -1222,7 +1228,8 @@
          "Silence"
         ]
        }
-      ]
+      ],
+      "abbr": "MOR"
      },
      {
       "id": "death-guard/plague-marines",
@@ -1618,7 +1625,8 @@
         ],
         "max": 1
        }
-      ]
+      ],
+      "abbr": "PM"
      },
      {
       "id": "death-guard/foetid-bloat-drone",
@@ -1740,7 +1748,8 @@
         ],
         "max": 1
        }
-      ]
+      ],
+      "abbr": "DRN"
      }
     ],
     "army": {
@@ -2691,7 +2700,8 @@
         ]
        }
       ],
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "DPS"
      },
      {
       "id": "emperors-children/keeper-of-secrets",
@@ -2825,7 +2835,8 @@
         }
        ]
       },
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "KOS"
      },
      {
       "id": "emperors-children/lord-exultant",
@@ -2954,7 +2965,8 @@
         "Tormentors"
        ]
       },
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "LEX"
      },
      {
       "id": "emperors-children/lord-kakophonist",
@@ -3049,7 +3061,8 @@
         "Noise Marines"
        ]
       },
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "LK"
      },
      {
       "id": "emperors-children/lucius-the-eternal",
@@ -3149,7 +3162,8 @@
         ]
        }
       ],
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "LUC"
      },
      {
       "id": "emperors-children/daemonettes",
@@ -3257,7 +3271,8 @@
         ]
        }
       ],
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "DMN"
      },
      {
       "id": "emperors-children/infractors",
@@ -3373,7 +3388,8 @@
         }
        ]
       },
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "INF"
      },
      {
       "id": "emperors-children/fiends",
@@ -3474,7 +3490,8 @@
         ]
        }
       ],
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "FND"
      },
      {
       "id": "emperors-children/noise-marines",
@@ -3584,7 +3601,8 @@
         }
        ]
       },
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "NM"
      },
      {
       "id": "emperors-children/seekers",
@@ -3714,7 +3732,8 @@
         ]
        }
       ],
-      "faction": "Emperor's Children"
+      "faction": "Emperor's Children",
+      "abbr": "SKR"
      }
     ],
     "army": {
@@ -5036,7 +5055,7 @@
   {
    "id": "LOC",
    "name": "Lord of Contagion + 6 Deathshroud",
-   "label": "LoC",
+   "label": "DS",
    "side": "a",
    "w": 30,
    "m": 7,
@@ -5143,7 +5162,7 @@
   {
    "id": "KOS",
    "name": "Keeper of Secrets",
-   "label": "KoS",
+   "label": "KOS",
    "side": "b",
    "w": 18,
    "m": 1,

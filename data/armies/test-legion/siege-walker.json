@@ -1,6 +1,7 @@
 {
  "id": "test-legion/siege-walker",
  "name": "Siege Walker",
+ "abbr": "WLK",
  "keywords": [
   "Vehicle",
   "Walker"

@@ -10,6 +10,16 @@
  },
  "entries": [
   {
+   "date": "2026-12-16",
+   "area": "foundations",
+   "title": "The same unit labels everywhere",
+   "items": [
+    "Every datasheet sets the unit's label on the board (MOR, TYP, PX), shown on its datasheet and editable in editor mode",
+    "Replays and simulations use the same labels: attached units take an Epic Hero leader's label, otherwise their bodyguard's; repeats get -A, -B",
+    "Both saved games were relabelled to match (e.g. Lord of Contagion with Deathshroud is DS)"
+   ]
+  },
+  {
    "date": "2026-12-15",
    "area": "foundations",
    "title": "Emperor's Children rules in the simulator",

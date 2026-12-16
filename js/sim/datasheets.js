@@ -18,6 +18,7 @@
   const Grants = node ? require('../grants.js') : root.Grants;
   const Model = node ? require('../datasheet-model.js') : root.DatasheetModel;
   const SimEffects = node ? require('./effects.js') : root.SimEffects;
+  const UnitLabels = node ? require('../unit-labels.js') : root.UnitLabels;
 
   /** Lower-case, accents and curly quotes folded, single spaces: for matching names. */
   const norm = s =>
@@ -202,23 +203,6 @@
     return models;
   }
 
-  /** Short token label from a unit name: "Legion Captain + Shield Wardens" → "LCS". */
-  function labelFor(name, taken) {
-    const words = String(name)
-      .split(/[^A-Za-z0-9]+/)
-      .filter(w => w && !/^(of|the|with|and)$/i.test(w));
-    let base =
-      words
-        .map(w => w[0].toUpperCase())
-        .join('')
-        .slice(0, 4) || 'U';
-    let label = base,
-      n = 2;
-    while (taken.has(label)) label = base + n++;
-    taken.add(label);
-    return label;
-  }
-
   /** Token radius in inches: a rough footprint from model count and size. */
   function footprint(models) {
     if (models.length === 1) return Math.min(3, 1 + models[0].profile.W / 8);
@@ -250,8 +234,7 @@
     // Army rules, detachment rule and stratagems the simulator applies (js/sim/effects.js); every unit
     // carries the same object, so it survives being copied to the worker.
     const armyFx = SimEffects ? SimEffects.fromArmy(faction.army, list) : null;
-    const taken = new Set(),
-      units = [];
+    const units = [];
     for (const f of fielded) {
       const models = [],
         kw = new Set(),
@@ -302,7 +285,8 @@
         id: `${side}${units.length + 1}`,
         side,
         name,
-        label: labelFor(name, taken),
+        // From the datasheets' abbreviations (js/unit-labels.js); -A, -B for repeats are added per game.
+        label: UnitLabels.base(f.units.map((u, k) => ({ name: u.name, ds: sheets[k] }))),
         pts,
         entries: f.indexes,
         kw,

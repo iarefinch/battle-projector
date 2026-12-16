@@ -62,6 +62,8 @@
       'id should be "faction-slug/unit-slug" (lowercase, dashes)',
     );
     need(ds.name, 'name missing');
+    // Token label for replays and simulations (js/unit-labels.js); without one, initials are used.
+    need(ds.abbr === undefined || /^[A-Z0-9]{2,4}$/.test(ds.abbr), 'abbr (label) should be 2–4 capital letters or digits');
     need(Array.isArray(ds.profiles) && ds.profiles.length, 'needs at least one profile (model stat line)');
     (ds.profiles || []).forEach((p, i) => {
       const where = `profile ${p.name || i + 1}`;

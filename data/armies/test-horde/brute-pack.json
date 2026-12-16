@@ -1,6 +1,7 @@
 {
  "id": "test-horde/brute-pack",
  "name": "Brute Pack",
+ "abbr": "BRU",
  "keywords": [
   "Infantry"
  ],

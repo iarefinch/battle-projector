@@ -1,6 +1,7 @@
 {
  "id": "death-guard/daemon-prince-of-nurgle",
  "name": "Daemon Prince of Nurgle",
+ "abbr": "DP",
  "keywords": [
   "Monster",
   "Character",

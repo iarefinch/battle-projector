@@ -232,7 +232,7 @@ const DatasheetCard = (() => {
     return `<div class="ds-card">
       ${left ? `<p class="ds-unfinished">Unfinished: ${left} number${left === 1 ? '' : 's'} still to fill in. The simulator can't use it yet.</p>` : ''}
       ${list ? '' : `<div class="ds-points">${pointsLine(ds)}</div>`}
-      ${(ds.keywords || []).length ? `<p class="ds-kw">${ds.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join('')}</p>` : ''}
+      ${(ds.keywords || []).length || ds.abbr ? `<p class="ds-kw">${ds.abbr ? `<span class="tag ds-abbr" title="Label on the board in replays and simulations">${esc(ds.abbr)}</span>` : ''}${(ds.keywords || []).map(k => `<span class="tag">${esc(k)}</span>`).join('')}</p>` : ''}
       ${statsTable(ds)}
       ${unitAbilities(ds, catalogue, carried, granted, list, attached)}
       ${weaponsTable(ds, catalogue, carried, granted)}
