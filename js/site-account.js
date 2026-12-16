@@ -68,6 +68,8 @@
 
   function render() {
     const s = { user: Api.user() };
+    // Shows .admin-only links (css/base.css). Tidying only: what must stay private is checked by the service (api/).
+    document.documentElement.classList.toggle('admin', !!s.user && s.user.role === 'admin');
     document.querySelectorAll('nav.site-nav .site-nav-inner').forEach(inner => {
       let box = inner.querySelector('.account');
       if (!box) {

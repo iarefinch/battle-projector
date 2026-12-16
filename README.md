@@ -3,14 +3,14 @@
 Replays of our Warhammer 40,000 games: a top-down board with units moving round by round, shots, charges and
 fights, a play-by-play feed, table photos, a post-game report and a 3D view.
 
-**Live:** https://iarefinch.github.io/battle-projector/ · [Changelog](https://iarefinch.github.io/battle-projector/changelog.html) · **Roadmap:** kept in the Battle Projector roadmap doc
+**Live:** https://iarefinch.github.io/battle-projector/ · Changelog: [data/changelog.json](data/changelog.json), shown on our own site to the admin · **Roadmap:** kept in the Battle Projector roadmap doc
 
 ## Layout
 
 ```
 index.html          replays library: search and filter every game
 replay.html         replay viewer (markup only)
-changelog.html      what has been built, from data/changelog.json
+changelog.html      what has been built, from data/changelog.json (admin login)
 align.html          straighten a table photo and read unit positions
 sim.html            simulator: many games between two lists, odds, watch any game
 armies.html         each army: army rules, detachments, stratagems, unit datasheets and army lists

@@ -86,6 +86,7 @@ const Api = (() => {
         return call('POST', 'photos.php', undefined, form);
       },
     },
+    changelog: () => call('GET', 'changelog.php'), // admin only
     exportUrl: what => `api/export.php?what=${what}`,
     clearChanges: () => call('POST', 'export.php', { action: 'clear-changes' }),
   };

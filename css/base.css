@@ -123,6 +123,11 @@ html.editing .view-only {
   display: none !important;
 }
 
+/* Links for the site's admin (js/site-account.js): hidden until an admin is logged in. */
+html:not(.admin) .admin-only {
+  display: none !important;
+}
+
 /* Tags: small labels, used on every page */
 .tag {
   display: inline-block;

@@ -1,5 +1,5 @@
 /**
- * Changelog page: renders data/changelog.json as a timeline grouped by month,
+ * Changelog page, for admins: renders data/changelog.json (through api/changelog.php) as a timeline grouped by month,
  * with a summary line and filter buttons per area. The area filter is kept in ?area=.
  */
 (function () {
@@ -72,20 +72,31 @@
     $('#log').innerHTML = html ? html + '</ol>' : '<p class="sub">Nothing in this area yet.</p>';
   }
 
-  fetch('data/changelog.json', { cache: 'no-cache' })
-    .then(r => {
-      if (!r.ok) throw new Error(`data/changelog.json (${r.status})`);
-      return r.json();
-    })
-    .then(d => {
-      data = d;
+  /** Instead of the log: why there's nothing to see. */
+  function message(text) {
+    data = null;
+    $('#summary').textContent = '';
+    $('#filters').innerHTML = '';
+    $('#log').innerHTML = `<p class="sub">${esc(text)}</p>`;
+  }
+
+  /** The service only hands the changelog to an admin (api/changelog.php). Runs again on login and logout. */
+  async function load() {
+    const { available, user } = await Api.status();
+    if (!available) return message("The changelog is for the site's admin, on the site where they can log in.");
+    if (!user) return message("The changelog is for the site's admin. Log in to see it.");
+    if (user.role !== 'admin') return message("The changelog is for the site's admin.");
+    try {
+      data = await Api.changelog();
       data.entries.sort((a, b) => b.date.localeCompare(a.date));
       if (area !== 'all' && !data.entries.some(x => x.area === area)) area = 'all';
       renderSummary();
       renderFilters();
       renderLog();
-    })
-    .catch(e => {
-      $('#log').innerHTML = `<p class="sub">Couldn't load the changelog: ${esc(e.message)}</p>`;
-    });
+    } catch (e) {
+      message(`Couldn't load the changelog: ${e.message}`);
+    }
+  }
+  window.addEventListener('account-changed', load);
+  load();
 })();

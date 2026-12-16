@@ -14,14 +14,15 @@
     { label: 'Armies', href: 'armies.html' },
     { label: 'Rules', href: 'rules.html' },
     { label: 'Align photo', href: 'align.html', edit: true },
-    { label: 'Changelog', href: 'changelog.html' },
+    { label: 'Changelog', href: 'changelog.html', admin: true },
     {
       label: 'Roadmap',
       href: 'https://claude.ai/artifact/L9uC2ca2c8U1i1Do4jumHh',
       title: 'Opens for the owner unless the doc is shared',
+      admin: true,
     },
-    { label: 'Game format', href: `${REPO}/blob/main/docs/game-format.md` },
-    { label: 'Code', href: REPO },
+    { label: 'Game format', href: `${REPO}/blob/main/docs/game-format.md`, admin: true },
+    { label: 'Code', href: REPO, admin: true },
   ];
 
   // The replay viewer belongs to Replays.
@@ -46,6 +47,7 @@
       a.textContent = l.label;
       if (l.title) a.title = l.title;
       if (l.edit) a.classList.add('edit-only'); // an editing tool (js/edit-mode.js)
+      if (l.admin) a.classList.add('admin-only'); // shown once an admin is logged in (js/site-account.js)
       if (/^https?:/.test(l.href)) {
         a.target = '_blank';
         a.rel = 'noopener';

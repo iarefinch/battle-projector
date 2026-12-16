@@ -25,7 +25,7 @@ const ArmyView = (() => {
   }
 
   const todo = name => `<p class="hint">${C.esc(name)}'s army rules, detachments and stratagems aren't written up yet.
-    They're added by hand in our own words (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/rules-data.md" target="_blank" rel="noopener">how</a>).</p>`;
+    They're added by hand in our own words<span class="admin-only"> (<a href="https://github.com/iarefinch/battle-projector/blob/main/docs/rules-data.md" target="_blank" rel="noopener">how</a>)</span>.</p>`;
 
   function renderArmy() {
     const m = st.meta;

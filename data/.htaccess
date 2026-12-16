@@ -1,0 +1,4 @@
+# The changelog is for admins: api/changelog.php checks the login and reads the file itself.
+<Files "changelog.json">
+  Require all denied
+</Files>

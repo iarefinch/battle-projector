@@ -15,7 +15,7 @@
     Games Workshop Limited, used here without permission. No challenge to their status is intended.</p>
     <p>Unit data on this site is typed in by players or read from their own army lists. Rules are always paraphrased, never copied,
     and no Games Workshop artwork or official rules text is used. They may contain mistakes or be out of date:
-    always check the official Warhammer 40,000 app or your codex. <a href="${RULES}" target="_blank" rel="noopener">Content rules</a>.</p>
+    always check the official Warhammer 40,000 app or your codex.<span class="admin-only"> <a href="${RULES}" target="_blank" rel="noopener">Content rules</a>.</span></p>
     <p class="fine">© ${YEAR} Battle Projector contributors · Game photos and reports belong to the players who made them.</p>`;
 
   document.querySelectorAll('footer.site-footer').forEach(f => {

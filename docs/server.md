@@ -64,6 +64,10 @@ Deploys never touch `storage/`, `api/config.local.php`, `.well-known/`, `.user.i
 | Save games, upload photos, edit units and rules for everyone | | ✓ | ✓ |
 | Delete a saved game or photo | | their own | any |
 | Download all shared edits or games, clear shared edits | | | ✓ |
+| Changelog; links to the roadmap, the code and its docs | | | ✓ |
+
+`data/.htaccess` stops the changelog file being read directly; `api/changelog.php` checks the login and hands it over. The
+links are only hidden (`.admin-only`): the repo and its GitHub Pages copy are public for as long as the repo is.
 
 ## Moving shared edits into the repo
 
@@ -90,7 +94,7 @@ Copy `storage_dir` (database and photos). As admin, `api/export.php?what=games` 
 - `api/lib/`, `api/bin/`, the config files and the storage folder carry Apache `Require all denied` rules. On
   **nginx**, deny them in the server block instead:
   ```
-  location ~ ^/(api/(lib|bin)/|api/config|storage/) { deny all; }
+  location ~ ^/(api/(lib|bin)/|api/config|storage/|data/changelog\.json) { deny all; }
   ```
 
 ## Developing locally

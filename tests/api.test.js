@@ -174,6 +174,14 @@ test('save service', { skip: !hasPhp && 'PHP not installed' }, async t => {
     assert.equal((await anon('GET', '/photos.php?game=../x&file=a.jpg')).status, 400);
   });
 
+  await t.test('the changelog is for admins only', async () => {
+    assert.equal((await anon('GET', '/changelog.php')).status, 401);
+    assert.equal((await bea('GET', '/changelog.php')).status, 403);
+    const r = await adam('GET', '/changelog.php');
+    assert.equal(r.status, 200);
+    assert.ok(r.body.entries.length);
+  });
+
   await t.test('change password, log out', async () => {
     assert.equal(
       (
