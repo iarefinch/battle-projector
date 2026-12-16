@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record a game · Battle Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-footer.css">
+<link rel="stylesheet" href="css/site-account.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"></nav>
+<div class="wrap">
+ <header>
+  <h1>Record a game</h1>
+  <p class="sub">Enter a game at the table, phase by phase, so it can be replayed later. Everything is kept in this browser as you go.</p>
+ </header>
+
+ <section class="panel" id="start">
+  <h2>Carry on</h2>
+  <div id="mine"></div>
+  <h2>New game</h2>
+  <div class="grid2">
+   <label class="f">Side A army list <select id="la"></select></label>
+   <label class="f">Side B army list <select id="lb"></select></label>
+   <label class="f">Side A player <input id="pa" placeholder="optional"></label>
+   <label class="f">Side B player <input id="pb" placeholder="optional"></label>
+   <label class="f">Board <select id="board"></select></label>
+   <label class="f">First turn <select id="first"><option value="a">Side A</option><option value="b">Side B</option></select></label>
+   <label class="f">Date <input id="date" type="date"></label>
+   <label class="f">Mission <input id="mission" placeholder="e.g. Battlefield Dominance"></label>
+  </div>
+  <div class="grid2">
+   <div><h3>Side A leaders</h3><div id="ga"></div></div>
+   <div><h3>Side B leaders</h3><div id="gb"></div></div>
+  </div>
+  <p class="hint">Army lists come from Armies → Lists. Pick which unit each leader joins; only units their datasheet allows are offered.</p>
+  <div class="row"><button class="btn pri" id="new">Start recording</button></div>
+ </section>
+
+ <section class="hide" id="rec">
+  <div class="rec-bar">
+   <span id="phase"></span>
+   <span class="grow"></span>
+   <button class="btn small" id="undo">Undo</button>
+   <button class="btn pri small" id="next">Next phase →</button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="rec-main">
+   <div class="rec-board">
+    <svg id="map" class="rec-map" role="img" aria-label="Battlefield"></svg>
+    <div id="tray" class="tray"></div>
+   </div>
+   <div class="rec-side">
+    <div class="panel">
+     <div id="selected"></div>
+     <div id="action"></div>
+    </div>
+    <div class="panel">
+     <div class="vp">
+      <label for="vpa"><span id="vpa-l"></span> VP</label><input id="vpa" type="number" min="0" inputmode="numeric" class="w70">
+      <label for="vpb"><span id="vpb-l"></span> VP</label><input id="vpb" type="number" min="0" inputmode="numeric" class="w70">
+     </div>
+     <div class="row">
+      <label class="btn small">📷 Photo<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+      <button class="btn small" id="note">Stratagem or note</button>
+     </div>
+     <img id="thumb" class="thumb hide" alt="Photo of this phase">
+     <h3>This phase</h3>
+     <ul id="log" class="log"></ul>
+     <p id="warn" class="hint" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+     <div class="row">
+      <button class="btn" id="replay">Open in projector</button>
+      <button class="btn" id="server">Save to server</button>
+      <button class="btn" id="download">Download file</button>
+      <button class="btn" id="back">All recordings</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
+<footer class="site-footer"></footer>
+<script src="js/site-nav.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/edit-mode.js"></script>
+<script src="js/api.js"></script>
+<script src="js/site-account.js"></script>
+<script src="js/format.js"></script>
+<script src="js/list-gwapp.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/drafts.js"></script>
+<script src="js/library.js"></script>
+<script src="js/grants.js"></script>
+<script src="js/datasheet-model.js"></script>
+<script src="js/list-check.js"></script>
+<script src="js/game-index.js"></script>
+<script src="js/game-snapshot.js"></script>
+<script src="js/unit-labels.js"></script>
+<script src="js/sim/rng.js"></script>
+<script src="js/sim/geometry.js"></script>
+<script src="js/sim/combat.js"></script>
+<script src="js/sim/mission.js"></script>
+<script src="js/sim/effects.js"></script>
+<script src="js/sim/datasheets.js"></script>
+<script src="js/record/attack.js"></script>
+<script src="js/record/session.js"></script>
+<script src="js/record/groups.js"></script>
+<script src="js/record/storage.js"></script>
+<script src="js/record/map.js"></script>
+<script src="js/record/forms.js"></script>
+<script src="js/record/page.js"></script>
+</body>
+</html>

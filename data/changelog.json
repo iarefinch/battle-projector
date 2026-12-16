@@ -11,6 +11,18 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "capture",
+   "title": "Record a game at the table",
+   "items": [
+    "New Record page: set up a game from two saved army lists, choose which unit each leader joins, and deploy by tapping",
+    "Drag units to move them, with a ruler that turns red past their Move",
+    "Shooting and melee: pick attacker, weapon and target; the page says how many dice to roll and what hits, wounds and saves need, from the datasheets; type the counts and it works out models lost",
+    "Charges with the distance and roll needed, stratagems, notes, VP and a photo for every phase; Undo",
+    "Everything is kept in the browser as you go; open the game in the projector, save it to the server with its photos, or download it"
+   ]
+  },
+  {
+   "date": "2026-12-16",
    "area": "foundations",
    "title": "The same unit labels everywhere",
    "items": [

@@ -1,0 +1,209 @@
+/* Record page (record.html, js/record/): enter a game at the table. Phone first. */
+
+.rec-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rec-bar .grow {
+  flex: 1;
+}
+.rec-main {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .rec-main {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+/* The board (js/record/map.js). */
+.rec-map {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  border-radius: 10px;
+  display: block;
+}
+.rec-map .mat {
+  fill: light-dark(#e8e2d0, #2a2a24);
+}
+.rec-map .gl {
+  stroke: light-dark(#0000000f, #ffffff12);
+  stroke-width: 0.06;
+}
+.rec-map .zone {
+  opacity: 0.14;
+}
+.rec-map .terrain {
+  fill: light-dark(#8a8172, #57524a);
+  opacity: 0.55;
+}
+.rec-map .terrain.light {
+  opacity: 0.3;
+}
+.rec-map .obj {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 0.15;
+  stroke-dasharray: 0.6 0.4;
+}
+.rec-map .obj-c {
+  fill: var(--warn);
+}
+.rec-map .obj-n {
+  font: 700 0.9px Barlow, sans-serif;
+  text-anchor: middle;
+  fill: var(--card);
+}
+.rec-map .tok circle.hit {
+  fill: transparent;
+  stroke: none;
+}
+.rec-map .tok circle {
+  stroke: var(--card);
+  stroke-width: 0.15;
+}
+.rec-map .tok text {
+  font: 700 1.3px 'Barlow Condensed', sans-serif;
+  text-anchor: middle;
+  fill: #fff;
+  pointer-events: none;
+}
+.rec-map .tok.sel circle {
+  stroke: var(--warn);
+  stroke-width: 0.35;
+}
+.rec-map .tok.target circle {
+  stroke: #c0392b;
+  stroke-width: 0.35;
+  stroke-dasharray: 0.5 0.3;
+}
+.rec-map .ruler line {
+  stroke: var(--ink);
+  stroke-width: 0.12;
+  stroke-dasharray: 0.4 0.3;
+}
+.rec-map .ruler text {
+  font: 700 1.4px Barlow, sans-serif;
+  text-anchor: middle;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 0.25;
+}
+.rec-map .ruler .over {
+  stroke: #c0392b;
+  fill: #c0392b;
+}
+
+/* Units off the table. */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chip {
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: 600 15px 'Barlow Condensed', sans-serif;
+  min-height: 34px;
+}
+.chip.sel {
+  background: var(--warn);
+  color: #fff;
+}
+
+/* Attack and charge forms (js/record/forms.js). */
+.atk-head {
+  margin: 8px 0;
+}
+.atk-conds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0;
+}
+.atk-plan ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+.atk-plan li {
+  margin: 2px 0;
+}
+.atk-notes {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--mute);
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+label.check input {
+  width: auto;
+  margin: 0;
+}
+
+.vp {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 6px 10px;
+  align-items: center;
+}
+.vp label {
+  font: 600 15px 'Barlow Condensed', sans-serif;
+}
+.vp input {
+  width: 90px;
+}
+.thumb {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.log {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.rec-list {
+  padding-left: 18px;
+}
+.rec-list li {
+  margin: 6px 0;
+}
+
+/* Layout helpers (as on the simulator page). */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+.w70 {
+  width: 70px;
+}
+label.btn {
+  cursor: pointer;
+}

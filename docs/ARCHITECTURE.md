@@ -86,6 +86,7 @@ localStorage (`replay.html?sim=1`, read by `js/games.js`).
 | `js/unit-card.js` | Viewer: card for the tapped unit (list entry, its datasheet from the game's snapshot, enhancement, detachment) |
 | `js/sim-mission.js` | Simulator page: mission settings (Chapter Approved primaries and secondaries, or simple scoring) |
 | `data/missions/` | Mission decks for the simulator, in our own words with scoring lines |
+| `record.html`, `js/record/` | Record page: enter a game at the table, phase by phase ([recording](recording.md)) |
 | `js/unit-labels.js` | Unit labels on the board from the datasheets' `abbr` (also Node) |
 | `js/game-snapshot.js` | The datasheets, detachment and rules a game was played with, saved in the game (also Node) |
 | `js/library.js` | Loads the library and catalogue: repo files, then shared edits from the server, then this browser's changes (Armies, Rules, Simulator pages) |

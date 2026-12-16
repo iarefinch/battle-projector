@@ -9,6 +9,7 @@
   const REPO = 'https://github.com/iarefinch/battle-projector';
   const LINKS = [
     { label: 'Replays', href: 'index.html' },
+    { label: 'Record', href: 'record.html' },
     { label: 'Simulator', href: 'sim.html' },
     { label: 'Armies', href: 'armies.html' },
     { label: 'Rules', href: 'rules.html' },

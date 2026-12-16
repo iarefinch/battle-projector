@@ -2,9 +2,11 @@
  * Opening games in the replay viewer (replay.html): ?game=<id> opens a game from the library
  * (the repo's games plus games saved on the save service, js/game-index.js), the newest if none
  * is named. ?sim=1 opens the simulated game the simulator page left in this browser
- * (localStorage SIM_KEY). Choosing a game happens on the replays library page (index.html).
+ * (localStorage SIM_KEY); ?recorded=1 the game the Record page left (RECORDED_KEY, js/record/storage.js).
+ * Choosing a game happens on the replays library page (index.html).
  */
 const SIM_KEY = 'battle-projector-sim';
+const RECORDED_KEY = 'battle-projector-recorded';
 async function getJSON(u) {
   const r = await fetch(u, { cache: 'no-cache' });
   if (!r.ok) throw new Error(u + ' (' + r.status + ')');
@@ -25,7 +27,9 @@ async function openGame(id) {
 async function boot() {
   try {
     await refreshGames();
-    if (new URLSearchParams(location.search).get('sim')) await openSim();
+    const q = new URLSearchParams(location.search);
+    if (q.get('sim')) await openSim();
+    else if (q.get('recorded')) await openLocal(RECORDED_KEY, 'No recorded game found in this browser. Record one on the Record page first.');
     else await openGame(new URLSearchParams(location.search).get('game'));
   } catch (e) {
     alertMsg(e);
@@ -37,14 +41,17 @@ async function refreshGames() {
   GAMES = await GameIndex.list();
 }
 /** Open the simulated game saved by sim.html. */
-async function openSim() {
+const openSim = () => openLocal(SIM_KEY, 'No simulated game found in this browser. Run one on the Simulator page first.');
+
+/** Open a game another page left in this browser's storage. */
+async function openLocal(key, missing) {
   let game = null;
   try {
-    game = JSON.parse(localStorage.getItem(SIM_KEY));
+    game = JSON.parse(localStorage.getItem(key));
   } catch (e) {
     game = null;
   }
-  if (!game) throw new Error('No simulated game found in this browser. Run one on the Simulator page first.');
+  if (!game) throw new Error(missing);
   SEED = game;
   load(clone(SEED));
   setView('watch');
